@@ -30,7 +30,7 @@ export default function IntroAnimation() {
         >
           <div className="flex flex-col items-center gap-6">
             <motion.div 
-              className="flex items-center gap-3 font-heading font-black text-5xl md:text-7xl uppercase"
+              className="flex items-center gap-3 font-heading font-black text-3xl md:text-5xl uppercase"
               initial={{ opacity: 0, scale: 0.85, letterSpacing: "0.4em" }}
               animate={{ opacity: 1, scale: 1, letterSpacing: "0.15em" }}
               transition={{ duration: 0.9, ease: "easeOut" }}
