@@ -294,15 +294,15 @@ export default function HomePage() {
             transition={{ delay: 0.2 }}
             className="mt-10 flex justify-center"
           >
-            <div className="glass-card rounded-sm p-6 border border-primary/30 max-w-lg w-full">
-              <p className="text-primary font-bold text-xs uppercase tracking-widest mb-3">Promo Amigos — Julio 2025</p>
-              <h3 className="text-white font-heading font-bold text-2xl mb-3 leading-tight">
+            <div className="rounded-sm p-6 border border-yellow-400 max-w-lg w-full" style={{ background: '#F5C800' }}>
+              <p className="text-black font-bold text-xs uppercase tracking-widest mb-3">Promo Amigos — Julio 2025</p>
+              <h3 className="text-black font-heading font-bold text-2xl mb-3 leading-tight">
                 Trae a un amigo y ambos entrenan juntos
               </h3>
-              <ul className="flex flex-col gap-2 text-gray-300 text-sm mb-5">
-                <li className="flex items-center gap-2"><span className="text-primary font-bold">Bs 150</span> — Satélite Norte</li>
-                <li className="flex items-center gap-2"><span className="text-primary font-bold">Bs 170</span> — Radial 17/2, Piraí, Centro</li>
-                <li className="flex items-center gap-2"><span className="text-primary font-bold">Bs 200</span> — Banzer, Equipetrol, Melchor Pinto</li>
+              <ul className="flex flex-col gap-2 text-black text-sm mb-5">
+                <li className="flex items-center gap-2"><span className="font-bold">Bs 150</span> — Satélite Norte</li>
+                <li className="flex items-center gap-2"><span className="font-bold">Bs 170</span> — Radial 17/2, Piraí, Centro</li>
+                <li className="flex items-center gap-2"><span className="font-bold">Bs 200</span> — Banzer, Equipetrol, Melchor Pinto</li>
               </ul>
               <a
                 href="https://wa.me/59162239239"
