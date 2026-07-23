@@ -19,5 +19,6 @@ export default function AudioPlayer() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  return <audio ref={audioRef} src="/music/background.mp3" preload="auto" />;
+  const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+  return <audio ref={audioRef} src={`${base}/music/background.mp3`} preload="auto" />;
 }
