@@ -8,10 +8,11 @@ type NavItem =
   | { label: string; kind: 'section'; sectionId: string };
 
 const navLinks: NavItem[] = [
-  { label: "Inicio",                    kind: 'page',    href: '/'            },
-  { label: "¿Quiénes somos?",           kind: 'section', sectionId: 'quienes-somos' },
-  { label: "Sucursales",                kind: 'page',    href: '/sucursales'  },
-  { label: "Promociones mes de julio",  kind: 'section', sectionId: 'promociones'   },
+  { label: "Inicio",           kind: 'page',    href: '/'              },
+  { label: "Sucursales",       kind: 'page',    href: '/sucursales'    },
+  { label: "Precios",          kind: 'page',    href: '/sucursales'    },
+  { label: "Promociones",      kind: 'section', sectionId: 'promociones'    },
+  { label: "¿Quiénes somos?", kind: 'section', sectionId: 'quienes-somos'  },
 ];
 
 export default function Navbar() {
@@ -33,40 +34,80 @@ export default function Navbar() {
     };
     if (location !== '/') {
       navigate('/');
-      // Give the route time to render before scrolling
       setTimeout(scroll, 150);
     } else {
       scroll();
     }
   };
 
-  const linkClass =
-    "text-sm font-medium tracking-wider text-gray-300 hover:text-primary transition-colors uppercase";
-  const mobileLinkClass =
-    "text-2xl font-heading font-bold tracking-widest uppercase text-white hover:text-primary transition-colors";
+  const isActive = (item: NavItem) => {
+    if (item.kind === 'page') return location === item.href;
+    return false;
+  };
 
-  const renderLink = (item: NavItem, mobile = false) => {
-    const cls = mobile ? mobileLinkClass : linkClass;
+  const renderDesktopLink = (item: NavItem, i: number) => {
+    const active = isActive(item);
+    const base =
+      "relative text-[13px] font-bold tracking-widest uppercase px-4 py-2 rounded-full transition-all duration-200 " +
+      (active
+        ? "text-black bg-primary shadow-[0_0_14px_rgba(220,38,38,0.5)]"
+        : "text-gray-300 hover:text-white hover:bg-white/8");
+
+    const inner = (
+      <>
+        {item.label}
+        {!active && (
+          <motion.span
+            className="absolute bottom-1 left-1/2 -translate-x-1/2 h-[2px] bg-primary rounded-full"
+            initial={{ width: 0 }}
+            whileHover={{ width: '60%' }}
+            transition={{ duration: 0.2 }}
+          />
+        )}
+      </>
+    );
+
     if (item.kind === 'section') {
       return (
-        <button
-          key={item.label}
-          onClick={() => goToSection(item.sectionId)}
-          className={cls + " cursor-pointer bg-transparent border-none p-0"}
-        >
-          {item.label}
+        <button key={i} onClick={() => goToSection(item.sectionId)} className={base}>
+          {inner}
         </button>
       );
     }
     return (
-      <Link
-        key={item.label}
-        href={item.href}
-        onClick={() => setMobileMenuOpen(false)}
-        className={cls}
-      >
-        {item.label}
+      <Link key={i} href={item.href} className={base}>
+        {inner}
       </Link>
+    );
+  };
+
+  const renderMobileLink = (item: NavItem, i: number) => {
+    const cls = "relative text-3xl font-heading font-black tracking-widest uppercase text-white hover:text-primary transition-colors duration-200";
+    if (item.kind === 'section') {
+      return (
+        <motion.button
+          key={i}
+          onClick={() => goToSection(item.sectionId)}
+          className={cls + " bg-transparent border-none p-0 text-left"}
+          initial={{ opacity: 0, x: -30 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ delay: i * 0.07, ease: 'easeOut' }}
+        >
+          <span className="text-primary mr-1 text-lg font-bold">0{i + 1}.</span> {item.label}
+        </motion.button>
+      );
+    }
+    return (
+      <motion.div
+        key={i}
+        initial={{ opacity: 0, x: -30 }}
+        animate={{ opacity: 1, x: 0 }}
+        transition={{ delay: i * 0.07, ease: 'easeOut' }}
+      >
+        <Link href={item.href} onClick={() => setMobileMenuOpen(false)} className={cls}>
+          <span className="text-primary mr-1 text-lg font-bold">0{i + 1}.</span> {item.label}
+        </Link>
+      </motion.div>
     );
   };
 
@@ -74,54 +115,78 @@ export default function Navbar() {
     <>
       <nav
         className={`fixed top-8 left-0 right-0 z-50 transition-all duration-300 ${
-          scrolled ? 'backdrop-blur-md bg-black/80 border-b border-white/10' : 'bg-transparent'
+          scrolled ? 'backdrop-blur-md bg-black/85 border-b border-white/8 shadow-[0_4px_30px_rgba(0,0,0,0.5)]' : 'bg-transparent'
         }`}
       >
         <div className="container mx-auto px-6 h-20 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-1 font-heading font-black tracking-[0.2em] uppercase text-2xl">
+          {/* Logo */}
+          <Link href="/" className="flex items-center gap-1 font-heading font-black tracking-[0.2em] uppercase text-2xl shrink-0">
             <span className="text-white">AESGYM</span>
             <span className="gold-gradient-text">BOLIVIA</span>
           </Link>
 
-          <div className="hidden md:flex gap-8">
-            {navLinks.map(item => renderLink(item))}
+          {/* Desktop nav — pill container */}
+          <div className="hidden md:flex items-center gap-1 bg-white/5 border border-white/10 rounded-full px-2 py-1.5 backdrop-blur-sm">
+            {navLinks.map((item, i) => renderDesktopLink(item, i))}
           </div>
 
+          {/* Mobile burger */}
           <button
-            className="md:hidden text-white hover:text-primary transition-colors"
+            className="md:hidden flex items-center justify-center w-10 h-10 rounded-full bg-white/8 border border-white/15 text-white hover:text-primary hover:border-primary/40 transition-all"
             onClick={() => setMobileMenuOpen(true)}
+            aria-label="Abrir menú"
           >
-            <Menu size={28} />
+            <Menu size={22} />
           </button>
         </div>
       </nav>
 
+      {/* Mobile full-screen menu */}
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
-            className="fixed inset-0 bg-black/95 z-50 flex flex-col items-center justify-center gap-8"
+            className="fixed inset-0 z-50 flex flex-col"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.3 }}
+            transition={{ duration: 0.25 }}
           >
-            <button
-              className="absolute top-6 right-6 text-white hover:text-primary transition-colors"
-              onClick={() => setMobileMenuOpen(false)}
-            >
-              <X size={32} />
-            </button>
+            {/* Background */}
+            <div className="absolute inset-0 bg-black" />
+            {/* Red accent bar */}
+            <motion.div
+              className="absolute left-0 top-0 bottom-0 w-1 bg-primary"
+              initial={{ scaleY: 0 }}
+              animate={{ scaleY: 1 }}
+              exit={{ scaleY: 0 }}
+              style={{ originY: 0 }}
+              transition={{ duration: 0.4, ease: 'easeInOut' }}
+            />
 
-            {navLinks.map((item, i) => (
-              <motion.div
-                key={item.label}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: i * 0.1 }}
+            {/* Close */}
+            <div className="relative flex justify-end p-6">
+              <button
+                className="flex items-center justify-center w-10 h-10 rounded-full border border-white/20 text-white hover:text-primary hover:border-primary/50 transition-all"
+                onClick={() => setMobileMenuOpen(false)}
               >
-                {renderLink(item, true)}
-              </motion.div>
-            ))}
+                <X size={22} />
+              </button>
+            </div>
+
+            {/* Links */}
+            <div className="relative flex flex-col justify-center flex-1 px-10 gap-7">
+              {navLinks.map((item, i) => renderMobileLink(item, i))}
+            </div>
+
+            {/* Bottom label */}
+            <motion.p
+              className="relative text-center text-gray-600 text-xs tracking-[0.3em] uppercase pb-8"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.4 }}
+            >
+              AESGYM BOLIVIA · SINCE 2010
+            </motion.p>
           </motion.div>
         )}
       </AnimatePresence>
