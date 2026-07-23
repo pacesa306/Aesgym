@@ -205,7 +205,7 @@ export default function HomePage() {
           >
             <Link
               href="/sucursales"
-              className="group flex items-center gap-4 bg-white/5 hover:bg-white/10 border border-primary/60 hover:border-primary rounded-full px-5 py-3 transition-all duration-300 shadow-[0_0_12px_rgba(220,38,38,0.4)] hover:shadow-[0_0_22px_rgba(220,38,38,0.7)]"
+              className="group flex items-center gap-4 bg-white/5 hover:bg-white/10 border border-white/60 hover:border-white rounded-full px-5 py-3 transition-all duration-300 shadow-[0_0_12px_rgba(255,255,255,0.35)] hover:shadow-[0_0_24px_rgba(255,255,255,0.6)]"
             >
               {/* Circular logo — cropped from screenshot */}
               <div className="w-10 h-10 rounded-full overflow-hidden border border-white/20 shrink-0 shadow-[0_0_12px_rgba(255,255,255,0.1)]">
