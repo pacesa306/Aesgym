@@ -186,7 +186,7 @@ export default function SucursalDetailPage() {
               <h2 className="text-2xl font-heading font-bold text-white">Planes de Membresía</h2>
             </div>
 
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-2 gap-3 p-4 rounded-sm border-2 border-primary/70 shadow-[0_0_24px_rgba(220,38,38,0.2)] bg-primary/5">
               {branch.plans.map((plan, i) => (
                 <motion.a
                   key={plan.name}
@@ -200,7 +200,7 @@ export default function SucursalDetailPage() {
                   className={`relative group flex flex-col gap-1 rounded-sm p-4 border transition-all duration-200 ${
                     plan.highlight
                       ? 'bg-primary/10 border-primary/60 hover:bg-primary/15'
-                      : 'bg-zinc-900/60 border-white/10 hover:border-white/25 hover:bg-zinc-900'
+                      : 'bg-zinc-900/60 border-white/10 hover:border-primary/30 hover:bg-zinc-900'
                   }`}
                 >
                   {plan.highlight && (
