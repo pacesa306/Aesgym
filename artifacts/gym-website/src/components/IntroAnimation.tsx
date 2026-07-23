@@ -30,27 +30,31 @@ export default function IntroAnimation() {
         >
           <div className="flex flex-col items-center gap-6">
             <motion.div 
-              className="flex items-center gap-3 font-heading font-black text-5xl md:text-7xl uppercase overflow-hidden"
+              className="flex items-center gap-3 font-heading font-black text-5xl md:text-7xl uppercase"
               initial={{ opacity: 0, scale: 0.85, letterSpacing: "0.4em" }}
               animate={{ opacity: 1, scale: 1, letterSpacing: "0.15em" }}
               transition={{ duration: 0.9, ease: "easeOut" }}
             >
-              <motion.span
-                initial={{ y: 50 }}
-                animate={{ y: 0 }}
-                transition={{ duration: 0.5, delay: 0.15, ease: "easeOut" }}
-                className="text-white"
-              >
-                AESGYM
-              </motion.span>
-              <motion.span
-                initial={{ y: 50 }}
-                animate={{ y: 0 }}
-                transition={{ duration: 0.5, delay: 0.35, ease: "easeOut" }}
-                className="gold-gradient-text"
-              >
-                BOLIVIA
-              </motion.span>
+              <div className="overflow-hidden pb-1">
+                <motion.span
+                  initial={{ y: 60 }}
+                  animate={{ y: 0 }}
+                  transition={{ duration: 0.5, delay: 0.15, ease: "easeOut" }}
+                  className="block text-white"
+                >
+                  AESGYM
+                </motion.span>
+              </div>
+              <div className="overflow-hidden pb-1">
+                <motion.span
+                  initial={{ y: 60 }}
+                  animate={{ y: 0 }}
+                  transition={{ duration: 0.5, delay: 0.35, ease: "easeOut" }}
+                  className="block gold-gradient-text"
+                >
+                  BOLIVIA
+                </motion.span>
+              </div>
             </motion.div>
             
             <motion.div 
