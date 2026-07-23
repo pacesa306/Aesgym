@@ -179,13 +179,12 @@ export default function HomePage() {
                   viewport={{ once: true }}
                   transition={{ delay: 0.1 + i * 0.08 }}
                   className="relative rounded-sm overflow-hidden bg-zinc-900 group cursor-pointer"
-                  style={{ aspectRatio: '2/3' }}
                   onClick={() => setQsLightbox(i)}
                 >
                   <img
                     src={img.src}
                     alt={img.label}
-                    className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                    className="w-full h-auto object-contain transition-transform duration-500 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent group-hover:from-black/90 transition-colors duration-300" />
                   <span className="absolute bottom-3 left-2 right-2 text-sm font-bold text-white tracking-wider uppercase text-center leading-tight">
