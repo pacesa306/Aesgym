@@ -186,7 +186,7 @@ export default function SucursalDetailPage() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.05 }}
-                  className="relative group flex flex-col gap-1 rounded-sm p-4 border transition-all duration-200 bg-black/10 border-black/20 hover:bg-black/20"
+                  className="relative group flex flex-col gap-1 rounded-sm p-4 border transition-all duration-200 bg-black border-black hover:bg-zinc-900"
                 >
                   {plan.highlight && (
                     <span className="absolute -top-3 left-1/2 -translate-x-1/2 bg-black text-yellow-400 text-[10px] font-black tracking-wider px-3 py-0.5 rounded-full whitespace-nowrap shadow-lg">
@@ -198,13 +198,13 @@ export default function SucursalDetailPage() {
                       {plan.tag}
                     </span>
                   )}
-                  <p className="text-xs font-semibold uppercase tracking-wider text-black/70">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-gray-400">
                     {plan.name}
                   </p>
-                  <p className="text-3xl font-heading font-black leading-none text-black">
+                  <p className="text-3xl font-heading font-black leading-none text-white">
                     Bs. {plan.price}
                   </p>
-                  <p className="text-black/60 text-xs leading-snug mt-1">{plan.desc}</p>
+                  <p className="text-gray-500 text-xs leading-snug mt-1">{plan.desc}</p>
                 </motion.a>
               ))}
             </div>
