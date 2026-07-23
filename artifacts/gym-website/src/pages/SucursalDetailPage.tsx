@@ -133,14 +133,24 @@ export default function SucursalDetailPage() {
 
             {/* Mapa */}
             <div className="rounded-sm overflow-hidden border border-white/10">
-              <iframe
-                src={branch.mapEmbedUrl}
-                width="100%" height="220"
-                style={{ border: 0, display: 'block', filter: "invert(90%) hue-rotate(180deg) grayscale(80%) contrast(120%)" }}
-                allowFullScreen
-                loading="lazy"
-                title={`Mapa de ${branch.name}`}
-              />
+              <div className="relative">
+                <iframe
+                  src={branch.mapEmbedUrl}
+                  width="100%" height="220"
+                  style={{ border: 0, display: 'block' }}
+                  allowFullScreen
+                  loading="lazy"
+                  title={`Mapa de ${branch.name}`}
+                />
+                {/* Overlay clickable que lleva a Google Maps */}
+                <a
+                  href={branch.mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="absolute inset-0"
+                  aria-label={`Abrir ${branch.name} en Google Maps`}
+                />
+              </div>
               <a
                 href={branch.mapsUrl}
                 target="_blank"
