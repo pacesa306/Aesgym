@@ -43,47 +43,57 @@ function ShootingStar({ direction = 'ltr', top, startDelay = 0.15 }: { direction
   );
 }
 
-// Star that travels diagonally to form an X cross
-// Diagonal star anchored at screen center — rotated 45°/-45° so it travels along the diagonal.
-// Only x is animated; rotation stays fixed. Head sits at origin (top:50%, left:50%).
+// Two diagonal stars cross at the exact center of the screen forming an X.
+// Rotated ±45° so only x needs animating. Head is anchored at (top:50%, left:50%).
+// Trail is absolutely positioned relative to the head using pixel offsets.
+const DIAG_DURATION = 2.2;
+const TRAIL_W = 520;
+const HEAD_R = 11; // radius
+
 function DiagonalStar({ fromTopLeft = true, startDelay = 0 }: { fromTopLeft?: boolean; startDelay?: number }) {
   const rotate = fromTopLeft ? 45 : -45;
-  // fromTopLeft: moves +x in rotated frame (top-left → bottom-right)
-  // !fromTopLeft: moves -x in rotated frame (top-right → bottom-left)
-  const startX = fromTopLeft ? -2200 : 2200;
-  const endX   = fromTopLeft ?  2200 : -2200;
+  const startX = fromTopLeft ? -2400 : 2400;
+  const endX   = fromTopLeft ?  2400 : -2400;
 
   return (
     <motion.div
       className="absolute inset-0 pointer-events-none overflow-hidden"
       initial={{ opacity: 0 }}
       animate={{ opacity: [0, 1, 1, 0] }}
-      transition={{ duration: 1.5, delay: startDelay, times: [0, 0.05, 0.9, 1] }}
+      // duration matches movement so it stays fully visible while crossing
+      transition={{ duration: DIAG_DURATION, delay: startDelay, times: [0, 0.04, 0.88, 1] }}
     >
-      {/* Anchor exactly at screen center */}
       <motion.div
         style={{ position: 'absolute', top: '50%', left: '50%' }}
         initial={{ x: startX, rotate }}
-        animate={{ x: endX, rotate }}
-        transition={{ duration: 1.5, delay: startDelay, ease: [0.2, 0.8, 0.6, 1] }}
+        animate={{ x: endX,   rotate }}
+        transition={{ duration: DIAG_DURATION, delay: startDelay, ease: [0.2, 0.7, 0.5, 1] }}
       >
-        {/* Head at origin */}
+        {/* Head — centered at (0,0) of the anchor */}
         <div style={{
           position: 'absolute',
-          width: 10, height: 10, borderRadius: '50%',
-          top: -5, left: -5,
+          width: HEAD_R * 2, height: HEAD_R * 2, borderRadius: '50%',
+          top: -HEAD_R, left: -HEAD_R,
           background: 'white',
-          boxShadow: '0 0 6px 3px white, 0 0 16px 6px rgba(255,255,255,0.6), 0 0 30px 10px rgba(255,255,255,0.25)',
+          boxShadow: `0 0 8px ${HEAD_R}px white, 0 0 24px ${HEAD_R * 2}px rgba(255,255,255,0.75), 0 0 56px ${HEAD_R * 4}px rgba(255,255,255,0.35)`,
         }} />
-        {/* Trail — extends behind the head (opposite to travel direction) */}
+        {/* Trail — sits behind the head along the rotated axis.
+            fromTopLeft moves in +x → trail is at -x (left of head).
+            !fromTopLeft moves in -x → trail is at +x (right of head). */}
         <div style={{
           position: 'absolute',
-          width: 200, height: 3, borderRadius: 4,
-          top: -1.5,
+          width: TRAIL_W, height: 6, borderRadius: 6,
+          top: -3,
           ...(fromTopLeft
-            ? { right: 5, background: 'linear-gradient(to right, transparent, rgba(255,255,255,0.85))' }
-            : { left: 5, background: 'linear-gradient(to left, transparent, rgba(255,255,255,0.85))' }),
-          filter: 'blur(0.5px)',
+            ? {
+                left: -(TRAIL_W + HEAD_R),
+                background: 'linear-gradient(to right, transparent, rgba(255,255,255,0.95))',
+              }
+            : {
+                left: HEAD_R,
+                background: 'linear-gradient(to left, transparent, rgba(255,255,255,0.95))',
+              }),
+          filter: 'blur(1.5px)',
         }} />
       </motion.div>
     </motion.div>
@@ -101,7 +111,7 @@ export default function IntroAnimation() {
       
       const timer = setTimeout(() => {
         setShow(false);
-      }, 3200);
+      }, 4800);
       
       return () => clearTimeout(timer);
     }
