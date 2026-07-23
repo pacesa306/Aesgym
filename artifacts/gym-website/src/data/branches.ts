@@ -42,6 +42,21 @@ const defaultPlans: Plan[] = [
   { name: "1 Año",    price: "000", desc: "El mejor precio por mes", highlight: true },
 ];
 
+const standardPlans: Plan[] = [
+  { name: "Plan Mensual",    price: "200",  desc: "30 días de acceso total a la sucursal" },
+  { name: "Plan Full",       price: "280",  desc: "Acceso completo con beneficios extra", tag: "FULL" },
+  { name: "Plan Ejecutivo",  price: "300",  desc: "30 días de acceso en un plazo de 90 días — entrena a tu ritmo", tag: "EJECUTIVO" },
+  { name: "Plan Trimestral", price: "500",  desc: "3 meses de acceso — ahorra frente al plan mensual" },
+  { name: "Plan Grupal",     price: "450",  desc: "3 personas entrenan juntas — ideal para amigos o familia", tag: "GRUPAL" },
+  { name: "Plan Semestral",  price: "850",  desc: "6 meses de acceso — más constancia, mejor precio" },
+  { name: "Plan Anual",      price: "1500", desc: "12 meses — el mejor precio por mes de todo el catálogo", highlight: true },
+];
+
+const standardAddOn: BranchAddOn = {
+  price: "30 Bs",
+  desc: "Añade Bs 30 a cualquier plan y obtén una evaluación física antropométrica completa",
+};
+
 const piraiImages = [
   "/branches/pirai/img01.png",
   "/branches/pirai/img02.png",
@@ -75,21 +90,29 @@ export const branches: Branch[] = [
     accentColor: "bg-yellow-400",
     accentGlow: "shadow-[0_0_30px_rgba(212,175,55,0.3)]",
     imageAspect: "aspect-[4/3]",
-    plans: [
-      { name: "Plan Mensual",    price: "200",  desc: "30 días de acceso total a la sucursal" },
-      { name: "Plan Full",       price: "280",  desc: "Acceso completo con beneficios extra", tag: "FULL" },
-      { name: "Plan Ejecutivo",  price: "300",  desc: "30 días de acceso en un plazo de 90 días — entrena a tu ritmo", tag: "EJECUTIVO" },
-      { name: "Plan Trimestral", price: "500",  desc: "3 meses de acceso — ahorra frente al plan mensual" },
-      { name: "Plan Grupal",     price: "450",  desc: "3 personas entrenan juntas — ideal para amigos o familia", tag: "GRUPAL" },
-      { name: "Plan Semestral",  price: "850",  desc: "6 meses de acceso — más constancia, mejor precio" },
-      { name: "Plan Anual",      price: "1500", desc: "12 meses — el mejor precio por mes de todo el catálogo", highlight: true },
-    ],
-    addOn: {
-      price: "30 Bs",
-      desc: "Añade Bs 30 a cualquier plan y obtén una evaluación física antropométrica completa",
-    },
+    plans: standardPlans,
+    addOn: standardAddOn,
     cardImage: "/branches/pirai/img01.png",
     images: piraiImages,
+  },
+  {
+    id: "satelite",
+    name: "AESGYM BOLIVIA — SATÉLITE NORTE",
+    address: "Zona Satélite Norte, Santa Cruz de la Sierra",
+    hours: "Lun–Vie: 06:00 a.m. – 11:00 p.m.\nSáb: 08:00 a.m. – 06:00 p.m.\nDom y feriados: 09:00 a.m. – 03:00 p.m.",
+    phone: "+591 62239459",
+    whatsappUrl: "https://wa.me/59162239459",
+    mapsUrl: "https://maps.app.goo.gl/eArLThu61KjdowJs6",
+    mapEmbedUrl: "https://www.openstreetmap.org/export/embed.html?bbox=-63.165%2C-17.735%2C-63.135%2C-17.715&layer=mapnik&marker=-17.725%2C-63.150",
+    instagramUrl: "#",
+    instagramHandle: "@aesgym.bo.sn",
+    facebookUrl: "https://www.facebook.com/share/1BWnFwjokC/",
+    tiktokUrl: "https://www.tiktok.com/@aesgym.bo.sn",
+    accentColor: "bg-blue-500",
+    accentGlow: "shadow-[0_0_30px_rgba(59,130,246,0.25)]",
+    imageAspect: "aspect-[4/3]",
+    plans: standardPlans,
+    addOn: standardAddOn,
   },
   {
     id: "norte",

@@ -123,7 +123,7 @@ export default function SucursalDetailPage() {
               <Clock className="text-primary shrink-0 mt-0.5" size={20} />
               <div>
                 <p className="text-xs uppercase tracking-wider text-gray-500 mb-1">Horario</p>
-                <p className="text-white text-sm">{branch.hours}</p>
+                <p className="text-white text-sm whitespace-pre-line">{branch.hours}</p>
               </div>
             </div>
             
