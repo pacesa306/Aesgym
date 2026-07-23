@@ -118,8 +118,8 @@ export default function IntroAnimation() {
       setShow(true);
       sessionStorage.setItem('gym-intro-shown', 'true');
 
-      // Pass1 ends ~1.5s, Pass2 ends ~2.5s, Collision at 2.6 + 0.45 = 3.05s
-      const flashTimer = setTimeout(() => setFlash(true), 3050);
+      // Pass1 ends ~1.0s, Pass2 ends ~2.0s, Collision at 2.1 + 0.45 = 2.55s
+      const flashTimer = setTimeout(() => setFlash(true), 2550);
       return () => clearTimeout(flashTimer);
     }
     return () => {};
@@ -135,14 +135,14 @@ export default function IntroAnimation() {
           transition={{ duration: 0.25 }}
         >
           {/* Pass 1 */}
-          <ShootingStar direction="ltr" top="calc(50% - 110px)" startDelay={0.6} />
-          <ShootingStar direction="rtl" top="calc(50% + 60px)" startDelay={0.6} />
+          <ShootingStar direction="ltr" top="calc(50% - 110px)" startDelay={0.1} />
+          <ShootingStar direction="rtl" top="calc(50% + 60px)" startDelay={0.1} />
           {/* Pass 2 — reversed, starts after pass 1 finishes */}
-          <ShootingStar direction="rtl" top="calc(50% - 110px)" startDelay={1.6} />
-          <ShootingStar direction="ltr" top="calc(50% + 60px)" startDelay={1.6} />
+          <ShootingStar direction="rtl" top="calc(50% - 110px)" startDelay={1.1} />
+          <ShootingStar direction="ltr" top="calc(50% + 60px)" startDelay={1.1} />
           {/* Collision */}
-          <CollisionStar fromLeft={true}  startDelay={2.6} />
-          <CollisionStar fromLeft={false} startDelay={2.6} />
+          <CollisionStar fromLeft={true}  startDelay={2.1} />
+          <CollisionStar fromLeft={false} startDelay={2.1} />
 
           {/* Flash on collision */}
           {flash && <ExplosionFlash onDone={() => setShow(false)} />}
