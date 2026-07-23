@@ -121,22 +121,9 @@ export default function SucursalDetailPage() {
             
             <div className="glass-card rounded-sm p-5 flex items-start gap-3">
               <Clock className="text-primary shrink-0 mt-0.5" size={20} />
-              <div className="w-full">
-                <p className="text-xs uppercase tracking-wider text-gray-500 mb-3">Horario</p>
-                <div className="flex flex-col gap-2">
-                  {branch.hours.split('\n').map((line, i) => {
-                    const colonIdx = line.indexOf(':');
-                    const day  = colonIdx !== -1 ? line.slice(0, colonIdx).trim() : line;
-                    const time = colonIdx !== -1 ? line.slice(colonIdx + 1).trim() : '';
-                    return (
-                      <div key={i} className="flex items-center gap-2 text-sm">
-                        <span className="text-gray-400 font-medium whitespace-nowrap">{day}</span>
-                        <span className="w-4 shrink-0 border-b border-dashed border-white/10" />
-                        <span className="text-white font-semibold whitespace-nowrap tabular-nums">{time}</span>
-                      </div>
-                    );
-                  })}
-                </div>
+              <div>
+                <p className="text-xs uppercase tracking-wider text-gray-500 mb-1">Horario</p>
+                <p className="text-white text-sm whitespace-pre-line">{branch.hours}</p>
               </div>
             </div>
             
