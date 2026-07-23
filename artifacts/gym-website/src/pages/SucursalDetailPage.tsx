@@ -115,14 +115,6 @@ export default function SucursalDetailPage() {
               </div>
             </div>
             
-            <div className="glass-card rounded-sm p-5 flex items-start gap-3 mt-2">
-              <MapPin className="text-primary shrink-0 mt-0.5" size={20} />
-              <div>
-                <p className="text-xs uppercase tracking-wider text-gray-500 mb-1">Dirección</p>
-                <p className="text-white text-sm">{branch.address}</p>
-              </div>
-            </div>
-            
             <div className="glass-card rounded-sm p-5 flex items-start gap-3">
               <Clock className="text-primary shrink-0 mt-0.5" size={20} />
               <div>
@@ -167,6 +159,10 @@ export default function SucursalDetailPage() {
               >
                 <FaWhatsapp size={17} /> WhatsApp
               </a>
+              <div className="flex items-start gap-3 px-4 py-3 bg-zinc-900/60">
+                <MapPin className="text-primary shrink-0 mt-0.5" size={16} />
+                <p className="text-gray-300 text-sm">{branch.address}</p>
+              </div>
             </div>
 
             <div className="glass-card rounded-sm p-5 flex items-start gap-3">
