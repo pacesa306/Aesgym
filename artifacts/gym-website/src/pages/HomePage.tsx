@@ -1,5 +1,6 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { FaWhatsapp, FaInstagram, FaFacebook, FaTiktok } from 'react-icons/fa';
 
 const socialLinks = [
@@ -85,6 +86,76 @@ const socialLinks = [
   },
 ];
 
+const promoImages = [
+  { src: "/promos/promo-150.jpg", alt: "Promo Amigos — 150 Bs/mes — Satélite Norte" },
+  { src: "/promos/promo-170.jpg", alt: "Promo Amigos — 170 Bs/mes — Radial 17/2, Piraí, Centro" },
+  { src: "/promos/promo-200.jpg", alt: "Promo Amigos — 200 Bs/mes — Banzer, Equipetrol, Melchor Pinto" },
+];
+
+const quienesSomosImages = [
+  { src: "/quienes-somos/qs.jpg", label: "¿Quiénes Somos?" },
+  { src: "/quienes-somos/mision.jpg", label: "Misión" },
+  { src: "/quienes-somos/vision.jpg", label: "Visión" },
+];
+
+function PromoCarousel() {
+  const [current, setCurrent] = useState(0);
+
+  const prev = () => setCurrent(i => (i - 1 + promoImages.length) % promoImages.length);
+  const next = () => setCurrent(i => (i + 1) % promoImages.length);
+
+  return (
+    <div className="relative w-full max-w-sm mx-auto">
+      {/* Image container */}
+      <div className="relative overflow-hidden rounded-sm bg-black" style={{ aspectRatio: '9/16' }}>
+        <AnimatePresence mode="wait">
+          <motion.img
+            key={current}
+            src={promoImages[current].src}
+            alt={promoImages[current].alt}
+            initial={{ opacity: 0, x: 40 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: -40 }}
+            transition={{ duration: 0.35 }}
+            className="w-full h-full object-contain"
+          />
+        </AnimatePresence>
+
+        {/* Prev / Next */}
+        <button
+          onClick={prev}
+          className="absolute left-2 top-1/2 -translate-y-1/2 bg-black/60 hover:bg-black/90 text-white rounded-full p-2 transition-colors"
+          aria-label="Anterior"
+        >
+          <ChevronLeft size={22} />
+        </button>
+        <button
+          onClick={next}
+          className="absolute right-2 top-1/2 -translate-y-1/2 bg-black/60 hover:bg-black/90 text-white rounded-full p-2 transition-colors"
+          aria-label="Siguiente"
+        >
+          <ChevronRight size={22} />
+        </button>
+      </div>
+
+      {/* Dots */}
+      <div className="flex justify-center gap-2 mt-4">
+        {promoImages.map((_, i) => (
+          <button
+            key={i}
+            onClick={() => setCurrent(i)}
+            className={`w-2.5 h-2.5 rounded-full transition-all ${i === current ? 'bg-primary scale-110' : 'bg-white/30 hover:bg-white/60'}`}
+            aria-label={`Promo ${i + 1}`}
+          />
+        ))}
+      </div>
+
+      {/* Caption */}
+      <p className="text-center text-gray-400 text-sm mt-3">{promoImages[current].alt}</p>
+    </div>
+  );
+}
+
 export default function HomePage() {
   return (
     <div className="min-h-screen bg-[#050505]">
@@ -92,20 +163,54 @@ export default function HomePage() {
       {/* ¿Quiénes somos? */}
       <section id="quienes-somos" className="py-24">
         <div className="container mx-auto px-6">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="max-w-3xl mx-auto text-center"
-          >
-            <h2 className="text-4xl md:text-5xl font-heading font-bold mb-8">
-              ¿QUIÉNES <span className="text-primary">SOMOS?</span>
-            </h2>
-            <p className="text-gray-300 text-lg md:text-xl leading-relaxed">
-              Somos una cadena de gimnasios apasionada por el culturismo y el bienestar físico y mental. Contamos con los mejores atletas de toda Bolivia y organizamos eventos a través de{' '}
-              <span className="text-primary font-semibold">AESGYM Bolivia</span>.
-            </p>
-          </motion.div>
+          <div className="flex flex-col lg:flex-row gap-12 items-start">
+            {/* Text block */}
+            <motion.div
+              initial={{ opacity: 0, x: -20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              className="flex-1 flex flex-col justify-center"
+            >
+              <h2 className="text-4xl md:text-5xl font-heading font-bold mb-8">
+                ¿QUIÉNES <span className="text-primary">SOMOS?</span>
+              </h2>
+              <p className="text-gray-300 text-lg md:text-xl leading-relaxed mb-6">
+                Somos una cadena de gimnasios apasionada por el culturismo y el bienestar físico y mental. Contamos con los mejores atletas de toda Bolivia y organizamos eventos a través de{' '}
+                <span className="text-primary font-semibold">AESGYM Bolivia</span>.
+              </p>
+            </motion.div>
+
+            {/* Images — 3 stacked cards on mobile, row on md */}
+            <motion.div
+              initial={{ opacity: 0, x: 20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.1 }}
+              className="w-full lg:w-1/2 grid grid-cols-3 gap-3"
+            >
+              {quienesSomosImages.map((img, i) => (
+                <motion.div
+                  key={img.label}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: 0.1 + i * 0.08 }}
+                  className="relative rounded-sm overflow-hidden bg-zinc-900 group"
+                  style={{ aspectRatio: '1/1' }}
+                >
+                  <img
+                    src={img.src}
+                    alt={img.label}
+                    className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
+                  <span className="absolute bottom-2 left-2 right-2 text-xs font-bold text-white tracking-wider uppercase text-center leading-tight">
+                    {img.label}
+                  </span>
+                </motion.div>
+              ))}
+            </motion.div>
+          </div>
         </div>
       </section>
 
@@ -178,30 +283,50 @@ export default function HomePage() {
               transition={{ delay: 0.1 }}
               className="text-gray-400 max-w-2xl mx-auto text-lg"
             >
-              Aprovecha nuestras promociones especiales por el mes patrio. ¡Inscríbete ahora y entrena con los mejores!
+              Promociones especiales por el mes patrio. Válidas del 23 al 26 de julio. ¡Inscríbete ahora!
             </motion.p>
           </div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="max-w-2xl mx-auto glass-card rounded-sm p-10 border border-primary/30 text-center"
-          >
-            <div className="text-primary font-heading font-black text-6xl mb-4">JULIO</div>
-            <p className="text-white text-xl font-semibold mb-2">Mes Patrio — Ofertas Especiales</p>
-            <p className="text-gray-400 mb-8">
-              Consulta con tu sucursal más cercana las promociones vigentes para este mes. Planes especiales con descuentos exclusivos por fiestas patrias.
-            </p>
-            <a
-              href="https://wa.me/59162239239"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-3 bg-primary text-black font-bold py-3 px-8 rounded-sm hover:bg-white transition-colors tracking-wider text-sm"
+          <div className="flex flex-col lg:flex-row gap-12 items-center justify-center">
+            {/* Carousel */}
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="w-full lg:w-auto"
             >
-              <FaWhatsapp size={18} /> CONSULTAR PROMO
-            </a>
-          </motion.div>
+              <PromoCarousel />
+            </motion.div>
+
+            {/* CTA block */}
+            <motion.div
+              initial={{ opacity: 0, x: 20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.15 }}
+              className="flex flex-col gap-6 max-w-sm"
+            >
+              <div className="glass-card rounded-sm p-6 border border-primary/30">
+                <p className="text-primary font-bold text-xs uppercase tracking-widest mb-3">Promo Amigos — Julio 2025</p>
+                <h3 className="text-white font-heading font-bold text-2xl mb-3 leading-tight">
+                  Trae a un amigo y ambos entrenan juntos
+                </h3>
+                <ul className="flex flex-col gap-2 text-gray-300 text-sm mb-5">
+                  <li className="flex items-center gap-2"><span className="text-primary font-bold">Bs 150</span> — Satélite Norte</li>
+                  <li className="flex items-center gap-2"><span className="text-primary font-bold">Bs 170</span> — Radial 17/2, Piraí, Centro</li>
+                  <li className="flex items-center gap-2"><span className="text-primary font-bold">Bs 200</span> — Banzer, Equipetrol, Melchor Pinto</li>
+                </ul>
+                <a
+                  href="https://wa.me/59162239239"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-3 w-full bg-primary text-black font-bold py-3 px-6 rounded-sm hover:bg-white transition-colors tracking-wider text-sm"
+                >
+                  <FaWhatsapp size={18} /> CONSULTAR PROMO
+                </a>
+              </div>
+            </motion.div>
+          </div>
         </div>
       </section>
 
