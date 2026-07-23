@@ -7,6 +7,7 @@ import SucursalDetailPage from '@/pages/SucursalDetailPage';
 import { Route, Switch, Router as WouterRouter, Redirect } from 'wouter';
 
 import IntroAnimation from '@/components/IntroAnimation';
+import MarqueeBanner from '@/components/MarqueeBanner';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import FloatingWhatsApp from '@/components/FloatingWhatsApp';
@@ -33,8 +34,9 @@ function App() {
         <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, '')}>
           <div className="bg-background min-h-[100dvh] text-foreground overflow-x-hidden selection:bg-primary selection:text-black">
             <IntroAnimation />
+            <MarqueeBanner />
             <Navbar />
-            <main className="pt-20">
+            <main className="pt-28">
               <Router />
             </main>
             <Footer />

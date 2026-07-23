@@ -1,0 +1,23 @@
+import React from 'react';
+
+const ITEMS = Array(8).fill(null);
+
+export default function MarqueeBanner() {
+  return (
+    <div className="fixed top-0 left-0 right-0 z-[60] h-8 bg-black/70 backdrop-blur-md border-b border-white/8 overflow-hidden flex items-center">
+      <div className="flex animate-marquee whitespace-nowrap">
+        {ITEMS.map((_, i) => (
+          <span key={i} className="flex items-center gap-3 px-8">
+            <img src="/logo.svg" alt="AESGYM" className="h-5 w-5 opacity-90" />
+            <span className="text-white font-heading font-black text-[11px] tracking-[0.25em] uppercase">
+              AESGYM Bolivia
+            </span>
+            <span className="text-primary text-[10px] tracking-[0.2em] font-medium">
+              · Bodybuilding Training Center ·
+            </span>
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
