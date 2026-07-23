@@ -144,8 +144,8 @@ export default function HomePage() {
       </AnimatePresence>
 
       {/* ¿Quiénes somos? */}
-      <section id="quienes-somos" className="pt-24">
-        <div className="container mx-auto px-6 pb-10">
+      <section id="quienes-somos" className="pt-10">
+        <div className="container mx-auto px-6 pb-4">
           {/* Text block */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -153,10 +153,10 @@ export default function HomePage() {
             viewport={{ once: true }}
             className="max-w-3xl"
           >
-            <h2 className="text-4xl md:text-5xl font-heading font-bold mb-8">
+            <h2 className="text-4xl md:text-5xl font-heading font-bold mb-3">
               ¿QUIÉNES <span className="text-primary">SOMOS?</span>
             </h2>
-            <p className="text-gray-300 text-xl md:text-2xl leading-relaxed mb-6">
+            <p className="text-gray-300 text-lg md:text-xl leading-relaxed mb-2">
               Somos una cadena de gimnasios apasionada por el culturismo y el bienestar físico y mental. Contamos con los mejores atletas de toda Bolivia y organizamos eventos a través de{' '}
               <span className="text-primary font-semibold">AESGYM Bolivia</span>.
             </p>
