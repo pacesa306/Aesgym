@@ -1,49 +1,45 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
-function ShootingStar() {
+function ShootingStar({ direction = 'ltr', top }: { direction?: 'ltr' | 'rtl'; top: string }) {
+  const isLtr = direction === 'ltr';
+  const delay = isLtr ? 2.0 : 2.3;
+
   return (
     <motion.div
       className="absolute pointer-events-none"
-      style={{ top: 'calc(50% - 80px)', left: 0, width: '100%' }}
+      style={{ top, left: 0, width: '100%' }}
       initial={{ opacity: 0 }}
       animate={{ opacity: [0, 1, 1, 0] }}
-      transition={{ duration: 1.0, delay: 0.05, times: [0, 0.1, 0.85, 1] }}
+      transition={{ duration: 1.0, delay, times: [0, 0.08, 0.85, 1] }}
     >
       <motion.div
-        style={{
-          position: 'relative',
-          display: 'flex',
-          alignItems: 'center',
-        }}
-        initial={{ x: '-10%' }}
-        animate={{ x: '110%' }}
-        transition={{ duration: 0.9, delay: 0.05, ease: [0.2, 0.8, 0.6, 1] }}
+        style={{ position: 'relative', display: 'flex', alignItems: 'center' }}
+        initial={{ x: isLtr ? '-5%' : '105%' }}
+        animate={{ x: isLtr ? '105%' : '-5%' }}
+        transition={{ duration: 0.85, delay, ease: [0.2, 0.8, 0.6, 1] }}
       >
-        {/* Rainbow trail */}
-        <div
-          style={{
-            width: 180,
-            height: 3,
-            borderRadius: 4,
-            background:
-              'linear-gradient(to right, transparent, violet, indigo, blue, cyan, green, yellow, orange, red)',
-            opacity: 0.85,
-            filter: 'blur(0.5px)',
-          }}
-        />
+        {/* Trail — points away from head based on direction */}
+        {!isLtr && (
+          <div style={{
+            width: 180, height: 3, borderRadius: 4,
+            background: 'linear-gradient(to left, transparent, rgba(255,255,255,0.8))',
+            filter: 'blur(0.5px)', flexShrink: 0,
+          }} />
+        )}
         {/* Star head */}
-        <div
-          style={{
-            width: 10,
-            height: 10,
-            borderRadius: '50%',
-            background: 'white',
-            boxShadow:
-              '0 0 6px 3px white, 0 0 14px 6px rgba(255,200,100,0.9), 0 0 28px 10px rgba(255,100,200,0.5)',
-            flexShrink: 0,
-          }}
-        />
+        <div style={{
+          width: 10, height: 10, borderRadius: '50%',
+          background: 'white', flexShrink: 0,
+          boxShadow: '0 0 6px 3px white, 0 0 16px 6px rgba(255,255,255,0.6), 0 0 30px 10px rgba(255,255,255,0.25)',
+        }} />
+        {isLtr && (
+          <div style={{
+            width: 180, height: 3, borderRadius: 4,
+            background: 'linear-gradient(to right, transparent, rgba(255,255,255,0.8))',
+            filter: 'blur(0.5px)', flexShrink: 0,
+          }} />
+        )}
       </motion.div>
     </motion.div>
   );
@@ -76,7 +72,8 @@ export default function IntroAnimation() {
           exit={{ opacity: 0 }}
           transition={{ duration: 0.6, ease: "easeInOut" }}
         >
-          <ShootingStar />
+          <ShootingStar direction="ltr" top="calc(50% - 70px)" />
+          <ShootingStar direction="rtl" top="calc(50% + 70px)" />
 
           <div className="flex flex-col items-center gap-6">
             <motion.div 
