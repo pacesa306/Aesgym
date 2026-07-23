@@ -3,6 +3,12 @@ export interface Plan {
   price: string;
   desc: string;
   highlight?: boolean;
+  tag?: string;
+}
+
+export interface BranchAddOn {
+  price: string;
+  desc: string;
 }
 
 export interface Branch {
@@ -24,6 +30,7 @@ export interface Branch {
   promo?: string;
   promoPrice?: string;
   plans: Plan[];
+  addOn?: BranchAddOn;
   cardImage?: string;
   images?: string[];
 }
@@ -68,7 +75,19 @@ export const branches: Branch[] = [
     accentColor: "bg-yellow-400",
     accentGlow: "shadow-[0_0_30px_rgba(212,175,55,0.3)]",
     imageAspect: "aspect-[4/3]",
-    plans: defaultPlans,
+    plans: [
+      { name: "Plan Mensual",    price: "200",  desc: "30 días de acceso total a la sucursal" },
+      { name: "Plan Full",       price: "280",  desc: "Acceso completo con beneficios extra", tag: "FULL" },
+      { name: "Plan Ejecutivo",  price: "300",  desc: "30 días de acceso en un plazo de 90 días — entrena a tu ritmo", tag: "EJECUTIVO" },
+      { name: "Plan Trimestral", price: "500",  desc: "3 meses de acceso — ahorra frente al plan mensual" },
+      { name: "Plan Grupal",     price: "450",  desc: "3 personas entrenan juntas — ideal para amigos o familia", tag: "GRUPAL" },
+      { name: "Plan Semestral",  price: "850",  desc: "6 meses de acceso — más constancia, mejor precio" },
+      { name: "Plan Anual",      price: "1500", desc: "12 meses — el mejor precio por mes de todo el catálogo", highlight: true },
+    ],
+    addOn: {
+      price: "30 Bs",
+      desc: "Añade Bs 30 a cualquier plan y obtén una evaluación física antropométrica completa",
+    },
     cardImage: "/branches/pirai/img01.png",
     images: piraiImages,
   },

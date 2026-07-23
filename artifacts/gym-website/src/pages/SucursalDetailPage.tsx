@@ -174,19 +174,23 @@ export default function SucursalDetailPage() {
                   initial={{ opacity: 0, y: 20 }} 
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }} 
-                  transition={{ delay: i * 0.08 }}
+                  transition={{ delay: i * 0.06 }}
                   className={`relative rounded-sm p-5 flex flex-col gap-3 ${plan.highlight ? 'bg-primary/10 border border-primary/60' : 'glass-card'}`}
                 >
                   {plan.highlight && (
-                    <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-primary text-black text-xs font-bold tracking-wider px-3 py-1 rounded-sm shadow-md">
+                    <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-primary text-black text-xs font-bold tracking-wider px-3 py-1 rounded-sm shadow-md whitespace-nowrap">
                       MEJOR PRECIO
                     </div>
                   )}
-                  <div className={plan.highlight ? 'mt-2' : ''}>
+                  {plan.tag && !plan.highlight && (
+                    <div className="absolute -top-3 left-4 bg-white/10 border border-white/20 text-white text-xs font-bold tracking-wider px-3 py-1 rounded-sm whitespace-nowrap">
+                      {plan.tag}
+                    </div>
+                  )}
+                  <div className={plan.highlight || plan.tag ? 'mt-2' : ''}>
                     <p className={`text-sm font-medium tracking-wide ${plan.highlight ? 'text-primary' : 'text-gray-400'}`}>{plan.name}</p>
                     <p className="text-3xl font-heading font-black text-white">
-                      ${plan.price}
-                      <span className="text-base font-normal text-gray-500">/mes prom.</span>
+                      Bs {plan.price}
                     </p>
                   </div>
                   <p className="text-gray-400 text-sm mb-2">{plan.desc}</p>
@@ -198,6 +202,24 @@ export default function SucursalDetailPage() {
                 </motion.div>
               ))}
             </div>
+
+            {/* Add-on banner */}
+            {branch.addOn && (
+              <motion.div
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                className="glass-card rounded-sm p-5 border border-primary/30 flex items-start gap-4"
+              >
+                <div className="shrink-0 w-10 h-10 rounded-full bg-primary/15 flex items-center justify-center text-primary font-heading font-black text-sm">
+                  +{branch.addOn.price}
+                </div>
+                <div>
+                  <p className="text-primary text-xs font-bold tracking-wider uppercase mb-1">Add-on disponible</p>
+                  <p className="text-white text-sm font-medium">{branch.addOn.desc}</p>
+                </div>
+              </motion.div>
+            )}
             
             <div className="mt-4">
               <p className="text-xs uppercase tracking-wider text-gray-500 mb-3">Ubicación</p>
