@@ -165,13 +165,6 @@ export default function SucursalDetailPage() {
               </div>
             </div>
 
-            <div className="glass-card rounded-sm p-5 flex items-start gap-3">
-              <Phone className="text-primary shrink-0 mt-0.5" size={20} />
-              <div>
-                <p className="text-xs uppercase tracking-wider text-gray-500 mb-1">Teléfono</p>
-                <p className="text-white text-sm">{branch.phone}</p>
-              </div>
-            </div>
             
           </div>
           
