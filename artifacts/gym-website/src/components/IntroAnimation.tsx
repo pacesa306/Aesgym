@@ -44,42 +44,47 @@ function ShootingStar({ direction = 'ltr', top, startDelay = 0.15 }: { direction
 }
 
 // Star that travels diagonally to form an X cross
+// Diagonal star anchored at screen center — rotated 45°/-45° so it travels along the diagonal.
+// Only x is animated; rotation stays fixed. Head sits at origin (top:50%, left:50%).
 function DiagonalStar({ fromTopLeft = true, startDelay = 0 }: { fromTopLeft?: boolean; startDelay?: number }) {
-  // rotate the star to align trail with direction of travel
   const rotate = fromTopLeft ? 45 : -45;
-  // start and end positions relative to center of screen
-  const startX = fromTopLeft ? '-110vw' : '110vw';
-  const startY = '-110vh';
-  const endX = fromTopLeft ? '110vw' : '-110vw';
-  const endY = '110vh';
+  // fromTopLeft: moves +x in rotated frame (top-left → bottom-right)
+  // !fromTopLeft: moves -x in rotated frame (top-right → bottom-left)
+  const startX = fromTopLeft ? -2200 : 2200;
+  const endX   = fromTopLeft ?  2200 : -2200;
 
   return (
     <motion.div
       className="absolute inset-0 pointer-events-none overflow-hidden"
       initial={{ opacity: 0 }}
       animate={{ opacity: [0, 1, 1, 0] }}
-      transition={{ duration: 1.0, delay: startDelay, times: [0, 0.08, 0.85, 1] }}
+      transition={{ duration: 1.5, delay: startDelay, times: [0, 0.05, 0.9, 1] }}
     >
+      {/* Anchor exactly at screen center */}
       <motion.div
         style={{ position: 'absolute', top: '50%', left: '50%' }}
-        initial={{ x: startX, y: startY, rotate }}
-        animate={{ x: endX, y: endY, rotate }}
-        transition={{ duration: 0.85, delay: startDelay, ease: [0.2, 0.8, 0.6, 1] }}
+        initial={{ x: startX, rotate }}
+        animate={{ x: endX, rotate }}
+        transition={{ duration: 1.5, delay: startDelay, ease: [0.2, 0.8, 0.6, 1] }}
       >
-        <div style={{ display: 'flex', alignItems: 'center' }}>
-          {/* Trail behind head */}
-          <div style={{
-            width: 200, height: 3, borderRadius: 4,
-            background: 'linear-gradient(to left, transparent, rgba(255,255,255,0.8))',
-            filter: 'blur(0.5px)', flexShrink: 0,
-          }} />
-          {/* Star head */}
-          <div style={{
-            width: 10, height: 10, borderRadius: '50%',
-            background: 'white', flexShrink: 0,
-            boxShadow: '0 0 6px 3px white, 0 0 16px 6px rgba(255,255,255,0.6), 0 0 30px 10px rgba(255,255,255,0.25)',
-          }} />
-        </div>
+        {/* Head at origin */}
+        <div style={{
+          position: 'absolute',
+          width: 10, height: 10, borderRadius: '50%',
+          top: -5, left: -5,
+          background: 'white',
+          boxShadow: '0 0 6px 3px white, 0 0 16px 6px rgba(255,255,255,0.6), 0 0 30px 10px rgba(255,255,255,0.25)',
+        }} />
+        {/* Trail — extends behind the head (opposite to travel direction) */}
+        <div style={{
+          position: 'absolute',
+          width: 200, height: 3, borderRadius: 4,
+          top: -1.5,
+          ...(fromTopLeft
+            ? { right: 5, background: 'linear-gradient(to right, transparent, rgba(255,255,255,0.85))' }
+            : { left: 5, background: 'linear-gradient(to left, transparent, rgba(255,255,255,0.85))' }),
+          filter: 'blur(0.5px)',
+        }} />
       </motion.div>
     </motion.div>
   );
