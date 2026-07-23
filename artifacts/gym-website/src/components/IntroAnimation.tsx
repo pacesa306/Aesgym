@@ -151,8 +151,8 @@ export default function IntroAnimation() {
           <div className="flex flex-col items-center gap-6">
             <motion.div
               className="flex items-center gap-3 font-heading font-black text-3xl md:text-5xl uppercase"
-              initial={{ opacity: 0, scale: 0.85, letterSpacing: '0.4em' }}
-              animate={{ opacity: 1, scale: 1, letterSpacing: '0.15em' }}
+              initial={{ opacity: 0, scale: 0.85 }}
+              animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.9, ease: 'easeOut' }}
             >
               <div className="overflow-hidden pb-1">
@@ -170,12 +170,6 @@ export default function IntroAnimation() {
                 >BOLIVIA</motion.span>
               </div>
             </motion.div>
-
-            <motion.div
-              className="h-[2px] bg-primary/70"
-              initial={{ width: 0 }} animate={{ width: 120 }}
-              transition={{ duration: 0.8, delay: 0.6, ease: 'easeInOut' }}
-            />
 
             <motion.p
               className="text-gray-400 text-xs tracking-[0.3em] uppercase text-center"
