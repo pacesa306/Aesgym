@@ -129,10 +129,10 @@ export default function SucursalDetailPage() {
                     const day  = colonIdx !== -1 ? line.slice(0, colonIdx).trim() : line;
                     const time = colonIdx !== -1 ? line.slice(colonIdx + 1).trim() : '';
                     return (
-                      <div key={i} className="flex items-center justify-between gap-4 text-sm">
-                        <span className="text-gray-400 font-medium shrink-0">{day}</span>
-                        <span className="flex-1 border-b border-dashed border-white/10" />
-                        <span className="text-white font-semibold shrink-0 tabular-nums">{time}</span>
+                      <div key={i} className="flex items-center gap-2 text-sm">
+                        <span className="text-gray-400 font-medium whitespace-nowrap">{day}</span>
+                        <span className="flex-1 border-b border-dashed border-white/10 min-w-2" />
+                        <span className="text-white font-semibold whitespace-nowrap tabular-nums">{time}</span>
                       </div>
                     );
                   })}
