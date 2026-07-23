@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 
 function ShootingStar({ direction = 'ltr', top }: { direction?: 'ltr' | 'rtl'; top: string }) {
   const isLtr = direction === 'ltr';
-  const delay = isLtr ? 2.0 : 2.3;
+  const delay = isLtr ? 0.15 : 0.15;
 
   return (
     <motion.div
@@ -56,7 +56,7 @@ export default function IntroAnimation() {
       
       const timer = setTimeout(() => {
         setShow(false);
-      }, 2200);
+      }, 3600);
       
       return () => clearTimeout(timer);
     }
