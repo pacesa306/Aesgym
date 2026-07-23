@@ -231,32 +231,6 @@ export default function SucursalDetailPage() {
               </motion.div>
             )}
 
-            {/* Redes sociales — below pricing */}
-            <div className="flex flex-wrap gap-3">
-              <a href={branch.whatsappUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 bg-primary text-black font-bold py-3 px-4 rounded-sm hover:bg-white transition-colors text-sm tracking-wide">
-                <FaWhatsapp size={16} /> WHATSAPP
-              </a>
-              {branch.instagramHandle !== "#" && (
-                <a href={branch.instagramUrl} target="_blank" rel="noopener noreferrer" className="glass-card flex items-center gap-2 rounded-sm py-3 px-4 text-gray-300 hover:text-primary hover:border-primary/40 transition-colors text-sm tracking-wide">
-                  <FaInstagram size={16} /> {branch.instagramHandle}
-                </a>
-              )}
-              {branch.facebookUrl && (
-                <a href={branch.facebookUrl} target="_blank" rel="noopener noreferrer" className="glass-card flex items-center gap-2 rounded-sm py-3 px-4 text-gray-300 hover:text-primary hover:border-primary/40 transition-colors text-sm tracking-wide">
-                  <FaFacebook size={16} /> Facebook
-                </a>
-              )}
-              {branch.tiktokUrl && (
-                <a href={branch.tiktokUrl} target="_blank" rel="noopener noreferrer" className="glass-card flex items-center gap-2 rounded-sm py-3 px-4 text-gray-300 hover:text-primary hover:border-primary/40 transition-colors text-sm tracking-wide">
-                  <FaTiktok size={16} /> TikTok
-                </a>
-              )}
-              <a href={branch.mapsUrl} target="_blank" rel="noopener noreferrer" className="glass-card flex items-center gap-2 rounded-sm py-3 px-4 text-gray-300 hover:text-primary hover:border-primary/40 transition-colors text-sm tracking-wide">
-                <MapPin size={16} /> Ver en Maps
-              </a>
-            </div>
-
-            
             {branch.promo && (
               <div className="glass-card rounded-sm p-5 border-l-2 border-primary flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                 <div>
@@ -296,6 +270,31 @@ export default function SucursalDetailPage() {
                 </div>
               </div>
             )}
+
+            {/* Redes sociales — debajo de instalaciones */}
+            <div className="flex flex-wrap gap-3">
+              <a href={branch.whatsappUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 bg-primary text-black font-bold py-3 px-4 rounded-sm hover:bg-white transition-colors text-sm tracking-wide">
+                <FaWhatsapp size={16} /> WHATSAPP
+              </a>
+              {branch.instagramHandle !== "#" && (
+                <a href={branch.instagramUrl} target="_blank" rel="noopener noreferrer" className="glass-card flex items-center gap-2 rounded-sm py-3 px-4 text-gray-300 hover:text-primary hover:border-primary/40 transition-colors text-sm tracking-wide">
+                  <FaInstagram size={16} /> {branch.instagramHandle}
+                </a>
+              )}
+              {branch.facebookUrl && (
+                <a href={branch.facebookUrl} target="_blank" rel="noopener noreferrer" className="glass-card flex items-center gap-2 rounded-sm py-3 px-4 text-gray-300 hover:text-primary hover:border-primary/40 transition-colors text-sm tracking-wide">
+                  <FaFacebook size={16} /> Facebook
+                </a>
+              )}
+              {branch.tiktokUrl && (
+                <a href={branch.tiktokUrl} target="_blank" rel="noopener noreferrer" className="glass-card flex items-center gap-2 rounded-sm py-3 px-4 text-gray-300 hover:text-primary hover:border-primary/40 transition-colors text-sm tracking-wide">
+                  <FaTiktok size={16} /> TikTok
+                </a>
+              )}
+              <a href={branch.mapsUrl} target="_blank" rel="noopener noreferrer" className="glass-card flex items-center gap-2 rounded-sm py-3 px-4 text-gray-300 hover:text-primary hover:border-primary/40 transition-colors text-sm tracking-wide">
+                <MapPin size={16} /> Ver en Maps
+              </a>
+            </div>
           </div>
         </motion.div>
       </div>

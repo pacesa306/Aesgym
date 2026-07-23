@@ -254,7 +254,7 @@ export default function HomePage() {
       </section>
 
       {/* Promociones mes de julio */}
-      <section id="promociones" className="pt-10 pb-24">
+      <section id="promociones" className="pt-2 pb-24">
         <div className="container mx-auto px-6">
           <div className="text-center mb-12">
             <motion.h2
