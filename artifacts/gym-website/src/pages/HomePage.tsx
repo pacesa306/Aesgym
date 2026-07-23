@@ -169,7 +169,7 @@ export default function HomePage() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.1 }}
-              className="w-full lg:w-3/5 grid grid-cols-3 gap-3"
+              className="w-full grid grid-cols-3 gap-4"
             >
               {quienesSomosImages.map((img, i) => (
                 <motion.div
@@ -179,7 +179,7 @@ export default function HomePage() {
                   viewport={{ once: true }}
                   transition={{ delay: 0.1 + i * 0.08 }}
                   className="relative rounded-sm overflow-hidden bg-zinc-900 group cursor-pointer"
-                  style={{ aspectRatio: '3/4' }}
+                  style={{ aspectRatio: '2/3' }}
                   onClick={() => setQsLightbox(i)}
                 >
                   <img
