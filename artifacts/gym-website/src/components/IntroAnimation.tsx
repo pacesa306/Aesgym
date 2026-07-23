@@ -102,7 +102,7 @@ function ExplosionFlash({ onDone }: { onDone: () => void }) {
       initial={{ opacity: 0 }}
       animate={{ opacity: [0, 1, 1, 0] }}
       transition={{ duration: 0.9, times: [0, 0.05, 0.25, 1], ease: 'easeOut' }}
-      onAnimationComplete={onDone}
+      onAnimationComplete={() => setTimeout(onDone, 1000)}
     />
   );
 }
