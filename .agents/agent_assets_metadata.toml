@@ -1,0 +1,8 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "DQ-5Dy2CZSbDhuaVZJEBZ"
+uri = "file://artifacts/gym-website/public/music/background.mp3"
+type = "audio"
+title = "gym-background"

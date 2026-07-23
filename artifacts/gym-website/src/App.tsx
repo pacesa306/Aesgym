@@ -8,6 +8,7 @@ import { Route, Switch, Router as WouterRouter, Redirect } from 'wouter';
 
 import IntroAnimation from '@/components/IntroAnimation';
 import MarqueeBanner from '@/components/MarqueeBanner';
+import AudioPlayer from '@/components/AudioPlayer';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import FloatingWhatsApp from '@/components/FloatingWhatsApp';
@@ -41,6 +42,7 @@ function App() {
             </main>
             <Footer />
             <FloatingWhatsApp />
+            <AudioPlayer />
           </div>
         </WouterRouter>
         <Toaster />
