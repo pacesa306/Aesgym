@@ -167,39 +167,54 @@ export default function SucursalDetailPage() {
               <h2 className="text-2xl font-heading font-bold text-white">Elige tu Plan</h2>
             </div>
             
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="flex flex-col divide-y divide-white/8 border border-white/10 rounded-sm overflow-hidden">
               {branch.plans.map((plan, i) => (
-                <motion.div
+                <motion.a
                   key={plan.name}
-                  initial={{ opacity: 0, y: 20 }} 
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }} 
-                  transition={{ delay: i * 0.06 }}
-                  className={`relative rounded-sm p-5 flex flex-col gap-3 ${plan.highlight ? 'bg-primary/10 border border-primary/60' : 'glass-card'}`}
+                  href={branch.whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  initial={{ opacity: 0, x: -10 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: i * 0.04 }}
+                  className={`group flex items-center justify-between gap-4 px-4 py-3 transition-colors ${
+                    plan.highlight
+                      ? 'bg-primary/10 hover:bg-primary/20'
+                      : 'hover:bg-white/5'
+                  }`}
                 >
-                  {plan.highlight && (
-                    <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-primary text-black text-xs font-bold tracking-wider px-3 py-1 rounded-sm shadow-md whitespace-nowrap">
-                      MEJOR PRECIO
+                  <div className="flex items-center gap-3 min-w-0">
+                    {plan.highlight && (
+                      <span className="shrink-0 bg-primary text-black text-[10px] font-black tracking-wider px-2 py-0.5 rounded-sm">
+                        MEJOR
+                      </span>
+                    )}
+                    {plan.tag && !plan.highlight && (
+                      <span className="shrink-0 bg-white/10 text-white text-[10px] font-bold tracking-wider px-2 py-0.5 rounded-sm">
+                        {plan.tag}
+                      </span>
+                    )}
+                    <div className="min-w-0">
+                      <p className={`text-sm font-semibold truncate ${plan.highlight ? 'text-primary' : 'text-white'}`}>
+                        {plan.name}
+                      </p>
+                      <p className="text-gray-500 text-xs truncate">{plan.desc}</p>
                     </div>
-                  )}
-                  {plan.tag && !plan.highlight && (
-                    <div className="absolute -top-3 left-4 bg-white/10 border border-white/20 text-white text-xs font-bold tracking-wider px-3 py-1 rounded-sm whitespace-nowrap">
-                      {plan.tag}
-                    </div>
-                  )}
-                  <div className={plan.highlight || plan.tag ? 'mt-2' : ''}>
-                    <p className={`text-sm font-medium tracking-wide ${plan.highlight ? 'text-primary' : 'text-gray-400'}`}>{plan.name}</p>
-                    <p className="text-3xl font-heading font-black text-white">
-                      Bs {plan.price}
-                    </p>
                   </div>
-                  <p className="text-gray-400 text-sm mb-2">{plan.desc}</p>
-                  <a href={branch.whatsappUrl} target="_blank" rel="noopener noreferrer"
-                     className={`mt-auto inline-flex items-center justify-center py-2.5 px-4 rounded-sm text-sm font-bold tracking-wider transition-colors ${plan.highlight ? 'bg-primary text-black hover:bg-white' : 'border border-white/20 text-white hover:border-primary hover:text-primary'}`}
-                  >
-                    CONSULTAR
-                  </a>
-                </motion.div>
+                  <div className="flex items-center gap-4 shrink-0">
+                    <p className="text-xl font-heading font-black text-white">
+                      Bs <span className={plan.highlight ? 'text-primary' : ''}>{plan.price}</span>
+                    </p>
+                    <span className={`text-xs font-bold tracking-wider px-3 py-1.5 rounded-sm border transition-colors whitespace-nowrap ${
+                      plan.highlight
+                        ? 'bg-primary text-black border-primary group-hover:bg-white group-hover:border-white'
+                        : 'border-white/20 text-white group-hover:border-primary group-hover:text-primary'
+                    }`}>
+                      CONSULTAR
+                    </span>
+                  </div>
+                </motion.a>
               ))}
             </div>
 
