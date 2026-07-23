@@ -5,7 +5,8 @@ import NotFound from '@/pages/not-found';
 import SucursalesPage from '@/pages/SucursalesPage';
 import SucursalDetailPage from '@/pages/SucursalDetailPage';
 import HomePage from '@/pages/HomePage';
-import { Route, Switch, Router as WouterRouter } from 'wouter';
+import { Route, Switch, Router as WouterRouter, useLocation } from 'wouter';
+import { useEffect } from 'react';
 
 import IntroAnimation from '@/components/IntroAnimation';
 import MarqueeBanner from '@/components/MarqueeBanner';
@@ -14,16 +15,27 @@ import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import FloatingWhatsApp from '@/components/FloatingWhatsApp';
 
+function ScrollToTop() {
+  const [location] = useLocation();
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [location]);
+  return null;
+}
+
 const queryClient = new QueryClient();
 
 function Router() {
   return (
-    <Switch>
-      <Route path="/" component={HomePage} />
-      <Route path="/sucursales" component={SucursalesPage} />
-      <Route path="/sucursales/:id" component={SucursalDetailPage} />
-      <Route component={NotFound} />
-    </Switch>
+    <>
+      <ScrollToTop />
+      <Switch>
+        <Route path="/" component={HomePage} />
+        <Route path="/sucursales" component={SucursalesPage} />
+        <Route path="/sucursales/:id" component={SucursalDetailPage} />
+        <Route component={NotFound} />
+      </Switch>
+    </>
   );
 }
 
