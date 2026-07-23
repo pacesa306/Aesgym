@@ -67,8 +67,8 @@ function PromoGrid() {
         )}
       </AnimatePresence>
 
-      {/* Column grid */}
-      <div className="grid grid-cols-3 gap-3 sm:gap-4 w-full">
+      {/* Vertical stack */}
+      <div className="flex flex-col gap-4 w-full max-w-2xl mx-auto">
         {promoImages.map((img, i) => (
           <motion.div
             key={img.src}
@@ -76,14 +76,13 @@ function PromoGrid() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: i * 0.1 }}
-            className="relative overflow-hidden rounded-sm bg-zinc-900 cursor-pointer group"
-            style={{ aspectRatio: '9/16' }}
+            className="relative overflow-hidden rounded-sm bg-zinc-900 cursor-pointer group w-full"
             onClick={() => setLightbox(i)}
           >
             <img
               src={img.src}
               alt={img.alt}
-              className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              className="w-full h-auto object-contain transition-transform duration-500 group-hover:scale-[1.02]"
             />
             <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-300" />
           </motion.div>
