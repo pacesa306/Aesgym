@@ -135,10 +135,10 @@ export default function IntroAnimation() {
           transition={{ duration: 0.25 }}
         >
           {/* Pass 1 */}
-          <ShootingStar direction="ltr" top="calc(50% - 70px)" startDelay={0.15} />
+          <ShootingStar direction="ltr" top="calc(50% - 120px)" startDelay={0.15} />
           <ShootingStar direction="rtl" top="calc(50% + 70px)" startDelay={0.15} />
           {/* Pass 2 — reversed */}
-          <ShootingStar direction="rtl" top="calc(50% - 70px)" startDelay={1.0} />
+          <ShootingStar direction="rtl" top="calc(50% - 120px)" startDelay={1.0} />
           <ShootingStar direction="ltr" top="calc(50% + 70px)" startDelay={1.0} />
           {/* Collision */}
           <CollisionStar fromLeft={true}  startDelay={2.0} />
