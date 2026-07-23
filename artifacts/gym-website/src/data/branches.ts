@@ -24,6 +24,8 @@ export interface Branch {
   promo?: string;
   promoPrice?: string;
   plans: Plan[];
+  cardImage?: string;
+  images?: string[];
 }
 
 const defaultPlans: Plan[] = [
@@ -33,7 +35,43 @@ const defaultPlans: Plan[] = [
   { name: "1 Año",    price: "000", desc: "El mejor precio por mes", highlight: true },
 ];
 
+const piraiImages = [
+  "/branches/pirai/img01.png",
+  "/branches/pirai/img02.png",
+  "/branches/pirai/img03.png",
+  "/branches/pirai/img04.png",
+  "/branches/pirai/img05.png",
+  "/branches/pirai/img06.png",
+  "/branches/pirai/img07.png",
+  "/branches/pirai/img08.png",
+  "/branches/pirai/img09.png",
+  "/branches/pirai/img10.png",
+  "/branches/pirai/img11.png",
+  "/branches/pirai/img12.png",
+  "/branches/pirai/img13.png",
+];
+
 export const branches: Branch[] = [
+  {
+    id: "pirai",
+    name: "AESGYM BOLIVIA — PIRAÍ",
+    address: "Av. Piraí, 2do Anillo, Santa Cruz de la Sierra",
+    hours: "06:00 a.m. – 10:00 p.m.",
+    phone: "+591 77651025",
+    whatsappUrl: "https://wa.me/59177651025",
+    mapsUrl: "https://maps.app.goo.gl/ChFbTs28iRR5GUFS6",
+    mapEmbedUrl: "https://www.openstreetmap.org/export/embed.html?bbox=-63.185%2C-17.795%2C-63.155%2C-17.775&layer=mapnik&marker=-17.785%2C-63.170",
+    instagramUrl: "#",
+    instagramHandle: "@aesgym_pirai",
+    facebookUrl: "https://www.facebook.com/share/1D1TPCJyou/",
+    tiktokUrl: "https://www.tiktok.com/@aesgym_pirai",
+    accentColor: "bg-yellow-400",
+    accentGlow: "shadow-[0_0_30px_rgba(212,175,55,0.3)]",
+    imageAspect: "aspect-[4/3]",
+    plans: defaultPlans,
+    cardImage: "/branches/pirai/img01.png",
+    images: piraiImages,
+  },
   {
     id: "norte",
     name: "AESGYM BOLIVIA — NORTE",

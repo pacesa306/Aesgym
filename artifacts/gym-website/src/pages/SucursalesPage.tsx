@@ -41,10 +41,18 @@ export default function SucursalesPage() {
                 transition={{ delay: i * 0.05 }}
               >
                 <Link href={`/sucursales/${branch.id}`} className={`group block relative overflow-hidden rounded-sm ${branch.imageAspect} bg-black ${branch.accentGlow}`}>
-                  {/* Gray placeholder image area */}
-                  <div className="w-full h-full bg-zinc-900 flex items-center justify-center transition-transform duration-700 group-hover:scale-105">
-                    <span className="text-zinc-700 text-sm font-heading tracking-wider uppercase">Foto Sucursal</span>
-                  </div>
+                  {/* Card image or placeholder */}
+                  {branch.cardImage ? (
+                    <img
+                      src={branch.cardImage}
+                      alt={branch.name}
+                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                  ) : (
+                    <div className="w-full h-full bg-zinc-900 flex items-center justify-center transition-transform duration-700 group-hover:scale-105">
+                      <span className="text-zinc-700 text-sm font-heading tracking-wider uppercase">Foto Sucursal</span>
+                    </div>
+                  )}
                   {/* Gradient overlay */}
                   <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-black/10 group-hover:from-black/95 transition-colors duration-500" />
                   
