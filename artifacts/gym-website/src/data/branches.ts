@@ -99,7 +99,7 @@ export const branches: Branch[] = [
     id: "satelite",
     name: "AESGYM BOLIVIA — SATÉLITE NORTE",
     address: "Zona Satélite Norte, Santa Cruz de la Sierra",
-    hours: "Lun–Vie: 06:00 a.m. – 11:00 p.m.\nSáb: 08:00 a.m. – 06:00 p.m.\nDom y feriados: 09:00 a.m. – 03:00 p.m.",
+    hours: "06:00 a.m. – 10:00 p.m.",
     phone: "+591 62239459",
     whatsappUrl: "https://wa.me/59162239459",
     mapsUrl: "https://maps.app.goo.gl/eArLThu61KjdowJs6",
