@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { MapPin, Clock, ArrowRight } from 'lucide-react';
-import { FaWhatsapp, FaInstagram, FaFacebook, FaTiktok } from 'react-icons/fa';
+import { FaWhatsapp } from 'react-icons/fa';
 import { Link } from 'wouter';
 import { branches } from '@/data/branches';
 
@@ -58,57 +58,22 @@ export default function SucursalesPage() {
                   
                   {/* Card content */}
                   <div className="absolute inset-0 p-6 flex flex-col justify-between">
-                    {/* Top: price + social icons */}
-                    <div>
-                      {/* Price */}
-                      <div className="mb-2">
-                        {(() => {
-                          const plan = branch.plans.find(p => p.name === "Plan Mensual") ?? branch.plans[0];
-                          return (
-                            <span className="inline-block bg-primary text-black font-heading font-black text-sm px-3 py-1 rounded-sm tracking-wide shadow-lg">
-                              Bs {plan.price} / mes
-                            </span>
-                          );
-                        })()}
-                      </div>
-                      {/* Social icons — use buttons to avoid nested <a> */}
-                      <div className="flex items-center gap-2">
-                        {branch.instagramUrl && branch.instagramUrl !== "#" && (
-                          <button onClick={e => { e.preventDefault(); window.open(branch.instagramUrl, '_blank'); }}
-                            className="text-white/70 hover:text-pink-400 transition-colors cursor-pointer"
-                            title="Instagram">
-                            <FaInstagram size={18} />
-                          </button>
-                        )}
-                        {branch.facebookUrl && (
-                          <button onClick={e => { e.preventDefault(); window.open(branch.facebookUrl!, '_blank'); }}
-                            className="text-white/70 hover:text-blue-400 transition-colors cursor-pointer"
-                            title="Facebook">
-                            <FaFacebook size={18} />
-                          </button>
-                        )}
-                        {branch.tiktokUrl && (
-                          <button onClick={e => { e.preventDefault(); window.open(branch.tiktokUrl!, '_blank'); }}
-                            className="text-white/70 hover:text-white transition-colors cursor-pointer"
-                            title="TikTok">
-                            <FaTiktok size={18} />
-                          </button>
-                        )}
-                        <button onClick={e => { e.preventDefault(); window.open(branch.whatsappUrl, '_blank'); }}
-                          className="text-white/70 hover:text-green-400 transition-colors cursor-pointer"
-                          title="WhatsApp">
-                          <FaWhatsapp size={18} />
-                        </button>
-                      </div>
-                    </div>
-                    {/* Bottom: branch name + address + CTA */}
-                    <div>
-                      <h3 className="text-xl font-heading font-bold text-white tracking-wide drop-shadow-lg mb-2">
+                    {/* Top: logo circle + branch name */}
+                    <div className="flex items-center gap-3">
+                      <div className={`w-11 h-11 rounded-full overflow-hidden border-2 border-white/20 bg-zinc-800 ${branch.accentGlow}`} />
+                      <h3 className="text-xl font-heading font-bold text-white tracking-wide drop-shadow-lg">
                         {branch.name}
                       </h3>
-                      <div className="flex items-start gap-2 text-gray-300 text-sm mb-4">
+                    </div>
+                    {/* Bottom: address + hours + CTA */}
+                    <div>
+                      <div className="flex items-start gap-2 text-gray-300 text-sm mb-2 max-w-sm">
                         <MapPin className="text-primary shrink-0 mt-0.5" size={16} />
                         <span>{branch.address}</span>
+                      </div>
+                      <div className="flex items-start gap-2 text-gray-300 text-sm mb-4">
+                        <Clock className="text-primary shrink-0 mt-0.5" size={16} />
+                        <span>{branch.hours}</span>
                       </div>
                       <span className="inline-flex items-center gap-2 text-primary font-bold tracking-wider text-sm uppercase group-hover:gap-3 transition-all">
                         Ver Sucursal <ArrowRight size={16} />

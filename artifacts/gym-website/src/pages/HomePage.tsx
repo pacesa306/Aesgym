@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { FaWhatsapp, FaInstagram, FaFacebook, FaTiktok } from 'react-icons/fa';
 
 const socialLinks = [
@@ -157,8 +157,55 @@ function PromoCarousel() {
 }
 
 export default function HomePage() {
+  const [qsLightbox, setQsLightbox] = useState<number | null>(null);
+
   return (
     <div className="min-h-screen bg-[#050505]">
+
+      {/* Lightbox — ¿Quiénes somos? images */}
+      <AnimatePresence>
+        {qsLightbox !== null && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-50 bg-black/95 flex items-center justify-center"
+            onClick={() => setQsLightbox(null)}
+          >
+            <button
+              className="absolute top-5 right-5 text-white hover:text-primary transition-colors z-10"
+              onClick={() => setQsLightbox(null)}
+            >
+              <X size={32} />
+            </button>
+            <button
+              className="absolute left-4 top-1/2 -translate-y-1/2 text-white/70 hover:text-primary transition-colors z-10 p-2"
+              onClick={e => { e.stopPropagation(); setQsLightbox(i => i !== null ? (i - 1 + quienesSomosImages.length) % quienesSomosImages.length : null); }}
+            >
+              <ChevronLeft size={40} />
+            </button>
+            <motion.img
+              key={qsLightbox}
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0 }}
+              src={quienesSomosImages[qsLightbox].src}
+              alt={quienesSomosImages[qsLightbox].label}
+              className="max-h-[90vh] max-w-[90vw] object-contain rounded-sm"
+              onClick={e => e.stopPropagation()}
+            />
+            <button
+              className="absolute right-4 top-1/2 -translate-y-1/2 text-white/70 hover:text-primary transition-colors z-10 p-2"
+              onClick={e => { e.stopPropagation(); setQsLightbox(i => i !== null ? (i + 1) % quienesSomosImages.length : null); }}
+            >
+              <ChevronRight size={40} />
+            </button>
+            <p className="absolute bottom-5 left-1/2 -translate-x-1/2 text-gray-400 text-sm tracking-wider">
+              {quienesSomosImages[qsLightbox].label}
+            </p>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* ¿Quiénes somos? */}
       <section id="quienes-somos" className="py-24">
@@ -174,13 +221,13 @@ export default function HomePage() {
               <h2 className="text-4xl md:text-5xl font-heading font-bold mb-8">
                 ¿QUIÉNES <span className="text-primary">SOMOS?</span>
               </h2>
-              <p className="text-gray-300 text-lg md:text-xl leading-relaxed mb-6">
+              <p className="text-gray-300 text-xl md:text-2xl leading-relaxed mb-6">
                 Somos una cadena de gimnasios apasionada por el culturismo y el bienestar físico y mental. Contamos con los mejores atletas de toda Bolivia y organizamos eventos a través de{' '}
                 <span className="text-primary font-semibold">AESGYM Bolivia</span>.
               </p>
             </motion.div>
 
-            {/* Images — 3 stacked cards on mobile, row on md */}
+            {/* Images — clickable to open lightbox */}
             <motion.div
               initial={{ opacity: 0, x: 20 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -195,15 +242,16 @@ export default function HomePage() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: 0.1 + i * 0.08 }}
-                  className="relative rounded-sm overflow-hidden bg-zinc-900 group"
+                  className="relative rounded-sm overflow-hidden bg-zinc-900 group cursor-pointer"
                   style={{ aspectRatio: '1/1' }}
+                  onClick={() => setQsLightbox(i)}
                 >
                   <img
                     src={img.src}
                     alt={img.label}
                     className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent group-hover:from-black/90 transition-colors duration-300" />
                   <span className="absolute bottom-2 left-2 right-2 text-xs font-bold text-white tracking-wider uppercase text-center leading-tight">
                     {img.label}
                   </span>

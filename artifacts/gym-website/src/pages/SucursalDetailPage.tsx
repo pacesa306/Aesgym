@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useParams, Link, useLocation } from 'wouter';
 import { motion, AnimatePresence } from 'framer-motion';
 import { MapPin, Clock, Phone, ArrowLeft, X, ChevronLeft, ChevronRight } from 'lucide-react';
@@ -24,6 +24,10 @@ export default function SucursalDetailPage() {
   const closeLightbox = () => setLightboxIndex(null);
   const prevImage = () => setLightboxIndex(i => i !== null ? (i - 1 + images.length) % images.length : null);
   const nextImage = () => setLightboxIndex(i => i !== null ? (i + 1) % images.length : null);
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+  }, [params.id]);
 
   return (
     <section className="py-24 bg-[#050505] min-h-screen">
@@ -135,29 +139,6 @@ export default function SucursalDetailPage() {
               </div>
             </div>
             
-            <div className="flex flex-wrap gap-3 mt-4">
-              <a href={branch.whatsappUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 bg-primary text-black font-bold py-3 px-4 rounded-sm hover:bg-white transition-colors text-sm tracking-wide">
-                <FaWhatsapp size={16} /> WHATSAPP
-              </a>
-              {branch.instagramHandle !== "#" && (
-                <a href={branch.instagramUrl} target="_blank" rel="noopener noreferrer" className="glass-card flex items-center gap-2 rounded-sm py-3 px-4 text-gray-300 hover:text-primary hover:border-primary/40 transition-colors text-sm tracking-wide">
-                  <FaInstagram size={16} /> {branch.instagramHandle}
-                </a>
-              )}
-              {branch.facebookUrl && (
-                <a href={branch.facebookUrl} target="_blank" rel="noopener noreferrer" className="glass-card flex items-center gap-2 rounded-sm py-3 px-4 text-gray-300 hover:text-primary hover:border-primary/40 transition-colors text-sm tracking-wide">
-                  <FaFacebook size={16} /> Facebook
-                </a>
-              )}
-              {branch.tiktokUrl && (
-                <a href={branch.tiktokUrl} target="_blank" rel="noopener noreferrer" className="glass-card flex items-center gap-2 rounded-sm py-3 px-4 text-gray-300 hover:text-primary hover:border-primary/40 transition-colors text-sm tracking-wide">
-                  <FaTiktok size={16} /> TikTok
-                </a>
-              )}
-              <a href={branch.mapsUrl} target="_blank" rel="noopener noreferrer" className="glass-card flex items-center gap-2 rounded-sm py-3 px-4 text-gray-300 hover:text-primary hover:border-primary/40 transition-colors text-sm tracking-wide">
-                <MapPin size={16} /> Ver en Maps
-              </a>
-            </div>
           </div>
           
           {/* RIGHT COLUMN */}
@@ -222,7 +203,32 @@ export default function SucursalDetailPage() {
                 </div>
               </motion.div>
             )}
-            
+
+            {/* Redes sociales — below pricing */}
+            <div className="flex flex-wrap gap-3">
+              <a href={branch.whatsappUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 bg-primary text-black font-bold py-3 px-4 rounded-sm hover:bg-white transition-colors text-sm tracking-wide">
+                <FaWhatsapp size={16} /> WHATSAPP
+              </a>
+              {branch.instagramHandle !== "#" && (
+                <a href={branch.instagramUrl} target="_blank" rel="noopener noreferrer" className="glass-card flex items-center gap-2 rounded-sm py-3 px-4 text-gray-300 hover:text-primary hover:border-primary/40 transition-colors text-sm tracking-wide">
+                  <FaInstagram size={16} /> {branch.instagramHandle}
+                </a>
+              )}
+              {branch.facebookUrl && (
+                <a href={branch.facebookUrl} target="_blank" rel="noopener noreferrer" className="glass-card flex items-center gap-2 rounded-sm py-3 px-4 text-gray-300 hover:text-primary hover:border-primary/40 transition-colors text-sm tracking-wide">
+                  <FaFacebook size={16} /> Facebook
+                </a>
+              )}
+              {branch.tiktokUrl && (
+                <a href={branch.tiktokUrl} target="_blank" rel="noopener noreferrer" className="glass-card flex items-center gap-2 rounded-sm py-3 px-4 text-gray-300 hover:text-primary hover:border-primary/40 transition-colors text-sm tracking-wide">
+                  <FaTiktok size={16} /> TikTok
+                </a>
+              )}
+              <a href={branch.mapsUrl} target="_blank" rel="noopener noreferrer" className="glass-card flex items-center gap-2 rounded-sm py-3 px-4 text-gray-300 hover:text-primary hover:border-primary/40 transition-colors text-sm tracking-wide">
+                <MapPin size={16} /> Ver en Maps
+              </a>
+            </div>
+
             <div className="mt-4">
               <p className="text-xs uppercase tracking-wider text-gray-500 mb-3">Ubicación</p>
               <div className="h-64 rounded-sm overflow-hidden border border-white/10 relative group">
