@@ -159,6 +159,14 @@ export default function SucursalDetailPage() {
               >
                 <MapPin size={15} /> Google Maps
               </a>
+              <a
+                href={branch.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center gap-2 w-full bg-[#25D366] hover:bg-[#1ebe5d] text-black text-sm font-bold tracking-wider py-3 px-4 transition-colors"
+              >
+                <FaWhatsapp size={17} /> WhatsApp
+              </a>
             </div>
 
             <div className="glass-card rounded-sm p-5 flex items-start gap-3">
