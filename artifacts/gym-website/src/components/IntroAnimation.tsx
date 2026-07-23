@@ -84,9 +84,9 @@ export default function IntroAnimation() {
             src="/logo-bodybuilding.jpg"
             alt="AESGYM Bodybuilding"
             className="absolute pointer-events-none"
-            style={{ top: 'calc(50% - 180px)', left: '50%', width: 110, height: 110, objectFit: 'contain', translateX: '-50%' }}
-            initial={{ opacity: 0, rotate: 0, scale: 0.6 }}
-            animate={{ opacity: [0, 1, 1, 0], rotate: 360, scale: [0.6, 1, 1, 0.6] }}
+            style={{ top: 'calc(50% - 240px)', left: '50%', width: 200, height: 200, objectFit: 'contain', translateX: '-50%' }}
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: [0, 1, 1, 0], scale: [0.8, 1, 1, 0.8] }}
             transition={{ duration: 1.6, delay: 1.7, ease: 'easeInOut', times: [0, 0.2, 0.8, 1] }}
           />
 
