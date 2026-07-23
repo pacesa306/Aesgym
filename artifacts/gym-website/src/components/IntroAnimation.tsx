@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
-function ShootingStar({ direction = 'ltr', top }: { direction?: 'ltr' | 'rtl'; top: string }) {
+function ShootingStar({ direction = 'ltr', top, startDelay = 0.15 }: { direction?: 'ltr' | 'rtl'; top: string; startDelay?: number }) {
   const isLtr = direction === 'ltr';
-  const delay = isLtr ? 0.15 : 0.15;
+  const delay = startDelay;
 
   return (
     <motion.div
@@ -72,8 +72,12 @@ export default function IntroAnimation() {
           exit={{ opacity: 0 }}
           transition={{ duration: 0.6, ease: "easeInOut" }}
         >
-          <ShootingStar direction="ltr" top="calc(50% - 70px)" />
-          <ShootingStar direction="rtl" top="calc(50% + 70px)" />
+          {/* First pass */}
+          <ShootingStar direction="ltr" top="calc(50% - 70px)" startDelay={0.15} />
+          <ShootingStar direction="rtl" top="calc(50% + 70px)" startDelay={0.15} />
+          {/* Second pass — reversed directions */}
+          <ShootingStar direction="rtl" top="calc(50% - 70px)" startDelay={1.7} />
+          <ShootingStar direction="ltr" top="calc(50% + 70px)" startDelay={1.7} />
 
           <div className="flex flex-col items-center gap-6">
             <motion.div 
