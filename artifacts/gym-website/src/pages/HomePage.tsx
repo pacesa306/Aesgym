@@ -181,23 +181,35 @@ export default function HomePage() {
 
           {/* Arrow CTA → Sucursales */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.3 }}
-            className="flex justify-center mt-16"
+            className="flex justify-center mt-12"
           >
             <Link
               href="/sucursales"
-              className="group flex flex-col items-center gap-3 text-gray-400 hover:text-primary transition-colors duration-300"
+              className="group flex items-center gap-4 bg-white/5 hover:bg-white/10 border border-white/10 hover:border-primary/40 rounded-full px-5 py-3 transition-all duration-300"
             >
-              <span className="text-sm font-bold uppercase tracking-widest">Nuestras Sucursales</span>
+              {/* Circular logo — cropped from screenshot */}
+              <div className="w-10 h-10 rounded-full overflow-hidden border border-white/20 shrink-0 shadow-[0_0_12px_rgba(255,255,255,0.1)]">
+                <img
+                  src="/aesgym-logo-tiktok.jpg"
+                  alt="AESGYM Bodybuilding"
+                  className="w-full scale-[1.6] object-cover"
+                  style={{ objectPosition: '50% 38%' }}
+                />
+              </div>
+
+              <span className="text-sm font-bold uppercase tracking-widest text-white group-hover:text-primary transition-colors duration-300 whitespace-nowrap">
+                Nuestras Sucursales
+              </span>
+
               <motion.div
-                animate={{ y: [0, 8, 0] }}
-                transition={{ repeat: Infinity, duration: 1.4, ease: "easeInOut" }}
-                className="flex flex-col items-center gap-1"
+                animate={{ x: [0, 6, 0] }}
+                transition={{ repeat: Infinity, duration: 1.3, ease: "easeInOut" }}
               >
-                <ArrowRight size={28} className="rotate-90 text-primary" />
+                <ArrowRight size={20} className="text-primary" />
               </motion.div>
             </Link>
           </motion.div>
