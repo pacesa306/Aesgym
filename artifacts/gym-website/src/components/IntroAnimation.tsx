@@ -12,7 +12,7 @@ function ShootingStar({ direction = 'ltr', top, startDelay = 0.15 }: {
       style={{ top, left: 0, width: '100%' }}
       initial={{ opacity: 0 }}
       animate={{ opacity: [0, 1, 1, 0] }}
-      transition={{ duration: 1.0, delay: startDelay, times: [0, 0.08, 0.85, 1] }}
+      transition={{ duration: 1.0, delay: startDelay, times: [0, 0.08, 0.97, 1] }}
     >
       <motion.div
         style={{ position: 'relative', display: 'flex', alignItems: 'center' }}
@@ -135,11 +135,11 @@ export default function IntroAnimation() {
           transition={{ duration: 0.25 }}
         >
           {/* Pass 1 */}
-          <ShootingStar direction="ltr" top="calc(50% - 120px)" startDelay={0.15} />
-          <ShootingStar direction="rtl" top="calc(50% + 70px)" startDelay={0.15} />
+          <ShootingStar direction="ltr" top="calc(50% - 85px)" startDelay={0.15} />
+          <ShootingStar direction="rtl" top="calc(50% + 50px)" startDelay={0.15} />
           {/* Pass 2 — reversed */}
-          <ShootingStar direction="rtl" top="calc(50% - 120px)" startDelay={1.0} />
-          <ShootingStar direction="ltr" top="calc(50% + 70px)" startDelay={1.0} />
+          <ShootingStar direction="rtl" top="calc(50% - 85px)" startDelay={1.0} />
+          <ShootingStar direction="ltr" top="calc(50% + 50px)" startDelay={1.0} />
           {/* Collision */}
           <CollisionStar fromLeft={true}  startDelay={2.0} />
           <CollisionStar fromLeft={false} startDelay={2.0} />
