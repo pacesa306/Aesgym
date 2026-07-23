@@ -145,7 +145,7 @@ export default function IntroAnimation() {
           <CollisionStar fromLeft={false} startDelay={2.0} />
 
           {/* Flash on collision */}
-          {flash && <ExplosionFlash onDone={() => setShow(false)} />}
+          {flash && <ExplosionFlash onDone={() => setTimeout(() => setShow(false), 1000)} />}
 
           {/* Logo */}
           <div className="flex flex-col items-center gap-6">
