@@ -144,56 +144,56 @@ export default function HomePage() {
       </AnimatePresence>
 
       {/* ¿Quiénes somos? */}
-      <section id="quienes-somos" className="py-24">
-        <div className="container mx-auto px-6">
-          <div className="flex flex-col lg:flex-row gap-12 items-start">
-            {/* Text block */}
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              className="flex-1 flex flex-col justify-center"
-            >
-              <h2 className="text-4xl md:text-5xl font-heading font-bold mb-8">
-                ¿QUIÉNES <span className="text-primary">SOMOS?</span>
-              </h2>
-              <p className="text-gray-300 text-xl md:text-2xl leading-relaxed mb-6">
-                Somos una cadena de gimnasios apasionada por el culturismo y el bienestar físico y mental. Contamos con los mejores atletas de toda Bolivia y organizamos eventos a través de{' '}
-                <span className="text-primary font-semibold">AESGYM Bolivia</span>.
-              </p>
-            </motion.div>
+      <section id="quienes-somos" className="pt-24">
+        <div className="container mx-auto px-6 pb-10">
+          {/* Text block */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="max-w-3xl"
+          >
+            <h2 className="text-4xl md:text-5xl font-heading font-bold mb-8">
+              ¿QUIÉNES <span className="text-primary">SOMOS?</span>
+            </h2>
+            <p className="text-gray-300 text-xl md:text-2xl leading-relaxed mb-6">
+              Somos una cadena de gimnasios apasionada por el culturismo y el bienestar físico y mental. Contamos con los mejores atletas de toda Bolivia y organizamos eventos a través de{' '}
+              <span className="text-primary font-semibold">AESGYM Bolivia</span>.
+            </p>
+          </motion.div>
+        </div>
 
-            {/* Images — clickable to open lightbox */}
+        {/* Images — full width, edge to edge */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="grid grid-cols-3 w-full"
+        >
+          {quienesSomosImages.map((img, i) => (
             <motion.div
-              initial={{ opacity: 0, x: 20 }}
-              whileInView={{ opacity: 1, x: 0 }}
+              key={img.label}
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
               viewport={{ once: true }}
-              transition={{ delay: 0.1 }}
-              className="w-full grid grid-cols-3 gap-4"
+              transition={{ delay: i * 0.08 }}
+              className="relative overflow-hidden bg-zinc-900 group cursor-pointer"
+              onClick={() => setQsLightbox(i)}
             >
-              {quienesSomosImages.map((img, i) => (
-                <motion.div
-                  key={img.label}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: 0.1 + i * 0.08 }}
-                  className="relative rounded-sm overflow-hidden bg-zinc-900 group cursor-pointer"
-                  onClick={() => setQsLightbox(i)}
-                >
-                  <img
-                    src={img.src}
-                    alt={img.label}
-                    className="w-full h-auto object-contain transition-transform duration-500 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent group-hover:from-black/90 transition-colors duration-300" />
-                  <span className="absolute bottom-3 left-2 right-2 text-sm font-bold text-white tracking-wider uppercase text-center leading-tight">
-                    {img.label}
-                  </span>
-                </motion.div>
-              ))}
+              <img
+                src={img.src}
+                alt={img.label}
+                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent group-hover:from-black/90 transition-colors duration-300" />
+              <span className="absolute bottom-3 left-2 right-2 text-sm font-bold text-white tracking-wider uppercase text-center leading-tight">
+                {img.label}
+              </span>
             </motion.div>
-          </div>
+          ))}
+        </motion.div>
+
+        <div className="container mx-auto px-6">
 
           {/* Arrow CTA → Sucursales */}
           <motion.div
