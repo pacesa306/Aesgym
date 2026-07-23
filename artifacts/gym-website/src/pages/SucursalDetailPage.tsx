@@ -115,7 +115,7 @@ export default function SucursalDetailPage() {
               </div>
             </div>
             
-            <div className="glass-card rounded-sm p-5 flex items-start gap-3">
+            <div className="glass-card rounded-sm p-5 flex items-start gap-3 shadow-[0_0_10px_rgba(255,255,255,0.15)] border border-white/30">
               <Clock className="text-primary shrink-0 mt-0.5" size={20} />
               <div>
                 <p className="text-xs uppercase tracking-wider text-gray-500 mb-1">Horario</p>
@@ -186,7 +186,7 @@ export default function SucursalDetailPage() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.05 }}
-                  className="relative group flex flex-col gap-1 rounded-sm p-4 border transition-all duration-200 bg-black border-black hover:bg-zinc-900"
+                  className="relative group flex flex-col gap-1 rounded-sm p-4 border transition-all duration-200 bg-black border-white/30 hover:bg-zinc-900 shadow-[0_0_8px_rgba(255,255,255,0.15)] hover:shadow-[0_0_16px_rgba(255,255,255,0.35)]"
                 >
                   {plan.highlight && (
                     <span className="absolute -top-3 left-1/2 -translate-x-1/2 bg-black text-yellow-400 text-[10px] font-black tracking-wider px-3 py-0.5 rounded-full whitespace-nowrap shadow-lg">
