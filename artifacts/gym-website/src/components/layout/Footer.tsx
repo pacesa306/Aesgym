@@ -38,7 +38,7 @@ export default function Footer() {
             <h4 className="text-white font-heading font-bold uppercase tracking-wider mb-4">Contacto</h4>
             <div className="flex flex-col gap-2 text-sm text-gray-400 mb-6">
               <p>Email: info@nombrefitness.com</p>
-              <p>Tel: +00 9 00 0000-0000</p>
+              <p>Tel: +591 62239239</p>
               <p>Dirección Principal: Calle Falsa 123, Central</p>
             </div>
           </div>

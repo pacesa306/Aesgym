@@ -112,7 +112,7 @@ export default function SucursalesPage() {
           
           <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 mb-8">
             <motion.a
-              href="https://wa.me/0000000000" 
+              href="https://wa.me/59162239239" 
               target="_blank"
               className="lg:col-span-2 glass-card rounded-sm p-8 flex flex-col justify-between gap-6 group relative overflow-hidden hover:border-primary/40 transition-colors"
               initial={{ opacity: 0, x: -30 }} 
@@ -126,7 +126,7 @@ export default function SucursalesPage() {
                 </div>
                 <h3 className="text-2xl font-heading font-bold text-white mb-2">WhatsApp Principal</h3>
                 <p className="text-gray-400 text-sm mb-4">Consultas, inscripciones y promociones en todas nuestras sucursales.</p>
-                <p className="text-primary text-xl font-bold tracking-wide">+00 000 000-0000</p>
+                <p className="text-primary text-xl font-bold tracking-wide">+591 62239239</p>
               </div>
               <span className="inline-flex items-center justify-center gap-2 bg-primary text-black font-bold tracking-wider py-3 px-6 rounded-sm group-hover:bg-white transition-colors">
                 CHATEAR AHORA

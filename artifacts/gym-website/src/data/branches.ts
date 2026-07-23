@@ -78,7 +78,7 @@ export const branches: Branch[] = [
     id: "pirai",
     name: "AESGYM BOLIVIA — PIRAÍ",
     address: "Av. Piraí, 2do Anillo, Santa Cruz de la Sierra",
-    hours: "Lun–Vie: 06:00 a.m. – 10:00 p.m.\nSáb: 08:00 a.m. – 06:00 p.m.\nDom y feriados: 09:00 a.m. – 03:00 p.m.",
+    hours: "Lun–Vie: 06:00 a.m. – 11:00 p.m.\nSáb: 08:00 a.m. – 06:00 p.m.\nDom y feriados: 09:00 a.m. – 03:00 p.m.",
     phone: "+591 77651025",
     whatsappUrl: "https://wa.me/59177651025",
     mapsUrl: "https://maps.app.goo.gl/ChFbTs28iRR5GUFS6",
