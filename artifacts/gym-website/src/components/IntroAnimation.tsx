@@ -180,7 +180,7 @@ export default function IntroAnimation() {
             </motion.p>
 
             <motion.p
-              className="text-white/60 text-xl tracking-[0.2em] uppercase text-center mt-4"
+              className="text-white/60 text-xl tracking-[0.2em] uppercase text-center mt-1"
               initial={{ opacity: 0 }} animate={{ opacity: 1 }}
               transition={{ duration: 0.5, delay: 1.1 }}
             >
