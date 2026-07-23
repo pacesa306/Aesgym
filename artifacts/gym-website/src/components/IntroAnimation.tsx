@@ -19,7 +19,6 @@ function ShootingStar({ direction = 'ltr', top, startDelay = 0.15 }: { direction
         animate={{ x: isLtr ? '105%' : '-5%' }}
         transition={{ duration: 0.85, delay, ease: [0.2, 0.8, 0.6, 1] }}
       >
-        {/* Trail — points away from head based on direction */}
         {!isLtr && (
           <div style={{
             width: 180, height: 3, borderRadius: 4,
@@ -27,7 +26,6 @@ function ShootingStar({ direction = 'ltr', top, startDelay = 0.15 }: { direction
             filter: 'blur(0.5px)', flexShrink: 0,
           }} />
         )}
-        {/* Star head */}
         <div style={{
           width: 10, height: 10, borderRadius: '50%',
           background: 'white', flexShrink: 0,
@@ -45,6 +43,48 @@ function ShootingStar({ direction = 'ltr', top, startDelay = 0.15 }: { direction
   );
 }
 
+// Star that travels diagonally to form an X cross
+function DiagonalStar({ fromTopLeft = true, startDelay = 0 }: { fromTopLeft?: boolean; startDelay?: number }) {
+  // rotate the star to align trail with direction of travel
+  const rotate = fromTopLeft ? 45 : -45;
+  // start and end positions relative to center of screen
+  const startX = fromTopLeft ? '-110vw' : '110vw';
+  const startY = '-110vh';
+  const endX = fromTopLeft ? '110vw' : '-110vw';
+  const endY = '110vh';
+
+  return (
+    <motion.div
+      className="absolute inset-0 pointer-events-none overflow-hidden"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: [0, 1, 1, 0] }}
+      transition={{ duration: 1.0, delay: startDelay, times: [0, 0.08, 0.85, 1] }}
+    >
+      <motion.div
+        style={{ position: 'absolute', top: '50%', left: '50%' }}
+        initial={{ x: startX, y: startY, rotate }}
+        animate={{ x: endX, y: endY, rotate }}
+        transition={{ duration: 0.85, delay: startDelay, ease: [0.2, 0.8, 0.6, 1] }}
+      >
+        <div style={{ display: 'flex', alignItems: 'center' }}>
+          {/* Trail behind head */}
+          <div style={{
+            width: 200, height: 3, borderRadius: 4,
+            background: 'linear-gradient(to left, transparent, rgba(255,255,255,0.8))',
+            filter: 'blur(0.5px)', flexShrink: 0,
+          }} />
+          {/* Star head */}
+          <div style={{
+            width: 10, height: 10, borderRadius: '50%',
+            background: 'white', flexShrink: 0,
+            boxShadow: '0 0 6px 3px white, 0 0 16px 6px rgba(255,255,255,0.6), 0 0 30px 10px rgba(255,255,255,0.25)',
+          }} />
+        </div>
+      </motion.div>
+    </motion.div>
+  );
+}
+
 export default function IntroAnimation() {
   const [show, setShow] = useState(false);
 
@@ -56,7 +96,7 @@ export default function IntroAnimation() {
       
       const timer = setTimeout(() => {
         setShow(false);
-      }, 2400);
+      }, 3200);
       
       return () => clearTimeout(timer);
     }
@@ -72,12 +112,15 @@ export default function IntroAnimation() {
           exit={{ opacity: 0 }}
           transition={{ duration: 0.6, ease: "easeInOut" }}
         >
-          {/* First pass */}
+          {/* First pass — horizontal */}
           <ShootingStar direction="ltr" top="calc(50% - 70px)" startDelay={0.15} />
           <ShootingStar direction="rtl" top="calc(50% + 70px)" startDelay={0.15} />
-          {/* Second pass — reversed directions */}
+          {/* Second pass — reversed horizontal */}
           <ShootingStar direction="rtl" top="calc(50% - 70px)" startDelay={1.0} />
           <ShootingStar direction="ltr" top="calc(50% + 70px)" startDelay={1.0} />
+          {/* Third pass — diagonal X cross */}
+          <DiagonalStar fromTopLeft={true} startDelay={1.85} />
+          <DiagonalStar fromTopLeft={false} startDelay={1.85} />
 
           <div className="flex flex-col items-center gap-6">
             <motion.div 
