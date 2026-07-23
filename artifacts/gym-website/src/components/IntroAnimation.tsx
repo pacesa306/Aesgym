@@ -56,14 +56,14 @@ function CollisionStar({ fromLeft = true, startDelay = 0 }: {
       className="absolute inset-0 pointer-events-none overflow-hidden"
       initial={{ opacity: 0 }}
       animate={{ opacity: [0, 1, 1] }}
-      transition={{ duration: 1.15, delay: startDelay, times: [0, 0.06, 1] }}
+      transition={{ duration: 0.45, delay: startDelay, times: [0, 0.06, 1] }}
     >
       {/* Anchored at screen center */}
       <motion.div
         style={{ position: 'absolute', top: 'calc(50% - 30px)', left: '50%' }}
         initial={{ x: fromLeft ? -1800 : 1800 }}
         animate={{ x: 0 }}
-        transition={{ duration: 1.15, delay: startDelay, ease: [0.4, 0, 0.6, 1] }}
+        transition={{ duration: 0.45, delay: startDelay, ease: [0.4, 0, 0.6, 1] }}
       >
         {/* Head */}
         <div style={{
@@ -118,8 +118,8 @@ export default function IntroAnimation() {
       setShow(true);
       sessionStorage.setItem('gym-intro-shown', 'true');
 
-      // Collision happens at delay 3.0 + duration 1.15 = 4.15 s
-      const flashTimer = setTimeout(() => setFlash(true), 4150);
+      // Collision at delay 1.2 + duration 0.45 = 1.65 s
+      const flashTimer = setTimeout(() => setFlash(true), 1650);
       return () => clearTimeout(flashTimer);
     }
     return () => {};
@@ -135,14 +135,14 @@ export default function IntroAnimation() {
           transition={{ duration: 0.25 }}
         >
           {/* Pass 1 */}
-          <ShootingStar direction="ltr" top="calc(50% - 85px)" startDelay={0.15} />
-          <ShootingStar direction="rtl" top="calc(50% + 50px)" startDelay={0.15} />
+          <ShootingStar direction="ltr" top="calc(50% - 85px)" startDelay={0.1} />
+          <ShootingStar direction="rtl" top="calc(50% + 50px)" startDelay={0.1} />
           {/* Pass 2 — reversed */}
-          <ShootingStar direction="rtl" top="calc(50% - 85px)" startDelay={1.0} />
-          <ShootingStar direction="ltr" top="calc(50% + 50px)" startDelay={1.0} />
+          <ShootingStar direction="rtl" top="calc(50% - 85px)" startDelay={0.55} />
+          <ShootingStar direction="ltr" top="calc(50% + 50px)" startDelay={0.55} />
           {/* Collision */}
-          <CollisionStar fromLeft={true}  startDelay={3.0} />
-          <CollisionStar fromLeft={false} startDelay={3.0} />
+          <CollisionStar fromLeft={true}  startDelay={1.2} />
+          <CollisionStar fromLeft={false} startDelay={1.2} />
 
           {/* Flash on collision */}
           {flash && <ExplosionFlash onDone={() => setShow(false)} />}
