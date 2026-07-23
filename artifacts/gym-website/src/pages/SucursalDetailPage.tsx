@@ -223,7 +223,7 @@ export default function SucursalDetailPage() {
             
             <div className="mt-4">
               <p className="text-xs uppercase tracking-wider text-gray-500 mb-3">Ubicación</p>
-              <div className="h-64 rounded-sm overflow-hidden border border-white/10 relative">
+              <div className="h-64 rounded-sm overflow-hidden border border-white/10 relative group">
                 <iframe
                   src={branch.mapEmbedUrl}
                   width="100%" height="100%"
@@ -232,6 +232,17 @@ export default function SucursalDetailPage() {
                   loading="lazy"
                   title={`Mapa de ${branch.name}`}
                 />
+                <a
+                  href={branch.mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="absolute inset-0 flex items-end justify-end p-3"
+                  aria-label={`Abrir ubicación de ${branch.name} en Maps`}
+                >
+                  <span className="flex items-center gap-1.5 bg-black/80 text-primary text-xs font-bold tracking-wider px-3 py-1.5 rounded-sm opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+                    <MapPin size={12} /> ABRIR EN MAPS
+                  </span>
+                </a>
               </div>
             </div>
             
