@@ -12,7 +12,7 @@ function ShootingStar({ direction = 'ltr', top, startDelay = 0.15 }: {
       style={{ top, left: 0, width: '100%' }}
       initial={{ opacity: 0 }}
       animate={{ opacity: [0, 1, 1, 0] }}
-      transition={{ duration: 1.0, delay: startDelay, times: [0, 0.08, 0.97, 1] }}
+      transition={{ duration: 1.0, delay: startDelay, times: [0, 0.08, 0.55, 1] }}
     >
       <motion.div
         style={{ position: 'relative', display: 'flex', alignItems: 'center' }}
