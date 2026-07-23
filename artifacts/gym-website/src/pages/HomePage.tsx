@@ -237,9 +237,9 @@ export default function HomePage() {
       </section>
 
       {/* Promociones mes de julio */}
-      <section id="promociones" className="py-24">
+      <section id="promociones" className="pt-10 pb-24">
         <div className="container mx-auto px-6">
-          <div className="text-center mb-16">
+          <div className="text-center mb-12">
             <motion.h2
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
