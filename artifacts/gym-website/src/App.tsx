@@ -4,7 +4,8 @@ import { TooltipProvider } from '@/components/ui/tooltip';
 import NotFound from '@/pages/not-found';
 import SucursalesPage from '@/pages/SucursalesPage';
 import SucursalDetailPage from '@/pages/SucursalDetailPage';
-import { Route, Switch, Router as WouterRouter, Redirect } from 'wouter';
+import HomePage from '@/pages/HomePage';
+import { Route, Switch, Router as WouterRouter } from 'wouter';
 
 import IntroAnimation from '@/components/IntroAnimation';
 import MarqueeBanner from '@/components/MarqueeBanner';
@@ -18,9 +19,7 @@ const queryClient = new QueryClient();
 function Router() {
   return (
     <Switch>
-      <Route path="/">
-        <Redirect to="/sucursales" />
-      </Route>
+      <Route path="/" component={HomePage} />
       <Route path="/sucursales" component={SucursalesPage} />
       <Route path="/sucursales/:id" component={SucursalDetailPage} />
       <Route component={NotFound} />

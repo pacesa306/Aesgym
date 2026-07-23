@@ -16,10 +16,11 @@ export default function Navbar() {
   }, []);
 
   const navLinks = [
-    { label: "Inicio", href: "/" },
+    { label: "Inicio", href: "/#quienes-somos" },
+    { label: "¿Quiénes somos?", href: "/#quienes-somos" },
     { label: "Sucursales", href: "/sucursales" },
-    { label: "Beneficios", href: "/#beneficios" },
-    { label: "Contacto", href: "/#contacto" }
+    { label: "Redes sociales", href: "/#redes-sociales" },
+    { label: "Promociones mes de julio", href: "/#promociones" },
   ];
 
   return (
@@ -37,13 +38,23 @@ export default function Navbar() {
           
           <div className="hidden md:flex gap-8">
             {navLinks.map((link) => (
-              <Link 
-                key={link.label} 
-                href={link.href}
-                className="text-sm font-medium tracking-wider text-gray-300 hover:text-primary transition-colors uppercase"
-              >
-                {link.label}
-              </Link>
+              link.href.startsWith('/#') ? (
+                <a
+                  key={link.label}
+                  href={link.href}
+                  className="text-sm font-medium tracking-wider text-gray-300 hover:text-primary transition-colors uppercase"
+                >
+                  {link.label}
+                </a>
+              ) : (
+                <Link 
+                  key={link.label} 
+                  href={link.href}
+                  className="text-sm font-medium tracking-wider text-gray-300 hover:text-primary transition-colors uppercase"
+                >
+                  {link.label}
+                </Link>
+              )
             ))}
           </div>
 
@@ -79,13 +90,23 @@ export default function Navbar() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.1 }}
               >
-                <Link 
-                  href={link.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="text-2xl font-heading font-bold tracking-widest uppercase text-white hover:text-primary transition-colors"
-                >
-                  {link.label}
-                </Link>
+                {link.href.startsWith('/#') ? (
+                  <a
+                    href={link.href}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="text-2xl font-heading font-bold tracking-widest uppercase text-white hover:text-primary transition-colors"
+                  >
+                    {link.label}
+                  </a>
+                ) : (
+                  <Link 
+                    href={link.href}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="text-2xl font-heading font-bold tracking-widest uppercase text-white hover:text-primary transition-colors"
+                  >
+                    {link.label}
+                  </Link>
+                )}
               </motion.div>
             ))}
           </motion.div>
