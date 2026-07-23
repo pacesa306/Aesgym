@@ -17,61 +17,79 @@ const quienesSomosImages = [
   { src: "/quienes-somos/vision.jpg", label: "Visión" },
 ];
 
-function PromoCarousel() {
-  const [current, setCurrent] = useState(0);
-
-  const prev = () => setCurrent(i => (i - 1 + promoImages.length) % promoImages.length);
-  const next = () => setCurrent(i => (i + 1) % promoImages.length);
+function PromoGrid() {
+  const [lightbox, setLightbox] = useState<number | null>(null);
 
   return (
-    <div className="relative w-full max-w-sm mx-auto">
-      {/* Image container */}
-      <div className="relative overflow-hidden rounded-sm bg-black" style={{ aspectRatio: '9/16' }}>
-        <AnimatePresence mode="wait">
-          <motion.img
-            key={current}
-            src={promoImages[current].src}
-            alt={promoImages[current].alt}
-            initial={{ opacity: 0, x: 40 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: -40 }}
-            transition={{ duration: 0.35 }}
-            className="w-full h-full object-contain"
-          />
-        </AnimatePresence>
+    <>
+      {/* Lightbox */}
+      <AnimatePresence>
+        {lightbox !== null && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-50 bg-black/95 flex items-center justify-center"
+            onClick={() => setLightbox(null)}
+          >
+            <button
+              className="absolute top-5 right-5 text-white hover:text-primary transition-colors z-10"
+              onClick={() => setLightbox(null)}
+            >
+              <X size={32} />
+            </button>
+            <button
+              className="absolute left-4 top-1/2 -translate-y-1/2 text-white/70 hover:text-primary transition-colors z-10 p-2"
+              onClick={e => { e.stopPropagation(); setLightbox(i => i !== null ? (i - 1 + promoImages.length) % promoImages.length : null); }}
+            >
+              <ChevronLeft size={40} />
+            </button>
+            <motion.img
+              key={lightbox}
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0 }}
+              src={promoImages[lightbox].src}
+              alt={promoImages[lightbox].alt}
+              className="max-h-[92vh] max-w-[92vw] object-contain rounded-sm"
+              onClick={e => e.stopPropagation()}
+            />
+            <button
+              className="absolute right-4 top-1/2 -translate-y-1/2 text-white/70 hover:text-primary transition-colors z-10 p-2"
+              onClick={e => { e.stopPropagation(); setLightbox(i => i !== null ? (i + 1) % promoImages.length : null); }}
+            >
+              <ChevronRight size={40} />
+            </button>
+            <p className="absolute bottom-5 left-1/2 -translate-x-1/2 text-gray-400 text-sm tracking-wider">
+              {promoImages[lightbox].alt}
+            </p>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
-        {/* Prev / Next */}
-        <button
-          onClick={prev}
-          className="absolute left-2 top-1/2 -translate-y-1/2 bg-black/60 hover:bg-black/90 text-white rounded-full p-2 transition-colors"
-          aria-label="Anterior"
-        >
-          <ChevronLeft size={22} />
-        </button>
-        <button
-          onClick={next}
-          className="absolute right-2 top-1/2 -translate-y-1/2 bg-black/60 hover:bg-black/90 text-white rounded-full p-2 transition-colors"
-          aria-label="Siguiente"
-        >
-          <ChevronRight size={22} />
-        </button>
-      </div>
-
-      {/* Dots */}
-      <div className="flex justify-center gap-2 mt-4">
-        {promoImages.map((_, i) => (
-          <button
-            key={i}
-            onClick={() => setCurrent(i)}
-            className={`w-2.5 h-2.5 rounded-full transition-all ${i === current ? 'bg-primary scale-110' : 'bg-white/30 hover:bg-white/60'}`}
-            aria-label={`Promo ${i + 1}`}
-          />
+      {/* Column grid */}
+      <div className="grid grid-cols-3 gap-3 sm:gap-4 w-full">
+        {promoImages.map((img, i) => (
+          <motion.div
+            key={img.src}
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: i * 0.1 }}
+            className="relative overflow-hidden rounded-sm bg-zinc-900 cursor-pointer group"
+            style={{ aspectRatio: '9/16' }}
+            onClick={() => setLightbox(i)}
+          >
+            <img
+              src={img.src}
+              alt={img.alt}
+              className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+            <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-300" />
+          </motion.div>
         ))}
       </div>
-
-      {/* Caption */}
-      <p className="text-center text-gray-400 text-sm mt-3">{promoImages[current].alt}</p>
-    </div>
+    </>
   );
 }
 
@@ -259,46 +277,44 @@ export default function HomePage() {
             </motion.p>
           </div>
 
-          <div className="flex flex-col lg:flex-row gap-12 items-center justify-center">
-            {/* Carousel */}
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="w-full lg:w-auto"
-            >
-              <PromoCarousel />
-            </motion.div>
+          {/* Promo images — full-width vertical columns */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="w-full"
+          >
+            <PromoGrid />
+          </motion.div>
 
-            {/* CTA block */}
-            <motion.div
-              initial={{ opacity: 0, x: 20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.15 }}
-              className="flex flex-col gap-6 max-w-sm"
-            >
-              <div className="glass-card rounded-sm p-6 border border-primary/30">
-                <p className="text-primary font-bold text-xs uppercase tracking-widest mb-3">Promo Amigos — Julio 2025</p>
-                <h3 className="text-white font-heading font-bold text-2xl mb-3 leading-tight">
-                  Trae a un amigo y ambos entrenan juntos
-                </h3>
-                <ul className="flex flex-col gap-2 text-gray-300 text-sm mb-5">
-                  <li className="flex items-center gap-2"><span className="text-primary font-bold">Bs 150</span> — Satélite Norte</li>
-                  <li className="flex items-center gap-2"><span className="text-primary font-bold">Bs 170</span> — Radial 17/2, Piraí, Centro</li>
-                  <li className="flex items-center gap-2"><span className="text-primary font-bold">Bs 200</span> — Banzer, Equipetrol, Melchor Pinto</li>
-                </ul>
-                <a
-                  href="https://wa.me/59162239239"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-3 w-full bg-primary text-black font-bold py-3 px-6 rounded-sm hover:bg-white transition-colors tracking-wider text-sm"
-                >
-                  <FaWhatsapp size={18} /> CONSULTAR PROMO
-                </a>
-              </div>
-            </motion.div>
-          </div>
+          {/* CTA block */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.2 }}
+            className="mt-10 flex justify-center"
+          >
+            <div className="glass-card rounded-sm p-6 border border-primary/30 max-w-lg w-full">
+              <p className="text-primary font-bold text-xs uppercase tracking-widest mb-3">Promo Amigos — Julio 2025</p>
+              <h3 className="text-white font-heading font-bold text-2xl mb-3 leading-tight">
+                Trae a un amigo y ambos entrenan juntos
+              </h3>
+              <ul className="flex flex-col gap-2 text-gray-300 text-sm mb-5">
+                <li className="flex items-center gap-2"><span className="text-primary font-bold">Bs 150</span> — Satélite Norte</li>
+                <li className="flex items-center gap-2"><span className="text-primary font-bold">Bs 170</span> — Radial 17/2, Piraí, Centro</li>
+                <li className="flex items-center gap-2"><span className="text-primary font-bold">Bs 200</span> — Banzer, Equipetrol, Melchor Pinto</li>
+              </ul>
+              <a
+                href="https://wa.me/59162239239"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-3 w-full bg-primary text-black font-bold py-3 px-6 rounded-sm hover:bg-white transition-colors tracking-wider text-sm"
+              >
+                <FaWhatsapp size={18} /> CONSULTAR PROMO
+              </a>
+            </div>
+          </motion.div>
         </div>
       </section>
 
