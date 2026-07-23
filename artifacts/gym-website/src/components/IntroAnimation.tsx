@@ -159,7 +159,7 @@ export default function IntroAnimation() {
                 <motion.span
                   initial={{ y: 60 }} animate={{ y: 0 }}
                   transition={{ duration: 0.5, delay: 0.15, ease: 'easeOut' }}
-                  className="block text-white"
+                  className="block text-white tracking-[0.18em]"
                 >AESGYM</motion.span>
               </div>
               <div className="overflow-hidden pb-1">
