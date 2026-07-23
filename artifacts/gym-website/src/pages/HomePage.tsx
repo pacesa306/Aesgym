@@ -68,7 +68,7 @@ function PromoGrid() {
       </AnimatePresence>
 
       {/* Vertical stack */}
-      <div className="flex flex-col gap-1 w-full max-w-2xl mx-auto">
+      <div className="flex flex-col gap-0 w-full max-w-2xl mx-auto">
         {promoImages.map((img, i) => (
           <motion.div
             key={img.src}
