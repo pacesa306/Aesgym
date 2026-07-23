@@ -1,95 +1,65 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronLeft, ChevronRight, X } from 'lucide-react';
-import { FaWhatsapp, FaInstagram, FaFacebook, FaTiktok } from 'react-icons/fa';
+import { ChevronLeft, ChevronRight, X, ArrowRight, Instagram, Facebook } from 'lucide-react';
+import { FaWhatsapp } from 'react-icons/fa';
+import { Link } from 'wouter';
+
+// TikTok icon (not in lucide-react)
+function TikTokIcon({ size = 24 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor">
+      <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.32 6.32 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.88a8.27 8.27 0 0 0 4.84 1.55V7a4.85 4.85 0 0 1-1.07-.31z"/>
+    </svg>
+  );
+}
+
+const promoImages = [
+  { src: "/promos/promo-150.jpg", alt: "Promoción Plan 150 Bs" },
+  { src: "/promos/promo-170.jpg", alt: "Promoción Plan 170 Bs" },
+  { src: "/promos/promo-200.jpg", alt: "Promoción Plan 200 Bs" },
+];
 
 const socialLinks = [
   {
-    icon: FaInstagram,
     platform: "Instagram",
     handle: "@aesgym_bolivia",
     url: "https://www.instagram.com/aesgym_bolivia?igsh=MXQybHgxZmw1a2FxYw==",
-    color: "hover:border-pink-500/60 hover:text-pink-400",
-    glow: "hover:shadow-[0_0_20px_rgba(236,72,153,0.2)]",
+    icon: Instagram,
+    color: "hover:bg-gradient-to-br hover:from-purple-600 hover:to-pink-500 hover:border-pink-500/40",
+    glow: "hover:shadow-[0_0_20px_rgba(236,72,153,0.3)]",
   },
   {
-    icon: FaFacebook,
     platform: "Facebook",
     handle: "AESGYM Bolivia",
     url: "https://www.facebook.com/share/1ERdd4zn4q/",
-    color: "hover:border-blue-500/60 hover:text-blue-400",
-    glow: "hover:shadow-[0_0_20px_rgba(59,130,246,0.2)]",
+    icon: Facebook,
+    color: "hover:bg-blue-600 hover:border-blue-500/40",
+    glow: "hover:shadow-[0_0_20px_rgba(59,130,246,0.3)]",
   },
   {
-    icon: FaTiktok,
-    platform: "TikTok — Piraí",
+    platform: "TikTok",
+    handle: "@aesgym_radial17",
+    url: "https://www.tiktok.com/@aesgym_radial17",
+    icon: TikTokIcon,
+    color: "hover:bg-zinc-700 hover:border-white/20",
+    glow: "hover:shadow-[0_0_20px_rgba(255,255,255,0.1)]",
+  },
+  {
+    platform: "TikTok",
     handle: "@aesgym_pirai",
     url: "https://www.tiktok.com/@aesgym_pirai",
-    color: "hover:border-white/40 hover:text-white",
+    icon: TikTokIcon,
+    color: "hover:bg-zinc-700 hover:border-white/20",
     glow: "hover:shadow-[0_0_20px_rgba(255,255,255,0.1)]",
   },
   {
-    icon: FaTiktok,
-    platform: "TikTok — Satélite Norte",
+    platform: "TikTok",
     handle: "@aesgym.bo.sn",
     url: "https://www.tiktok.com/@aesgym.bo.sn",
-    color: "hover:border-white/40 hover:text-white",
+    icon: TikTokIcon,
+    color: "hover:bg-zinc-700 hover:border-white/20",
     glow: "hover:shadow-[0_0_20px_rgba(255,255,255,0.1)]",
   },
-  {
-    icon: FaTiktok,
-    platform: "TikTok — Radial 17/2",
-    handle: "@aesgym_radial17",
-    url: "https://www.tiktok.com/@aesgym_radial17?_r=1&_t=ZS-98GT0SV6bRs",
-    color: "hover:border-white/40 hover:text-white",
-    glow: "hover:shadow-[0_0_20px_rgba(255,255,255,0.1)]",
-  },
-  {
-    icon: FaTiktok,
-    platform: "TikTok — Melchor Pinto",
-    handle: "@aesgym_melchorpinto_24h",
-    url: "https://www.tiktok.com/@aesgym_melchorpinto_24h?_r=1&_t=ZS-98GXD6SDyJp",
-    color: "hover:border-white/40 hover:text-white",
-    glow: "hover:shadow-[0_0_20px_rgba(255,255,255,0.1)]",
-  },
-  {
-    icon: FaTiktok,
-    platform: "TikTok — Banzer",
-    handle: "@aesgym_banzer_24horas",
-    url: "https://www.tiktok.com/@aesgym_banzer_24horas?_r=1&_t=ZS-98GVpct45bw",
-    color: "hover:border-white/40 hover:text-white",
-    glow: "hover:shadow-[0_0_20px_rgba(255,255,255,0.1)]",
-  },
-  {
-    icon: FaTiktok,
-    platform: "TikTok — Equipetrol",
-    handle: "@aesgym.equipetro",
-    url: "https://www.tiktok.com/@aesgym.equipetro?_r=1&_t=ZS-98GUrl8ABHx",
-    color: "hover:border-white/40 hover:text-white",
-    glow: "hover:shadow-[0_0_20px_rgba(255,255,255,0.1)]",
-  },
-  {
-    icon: FaTiktok,
-    platform: "TikTok — Centro",
-    handle: "@aesgym.centro",
-    url: "https://www.tiktok.com/@aesgym.centro",
-    color: "hover:border-white/40 hover:text-white",
-    glow: "hover:shadow-[0_0_20px_rgba(255,255,255,0.1)]",
-  },
-  {
-    icon: FaWhatsapp,
-    platform: "WhatsApp Principal",
-    handle: "+591 62239239",
-    url: "https://wa.me/59162239239",
-    color: "hover:border-green-500/60 hover:text-green-400",
-    glow: "hover:shadow-[0_0_20px_rgba(34,197,94,0.2)]",
-  },
-];
-
-const promoImages = [
-  { src: "/promos/promo-150.jpg", alt: "Promo Amigos — 150 Bs/mes — Satélite Norte" },
-  { src: "/promos/promo-170.jpg", alt: "Promo Amigos — 170 Bs/mes — Radial 17/2, Piraí, Centro" },
-  { src: "/promos/promo-200.jpg", alt: "Promo Amigos — 200 Bs/mes — Banzer, Equipetrol, Melchor Pinto" },
 ];
 
 const quienesSomosImages = [
