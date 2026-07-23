@@ -131,7 +131,7 @@ export default function SucursalDetailPage() {
                     return (
                       <div key={i} className="flex items-center gap-2 text-sm">
                         <span className="text-gray-400 font-medium whitespace-nowrap">{day}</span>
-                        <span className="flex-1 border-b border-dashed border-white/10 min-w-2" />
+                        <span className="w-4 shrink-0 border-b border-dashed border-white/10" />
                         <span className="text-white font-semibold whitespace-nowrap tabular-nums">{time}</span>
                       </div>
                     );
