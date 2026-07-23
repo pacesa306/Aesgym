@@ -62,7 +62,7 @@ function CollisionStar({ fromLeft = true, startDelay = 0 }: {
       <motion.div
         style={{ position: 'absolute', top: 'calc(50% - 30px)', left: '50%' }}
         initial={{ x: fromLeft ? -1800 : 1800 }}
-        animate={{ x: fromLeft ? 1800 : -1800 }}
+        animate={{ x: 0 }}
         transition={{ duration: 1.15, delay: startDelay, ease: [0.4, 0, 0.6, 1] }}
       >
         {/* Head */}
