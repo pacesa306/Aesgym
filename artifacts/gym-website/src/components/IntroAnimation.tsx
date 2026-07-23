@@ -65,7 +65,7 @@ export default function IntroAnimation() {
             />
             
             <motion.p
-              className="text-gray-400 text-xs tracking-[0.3em] uppercase"
+              className="text-gray-400 text-xs tracking-[0.3em] uppercase text-center"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.5, delay: 0.9 }}
