@@ -113,6 +113,17 @@ export const branches: Branch[] = [
     imageAspect: "aspect-[4/3]",
     plans: standardPlans,
     addOn: standardAddOn,
+    cardImage: "/branches/satelite/img01.png",
+    images: [
+      "/branches/satelite/img01.png",
+      "/branches/satelite/img02.png",
+      "/branches/satelite/img03.png",
+      "/branches/satelite/img04.png",
+      "/branches/satelite/img05.png",
+      "/branches/satelite/img06.png",
+      "/branches/satelite/img07.png",
+      "/branches/satelite/img08.png",
+    ],
   },
   {
     id: "norte",
