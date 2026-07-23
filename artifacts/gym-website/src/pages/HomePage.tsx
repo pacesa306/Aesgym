@@ -152,7 +152,7 @@ export default function HomePage() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.1 }}
-              className="w-full lg:w-1/2 grid grid-cols-3 gap-3"
+              className="w-full lg:w-3/5 grid grid-cols-3 gap-3"
             >
               {quienesSomosImages.map((img, i) => (
                 <motion.div
@@ -162,7 +162,7 @@ export default function HomePage() {
                   viewport={{ once: true }}
                   transition={{ delay: 0.1 + i * 0.08 }}
                   className="relative rounded-sm overflow-hidden bg-zinc-900 group cursor-pointer"
-                  style={{ aspectRatio: '1/1' }}
+                  style={{ aspectRatio: '3/4' }}
                   onClick={() => setQsLightbox(i)}
                 >
                   <img
@@ -171,13 +171,36 @@ export default function HomePage() {
                     className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent group-hover:from-black/90 transition-colors duration-300" />
-                  <span className="absolute bottom-2 left-2 right-2 text-xs font-bold text-white tracking-wider uppercase text-center leading-tight">
+                  <span className="absolute bottom-3 left-2 right-2 text-sm font-bold text-white tracking-wider uppercase text-center leading-tight">
                     {img.label}
                   </span>
                 </motion.div>
               ))}
             </motion.div>
           </div>
+
+          {/* Arrow CTA → Sucursales */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.3 }}
+            className="flex justify-center mt-16"
+          >
+            <Link
+              href="/sucursales"
+              className="group flex flex-col items-center gap-3 text-gray-400 hover:text-primary transition-colors duration-300"
+            >
+              <span className="text-sm font-bold uppercase tracking-widest">Nuestras Sucursales</span>
+              <motion.div
+                animate={{ y: [0, 8, 0] }}
+                transition={{ repeat: Infinity, duration: 1.4, ease: "easeInOut" }}
+                className="flex flex-col items-center gap-1"
+              >
+                <ArrowRight size={28} className="rotate-90 text-primary" />
+              </motion.div>
+            </Link>
+          </motion.div>
         </div>
       </section>
 
