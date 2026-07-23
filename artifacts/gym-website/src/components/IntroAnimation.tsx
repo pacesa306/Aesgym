@@ -184,6 +184,14 @@ export default function IntroAnimation() {
             >
               BODYBUILDING · DISCIPLINA · RESULTADOS
             </motion.p>
+
+            <motion.p
+              className="text-white/60 text-sm tracking-[0.2em] uppercase text-center"
+              initial={{ opacity: 0 }} animate={{ opacity: 1 }}
+              transition={{ duration: 0.5, delay: 1.1 }}
+            >
+              Saul Camacho
+            </motion.p>
           </div>
         </motion.div>
       )}
