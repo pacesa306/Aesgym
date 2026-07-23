@@ -1,5 +1,5 @@
-import React, { useState, useRef } from 'react';
-import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion';
+import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronLeft, ChevronRight, X, ArrowRight } from 'lucide-react';
 import { FaWhatsapp } from 'react-icons/fa';
 import { Link } from 'wouter';
@@ -75,75 +75,11 @@ function PromoCarousel() {
   );
 }
 
-function HeroSection() {
-  const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
-  const imgY = useTransform(scrollYProgress, [0, 1], ['0%', '30%']);
-  const opacity = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
-
-  return (
-    <section ref={ref} className="relative h-[100dvh] flex items-center justify-center overflow-hidden">
-      {/* Parallax background image */}
-      <motion.div
-        style={{ y: imgY }}
-        className="absolute inset-0 scale-110"
-      >
-        <img
-          src="/hero-cover.jpg"
-          alt="AESGYM Bodybuilding"
-          className="w-full h-full object-cover object-center"
-        />
-        {/* Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/20 to-black/80" />
-      </motion.div>
-
-      {/* Centered content */}
-      <motion.div
-        style={{ opacity }}
-        className="relative z-10 flex flex-col items-center gap-8 px-6 text-center"
-      >
-        {/* Logo entrance */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.85, y: 30 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
-          className="drop-shadow-[0_0_40px_rgba(255,255,255,0.15)]"
-        >
-          <img
-            src="/hero-cover.jpg"
-            alt="AESGYM Bodybuilding"
-            className="w-64 sm:w-80 md:w-96 object-contain mix-blend-screen brightness-110"
-          />
-        </motion.div>
-
-        {/* Scroll indicator */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.2 }}
-          className="flex flex-col items-center gap-2 text-white/50"
-        >
-          <span className="text-xs tracking-[0.3em] uppercase font-medium">Desliza</span>
-          <motion.div
-            animate={{ y: [0, 8, 0] }}
-            transition={{ repeat: Infinity, duration: 1.5, ease: 'easeInOut' }}
-          >
-            <ArrowRight size={18} className="rotate-90 text-primary" />
-          </motion.div>
-        </motion.div>
-      </motion.div>
-    </section>
-  );
-}
-
 export default function HomePage() {
   const [qsLightbox, setQsLightbox] = useState<number | null>(null);
 
   return (
     <div className="min-h-screen bg-[#050505]">
-
-      {/* Hero portada */}
-      <HeroSection />
 
       {/* Lightbox — ¿Quiénes somos? images */}
       <AnimatePresence>
