@@ -118,8 +118,8 @@ export default function IntroAnimation() {
       setShow(true);
       sessionStorage.setItem('gym-intro-shown', 'true');
 
-      // Collision happens at delay 2.0 + duration 1.15 = 3.15 s
-      const flashTimer = setTimeout(() => setFlash(true), 3150);
+      // Collision happens at delay 3.0 + duration 1.15 = 4.15 s
+      const flashTimer = setTimeout(() => setFlash(true), 4150);
       return () => clearTimeout(flashTimer);
     }
     return () => {};
@@ -141,14 +141,14 @@ export default function IntroAnimation() {
           <ShootingStar direction="rtl" top="calc(50% - 85px)" startDelay={1.0} />
           <ShootingStar direction="ltr" top="calc(50% + 50px)" startDelay={1.0} />
           {/* Collision */}
-          <CollisionStar fromLeft={true}  startDelay={2.0} />
-          <CollisionStar fromLeft={false} startDelay={2.0} />
+          <CollisionStar fromLeft={true}  startDelay={3.0} />
+          <CollisionStar fromLeft={false} startDelay={3.0} />
 
           {/* Flash on collision */}
           {flash && <ExplosionFlash onDone={() => setShow(false)} />}
 
-          {/* Logo */}
-          <div className="flex flex-col items-center gap-6">
+          {/* Logo — z above flash so it stays visible during explosion */}
+          <div className="relative z-[300] flex flex-col items-center gap-6">
             <motion.div
               className="flex items-center gap-3 font-heading font-black text-3xl md:text-5xl uppercase"
               initial={{ opacity: 0, scale: 0.85 }}
