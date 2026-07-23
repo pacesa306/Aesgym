@@ -130,7 +130,27 @@ export default function SucursalDetailPage() {
                 <p className="text-white text-sm whitespace-pre-line">{branch.hours}</p>
               </div>
             </div>
-            
+
+            {/* Mapa */}
+            <div className="rounded-sm overflow-hidden border border-white/10">
+              <iframe
+                src={branch.mapEmbedUrl}
+                width="100%" height="220"
+                style={{ border: 0, display: 'block', filter: "invert(90%) hue-rotate(180deg) grayscale(80%) contrast(120%)" }}
+                allowFullScreen
+                loading="lazy"
+                title={`Mapa de ${branch.name}`}
+              />
+              <a
+                href={branch.mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center gap-2 bg-zinc-900 hover:bg-zinc-800 text-primary hover:text-white transition-colors text-sm font-bold tracking-wider py-3 px-4"
+              >
+                <MapPin size={15} /> Google Maps
+              </a>
+            </div>
+
             <div className="glass-card rounded-sm p-5 flex items-start gap-3">
               <Phone className="text-primary shrink-0 mt-0.5" size={20} />
               <div>
@@ -229,30 +249,6 @@ export default function SucursalDetailPage() {
               </a>
             </div>
 
-            <div className="mt-4">
-              <p className="text-xs uppercase tracking-wider text-gray-500 mb-3">Ubicación</p>
-              <div className="h-64 rounded-sm overflow-hidden border border-white/10 relative group">
-                <iframe
-                  src={branch.mapEmbedUrl}
-                  width="100%" height="100%"
-                  style={{ border: 0, filter: "invert(90%) hue-rotate(180deg) grayscale(80%) contrast(120%)" }}
-                  allowFullScreen 
-                  loading="lazy"
-                  title={`Mapa de ${branch.name}`}
-                />
-                <a
-                  href={branch.mapsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="absolute inset-0 flex items-end justify-end p-3"
-                  aria-label={`Abrir ubicación de ${branch.name} en Maps`}
-                >
-                  <span className="flex items-center gap-1.5 bg-black/80 text-primary text-xs font-bold tracking-wider px-3 py-1.5 rounded-sm opacity-0 group-hover:opacity-100 transition-opacity duration-200">
-                    <MapPin size={12} /> ABRIR EN MAPS
-                  </span>
-                </a>
-              </div>
-            </div>
             
             {branch.promo && (
               <div className="glass-card rounded-sm p-5 border-l-2 border-primary flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
