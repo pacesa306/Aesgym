@@ -1,17 +1,8 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronLeft, ChevronRight, X, ArrowRight, Instagram, Facebook } from 'lucide-react';
+import { ChevronLeft, ChevronRight, X, ArrowRight } from 'lucide-react';
 import { FaWhatsapp } from 'react-icons/fa';
 import { Link } from 'wouter';
-
-// TikTok icon (not in lucide-react)
-function TikTokIcon({ size = 24 }: { size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor">
-      <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.32 6.32 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.88a8.27 8.27 0 0 0 4.84 1.55V7a4.85 4.85 0 0 1-1.07-.31z"/>
-    </svg>
-  );
-}
 
 const promoImages = [
   { src: "/promos/promo-150.jpg", alt: "Promoción Plan 150 Bs" },
@@ -19,48 +10,6 @@ const promoImages = [
   { src: "/promos/promo-200.jpg", alt: "Promoción Plan 200 Bs" },
 ];
 
-const socialLinks = [
-  {
-    platform: "Instagram",
-    handle: "@aesgym_bolivia",
-    url: "https://www.instagram.com/aesgym_bolivia?igsh=MXQybHgxZmw1a2FxYw==",
-    icon: Instagram,
-    color: "hover:bg-gradient-to-br hover:from-purple-600 hover:to-pink-500 hover:border-pink-500/40",
-    glow: "hover:shadow-[0_0_20px_rgba(236,72,153,0.3)]",
-  },
-  {
-    platform: "Facebook",
-    handle: "AESGYM Bolivia",
-    url: "https://www.facebook.com/share/1ERdd4zn4q/",
-    icon: Facebook,
-    color: "hover:bg-blue-600 hover:border-blue-500/40",
-    glow: "hover:shadow-[0_0_20px_rgba(59,130,246,0.3)]",
-  },
-  {
-    platform: "TikTok",
-    handle: "@aesgym_radial17",
-    url: "https://www.tiktok.com/@aesgym_radial17",
-    icon: TikTokIcon,
-    color: "hover:bg-zinc-700 hover:border-white/20",
-    glow: "hover:shadow-[0_0_20px_rgba(255,255,255,0.1)]",
-  },
-  {
-    platform: "TikTok",
-    handle: "@aesgym_pirai",
-    url: "https://www.tiktok.com/@aesgym_pirai",
-    icon: TikTokIcon,
-    color: "hover:bg-zinc-700 hover:border-white/20",
-    glow: "hover:shadow-[0_0_20px_rgba(255,255,255,0.1)]",
-  },
-  {
-    platform: "TikTok",
-    handle: "@aesgym.bo.sn",
-    url: "https://www.tiktok.com/@aesgym.bo.sn",
-    icon: TikTokIcon,
-    color: "hover:bg-zinc-700 hover:border-white/20",
-    glow: "hover:shadow-[0_0_20px_rgba(255,255,255,0.1)]",
-  },
-];
 
 const quienesSomosImages = [
   { src: "/quienes-somos/qs.jpg", label: "¿Quiénes Somos?" },
@@ -228,56 +177,6 @@ export default function HomePage() {
                 </motion.div>
               ))}
             </motion.div>
-          </div>
-        </div>
-      </section>
-
-      {/* Redes sociales */}
-      <section id="redes-sociales" className="py-24 bg-[#080808]">
-        <div className="container mx-auto px-6">
-          <div className="text-center mb-16">
-            <motion.h2
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="text-4xl md:text-5xl font-heading font-bold mb-4"
-            >
-              REDES <span className="text-primary">SOCIALES</span>
-            </motion.h2>
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.1 }}
-              className="text-gray-400 max-w-2xl mx-auto text-lg"
-            >
-              Síguenos en nuestras redes sociales y mantente al día con promociones, eventos y novedades.
-            </motion.p>
-          </div>
-
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
-            {socialLinks.map((item, i) => {
-              const Icon = item.icon;
-              return (
-                <motion.a
-                  key={`${item.platform}-${i}`}
-                  href={item.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-60px" }}
-                  transition={{ delay: i * 0.05 }}
-                  className={`glass-card rounded-sm p-5 flex flex-col items-center gap-3 text-center border border-white/10 transition-all duration-300 ${item.color} ${item.glow}`}
-                >
-                  <Icon size={32} className="shrink-0" />
-                  <div>
-                    <p className="text-xs font-bold uppercase tracking-wider text-gray-400 mb-0.5">{item.platform}</p>
-                    <p className="text-white text-xs font-medium break-all">{item.handle}</p>
-                  </div>
-                </motion.a>
-              );
-            })}
           </div>
         </div>
       </section>
