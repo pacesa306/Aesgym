@@ -147,8 +147,8 @@ export default function IntroAnimation() {
           {/* Flash on collision */}
           {flash && <ExplosionFlash onDone={() => setShow(false)} />}
 
-          {/* Logo — z above flash so it stays visible during explosion */}
-          <div className="relative z-[300] flex flex-col items-center gap-6">
+          {/* Logo */}
+          <div className="flex flex-col items-center gap-6">
             <motion.div
               className="flex items-center gap-3 font-heading font-black text-3xl md:text-5xl uppercase"
               initial={{ opacity: 0, scale: 0.85 }}
