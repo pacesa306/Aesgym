@@ -1,31 +1,78 @@
 import React, { useState, useEffect } from 'react';
-import { Link } from 'wouter';
+import { Link, useLocation } from 'wouter';
 import { Menu, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
+
+type NavItem =
+  | { label: string; kind: 'page'; href: string }
+  | { label: string; kind: 'section'; sectionId: string };
+
+const navLinks: NavItem[] = [
+  { label: "Inicio",                    kind: 'page',    href: '/'            },
+  { label: "¿Quiénes somos?",           kind: 'section', sectionId: 'quienes-somos' },
+  { label: "Sucursales",                kind: 'page',    href: '/sucursales'  },
+  { label: "Promociones mes de julio",  kind: 'section', sectionId: 'promociones'   },
+];
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [location, navigate] = useLocation();
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
-    };
+    const handleScroll = () => setScrolled(window.scrollY > 20);
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const navLinks = [
-    { label: "Inicio", href: "/#quienes-somos" },
-    { label: "¿Quiénes somos?", href: "/#quienes-somos" },
-    { label: "Sucursales", href: "/sucursales" },
-    { label: "Redes sociales", href: "/#redes-sociales" },
-    { label: "Promociones mes de julio", href: "/#promociones" },
-  ];
+  const goToSection = (sectionId: string) => {
+    setMobileMenuOpen(false);
+    const scroll = () => {
+      const el = document.getElementById(sectionId);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+    if (location !== '/') {
+      navigate('/');
+      // Give the route time to render before scrolling
+      setTimeout(scroll, 150);
+    } else {
+      scroll();
+    }
+  };
+
+  const linkClass =
+    "text-sm font-medium tracking-wider text-gray-300 hover:text-primary transition-colors uppercase";
+  const mobileLinkClass =
+    "text-2xl font-heading font-bold tracking-widest uppercase text-white hover:text-primary transition-colors";
+
+  const renderLink = (item: NavItem, mobile = false) => {
+    const cls = mobile ? mobileLinkClass : linkClass;
+    if (item.kind === 'section') {
+      return (
+        <button
+          key={item.label}
+          onClick={() => goToSection(item.sectionId)}
+          className={cls + " cursor-pointer bg-transparent border-none p-0"}
+        >
+          {item.label}
+        </button>
+      );
+    }
+    return (
+      <Link
+        key={item.label}
+        href={item.href}
+        onClick={() => setMobileMenuOpen(false)}
+        className={cls}
+      >
+        {item.label}
+      </Link>
+    );
+  };
 
   return (
     <>
-      <nav 
+      <nav
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
           scrolled ? 'backdrop-blur-md bg-black/80 border-b border-white/10' : 'bg-transparent'
         }`}
@@ -35,30 +82,12 @@ export default function Navbar() {
             <span className="text-white">AESGYM</span>
             <span className="gold-gradient-text">BOLIVIA</span>
           </Link>
-          
+
           <div className="hidden md:flex gap-8">
-            {navLinks.map((link) => (
-              link.href.startsWith('/#') ? (
-                <a
-                  key={link.label}
-                  href={link.href}
-                  className="text-sm font-medium tracking-wider text-gray-300 hover:text-primary transition-colors uppercase"
-                >
-                  {link.label}
-                </a>
-              ) : (
-                <Link 
-                  key={link.label} 
-                  href={link.href}
-                  className="text-sm font-medium tracking-wider text-gray-300 hover:text-primary transition-colors uppercase"
-                >
-                  {link.label}
-                </Link>
-              )
-            ))}
+            {navLinks.map(item => renderLink(item))}
           </div>
 
-          <button 
+          <button
             className="md:hidden text-white hover:text-primary transition-colors"
             onClick={() => setMobileMenuOpen(true)}
           >
@@ -76,37 +105,21 @@ export default function Navbar() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
           >
-            <button 
+            <button
               className="absolute top-6 right-6 text-white hover:text-primary transition-colors"
               onClick={() => setMobileMenuOpen(false)}
             >
               <X size={32} />
             </button>
-            
-            {navLinks.map((link, i) => (
+
+            {navLinks.map((item, i) => (
               <motion.div
-                key={link.label}
+                key={item.label}
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.1 }}
               >
-                {link.href.startsWith('/#') ? (
-                  <a
-                    href={link.href}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="text-2xl font-heading font-bold tracking-widest uppercase text-white hover:text-primary transition-colors"
-                  >
-                    {link.label}
-                  </a>
-                ) : (
-                  <Link 
-                    href={link.href}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="text-2xl font-heading font-bold tracking-widest uppercase text-white hover:text-primary transition-colors"
-                  >
-                    {link.label}
-                  </Link>
-                )}
+                {renderLink(item, true)}
               </motion.div>
             ))}
           </motion.div>
