@@ -56,7 +56,7 @@ export default function IntroAnimation() {
       
       const timer = setTimeout(() => {
         setShow(false);
-      }, 3600);
+      }, 2400);
       
       return () => clearTimeout(timer);
     }

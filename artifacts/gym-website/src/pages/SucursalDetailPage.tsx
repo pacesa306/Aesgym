@@ -269,65 +269,35 @@ export default function SucursalDetailPage() {
                 </a>
               </div>
             )}
+
+            {/* Instalaciones */}
+            {images.length > 0 && (
+              <div>
+                <p className="text-xs uppercase tracking-wider text-gray-500 mb-2">Instalaciones</p>
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                  {images.map((src, i) => (
+                    <motion.div
+                      key={src}
+                      initial={{ opacity: 0, y: 16 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true, margin: '-40px' }}
+                      transition={{ delay: i * 0.04 }}
+                      className="relative overflow-hidden rounded-sm bg-zinc-900 aspect-square cursor-pointer group"
+                      onClick={() => openLightbox(i)}
+                    >
+                      <img
+                        src={src}
+                        alt={`${branch.name} - instalaciones ${i + 1}`}
+                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                      />
+                      <div className="absolute inset-0 bg-black/0 group-hover:bg-black/25 transition-colors duration-300" />
+                    </motion.div>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
         </motion.div>
-
-        {/* Photo Gallery */}
-        {images.length > 1 && (
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="mt-20"
-          >
-            <p className="text-xs uppercase tracking-wider text-gray-500 mb-3">Instalaciones</p>
-            <h2 className="text-2xl font-heading font-bold text-white mb-8">Galería de Fotos</h2>
-
-            {/* Featured row: first 2 images wide */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
-              {images.slice(0, 2).map((src, i) => (
-                <motion.div
-                  key={src}
-                  initial={{ opacity: 0, scale: 0.97 }}
-                  whileInView={{ opacity: 1, scale: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.05 }}
-                  className="relative overflow-hidden rounded-sm bg-zinc-900 aspect-[4/3] cursor-pointer group"
-                  onClick={() => openLightbox(i)}
-                >
-                  <img
-                    src={src}
-                    alt={`${branch.name} - instalaciones ${i + 1}`}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-300" />
-                </motion.div>
-              ))}
-            </div>
-
-            {/* Grid: remaining images */}
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
-              {images.slice(2).map((src, i) => (
-                <motion.div
-                  key={src}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-60px" }}
-                  transition={{ delay: i * 0.04 }}
-                  className="relative overflow-hidden rounded-sm bg-zinc-900 aspect-square cursor-pointer group"
-                  onClick={() => openLightbox(i + 2)}
-                >
-                  <img
-                    src={src}
-                    alt={`${branch.name} - instalaciones ${i + 3}`}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                  />
-                  <div className="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-colors duration-300" />
-                </motion.div>
-              ))}
-            </div>
-          </motion.div>
-        )}
       </div>
     </section>
   );
