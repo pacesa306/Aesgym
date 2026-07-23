@@ -79,17 +79,6 @@ export default function IntroAnimation() {
           <ShootingStar direction="rtl" top="calc(50% - 70px)" startDelay={1.0} />
           <ShootingStar direction="ltr" top="calc(50% + 70px)" startDelay={1.0} />
 
-          {/* Logo — appears with second star pass */}
-          <motion.img
-            src="/logo-bodybuilding.jpg"
-            alt="AESGYM Bodybuilding"
-            className="absolute pointer-events-none"
-            style={{ top: 'calc(50% - 210px)', left: '50%', width: 320, objectFit: 'contain', translateX: '-50%' }}
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: [0, 1, 1, 0], scale: [0.8, 1, 1, 0.8] }}
-            transition={{ duration: 1.6, delay: 1.0, ease: 'easeInOut', times: [0, 0.2, 0.8, 1] }}
-          />
-
           <div className="flex flex-col items-center gap-6">
             <motion.div 
               className="flex items-center gap-3 font-heading font-black text-3xl md:text-5xl uppercase"
