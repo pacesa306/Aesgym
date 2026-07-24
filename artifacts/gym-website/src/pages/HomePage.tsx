@@ -201,13 +201,56 @@ export default function HomePage() {
             viewport={{ once: true }}
             className="max-w-3xl"
           >
-            <h2 className="text-4xl md:text-5xl font-heading font-bold mb-3">
+            {/* Header badges */}
+            <div className="flex flex-wrap items-center gap-3 mb-5">
+              <span className="inline-flex items-center gap-1.5 bg-white/5 border border-white/20 rounded-full px-4 py-1.5 text-xs font-bold tracking-widest uppercase text-white">
+                Familia AESGYM 🇧🇴
+              </span>
+              <span className="inline-flex items-center gap-1.5 bg-white/5 border border-white/20 rounded-full px-4 py-1.5 text-xs font-bold tracking-widest uppercase text-white">
+                Desde 2010 🚀
+              </span>
+              <span className="inline-flex items-center gap-1.5 bg-white/5 border border-white/20 rounded-full px-4 py-1.5 text-xs font-bold tracking-widest uppercase text-white">
+                +16 años de experiencia 🏅
+              </span>
+            </div>
+
+            <p className="text-primary font-heading font-bold text-sm tracking-widest uppercase mb-4">
+              AESGYM 🇧🇴 · Bodybuilding Training Center
+            </p>
+
+            <h2 className="text-4xl md:text-5xl font-heading font-bold mb-8">
               ¿QUIÉNES <span className="text-primary">SOMOS?</span>
             </h2>
-            <p className="text-gray-300 text-lg md:text-xl leading-relaxed mb-2">
-              Somos una cadena de gimnasios apasionada por el culturismo y el bienestar físico y mental. Contamos con los mejores atletas de toda Bolivia y organizamos eventos a través de{' '}
-              <span className="text-primary font-semibold">AESGYM Bolivia</span>.
-            </p>
+
+            {/* Quiénes somos */}
+            <div className="mb-6">
+              <p className="text-gray-300 text-base md:text-lg leading-relaxed">
+                Somos una cadena de gimnasios apasionada por el fisicoculturismo y el bienestar físico y mental.
+              </p>
+            </div>
+
+            {/* Misión */}
+            <div className="mb-6 border-l-2 border-primary pl-5">
+              <h3 className="text-primary font-heading font-black text-xs tracking-[0.3em] uppercase mb-2">
+                Misión
+              </h3>
+              <p className="text-gray-300 text-sm leading-relaxed">
+                Potenciar la transformación física y mental de nuestros clientes, ofreciendo un espacio inclusivo donde fisiculturistas y aficionados por igual encuentren apoyo, conocimiento y comodidad.
+                Nos comprometemos a proporcionar instalaciones de calidad, asesoramiento experto y accesibilidad económica, fomentando un estilo de vida activo para todos.
+              </p>
+            </div>
+
+            {/* Visión */}
+            <div className="border-l-2 border-white/30 pl-5">
+              <h3 className="text-white font-heading font-black text-xs tracking-[0.3em] uppercase mb-2">
+                Visión
+              </h3>
+              <p className="text-gray-300 text-sm leading-relaxed">
+                Ser la referencia líder mundial en fisiculturismo y fitness, reconocidos por nuestra pasión, disciplina y excelencia en formar atletas y amantes del fitness.
+                Aspiramos a destacar en el Mr. Olympia y ser el punto de encuentro favorito de la comunidad del culturismo y la actividad física.
+                Inspiramos a personas de todos los niveles a explorar su potencial físico y alcanzar sus metas.
+              </p>
+            </div>
           </motion.div>
         </div>
 
