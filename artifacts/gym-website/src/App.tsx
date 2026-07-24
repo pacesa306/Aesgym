@@ -5,6 +5,7 @@ import NotFound from '@/pages/not-found';
 import SucursalesPage from '@/pages/SucursalesPage';
 import SucursalDetailPage from '@/pages/SucursalDetailPage';
 import HomePage from '@/pages/HomePage';
+import PreciosPage from '@/pages/PreciosPage';
 import { Route, Switch, Router as WouterRouter, useLocation } from 'wouter';
 import { useEffect } from 'react';
 
@@ -33,6 +34,7 @@ function Router() {
         <Route path="/" component={HomePage} />
         <Route path="/sucursales" component={SucursalesPage} />
         <Route path="/sucursales/:id" component={SucursalDetailPage} />
+        <Route path="/precios" component={PreciosPage} />
         <Route component={NotFound} />
       </Switch>
     </>

@@ -10,7 +10,7 @@ type NavItem =
 const navLinks: NavItem[] = [
   { label: "Inicio",           kind: 'page',    href: '/'              },
   { label: "Sucursales",       kind: 'page',    href: '/sucursales'    },
-  { label: "Precios",          kind: 'page',    href: '/sucursales'    },
+  { label: "Precios",          kind: 'page',    href: '/precios'       },
   { label: "Promociones",      kind: 'section', sectionId: 'promociones'    },
   { label: "¿Quiénes somos?", kind: 'section', sectionId: 'quienes-somos'  },
 ];
