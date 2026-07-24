@@ -20,9 +20,9 @@ const atletas = [
   {
     foto: "/atletas/atleta1.jpg",
     video: "/atletas/atleta1.mp4",
-    nombre: "Atleta 1",
-    categoria: "Categoría",
-    logro: "Logro destacado",
+    nombre: "Valeri Werli",
+    categoria: "Wellness Profesional",
+    logro: "Nutricionista · CEO de NutriWellness · CEO de NutriFit Bolivia",
   },
   {
     foto: "/atletas/atleta2.jpg",
