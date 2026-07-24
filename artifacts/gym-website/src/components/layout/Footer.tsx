@@ -16,7 +16,7 @@ export default function Footer() {
             </div>
             <p className="text-gray-400 text-sm max-w-sm leading-relaxed">
               Cadena de gimnasios apasionada por el culturismo y el bienestar físico y mental.
-              7 sucursales en Santa Cruz de la Sierra, Bolivia.
+               8 sucursales en Santa Cruz de la Sierra, Bolivia.
             </p>
           </div>
 
