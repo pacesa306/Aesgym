@@ -198,7 +198,7 @@ export default function SucursalDetailPage() {
                       {plan.tag}
                     </span>
                   )}
-                  <p className="text-xs font-semibold uppercase tracking-wider text-gray-400">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-white">
                     {plan.name}
                   </p>
                   <p className="text-3xl font-heading font-black leading-none text-white">
@@ -209,23 +209,6 @@ export default function SucursalDetailPage() {
               ))}
             </div>
 
-            {/* Add-on banner */}
-            {branch.addOn && (
-              <motion.div
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                className="glass-card rounded-sm p-5 border border-primary/30 flex items-start gap-4"
-              >
-                <div className="shrink-0 w-10 h-10 rounded-full bg-primary/15 flex items-center justify-center text-primary font-heading font-black text-sm">
-                  +{branch.addOn.price}
-                </div>
-                <div>
-                  <p className="text-primary text-xs font-bold tracking-wider uppercase mb-1">Add-on disponible</p>
-                  <p className="text-white text-sm font-medium">{branch.addOn.desc}</p>
-                </div>
-              </motion.div>
-            )}
 
             {branch.promo && (
               <div className="glass-card rounded-sm p-5 border-l-2 border-primary flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
