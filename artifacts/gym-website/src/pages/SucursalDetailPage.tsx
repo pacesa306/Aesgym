@@ -175,7 +175,7 @@ export default function SucursalDetailPage() {
               <h2 className="text-2xl font-heading font-bold text-white">Planes de Membresía</h2>
             </div>
 
-            <div className="grid grid-cols-2 gap-3 p-4 rounded-sm border-2 border-yellow-400" style={{ background: '#F5C800' }}>
+            <div className="grid grid-cols-2 gap-3 p-4 rounded-sm border-2 border-primary bg-black shadow-[0_0_16px_rgba(220,38,38,0.4)]">
               {branch.plans.map((plan, i) => (
                 <motion.a
                   key={plan.name}
