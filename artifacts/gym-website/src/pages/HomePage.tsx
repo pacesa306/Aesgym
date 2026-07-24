@@ -203,53 +203,57 @@ export default function HomePage() {
           >
             {/* Header badges */}
             <div className="flex flex-wrap items-center gap-3 mb-5">
-              <span className="inline-flex items-center gap-1.5 bg-white/5 border border-white/20 rounded-full px-4 py-1.5 text-xs font-bold tracking-widest uppercase text-white">
+              <span className="inline-flex items-center gap-1.5 bg-white/10 border border-white/40 rounded-full px-4 py-1.5 text-xs font-bold tracking-widest uppercase text-white shadow-[0_0_10px_rgba(255,255,255,0.15)] backdrop-blur-sm">
                 Familia AESGYM 🇧🇴
               </span>
-              <span className="inline-flex items-center gap-1.5 bg-white/5 border border-white/20 rounded-full px-4 py-1.5 text-xs font-bold tracking-widest uppercase text-white">
+              <span className="inline-flex items-center gap-1.5 bg-white/10 border border-white/40 rounded-full px-4 py-1.5 text-xs font-bold tracking-widest uppercase text-white shadow-[0_0_10px_rgba(255,255,255,0.15)] backdrop-blur-sm">
                 Desde 2010 🚀
               </span>
-              <span className="inline-flex items-center gap-1.5 bg-white/5 border border-white/20 rounded-full px-4 py-1.5 text-xs font-bold tracking-widest uppercase text-white">
+              <span className="inline-flex items-center gap-1.5 bg-white/10 border border-white/40 rounded-full px-4 py-1.5 text-xs font-bold tracking-widest uppercase text-white shadow-[0_0_10px_rgba(255,255,255,0.15)] backdrop-blur-sm">
                 +16 años de experiencia 🏅
               </span>
             </div>
 
-            <p className="text-primary font-heading font-bold text-sm tracking-widest uppercase mb-4">
+            <p className="text-primary font-heading font-bold text-sm tracking-widest uppercase mb-4 drop-shadow-[0_0_8px_var(--color-primary)]">
               AESGYM 🇧🇴 · Bodybuilding Training Center
             </p>
 
-            <h2 className="text-4xl md:text-5xl font-heading font-bold mb-8">
-              ¿QUIÉNES <span className="text-primary">SOMOS?</span>
+            <h2 className="text-4xl md:text-5xl font-heading font-bold mb-8 text-white drop-shadow-[0_2px_12px_rgba(255,255,255,0.25)]">
+              ¿QUIÉNES <span className="text-primary drop-shadow-[0_0_18px_var(--color-primary)]">SOMOS?</span>
             </h2>
 
             {/* Quiénes somos */}
             <div className="mb-6">
-              <p className="text-gray-300 text-base md:text-lg leading-relaxed">
+              <p className="text-white text-base md:text-lg leading-relaxed font-medium drop-shadow-[0_1px_4px_rgba(255,255,255,0.2)]">
                 Somos una cadena de gimnasios apasionada por el fisicoculturismo y el bienestar físico y mental.
               </p>
             </div>
 
             {/* Misión */}
-            <div className="mb-6 border-l-2 border-primary pl-5">
-              <h3 className="text-primary font-heading font-black text-xs tracking-[0.3em] uppercase mb-2">
-                Misión
-              </h3>
-              <p className="text-gray-300 text-sm leading-relaxed">
-                Potenciar la transformación física y mental de nuestros clientes, ofreciendo un espacio inclusivo donde fisiculturistas y aficionados por igual encuentren apoyo, conocimiento y comodidad.
-                Nos comprometemos a proporcionar instalaciones de calidad, asesoramiento experto y accesibilidad económica, fomentando un estilo de vida activo para todos.
-              </p>
+            <div className="mb-5 relative pl-5 before:absolute before:left-0 before:top-0 before:bottom-0 before:w-[3px] before:rounded-full before:bg-gradient-to-b before:from-primary before:to-primary/30 before:shadow-[0_0_10px_var(--color-primary)]">
+              <div className="bg-white/[0.04] border border-white/10 rounded-xl p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_0_20px_rgba(255,255,255,0.04)]">
+                <h3 className="text-primary font-heading font-black text-xs tracking-[0.3em] uppercase mb-2 drop-shadow-[0_0_6px_var(--color-primary)]">
+                  Misión
+                </h3>
+                <p className="text-white/90 text-sm leading-relaxed">
+                  Potenciar la transformación física y mental de nuestros clientes, ofreciendo un espacio inclusivo donde fisiculturistas y aficionados por igual encuentren apoyo, conocimiento y comodidad.
+                  Nos comprometemos a proporcionar instalaciones de calidad, asesoramiento experto y accesibilidad económica, fomentando un estilo de vida activo para todos.
+                </p>
+              </div>
             </div>
 
             {/* Visión */}
-            <div className="border-l-2 border-white/30 pl-5">
-              <h3 className="text-white font-heading font-black text-xs tracking-[0.3em] uppercase mb-2">
-                Visión
-              </h3>
-              <p className="text-gray-300 text-sm leading-relaxed">
-                Ser la referencia líder mundial en fisiculturismo y fitness, reconocidos por nuestra pasión, disciplina y excelencia en formar atletas y amantes del fitness.
-                Aspiramos a destacar en el Mr. Olympia y ser el punto de encuentro favorito de la comunidad del culturismo y la actividad física.
-                Inspiramos a personas de todos los niveles a explorar su potencial físico y alcanzar sus metas.
-              </p>
+            <div className="relative pl-5 before:absolute before:left-0 before:top-0 before:bottom-0 before:w-[3px] before:rounded-full before:bg-gradient-to-b before:from-white before:to-white/20 before:shadow-[0_0_10px_rgba(255,255,255,0.5)]">
+              <div className="bg-white/[0.04] border border-white/10 rounded-xl p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.10),0_0_20px_rgba(255,255,255,0.05)]">
+                <h3 className="text-white font-heading font-black text-xs tracking-[0.3em] uppercase mb-2 drop-shadow-[0_0_8px_rgba(255,255,255,0.6)]">
+                  Visión
+                </h3>
+                <p className="text-white/90 text-sm leading-relaxed">
+                  Ser la referencia líder mundial en fisiculturismo y fitness, reconocidos por nuestra pasión, disciplina y excelencia en formar atletas y amantes del fitness.
+                  Aspiramos a destacar en el Mr. Olympia y ser el punto de encuentro favorito de la comunidad del culturismo y la actividad física.
+                  Inspiramos a personas de todos los niveles a explorar su potencial físico y alcanzar sus metas.
+                </p>
+              </div>
             </div>
           </motion.div>
         </div>
