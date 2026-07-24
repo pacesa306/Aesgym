@@ -62,10 +62,8 @@ export default function PreciosPage() {
                       viewport={{ once: true }}
                       transition={{ delay: i * 0.04 }}
                       className={`relative flex flex-col gap-1 rounded-lg p-4 border transition-all duration-200 bg-[#111] hover:bg-zinc-900
-                        ${plan.highlight
-                          ? 'border-primary shadow-[0_0_14px_rgba(220,38,38,0.4)]'
-                          : 'border-white/15 shadow-[0_0_8px_rgba(255,255,255,0.06)] hover:shadow-[0_0_14px_rgba(255,255,255,0.15)]'
-                        }`}
+                        border-white/40 shadow-[0_0_10px_rgba(255,255,255,0.2)] hover:shadow-[0_0_20px_rgba(255,255,255,0.4)]
+                        ${plan.highlight ? 'border-white shadow-[0_0_16px_rgba(255,255,255,0.45)]' : ''}`}
                     >
                       {plan.highlight && (
                         <span className="absolute -top-3 left-1/2 -translate-x-1/2 bg-primary text-black text-[10px] font-black tracking-wider px-3 py-0.5 rounded-full whitespace-nowrap shadow-lg">
