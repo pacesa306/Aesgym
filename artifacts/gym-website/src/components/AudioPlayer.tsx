@@ -9,14 +9,19 @@ export default function AudioPlayer() {
     audio.volume = 0.2;
     audio.loop = true;
 
-    const handleScroll = () => {
-      if (audio.paused) {
+    // Try to play immediately (works if browser allows autoplay)
+    audio.play().catch(() => {
+      // Browser blocked autoplay — play on first user interaction
+      const unlock = () => {
         audio.play().catch(() => {});
-      }
-    };
-
-    window.addEventListener('scroll', handleScroll, { once: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+        window.removeEventListener('touchstart', unlock);
+        window.removeEventListener('click', unlock);
+        window.removeEventListener('scroll', unlock);
+      };
+      window.addEventListener('touchstart', unlock, { once: true });
+      window.addEventListener('click', unlock, { once: true });
+      window.addEventListener('scroll', unlock, { once: true });
+    });
   }, []);
 
   const base = import.meta.env.BASE_URL.replace(/\/$/, '');
