@@ -14,6 +14,7 @@ const navLinks: NavItem[] = [
   { label: "Atletas",          kind: 'section', sectionId: 'atletas'        },
   { label: "Promociones",      kind: 'section', sectionId: 'promociones'    },
   { label: "¿Quiénes somos?", kind: 'section', sectionId: 'quienes-somos'  },
+  { label: "Nutricionista",   kind: 'page',    href: '/nutricionista'     },
   { label: "Redes Sociales",  kind: 'page',    href: '/redes'             },
   { label: "Buzón de Sugerencias", kind: 'page',    href: '/buzon'             },
 ];
