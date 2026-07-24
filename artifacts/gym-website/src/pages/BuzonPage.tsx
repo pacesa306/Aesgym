@@ -58,24 +58,18 @@ export default function BuzonPage() {
 
             {/* Tipo toggle */}
             <div className="grid grid-cols-2 gap-3">
-              <button
-                onClick={() => setTipo('queja')}
-                className={`py-3 rounded-lg font-heading font-black tracking-widest uppercase text-sm transition-all duration-200
-                  ${tipo === 'queja'
-                    ? 'bg-primary text-black shadow-[0_0_16px_rgba(220,38,38,0.6)]'
-                    : 'bg-transparent border border-white/30 text-white/70 hover:border-white/60'}`}
-              >
-                Queja
-              </button>
-              <button
-                onClick={() => setTipo('recomendacion')}
-                className={`py-3 rounded-lg font-heading font-black tracking-widest uppercase text-sm transition-all duration-200
-                  ${tipo === 'recomendacion'
-                    ? 'bg-primary text-black shadow-[0_0_16px_rgba(220,38,38,0.6)]'
-                    : 'bg-transparent border border-white/30 text-white/70 hover:border-white/60'}`}
-              >
-                Recomendación
-              </button>
+              {(['queja', 'recomendacion'] as Tipo[]).map(t => (
+                <button
+                  key={t}
+                  onClick={() => setTipo(t)}
+                  className={`py-3 px-2 rounded-lg font-heading font-black uppercase text-xs tracking-wide transition-all duration-200 w-full text-center
+                    ${tipo === t
+                      ? 'bg-primary text-black shadow-[0_0_16px_rgba(220,38,38,0.6)]'
+                      : 'bg-transparent border border-white/30 text-white/70 hover:border-white/60'}`}
+                >
+                  {t === 'queja' ? 'Queja' : 'Recomendación'}
+                </button>
+              ))}
             </div>
 
             {/* Sucursal */}
