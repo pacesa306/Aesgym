@@ -88,7 +88,7 @@ export default function SucursalDetailPage() {
         >
           {/* LEFT COLUMN */}
           <div className="w-full lg:w-1/2 flex flex-col gap-4">
-            <div className={`relative w-full overflow-hidden rounded-sm bg-zinc-900 ${branch.imageAspect} ${branch.accentGlow}`}>
+            <div className={`relative w-full overflow-hidden rounded-sm bg-zinc-900 ${branch.imageAspect} shadow-[0_0_22px_rgba(255,255,255,0.35)] border border-white/30`}>
               {heroImage ? (
                 <img
                   src={heroImage}
@@ -124,7 +124,7 @@ export default function SucursalDetailPage() {
             </div>
 
             {/* Mapa */}
-            <div className="rounded-sm overflow-hidden border border-white/10">
+            <div className="rounded-sm overflow-hidden border border-white/40 shadow-[0_0_18px_rgba(255,255,255,0.25)]">
               <div className="relative">
                 <iframe
                   src={branch.mapEmbedUrl}
@@ -235,7 +235,7 @@ export default function SucursalDetailPage() {
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true, margin: '-40px' }}
                       transition={{ delay: i * 0.04 }}
-                      className="relative overflow-hidden rounded-sm bg-zinc-900 aspect-square cursor-pointer group"
+                      className="relative overflow-hidden rounded-sm bg-zinc-900 aspect-square cursor-pointer group border border-white/30 shadow-[0_0_10px_rgba(255,255,255,0.2)]"
                       onClick={() => openLightbox(i)}
                     >
                       <img

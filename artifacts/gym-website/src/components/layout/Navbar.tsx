@@ -14,7 +14,7 @@ const navLinks: NavItem[] = [
   { label: "Promociones",      kind: 'section', sectionId: 'promociones'    },
   { label: "¿Quiénes somos?", kind: 'section', sectionId: 'quienes-somos'  },
   { label: "Redes Sociales",  kind: 'page',    href: '/redes'             },
-  { label: "Buzón",           kind: 'page',    href: '/buzon'             },
+  { label: "Buzón de Sugerencias", kind: 'page',    href: '/buzon'             },
 ];
 
 export default function Navbar() {
