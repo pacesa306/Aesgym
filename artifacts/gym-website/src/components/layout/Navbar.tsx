@@ -198,7 +198,7 @@ export default function Navbar() {
 
               {/* CTA button */}
               <motion.a
-                href="https://wa.me/59162239239"
+                href="https://wa.me/59161533893"
                 target="_blank"
                 rel="noopener noreferrer"
                 initial={{ opacity: 0, y: 16 }}
