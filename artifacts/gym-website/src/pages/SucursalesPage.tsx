@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { MapPin, Clock, ArrowRight } from 'lucide-react';
-import { FaWhatsapp } from 'react-icons/fa';
+import { FaWhatsapp, FaInstagram, FaFacebook, FaTiktok } from 'react-icons/fa';
 import { Link } from 'wouter';
 import { branches } from '@/data/branches';
 
@@ -16,9 +16,9 @@ export default function SucursalesPage() {
               initial={{ opacity: 0, y: 20 }} 
               whileInView={{ opacity: 1, y: 0 }} 
               viewport={{ once: true }}
-              className="text-4xl md:text-5xl font-heading font-bold mb-4"
+              className="text-4xl md:text-5xl font-heading font-bold mb-4 drop-shadow-[0_0_18px_rgba(255,255,255,0.45)]"
             >
-              NUESTRAS <span className="text-primary">SUCURSALES</span>
+              NUESTRAS <span className="text-primary drop-shadow-[0_0_18px_rgba(220,38,38,0.7)]">SUCURSALES</span>
             </motion.h2>
             <motion.p 
               initial={{ opacity: 0, y: 20 }} 
@@ -87,68 +87,82 @@ export default function SucursalesPage() {
         </div>
       </section>
 
-      {/* Section 2 — Contact & Social */}
+      {/* Section 2 — Redes sociales por sucursal */}
       <section className="py-24 bg-[#080808]">
         <div className="container mx-auto px-6">
-          <div className="mb-16 text-center">
-            <motion.h2 
-              initial={{ opacity: 0, y: 20 }} 
-              whileInView={{ opacity: 1, y: 0 }} 
+          <div className="mb-12 text-center">
+            <motion.h2
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               className="text-4xl md:text-5xl font-heading font-bold mb-4"
             >
-              CONTACTO Y <span className="text-primary">REDES SOCIALES</span>
+              REDES <span className="text-primary">SOCIALES</span>
             </motion.h2>
-            <motion.p 
-              initial={{ opacity: 0, y: 20 }} 
-              whileInView={{ opacity: 1, y: 0 }} 
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.1 }}
               className="text-gray-400 max-w-2xl mx-auto text-lg"
             >
-              Escríbenos por WhatsApp o síguenos en redes para conocer promociones, horarios y novedades.
+              Síguenos en redes para conocer promociones, horarios y novedades de cada sucursal.
             </motion.p>
           </div>
-          
-          <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 mb-8">
-            <motion.a
-              href="https://wa.me/59162239239" 
-              target="_blank"
-              className="lg:col-span-2 glass-card rounded-sm p-8 flex flex-col justify-between gap-6 group relative overflow-hidden hover:border-primary/40 transition-colors"
-              initial={{ opacity: 0, x: -30 }} 
-              whileInView={{ opacity: 1, x: 0 }} 
-              viewport={{ once: true }}
-            >
-              <div className="absolute -right-10 -top-10 w-40 h-40 bg-primary/10 rounded-full blur-3xl pointer-events-none" />
-              <div>
-                <div className="w-16 h-16 rounded-full bg-primary/15 flex items-center justify-center mb-6 group-hover:bg-primary/25 transition-colors">
-                  <FaWhatsapp className="text-primary" size={30} />
+
+          <div className="flex flex-col gap-4 max-w-2xl mx-auto">
+            {branches.map((branch, i) => (
+              <motion.div
+                key={branch.id}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.06 }}
+                className="bg-[#111] border border-white/10 rounded-2xl p-5 flex flex-col gap-4 hover:border-white/20 transition-colors"
+              >
+                {/* Top row: logo + name */}
+                <div className="flex items-center gap-4">
+                  <div className="w-14 h-14 rounded-full overflow-hidden bg-zinc-800 shrink-0 border border-white/10">
+                    {branch.cardImage ? (
+                      <img src={branch.cardImage} alt={branch.name} className="w-full h-full object-cover" />
+                    ) : (
+                      <div className="w-full h-full flex items-center justify-center text-zinc-600 text-xs font-heading uppercase">GYM</div>
+                    )}
+                  </div>
+                  <p className="text-white font-heading font-bold text-base leading-tight">{branch.name}</p>
                 </div>
-                <h3 className="text-2xl font-heading font-bold text-white mb-2">WhatsApp Principal</h3>
-                <p className="text-gray-400 text-sm mb-4">Consultas, inscripciones y promociones en todas nuestras sucursales.</p>
-                <p className="text-primary text-xl font-bold tracking-wide">+591 62239239</p>
-              </div>
-              <span className="inline-flex items-center justify-center gap-2 bg-primary text-black font-bold tracking-wider py-3 px-6 rounded-sm group-hover:bg-white transition-colors">
-                CHATEAR AHORA
-              </span>
-            </motion.a>
-            
-            <motion.div
-              className="lg:col-span-3 h-64 lg:h-auto rounded-sm overflow-hidden border border-white/10 relative"
-              initial={{ opacity: 0, y: 30 }} 
-              whileInView={{ opacity: 1, y: 0 }} 
-              viewport={{ once: true }}
-              transition={{ delay: 0.1 }}
-            >
-              <iframe
-                src="https://www.openstreetmap.org/export/embed.html?bbox=-63.18%2C-17.78%2C-63.16%2C-17.76&layer=mapnik"
-                width="100%" height="100%"
-                style={{ border: 0, filter: "invert(90%) hue-rotate(180deg) grayscale(80%) contrast(120%)" }}
-                allowFullScreen 
-                loading="lazy"
-                title="Mapa Principal"
-              />
-            </motion.div>
+
+                {/* Social icons row */}
+                <div className="flex items-center gap-3 flex-wrap">
+                  {branch.instagramUrl && branch.instagramUrl !== '#' && (
+                    <a href={branch.instagramUrl} target="_blank" rel="noopener noreferrer"
+                      className="flex items-center gap-2 bg-zinc-800 hover:bg-zinc-700 rounded-full px-3 py-2 transition-colors">
+                      <FaInstagram size={16} className="text-pink-400 shrink-0" />
+                      <span className="text-gray-300 text-xs">{branch.instagramHandle}</span>
+                    </a>
+                  )}
+                  {branch.facebookUrl && (
+                    <a href={branch.facebookUrl} target="_blank" rel="noopener noreferrer"
+                      className="flex items-center gap-2 bg-zinc-800 hover:bg-zinc-700 rounded-full px-3 py-2 transition-colors">
+                      <FaFacebook size={16} className="text-blue-400 shrink-0" />
+                      <span className="text-gray-300 text-xs">Facebook</span>
+                    </a>
+                  )}
+                  {branch.tiktokUrl && (
+                    <a href={branch.tiktokUrl} target="_blank" rel="noopener noreferrer"
+                      className="flex items-center gap-2 bg-zinc-800 hover:bg-zinc-700 rounded-full px-3 py-2 transition-colors">
+                      <FaTiktok size={16} className="text-white shrink-0" />
+                      <span className="text-gray-300 text-xs">TikTok</span>
+                    </a>
+                  )}
+                  <a href={branch.whatsappUrl} target="_blank" rel="noopener noreferrer"
+                    className="flex items-center gap-2 bg-zinc-800 hover:bg-zinc-700 rounded-full px-3 py-2 transition-colors">
+                    <FaWhatsapp size={16} className="text-green-400 shrink-0" />
+                    <span className="text-gray-300 text-xs">{branch.phone}</span>
+                  </a>
+                </div>
+              </motion.div>
+            ))}
           </div>
         </div>
       </section>
