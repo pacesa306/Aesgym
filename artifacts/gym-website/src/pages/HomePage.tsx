@@ -16,6 +16,45 @@ const quienesSomosImages = [
   { src: "/quienes-somos/vision.jpg", label: "Visión" },
 ];
 
+const atletas = [
+  {
+    foto: "/atletas/atleta1.jpg",
+    nombre: "Atleta 1",
+    categoria: "Categoría",
+    logro: "Logro destacado",
+  },
+  {
+    foto: "/atletas/atleta2.jpg",
+    nombre: "Atleta 2",
+    categoria: "Categoría",
+    logro: "Logro destacado",
+  },
+  {
+    foto: "/atletas/atleta3.jpg",
+    nombre: "Atleta 3",
+    categoria: "Categoría",
+    logro: "Logro destacado",
+  },
+  {
+    foto: "/atletas/atleta4.jpg",
+    nombre: "Atleta 4",
+    categoria: "Categoría",
+    logro: "Logro destacado",
+  },
+  {
+    foto: "/atletas/atleta5.jpg",
+    nombre: "Atleta 5",
+    categoria: "Categoría",
+    logro: "Logro destacado",
+  },
+  {
+    foto: "/atletas/atleta6.jpg",
+    nombre: "Atleta 6",
+    categoria: "Categoría",
+    logro: "Logro destacado",
+  },
+];
+
 function PromoGrid() {
   const [lightbox, setLightbox] = useState<number | null>(null);
   const touchStartX = useRef<number>(0);
@@ -345,6 +384,78 @@ export default function HomePage() {
               </div>
             </Link>
           </motion.div>
+        </div>
+      </section>
+
+      {/* Atletas */}
+      <section id="atletas" className="pt-16 pb-10">
+        <div className="container mx-auto px-6">
+
+          {/* Header */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="mb-10"
+          >
+            <p className="text-primary font-heading font-bold text-sm tracking-widest uppercase mb-3 drop-shadow-[0_0_8px_var(--color-primary)]">
+              AESGYM · Bodybuilding Training Center
+            </p>
+            <h2 className="text-4xl md:text-5xl font-heading font-bold text-white drop-shadow-[0_2px_12px_rgba(255,255,255,0.2)]">
+              NUESTROS <span className="text-primary drop-shadow-[0_0_18px_var(--color-primary)]">ATLETAS</span>
+            </h2>
+            <p className="text-white/60 text-sm mt-3 max-w-xl">
+              Orgullo de la familia AESGYM. Campeones forjados con disciplina, pasión y dedicación.
+            </p>
+          </motion.div>
+
+          {/* Grid */}
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+            {atletas.map((atleta, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.07 }}
+                className="group relative overflow-hidden rounded-xl bg-zinc-900 aspect-[3/4] shadow-[0_0_0_1px_rgba(255,255,255,0.06)]"
+              >
+                {/* Foto */}
+                <img
+                  src={atleta.foto}
+                  alt={atleta.nombre}
+                  className="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                  onError={(e) => {
+                    (e.currentTarget as HTMLImageElement).style.display = 'none';
+                  }}
+                />
+
+                {/* Placeholder fondo cuando no hay foto */}
+                <div className="absolute inset-0 bg-gradient-to-br from-zinc-800 to-zinc-950 flex items-center justify-center -z-0">
+                  <span className="text-white/10 text-5xl font-heading font-black select-none">{i + 1}</span>
+                </div>
+
+                {/* Gradiente inferior */}
+                <div className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent" />
+
+                {/* Línea brillante superior al hover */}
+                <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-primary to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 shadow-[0_0_12px_var(--color-primary)]" />
+
+                {/* Info */}
+                <div className="absolute bottom-0 left-0 right-0 p-4">
+                  <p className="text-primary text-[10px] font-black tracking-[0.25em] uppercase mb-0.5 drop-shadow-[0_0_6px_var(--color-primary)]">
+                    {atleta.categoria}
+                  </p>
+                  <h3 className="text-white font-heading font-black text-lg leading-tight drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]">
+                    {atleta.nombre}
+                  </h3>
+                  <p className="text-white/60 text-xs mt-1 leading-snug">
+                    {atleta.logro}
+                  </p>
+                </div>
+              </motion.div>
+            ))}
+          </div>
         </div>
       </section>
 
