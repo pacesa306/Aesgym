@@ -40,7 +40,7 @@ export default function SucursalesPage() {
                 viewport={{ once: true, margin: "-80px" }}
                 transition={{ delay: i * 0.05 }}
               >
-                <Link href={`/sucursales/${branch.id}`} className={`group block relative overflow-hidden rounded-sm ${branch.imageAspect} bg-black ${branch.accentGlow}`}>
+                <Link href={`/sucursales/${branch.id}`} className={`group block relative overflow-hidden rounded-sm ${branch.imageAspect} bg-black border-2 border-primary shadow-[0_0_14px_rgba(220,38,38,0.5)] hover:shadow-[0_0_26px_rgba(220,38,38,0.8)] transition-shadow duration-300`}>
                   {/* Card image or placeholder */}
                   {branch.cardImage ? (
                     <img

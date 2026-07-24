@@ -82,30 +82,30 @@ export default function Navbar() {
   };
 
   const renderMobileLink = (item: NavItem, i: number) => {
-    const cls = "relative text-3xl font-heading font-black tracking-widest uppercase text-white hover:text-primary transition-colors duration-200";
+    const cls = "relative text-2xl font-heading font-semibold text-white hover:text-primary transition-colors duration-200";
     if (item.kind === 'section') {
       return (
         <motion.button
           key={i}
           onClick={() => goToSection(item.sectionId)}
           className={cls + " bg-transparent border-none p-0 text-left"}
-          initial={{ opacity: 0, x: -30 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ delay: i * 0.07, ease: 'easeOut' }}
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: i * 0.06, ease: 'easeOut' }}
         >
-          <span className="text-primary mr-1 text-lg font-bold">0{i + 1}.</span> {item.label}
+          {item.label}
         </motion.button>
       );
     }
     return (
       <motion.div
         key={i}
-        initial={{ opacity: 0, x: -30 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ delay: i * 0.07, ease: 'easeOut' }}
+        initial={{ opacity: 0, y: 16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: i * 0.06, ease: 'easeOut' }}
       >
         <Link href={item.href} onClick={() => setMobileMenuOpen(false)} className={cls}>
-          <span className="text-primary mr-1 text-lg font-bold">0{i + 1}.</span> {item.label}
+          {item.label}
         </Link>
       </motion.div>
     );
@@ -174,8 +174,22 @@ export default function Navbar() {
             </div>
 
             {/* Links */}
-            <div className="relative flex flex-col justify-center flex-1 px-10 gap-7">
+            <div className="relative flex flex-col justify-center flex-1 px-8 gap-8">
               {navLinks.map((item, i) => renderMobileLink(item, i))}
+
+              {/* CTA button */}
+              <motion.a
+                href="https://wa.me/59162239239"
+                target="_blank"
+                rel="noopener noreferrer"
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: navLinks.length * 0.06 + 0.1 }}
+                className="mt-2 w-full text-center bg-primary text-black font-heading font-black tracking-widest uppercase py-4 px-6 rounded-sm text-lg hover:bg-white transition-colors"
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                INSCRÍBETE AHORA
+              </motion.a>
             </div>
 
             {/* Bottom label */}
