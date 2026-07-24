@@ -200,6 +200,9 @@ const branchCatalog: Branch[] = [
       "/branches/melchor/img05.jpg",
       "/branches/melchor/img06.jpg",
       "/branches/melchor/img07.jpg",
+      "/branches/melchor/img08.jpg",
+      "/branches/melchor/img09.jpg",
+      "/branches/melchor/img10.jpg",
     ],
   },
   {
