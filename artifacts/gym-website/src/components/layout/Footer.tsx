@@ -14,8 +14,9 @@ export default function Footer() {
               <span className="text-white">AESGYM</span>
               <span className="gold-gradient-text">BOLIVIA</span>
             </div>
-            <p className="text-gray-400 text-sm max-w-sm">
-              Placeholder slogan about the gym, pushing boundaries and achieving fitness goals. Reaching new heights every day.
+            <p className="text-gray-400 text-sm max-w-sm leading-relaxed">
+              Cadena de gimnasios apasionada por el culturismo y el bienestar físico y mental.
+              7 sucursales en Santa Cruz de la Sierra, Bolivia.
             </p>
           </div>
 
@@ -37,10 +38,12 @@ export default function Footer() {
           <div>
             <h4 className="text-white font-heading font-bold uppercase tracking-wider mb-4">Contacto</h4>
             <div className="flex flex-col gap-2 text-sm text-gray-400 mb-6">
-              <p>Email: info@nombrefitness.com</p>
-              <p>Tel: +591 62239239</p>
-              <p>Dirección Principal: Calle Falsa 123, Central</p>
+              <p>WhatsApp: <a href="https://wa.me/59162239239" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">+591 62239239</a></p>
+              <p>Santa Cruz de la Sierra, Bolivia</p>
             </div>
+            <Link href="/redes" className="text-xs text-gray-500 hover:text-primary transition-colors uppercase tracking-widest">
+              Ver redes por sucursal →
+            </Link>
           </div>
         </div>
 
@@ -48,14 +51,17 @@ export default function Footer() {
         <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-gray-600 text-sm">© {new Date().getFullYear()} AESGYM Bolivia. Todos los derechos reservados.</p>
           <div className="flex gap-4">
-            <a href="#" className="text-gray-600 hover:text-primary transition-colors">
+            <Link href="/redes" aria-label="Redes sociales" className="text-gray-600 hover:text-primary transition-colors">
               <FaInstagram size={20} />
-            </a>
-            <a href="#" className="text-gray-600 hover:text-primary transition-colors">
+            </Link>
+            <Link href="/redes" aria-label="Redes sociales" className="text-gray-600 hover:text-primary transition-colors">
               <FaFacebook size={20} />
-            </a>
-            <a href="#" className="text-gray-600 hover:text-primary transition-colors">
+            </Link>
+            <Link href="/redes" aria-label="Redes sociales" className="text-gray-600 hover:text-primary transition-colors">
               <FaTiktok size={20} />
+            </Link>
+            <a href="https://wa.me/59162239239" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" className="text-gray-600 hover:text-primary transition-colors">
+              <FaWhatsapp size={20} />
             </a>
           </div>
         </div>

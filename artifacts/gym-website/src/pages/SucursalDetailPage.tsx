@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useParams, Link, useLocation } from 'wouter';
 import { motion, AnimatePresence } from 'framer-motion';
 import { MapPin, Clock, Phone, ArrowLeft, X, ChevronLeft, ChevronRight } from 'lucide-react';
@@ -20,6 +20,8 @@ export default function SucursalDetailPage() {
   const images = branch.images ?? [];
   const heroImage = branch.cardImage ?? (images[0] ?? null);
 
+  const touchStartX = useRef<number>(0);
+
   const openLightbox = (i: number) => setLightboxIndex(i);
   const closeLightbox = () => setLightboxIndex(null);
   const prevImage = () => setLightboxIndex(i => i !== null ? (i - 1 + images.length) % images.length : null);
@@ -28,6 +30,18 @@ export default function SucursalDetailPage() {
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
   }, [params.id]);
+
+  // Cerrar lightbox con Escape, navegar con flechas del teclado
+  useEffect(() => {
+    if (lightboxIndex === null) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape')     closeLightbox();
+      if (e.key === 'ArrowLeft')  prevImage();
+      if (e.key === 'ArrowRight') nextImage();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [lightboxIndex]);
 
   return (
     <section className="py-24 bg-[#050505] min-h-screen">
@@ -40,6 +54,11 @@ export default function SucursalDetailPage() {
             exit={{ opacity: 0 }}
             className="fixed inset-0 z-50 bg-black/95 flex items-center justify-center"
             onClick={closeLightbox}
+            onTouchStart={(e) => { touchStartX.current = e.touches[0].clientX; }}
+            onTouchEnd={(e) => {
+              const dx = e.changedTouches[0].clientX - touchStartX.current;
+              if (Math.abs(dx) > 50) { e.stopPropagation(); dx < 0 ? nextImage() : prevImage(); }
+            }}
           >
             <button
               className="absolute top-5 right-5 text-white hover:text-primary transition-colors z-10"
@@ -236,11 +255,14 @@ export default function SucursalDetailPage() {
                       viewport={{ once: true, margin: '-40px' }}
                       transition={{ delay: i * 0.04 }}
                       className="relative overflow-hidden rounded-sm bg-zinc-900 aspect-square cursor-pointer group border border-white/65 shadow-[0_0_16px_rgba(255,255,255,0.45)]"
+                      role="button"
+                      aria-label={`Ver foto ${i + 1}`}
                       onClick={() => openLightbox(i)}
                     >
                       <img
                         src={src}
                         alt={`${branch.name} - instalaciones ${i + 1}`}
+                        loading="lazy"
                         className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                       />
                       <div className="absolute inset-0 bg-black/0 group-hover:bg-black/25 transition-colors duration-300" />

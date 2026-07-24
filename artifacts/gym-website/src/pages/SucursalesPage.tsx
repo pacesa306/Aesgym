@@ -46,6 +46,7 @@ export default function SucursalesPage() {
                     <img
                       src={branch.cardImage}
                       alt={branch.name}
+                      loading="lazy"
                       className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                     />
                   ) : (
@@ -124,7 +125,7 @@ export default function SucursalesPage() {
                 <div className="flex items-center gap-4">
                   <div className="w-14 h-14 rounded-full overflow-hidden bg-zinc-800 shrink-0 border border-white/10">
                     {branch.cardImage ? (
-                      <img src={branch.cardImage} alt={branch.name} className="w-full h-full object-cover" />
+                      <img src={branch.cardImage} alt={branch.name} loading="lazy" className="w-full h-full object-cover" />
                     ) : (
                       <div className="w-full h-full flex items-center justify-center text-zinc-600 text-xs font-heading uppercase">GYM</div>
                     )}

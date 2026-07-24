@@ -17,6 +17,9 @@ const navLinks: NavItem[] = [
   { label: "Buzón de Sugerencias", kind: 'page',    href: '/buzon'             },
 ];
 
+// Sección pendiente de scroll después de navegar a /
+let pendingSectionId: string | null = null;
+
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -28,17 +31,29 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  // Cuando la ruta cambia a '/', ejecuta el scroll pendiente usando doble
+  // requestAnimationFrame para garantizar que el DOM ya renderizó la página.
+  useEffect(() => {
+    if (location === '/' && pendingSectionId) {
+      const id = pendingSectionId;
+      pendingSectionId = null;
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          const el = document.getElementById(id);
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+    }
+  }, [location]);
+
   const goToSection = (sectionId: string) => {
     setMobileMenuOpen(false);
-    const scroll = () => {
+    if (location === '/') {
       const el = document.getElementById(sectionId);
       if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    };
-    if (location !== '/') {
-      navigate('/');
-      setTimeout(scroll, 150);
     } else {
-      scroll();
+      pendingSectionId = sectionId;
+      navigate('/');
     }
   };
 
@@ -170,6 +185,7 @@ export default function Navbar() {
               <button
                 className="flex items-center justify-center w-10 h-10 rounded-full border border-white/20 text-white hover:text-primary hover:border-primary/50 transition-all"
                 onClick={() => setMobileMenuOpen(false)}
+                aria-label="Cerrar menú"
               >
                 <X size={22} />
               </button>

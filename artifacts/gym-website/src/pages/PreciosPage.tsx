@@ -40,7 +40,7 @@ export default function PreciosPage() {
                 <div className="flex items-center gap-4 mb-5">
                   <div className="w-12 h-12 rounded-full overflow-hidden bg-zinc-800 border border-white/10 shrink-0">
                     {branch.cardImage && (
-                      <img src={branch.cardImage} alt={branch.name} className="w-full h-full object-cover" />
+                      <img src={branch.cardImage} alt={branch.name} loading="lazy" className="w-full h-full object-cover" />
                     )}
                   </div>
                   <div>

@@ -92,8 +92,9 @@ export default function BuzonPage() {
 
             {/* Sucursal */}
             <div className="flex flex-col gap-1">
-              <label className="text-white/50 text-xs uppercase tracking-widest font-bold">Sucursal (Opcional)</label>
+              <label htmlFor="sucursal" className="text-white/50 text-xs uppercase tracking-widest font-bold">Sucursal (Opcional)</label>
               <select
+                id="sucursal"
                 value={sucursal}
                 onChange={e => setSucursal(e.target.value)}
                 className={inputCls + ' appearance-none cursor-pointer'}
@@ -107,8 +108,9 @@ export default function BuzonPage() {
 
             {/* Nombre */}
             <div className="flex flex-col gap-1">
-              <label className="text-white/50 text-xs uppercase tracking-widest font-bold">Nombre (Opcional)</label>
+              <label htmlFor="nombre" className="text-white/50 text-xs uppercase tracking-widest font-bold">Nombre (Opcional)</label>
               <input
+                id="nombre"
                 type="text"
                 placeholder="Tu nombre"
                 value={nombre}
@@ -119,8 +121,9 @@ export default function BuzonPage() {
 
             {/* Contacto */}
             <div className="flex flex-col gap-1">
-              <label className="text-white/50 text-xs uppercase tracking-widest font-bold">Contacto (Opcional)</label>
+              <label htmlFor="contacto" className="text-white/50 text-xs uppercase tracking-widest font-bold">Contacto (Opcional)</label>
               <input
+                id="contacto"
                 type="text"
                 placeholder="Teléfono o correo"
                 value={contacto}
@@ -131,8 +134,9 @@ export default function BuzonPage() {
 
             {/* Mensaje */}
             <div className="flex flex-col gap-1">
-              <label className="text-white/50 text-xs uppercase tracking-widest font-bold">Mensaje</label>
+              <label htmlFor="mensaje" className="text-white/50 text-xs uppercase tracking-widest font-bold">Mensaje</label>
               <textarea
+                id="mensaje"
                 rows={5}
                 placeholder="Cuéntanos los detalles..."
                 value={mensaje}

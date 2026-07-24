@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronLeft, ChevronRight, X, ArrowRight } from 'lucide-react';
 import { FaWhatsapp } from 'react-icons/fa';
@@ -10,7 +10,6 @@ const promoImages = [
   { src: "/promos/promo-200.jpg", alt: "Promoción Plan 200 Bs" },
 ];
 
-
 const quienesSomosImages = [
   { src: "/quienes-somos/qs.jpg", label: "¿Quiénes Somos?" },
   { src: "/quienes-somos/mision.jpg", label: "Misión" },
@@ -19,6 +18,19 @@ const quienesSomosImages = [
 
 function PromoGrid() {
   const [lightbox, setLightbox] = useState<number | null>(null);
+  const touchStartX = useRef<number>(0);
+
+  // Cerrar con Escape, navegar con flechas
+  useEffect(() => {
+    if (lightbox === null) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setLightbox(null);
+      if (e.key === 'ArrowLeft')  setLightbox(i => i !== null ? (i - 1 + promoImages.length) % promoImages.length : null);
+      if (e.key === 'ArrowRight') setLightbox(i => i !== null ? (i + 1) % promoImages.length : null);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [lightbox]);
 
   return (
     <>
@@ -31,16 +43,26 @@ function PromoGrid() {
             exit={{ opacity: 0 }}
             className="fixed inset-0 z-50 bg-black/95 flex items-center justify-center"
             onClick={() => setLightbox(null)}
+            onTouchStart={(e) => { touchStartX.current = e.touches[0].clientX; }}
+            onTouchEnd={(e) => {
+              const dx = e.changedTouches[0].clientX - touchStartX.current;
+              if (Math.abs(dx) > 50)
+                setLightbox(i => i !== null
+                  ? (dx < 0 ? (i + 1) % promoImages.length : (i - 1 + promoImages.length) % promoImages.length)
+                  : null);
+            }}
           >
             <button
               className="absolute top-5 right-5 text-white hover:text-primary transition-colors z-10"
               onClick={() => setLightbox(null)}
+              aria-label="Cerrar"
             >
               <X size={32} />
             </button>
             <button
               className="absolute left-4 top-1/2 -translate-y-1/2 text-white/70 hover:text-primary transition-colors z-10 p-2"
               onClick={e => { e.stopPropagation(); setLightbox(i => i !== null ? (i - 1 + promoImages.length) % promoImages.length : null); }}
+              aria-label="Anterior"
             >
               <ChevronLeft size={40} />
             </button>
@@ -57,6 +79,7 @@ function PromoGrid() {
             <button
               className="absolute right-4 top-1/2 -translate-y-1/2 text-white/70 hover:text-primary transition-colors z-10 p-2"
               onClick={e => { e.stopPropagation(); setLightbox(i => i !== null ? (i + 1) % promoImages.length : null); }}
+              aria-label="Siguiente"
             >
               <ChevronRight size={40} />
             </button>
@@ -82,6 +105,7 @@ function PromoGrid() {
             <img
               src={img.src}
               alt={img.alt}
+              loading="lazy"
               className="w-full h-auto object-contain transition-transform duration-500 group-hover:scale-[1.02]"
             />
             <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-300" />
@@ -94,6 +118,19 @@ function PromoGrid() {
 
 export default function HomePage() {
   const [qsLightbox, setQsLightbox] = useState<number | null>(null);
+  const qsTouchStartX = useRef<number>(0);
+
+  // Cerrar con Escape, navegar con flechas
+  useEffect(() => {
+    if (qsLightbox === null) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setQsLightbox(null);
+      if (e.key === 'ArrowLeft')  setQsLightbox(i => i !== null ? (i - 1 + quienesSomosImages.length) % quienesSomosImages.length : null);
+      if (e.key === 'ArrowRight') setQsLightbox(i => i !== null ? (i + 1) % quienesSomosImages.length : null);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [qsLightbox]);
 
   return (
     <div className="min-h-screen bg-[#050505]">
@@ -107,16 +144,26 @@ export default function HomePage() {
             exit={{ opacity: 0 }}
             className="fixed inset-0 z-50 bg-black/95 flex items-center justify-center"
             onClick={() => setQsLightbox(null)}
+            onTouchStart={(e) => { qsTouchStartX.current = e.touches[0].clientX; }}
+            onTouchEnd={(e) => {
+              const dx = e.changedTouches[0].clientX - qsTouchStartX.current;
+              if (Math.abs(dx) > 50)
+                setQsLightbox(i => i !== null
+                  ? (dx < 0 ? (i + 1) % quienesSomosImages.length : (i - 1 + quienesSomosImages.length) % quienesSomosImages.length)
+                  : null);
+            }}
           >
             <button
               className="absolute top-5 right-5 text-white hover:text-primary transition-colors z-10"
               onClick={() => setQsLightbox(null)}
+              aria-label="Cerrar"
             >
               <X size={32} />
             </button>
             <button
               className="absolute left-4 top-1/2 -translate-y-1/2 text-white/70 hover:text-primary transition-colors z-10 p-2"
               onClick={e => { e.stopPropagation(); setQsLightbox(i => i !== null ? (i - 1 + quienesSomosImages.length) % quienesSomosImages.length : null); }}
+              aria-label="Anterior"
             >
               <ChevronLeft size={40} />
             </button>
@@ -133,6 +180,7 @@ export default function HomePage() {
             <button
               className="absolute right-4 top-1/2 -translate-y-1/2 text-white/70 hover:text-primary transition-colors z-10 p-2"
               onClick={e => { e.stopPropagation(); setQsLightbox(i => i !== null ? (i + 1) % quienesSomosImages.length : null); }}
+              aria-label="Siguiente"
             >
               <ChevronRight size={40} />
             </button>
@@ -207,11 +255,11 @@ export default function HomePage() {
               href="/sucursales"
               className="group flex items-center gap-4 bg-white/5 hover:bg-white/10 border border-white/60 hover:border-white rounded-full px-5 py-3 transition-all duration-300 shadow-[0_0_12px_rgba(255,255,255,0.35)] hover:shadow-[0_0_24px_rgba(255,255,255,0.6)]"
             >
-              {/* Circular logo — cropped from screenshot */}
               <div className="w-10 h-10 rounded-full overflow-hidden border border-white/20 shrink-0 shadow-[0_0_12px_rgba(255,255,255,0.1)]">
                 <img
                   src="/aesgym-logo-tiktok.jpg"
                   alt="AESGYM Bodybuilding"
+                  loading="lazy"
                   className="w-full scale-[1.6] object-cover"
                   style={{ objectPosition: '50% 38%' }}
                 />
@@ -243,6 +291,7 @@ export default function HomePage() {
                 <img
                   src="/sucursales-collage.jpg"
                   alt="AESGYM Sucursales"
+                  loading="lazy"
                   className="w-full object-cover transition-transform duration-700 group-hover:scale-[1.02]"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
@@ -271,11 +320,10 @@ export default function HomePage() {
               transition={{ delay: 0.1 }}
               className="text-gray-400 max-w-2xl mx-auto text-lg"
             >
-              Promociones especiales por el mes patrio. Válidas del 23 al 26 de julio. ¡Inscríbete ahora!
+              Promociones especiales por el mes patrio. ¡Inscríbete ahora!
             </motion.p>
           </div>
 
-          {/* Promo images — full-width vertical columns */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
