@@ -43,7 +43,7 @@ export default function BuzonPage() {
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
-            className="bg-[#0d0d0d] border border-white/20 shadow-[0_0_30px_rgba(255,255,255,0.08)] rounded-2xl p-8 flex flex-col gap-6"
+            className="bg-[#0d0d0d] border border-white/70 shadow-[0_0_28px_rgba(255,255,255,0.45)] rounded-2xl p-8 flex flex-col gap-6"
           >
             {/* Header */}
             <div>

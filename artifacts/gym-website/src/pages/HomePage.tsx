@@ -239,7 +239,7 @@ export default function HomePage() {
             className="mt-10"
           >
             <Link href="/sucursales">
-              <div className="relative overflow-hidden rounded-xl border border-white/10 shadow-[0_0_40px_rgba(220,38,38,0.15)] cursor-pointer group">
+              <div className="relative overflow-hidden rounded-xl border border-white/65 shadow-[0_0_24px_rgba(255,255,255,0.45)] cursor-pointer group">
                 <img
                   src="/sucursales-collage.jpg"
                   alt="AESGYM Sucursales"
@@ -293,7 +293,7 @@ export default function HomePage() {
             transition={{ delay: 0.2 }}
             className="mt-10 flex justify-center"
           >
-            <div className="rounded-sm p-6 border border-white/60 max-w-lg w-full bg-black shadow-[0_0_18px_rgba(255,255,255,0.25)]">
+            <div className="rounded-sm p-6 border border-white/70 max-w-lg w-full bg-black shadow-[0_0_26px_rgba(255,255,255,0.5)]">
               <p className="text-white/60 font-bold text-xs uppercase tracking-widest mb-3">Promo Amigos — Julio 2025</p>
               <h3 className="text-white font-heading font-bold text-2xl mb-3 leading-tight">
                 Trae a un amigo y ambos entrenan juntos
