@@ -13,7 +13,7 @@ const navLinks: NavItem[] = [
   { label: "Precios",          kind: 'page',    href: '/precios'       },
   { label: "Promociones",      kind: 'section', sectionId: 'promociones'    },
   { label: "¿Quiénes somos?", kind: 'section', sectionId: 'quienes-somos'  },
-  { label: "Redes",           kind: 'page',    href: '/redes'             },
+  { label: "Redes Sociales",  kind: 'page',    href: '/redes'             },
   { label: "Buzón",           kind: 'page',    href: '/buzon'             },
 ];
 
