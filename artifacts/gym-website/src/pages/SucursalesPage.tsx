@@ -118,7 +118,7 @@ export default function SucursalesPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.06 }}
-                className="bg-[#111] border border-white/10 rounded-2xl p-5 flex flex-col gap-4 hover:border-white/20 transition-colors"
+                className="bg-[#111] border border-white/50 rounded-2xl p-5 flex flex-col gap-4 shadow-[0_0_14px_rgba(255,255,255,0.2)] hover:shadow-[0_0_26px_rgba(255,255,255,0.45)] transition-all duration-300"
               >
                 {/* Top row: logo + name */}
                 <div className="flex items-center gap-4">
