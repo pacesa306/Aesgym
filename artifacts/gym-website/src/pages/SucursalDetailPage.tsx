@@ -202,7 +202,7 @@ export default function SucursalDetailPage() {
                     {plan.name}
                   </p>
                   <p className="text-3xl font-heading font-black leading-none text-white">
-                    Bs. {plan.price}
+                    {plan.price} <span className="text-lg font-bold">Bs.</span>
                   </p>
                   <p className="text-gray-500 text-xs leading-snug mt-1">{plan.desc}</p>
                 </motion.a>
