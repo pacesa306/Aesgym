@@ -22,64 +22,54 @@ import { useEffect } from 'react';
 const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
 const AUDIO_SRC = `${BASE}/music/background.mp3`;
 
-// ─── Estado del singleton ─────────────────────────────────────────────────
-let audio: HTMLAudioElement | null = null;
+// ─── Singleton — creado inmediatamente al parsear el módulo ───────────────
+// Arrancar la instancia aquí (y no en useEffect) hace que el navegador
+// empiece a descargar el MP3 en cuanto se carga el JS, en paralelo con el
+// resto de la app. Para cuando el usuario toca la pantalla el buffer ya está
+// listo y la reproducción es instantánea.
+const audio = new Audio(AUDIO_SRC);
+audio.volume = 0.18;
+audio.loop = true;
+audio.preload = 'auto';
+
+audio.addEventListener('loadstart', () => {
+  console.log(`[AudioPlayer] 🔄 Iniciando descarga: ${AUDIO_SRC}`);
+});
+audio.addEventListener('canplay', () => {
+  console.log('[AudioPlayer] ✅ Buffer suficiente — listo para reproducirse.');
+});
+audio.addEventListener('canplaythrough', () => {
+  console.log('[AudioPlayer] ✅ Buffer completo — reproducción continua garantizada.');
+});
+audio.addEventListener('playing', () => {
+  console.log('[AudioPlayer] ▶️  Música reproduciéndose.');
+});
+audio.addEventListener('pause', () => {
+  if (!audio.ended) console.log('[AudioPlayer] ⏸  Audio pausado.');
+});
+audio.addEventListener('ended', () => {
+  console.log('[AudioPlayer] 🔁 Audio terminado — recomenzando (loop).');
+});
+audio.addEventListener('error', () => {
+  const err = audio.error;
+  const codes: Record<number, string> = {
+    1: 'MEDIA_ERR_ABORTED — carga cancelada por el usuario',
+    2: 'MEDIA_ERR_NETWORK — error de red',
+    3: 'MEDIA_ERR_DECODE — el navegador no pudo decodificar el audio',
+    4: 'MEDIA_ERR_SRC_NOT_SUPPORTED — formato no soportado o ruta incorrecta (posible 404)',
+  };
+  const msg = err ? (codes[err.code] ?? `Código desconocido: ${err.code}`) : 'Error desconocido';
+  console.error(`[AudioPlayer] ❌ ${msg}`);
+  console.error('[AudioPlayer]    URL intentada:', AUDIO_SRC);
+});
+
+console.log('[AudioPlayer] 🎵 Audio creado y descarga iniciada. Esperando primera interacción…');
+
+// ─── Estado ───────────────────────────────────────────────────────────────
 let isPlaying = false;
 let listenersAttached = false;
 
-// ─── Fábrica del singleton ────────────────────────────────────────────────
-function getAudio(): HTMLAudioElement {
-  if (audio) return audio;
-
-  audio = new Audio(AUDIO_SRC);
-  audio.volume = 0.18;
-  audio.loop = true;
-  audio.preload = 'auto';
-
-  // ── Eventos de ciclo de vida ──────────────────────────────────────────
-  audio.addEventListener('loadstart', () => {
-    console.log(`[AudioPlayer] 🔄 Iniciando carga del archivo: ${AUDIO_SRC}`);
-  });
-
-  audio.addEventListener('canplay', () => {
-    console.log('[AudioPlayer] ✅ Audio listo para reproducirse (canplay).');
-  });
-
-  audio.addEventListener('canplaythrough', () => {
-    console.log('[AudioPlayer] ✅ Buffer completo — reproducción sin interrupciones garantizada.');
-  });
-
-  audio.addEventListener('playing', () => {
-    console.log('[AudioPlayer] ▶️  Música reproduciéndose.');
-  });
-
-  audio.addEventListener('pause', () => {
-    if (!audio?.ended) {
-      console.log('[AudioPlayer] ⏸  Audio pausado.');
-    }
-  });
-
-  audio.addEventListener('ended', () => {
-    // No debería dispararse con loop=true, pero por si acaso:
-    console.log('[AudioPlayer] 🔁 Audio terminado — recomenzando (loop).');
-  });
-
-  audio.addEventListener('error', () => {
-    const err = audio?.error;
-    const codes: Record<number, string> = {
-      1: 'MEDIA_ERR_ABORTED — carga cancelada por el usuario',
-      2: 'MEDIA_ERR_NETWORK — error de red al descargar el archivo',
-      3: 'MEDIA_ERR_DECODE — el navegador no pudo decodificar el audio',
-      4: 'MEDIA_ERR_SRC_NOT_SUPPORTED — formato no soportado o ruta incorrecta (posible 404)',
-    };
-    const msg = err ? (codes[err.code] ?? `Código desconocido: ${err.code}`) : 'Error desconocido';
-    console.error(`[AudioPlayer] ❌ Error de audio: ${msg}`);
-    console.error('[AudioPlayer]    URL intentada:', AUDIO_SRC);
-  });
-
-  console.log('[AudioPlayer] 🎵 Instancia de audio creada. Esperando interacción del usuario…');
-  return audio;
-}
+function getAudio(): HTMLAudioElement { return audio; }
 
 // ─── Lógica de reproducción ───────────────────────────────────────────────
 function tryPlay(): void {
