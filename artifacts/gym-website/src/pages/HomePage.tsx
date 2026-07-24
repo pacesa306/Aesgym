@@ -23,6 +23,7 @@ const atletas = [
       "/atletas/atleta1_f1.jpg",
       "/atletas/atleta1_f2.jpg",
       "/atletas/atleta1_f3.jpg",
+      "/atletas/atleta1_f4.jpg",
     ],
     videos: [
       "/atletas/atleta1_v1.mp4",
