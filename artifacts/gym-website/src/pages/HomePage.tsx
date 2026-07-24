@@ -597,7 +597,7 @@ export default function HomePage() {
               <ul className="flex flex-col gap-2 text-white/80 text-sm mb-5">
                 <li className="flex items-center gap-2"><span className="font-bold text-white">Bs 150</span> — Satélite Norte</li>
                 <li className="flex items-center gap-2"><span className="font-bold text-white">Bs 170</span> — Radial 17/2, Piraí, Centro</li>
-                <li className="flex items-center gap-2"><span className="font-bold text-white">Bs 200</span> — Banzer, Equipetrol, Melchor Pinto</li>
+                <li className="flex items-center gap-2"><span className="font-bold text-white">Bs 200</span> — Banzer, UTEPSA, Melchor Pinto</li>
               </ul>
               <a
                 href="https://wa.me/59162239239"

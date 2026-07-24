@@ -75,23 +75,6 @@ const piraiImages = [
 
 const branchCatalog: Branch[] = [
   {
-    id: "utepsa",
-    name: "AESGYM BOLIVIA — UTEPSA",
-    address: "Zona UTEPSA, Santa Cruz de la Sierra",
-    hours: "Información próximamente",
-    phone: "Información próximamente",
-    whatsappUrl: "#",
-    mapsUrl: "#",
-    mapEmbedUrl: "",
-    instagramUrl: "#",
-    instagramHandle: "Información próximamente",
-    accentColor: "bg-red-500",
-    accentGlow: "shadow-[0_0_30px_rgba(239,68,68,0.25)]",
-    imageAspect: "aspect-[4/3]",
-    plans: standardPlans,
-    addOn: standardAddOn,
-  },
-  {
     id: "pirai",
     name: "AESGYM BOLIVIA — PIRAÍ",
     address: "Av. Piraí, 2do Anillo, Santa Cruz de la Sierra",
@@ -200,7 +183,7 @@ const branchCatalog: Branch[] = [
     plans: [
       { name: "Plan Estudiantil", price: "230",  desc: "Acceso mensual con tarifa especial para estudiantes" },
       { name: "Plan Mensual",     price: "260",  desc: "30 días de acceso total a la sucursal" },
-      { name: "Plan Full",        price: "280",  desc: "Accede a las 8 sucursales AESGYM con un solo plan", tag: "FULL" },
+      { name: "Plan Full",        price: "280",  desc: "Accede a las 7 sucursales AESGYM con un solo plan", tag: "FULL" },
       { name: "Plan Ejecutivo",   price: "300",  desc: "30 ingresos en un plazo de 90 días — entrena a tu ritmo", tag: "EJECUTIVO" },
       { name: "Plan Trimestral",  price: "650",  desc: "3 meses de acceso — ahorra frente al plan mensual" },
       { name: "Plan Grupal",      price: "600",  desc: "3 personas entrenan juntas — ideal para amigos o familia", tag: "GRUPAL" },
@@ -241,7 +224,7 @@ const branchCatalog: Branch[] = [
     plans: [
       { name: "Plan Estudiantil", price: "230",  desc: "Acceso mensual con tarifa especial para estudiantes" },
       { name: "Plan Mensual",     price: "260",  desc: "30 días de acceso total a la sucursal" },
-      { name: "Plan Full",        price: "280",  desc: "Accede a las 8 sucursales AESGYM con un solo plan", tag: "FULL" },
+      { name: "Plan Full",        price: "280",  desc: "Accede a las 7 sucursales AESGYM con un solo plan", tag: "FULL" },
       { name: "Plan Ejecutivo",   price: "300",  desc: "30 ingresos en un plazo de 90 días — entrena a tu ritmo", tag: "EJECUTIVO" },
       { name: "Plan Trimestral",  price: "650",  desc: "3 meses de acceso — ahorra frente al plan mensual" },
       { name: "Plan Grupal",      price: "600",  desc: "3 personas entrenan juntas — ideal para amigos o familia", tag: "GRUPAL" },
@@ -269,9 +252,9 @@ const branchCatalog: Branch[] = [
     ],
   },
   {
-    id: "equipetrol",
-    name: "AESGYM BOLIVIA — EQUIPETROL",
-    address: "Zona Equipetrol, Santa Cruz de la Sierra",
+    id: "utepsa",
+    name: "AESGYM BOLIVIA — UTEPSA",
+    address: "Zona UTEPSA, Santa Cruz de la Sierra",
     hours: "Lun–Vie: 06:00 a.m. – 10:00 p.m.\nSáb: 08:00 a.m. – 06:00 p.m.\nDom y feriados: 09:00 a.m. – 03:00 p.m.",
     phone: "+591 75608061",
     whatsappUrl: "https://wa.me/59175608061",
@@ -287,7 +270,7 @@ const branchCatalog: Branch[] = [
     plans: [
       { name: "Plan Estudiantil", price: "230",  desc: "Acceso mensual con tarifa especial para estudiantes" },
       { name: "Plan Mensual",     price: "260",  desc: "30 días de acceso total a la sucursal" },
-      { name: "Plan Full",        price: "280",  desc: "Accede a las 8 sucursales AESGYM con un solo plan", tag: "FULL" },
+      { name: "Plan Full",        price: "280",  desc: "Accede a las 7 sucursales AESGYM con un solo plan", tag: "FULL" },
       { name: "Plan Ejecutivo",   price: "300",  desc: "30 ingresos en un plazo de 90 días — entrena a tu ritmo", tag: "EJECUTIVO" },
       { name: "Plan Trimestral",  price: "650",  desc: "3 meses de acceso — ahorra frente al plan mensual" },
       { name: "Plan Grupal",      price: "600",  desc: "3 personas entrenan juntas — ideal para amigos o familia", tag: "GRUPAL" },
@@ -360,7 +343,6 @@ const branchOrder = [
   "pirai",
   "radial17",
   "satelite",
-  "equipetrol",
 ] as const;
 
 export const branches: Branch[] = branchOrder.map((id) => {
