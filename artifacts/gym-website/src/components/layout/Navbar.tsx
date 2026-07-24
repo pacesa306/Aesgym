@@ -132,11 +132,11 @@ export default function Navbar() {
 
           {/* Mobile burger */}
           <button
-            className="md:hidden flex items-center justify-center w-10 h-10 rounded-full bg-white/8 border border-white/15 text-white hover:text-primary hover:border-primary/40 transition-all"
+            className="md:hidden flex items-center justify-center w-12 h-12 rounded-full bg-transparent text-white hover:text-primary transition-all"
             onClick={() => setMobileMenuOpen(true)}
             aria-label="Abrir menú"
           >
-            <Menu size={22} />
+            <Menu size={32} />
           </button>
         </div>
       </nav>
