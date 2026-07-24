@@ -40,18 +40,36 @@ export default function BuzonPage() {
     <div className="min-h-screen bg-[#050505]">
       <section className="py-24">
         <div className="container mx-auto px-6 max-w-xl">
+
+          {/* Tagline superior */}
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="mb-8 text-center"
+          >
+            <p className="text-white/50 text-xs uppercase tracking-[0.25em] font-bold mb-2">AESGYM Bolivia</p>
+            <h2 className="text-2xl md:text-3xl font-heading font-black text-white leading-snug">
+              Déjanos tu sugerencia para seguir<br />
+              <span className="text-primary">mejorando como gimnasio</span>
+            </h2>
+            <p className="text-white/40 text-sm mt-3 leading-relaxed max-w-sm mx-auto">
+              Tu opinión es el motor de nuestro crecimiento. Cada mensaje que recibimos es leído y tomado en cuenta por nuestro equipo.
+            </p>
+          </motion.div>
+
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.1 }}
             className="bg-[#0d0d0d] border border-white/70 shadow-[0_0_28px_rgba(255,255,255,0.45)] rounded-2xl p-8 flex flex-col gap-6"
           >
             {/* Header */}
             <div>
-              <h1 className="text-3xl font-heading font-black text-white leading-tight mb-2">
-                Buzón de Quejas y<br />Recomendaciones
+              <h1 className="text-2xl font-heading font-black text-white leading-tight mb-2">
+                Buzón de Sugerencias
               </h1>
               <p className="text-gray-400 text-sm leading-relaxed">
-                Tu opinión nos ayuda a mejorar. Cuéntanos qué sucedió o qué te gustaría ver en{' '}
+                Cuéntanos qué sucedió o qué te gustaría ver en{' '}
                 <span className="text-primary font-semibold">AESGYM Bolivia</span>.
               </p>
             </div>
@@ -62,12 +80,12 @@ export default function BuzonPage() {
                 <button
                   key={t}
                   onClick={() => setTipo(t)}
-                  className={`py-3 px-2 rounded-lg font-heading font-black uppercase text-xs tracking-wide transition-all duration-200 w-full text-center
+                  className={`py-3 px-2 rounded-lg font-heading font-black uppercase tracking-normal transition-all duration-200 w-full text-center leading-tight
                     ${tipo === t
-                      ? 'bg-primary text-black shadow-[0_0_16px_rgba(220,38,38,0.6)]'
-                      : 'bg-transparent border border-white/30 text-white/70 hover:border-white/60'}`}
+                      ? 'bg-primary text-black shadow-[0_0_16px_rgba(220,38,38,0.6)] text-[11px]'
+                      : 'bg-transparent border border-white/30 text-white/70 hover:border-white/60 text-[11px]'}`}
                 >
-                  {t === 'queja' ? 'Queja' : 'Recomendación'}
+                  {t === 'queja' ? 'Queja' : 'Reco­mendación'}
                 </button>
               ))}
             </div>
