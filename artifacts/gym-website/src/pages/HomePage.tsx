@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronLeft, ChevronRight, X, ArrowRight } from 'lucide-react';
+import { ChevronLeft, ChevronRight, X, ArrowRight, Play } from 'lucide-react';
 import { FaWhatsapp } from 'react-icons/fa';
 import { Link } from 'wouter';
 
@@ -19,37 +19,29 @@ const quienesSomosImages = [
 const atletas = [
   {
     foto: "/atletas/atleta1.jpg",
+    video: "/atletas/atleta1.mp4",
     nombre: "Atleta 1",
     categoria: "Categoría",
     logro: "Logro destacado",
   },
   {
     foto: "/atletas/atleta2.jpg",
+    video: "/atletas/atleta2.mp4",
     nombre: "Atleta 2",
     categoria: "Categoría",
     logro: "Logro destacado",
   },
   {
     foto: "/atletas/atleta3.jpg",
+    video: "/atletas/atleta3.mp4",
     nombre: "Atleta 3",
     categoria: "Categoría",
     logro: "Logro destacado",
   },
   {
     foto: "/atletas/atleta4.jpg",
+    video: "/atletas/atleta4.mp4",
     nombre: "Atleta 4",
-    categoria: "Categoría",
-    logro: "Logro destacado",
-  },
-  {
-    foto: "/atletas/atleta5.jpg",
-    nombre: "Atleta 5",
-    categoria: "Categoría",
-    logro: "Logro destacado",
-  },
-  {
-    foto: "/atletas/atleta6.jpg",
-    nombre: "Atleta 6",
     categoria: "Categoría",
     logro: "Logro destacado",
   },
@@ -158,6 +150,7 @@ function PromoGrid() {
 export default function HomePage() {
   const [qsLightbox, setQsLightbox] = useState<number | null>(null);
   const qsTouchStartX = useRef<number>(0);
+  const [atletaVideo, setAtletaVideo] = useState<number | null>(null);
 
   // Cerrar con Escape, navegar con flechas
   useEffect(() => {
@@ -387,6 +380,54 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Video modal — Atletas */}
+      <AnimatePresence>
+        {atletaVideo !== null && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-50 bg-black/95 flex flex-col items-center justify-center px-4"
+            onClick={() => setAtletaVideo(null)}
+          >
+            <button
+              className="absolute top-5 right-5 text-white hover:text-primary transition-colors z-10"
+              onClick={() => setAtletaVideo(null)}
+              aria-label="Cerrar"
+            >
+              <X size={32} />
+            </button>
+
+            <motion.div
+              initial={{ scale: 0.95, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.95, opacity: 0 }}
+              className="w-full max-w-2xl"
+              onClick={e => e.stopPropagation()}
+            >
+              <video
+                key={atletaVideo}
+                src={atletas[atletaVideo].video}
+                poster={atletas[atletaVideo].foto}
+                controls
+                autoPlay
+                playsInline
+                className="w-full rounded-xl shadow-[0_0_40px_rgba(220,38,38,0.3)]"
+              />
+              <div className="mt-4 text-center">
+                <p className="text-primary text-xs font-black tracking-[0.3em] uppercase drop-shadow-[0_0_6px_var(--color-primary)]">
+                  {atletas[atletaVideo].categoria}
+                </p>
+                <h3 className="text-white font-heading font-black text-2xl mt-1">
+                  {atletas[atletaVideo].nombre}
+                </h3>
+                <p className="text-white/50 text-sm mt-1">{atletas[atletaVideo].logro}</p>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
       {/* Atletas */}
       <section id="atletas" className="pt-16 pb-10">
         <div className="container mx-auto px-6">
@@ -409,49 +450,56 @@ export default function HomePage() {
             </p>
           </motion.div>
 
-          {/* Grid */}
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+          {/* Grid 2×2 */}
+          <div className="grid grid-cols-2 gap-3">
             {atletas.map((atleta, i) => (
               <motion.div
                 key={i}
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: i * 0.07 }}
-                className="group relative overflow-hidden rounded-xl bg-zinc-900 aspect-[3/4] shadow-[0_0_0_1px_rgba(255,255,255,0.06)]"
+                transition={{ delay: i * 0.08 }}
+                className="group relative overflow-hidden rounded-xl bg-zinc-900 aspect-[3/4] cursor-pointer shadow-[0_0_0_1px_rgba(255,255,255,0.06)]"
+                onClick={() => setAtletaVideo(i)}
               >
                 {/* Foto */}
                 <img
                   src={atleta.foto}
                   alt={atleta.nombre}
                   className="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
-                  onError={(e) => {
-                    (e.currentTarget as HTMLImageElement).style.display = 'none';
-                  }}
+                  onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }}
                 />
 
-                {/* Placeholder fondo cuando no hay foto */}
+                {/* Placeholder cuando no hay foto */}
                 <div className="absolute inset-0 bg-gradient-to-br from-zinc-800 to-zinc-950 flex items-center justify-center -z-0">
-                  <span className="text-white/10 text-5xl font-heading font-black select-none">{i + 1}</span>
+                  <span className="text-white/10 text-6xl font-heading font-black select-none">{i + 1}</span>
                 </div>
 
                 {/* Gradiente inferior */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent" />
 
-                {/* Línea brillante superior al hover */}
+                {/* Línea roja superior al hover */}
                 <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-primary to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 shadow-[0_0_12px_var(--color-primary)]" />
 
-                {/* Info */}
+                {/* Botón play centrado */}
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <motion.div
+                    className="w-14 h-14 rounded-full bg-primary/90 backdrop-blur-sm flex items-center justify-center shadow-[0_0_24px_rgba(220,38,38,0.6)] opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                    whileHover={{ scale: 1.1 }}
+                  >
+                    <Play size={22} className="text-white fill-white ml-1" />
+                  </motion.div>
+                </div>
+
+                {/* Info inferior */}
                 <div className="absolute bottom-0 left-0 right-0 p-4">
                   <p className="text-primary text-[10px] font-black tracking-[0.25em] uppercase mb-0.5 drop-shadow-[0_0_6px_var(--color-primary)]">
                     {atleta.categoria}
                   </p>
-                  <h3 className="text-white font-heading font-black text-lg leading-tight drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]">
+                  <h3 className="text-white font-heading font-black text-lg leading-tight drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">
                     {atleta.nombre}
                   </h3>
-                  <p className="text-white/60 text-xs mt-1 leading-snug">
-                    {atleta.logro}
-                  </p>
+                  <p className="text-white/55 text-xs mt-1 leading-snug">{atleta.logro}</p>
                 </div>
               </motion.div>
             ))}
