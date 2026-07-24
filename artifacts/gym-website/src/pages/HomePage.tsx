@@ -18,29 +18,41 @@ const quienesSomosImages = [
 
 const atletas = [
   {
-    foto: "/atletas/atleta1.jpg",
-    video: "/atletas/atleta1.mp4",
+    cover: "/atletas/atleta1_cover.jpg",
+    fotos: [
+      "/atletas/atleta1_f1.jpg",
+      "/atletas/atleta1_f2.jpg",
+      "/atletas/atleta1_f3.jpg",
+    ],
+    videos: [
+      "/atletas/atleta1_v1.mp4",
+      "/atletas/atleta1_v2.mp4",
+      "/atletas/atleta1_v3.mp4",
+    ],
     nombre: "Valeri Werli",
     categoria: "Wellness Profesional",
     logro: "Nutricionista · CEO de NutriWellness · CEO de NutriFit Bolivia",
   },
   {
-    foto: "/atletas/atleta2.jpg",
-    video: "/atletas/atleta2.mp4",
+    cover: "/atletas/atleta2_cover.jpg",
+    fotos: [] as string[],
+    videos: [] as string[],
     nombre: "Atleta 2",
     categoria: "Categoría",
     logro: "Logro destacado",
   },
   {
-    foto: "/atletas/atleta3.jpg",
-    video: "/atletas/atleta3.mp4",
+    cover: "/atletas/atleta3_cover.jpg",
+    fotos: [] as string[],
+    videos: [] as string[],
     nombre: "Atleta 3",
     categoria: "Categoría",
     logro: "Logro destacado",
   },
   {
-    foto: "/atletas/atleta4.jpg",
-    video: "/atletas/atleta4.mp4",
+    cover: "/atletas/atleta4_cover.jpg",
+    fotos: [] as string[],
+    videos: [] as string[],
     nombre: "Atleta 4",
     categoria: "Categoría",
     logro: "Logro destacado",
@@ -380,50 +392,79 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Video modal — Atletas */}
+      {/* Modal perfil atleta */}
       <AnimatePresence>
         {atletaVideo !== null && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 bg-black/95 flex flex-col items-center justify-center px-4"
-            onClick={() => setAtletaVideo(null)}
+            className="fixed inset-0 z-50 bg-black overflow-y-auto"
           >
-            <button
-              className="absolute top-5 right-5 text-white hover:text-primary transition-colors z-10"
-              onClick={() => setAtletaVideo(null)}
-              aria-label="Cerrar"
-            >
-              <X size={32} />
-            </button>
-
-            <motion.div
-              initial={{ scale: 0.95, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.95, opacity: 0 }}
-              className="w-full max-w-2xl"
-              onClick={e => e.stopPropagation()}
-            >
-              <video
-                key={atletaVideo}
-                src={atletas[atletaVideo].video}
-                poster={atletas[atletaVideo].foto}
-                controls
-                autoPlay
-                playsInline
-                className="w-full rounded-xl shadow-[0_0_40px_rgba(220,38,38,0.3)]"
-              />
-              <div className="mt-4 text-center">
-                <p className="text-primary text-xs font-black tracking-[0.3em] uppercase drop-shadow-[0_0_6px_var(--color-primary)]">
+            {/* Header fijo */}
+            <div className="sticky top-0 z-10 flex items-center justify-between px-5 py-4 bg-black/90 backdrop-blur-md border-b border-white/10">
+              <div>
+                <p className="text-primary text-[10px] font-black tracking-[0.3em] uppercase drop-shadow-[0_0_6px_var(--color-primary)]">
                   {atletas[atletaVideo].categoria}
                 </p>
-                <h3 className="text-white font-heading font-black text-2xl mt-1">
+                <h3 className="text-white font-heading font-black text-xl leading-tight">
                   {atletas[atletaVideo].nombre}
                 </h3>
-                <p className="text-white/50 text-sm mt-1">{atletas[atletaVideo].logro}</p>
               </div>
-            </motion.div>
+              <button
+                className="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center text-white hover:text-primary hover:border-primary/50 transition-all"
+                onClick={() => setAtletaVideo(null)}
+                aria-label="Cerrar"
+              >
+                <X size={20} />
+              </button>
+            </div>
+
+            <div className="px-4 pb-16 pt-5 max-w-2xl mx-auto">
+              {/* Bio */}
+              <p className="text-white/50 text-sm mb-8 leading-relaxed">{atletas[atletaVideo].logro}</p>
+
+              {/* Fotos */}
+              {atletas[atletaVideo].fotos.length > 0 && (
+                <div className="mb-10">
+                  <p className="text-white/30 text-[10px] font-black tracking-[0.3em] uppercase mb-4">Fotos</p>
+                  <div className="columns-2 gap-2 space-y-2">
+                    {atletas[atletaVideo].fotos.map((f, fi) => (
+                      <motion.img
+                        key={fi}
+                        src={f}
+                        alt={`${atletas[atletaVideo!].nombre} foto ${fi + 1}`}
+                        initial={{ opacity: 0, y: 12 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: fi * 0.07 }}
+                        className="w-full rounded-xl object-cover shadow-[0_0_0_1px_rgba(255,255,255,0.06)] break-inside-avoid"
+                      />
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* Videos */}
+              {atletas[atletaVideo].videos.length > 0 && (
+                <div>
+                  <p className="text-white/30 text-[10px] font-black tracking-[0.3em] uppercase mb-4">Videos</p>
+                  <div className="flex flex-col gap-4">
+                    {atletas[atletaVideo].videos.map((v, vi) => (
+                      <motion.video
+                        key={vi}
+                        src={v}
+                        controls
+                        playsInline
+                        initial={{ opacity: 0, y: 12 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: vi * 0.08 }}
+                        className="w-full rounded-xl shadow-[0_0_24px_rgba(220,38,38,0.15)] bg-zinc-900"
+                      />
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
@@ -462,9 +503,9 @@ export default function HomePage() {
                 className="group relative overflow-hidden rounded-xl bg-zinc-900 aspect-[3/4] cursor-pointer shadow-[0_0_0_1px_rgba(255,255,255,0.06)]"
                 onClick={() => setAtletaVideo(i)}
               >
-                {/* Foto */}
+                {/* Foto portada */}
                 <img
-                  src={atleta.foto}
+                  src={atleta.cover}
                   alt={atleta.nombre}
                   className="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
                   onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }}
