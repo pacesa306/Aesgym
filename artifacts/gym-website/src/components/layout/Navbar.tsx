@@ -85,21 +85,29 @@ export default function Navbar() {
       </>
     );
 
+    const vibrateProps = item.label === 'Sucursales' ? {
+      animate: { rotate: [0, -25, 25, -20, 20, -12, 12, -5, 5, 0], scale: [1, 1.5, 1.5, 1.35, 1.35, 1.2, 1.2, 1, 1, 1] },
+      transition: { repeat: Infinity, duration: 0.45, ease: 'easeInOut' as const, repeatDelay: 0.25 },
+    } : {};
+
     if (item.kind === 'section') {
       return (
-        <button
+        <motion.button
           key={i}
           onClick={() => goToSection(item.sectionId)}
           className={base + ' border-none bg-transparent cursor-pointer'}
+          {...vibrateProps}
         >
           {inner}
-        </button>
+        </motion.button>
       );
     }
     return (
-      <Link key={i} href={item.href} className={base}>
-        {inner}
-      </Link>
+      <motion.div key={i} className="flex-1 min-w-0 flex items-stretch" {...vibrateProps}>
+        <Link href={item.href} className={base + ' flex-1'}>
+          {inner}
+        </Link>
+      </motion.div>
     );
   };
 
