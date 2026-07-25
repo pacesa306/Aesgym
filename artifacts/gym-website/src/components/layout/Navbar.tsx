@@ -105,24 +105,23 @@ export default function Navbar() {
 
   /* ── MOBILE LINK ── */
   const renderMobileLink = (item: NavItem, i: number) => {
+    const active = isActive(item);
     const pillClass =
       'relative w-full flex items-center justify-center overflow-hidden ' +
-      'py-3.5 px-5 rounded-2xl font-heading font-black tracking-widest uppercase text-[15px] ' +
+      'py-2.5 px-3 rounded-xl font-heading font-black tracking-wide uppercase text-[11px] ' +
       'cursor-pointer transition-all duration-200 active:scale-[0.97] text-white';
 
     const pillBg = (
       <>
-        <span className="absolute inset-0 bg-gradient-to-br from-red-500 via-primary to-red-900" />
-        <span className="absolute top-0 left-2 right-2 h-[45%] rounded-t-2xl bg-gradient-to-b from-white/30 to-transparent pointer-events-none" />
-        <span className="absolute inset-0 rounded-2xl border border-red-300/40 pointer-events-none" />
-        <span className="absolute inset-0 rounded-2xl shadow-[0_0_18px_rgba(220,38,38,0.5),0_0_36px_rgba(220,38,38,0.18)] pointer-events-none" />
+        <span className={`absolute inset-0 rounded-xl ${active ? 'bg-primary' : 'bg-white/8 border border-white/12'}`} />
+        {active && <span className="absolute top-0 left-1 right-1 h-[40%] rounded-t-xl bg-gradient-to-b from-white/25 to-transparent pointer-events-none" />}
       </>
     );
 
     const inner = (
       <>
         {pillBg}
-        <span className="relative z-10">{item.label}</span>
+        <span className={`relative z-10 ${active ? 'text-white' : 'text-gray-300'}`}>{item.label}</span>
       </>
     );
 
@@ -132,9 +131,9 @@ export default function Navbar() {
           key={i}
           onClick={() => goToSection(item.sectionId)}
           className={pillClass + ' border-none bg-transparent'}
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: i * 0.055, ease: 'easeOut' }}
+          initial={{ opacity: 0, scale: 0.95 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ delay: i * 0.03, ease: 'easeOut' }}
         >
           {inner}
         </motion.button>
@@ -144,9 +143,9 @@ export default function Navbar() {
       <motion.div
         key={i}
         className="w-full"
-        initial={{ opacity: 0, y: 16 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: i * 0.055, ease: 'easeOut' }}
+        initial={{ opacity: 0, scale: 0.95 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ delay: i * 0.03, ease: 'easeOut' }}
       >
         <Link href={item.href} onClick={() => setMobileMenuOpen(false)} className={pillClass + ' block text-center'}>
           {inner}
@@ -191,64 +190,55 @@ export default function Navbar() {
         </button>
       </div>
 
-      {/* ── MOBILE FULL-SCREEN MENU ─────────────────────── */}
+      {/* ── MOBILE DROPDOWN MENU ─────────────────────── */}
       <AnimatePresence>
         {mobileMenuOpen && (
-          <motion.div
-            className="fixed inset-0 z-50 flex flex-col md:hidden"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.25 }}
-          >
-            <div className="absolute inset-0 bg-black" />
+          <>
+            {/* Backdrop — click fuera cierra */}
             <motion.div
-              className="absolute left-0 top-0 bottom-0 w-1 bg-primary"
-              initial={{ scaleY: 0 }}
-              animate={{ scaleY: 1 }}
-              exit={{ scaleY: 0 }}
-              style={{ originY: 0 }}
-              transition={{ duration: 0.4, ease: 'easeInOut' }}
-            />
-
-            {/* Close */}
-            <div className="relative flex justify-end p-6">
-              <button
-                className="flex items-center justify-center w-10 h-10 rounded-full border border-white/20 text-white hover:text-primary hover:border-primary/50 transition-all"
-                onClick={() => setMobileMenuOpen(false)}
-                aria-label="Cerrar menú"
-              >
-                <X size={22} />
-              </button>
-            </div>
-
-            {/* Links */}
-            <div className="relative flex flex-col justify-center flex-1 px-8 gap-8">
-              {navLinks.map((item, i) => renderMobileLink(item, i))}
-
-              <motion.a
-                href="https://wa.me/59161533893"
-                target="_blank"
-                rel="noopener noreferrer"
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: navLinks.length * 0.06 + 0.1 }}
-                className="mt-2 w-full text-center bg-primary text-black font-heading font-black tracking-widest uppercase py-4 px-6 rounded-sm text-lg hover:bg-white transition-colors"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                INSCRÍBETE AHORA
-              </motion.a>
-            </div>
-
-            <motion.p
-              className="relative text-center text-gray-600 text-xs tracking-[0.3em] uppercase pb-8"
+              className="fixed inset-0 z-40 md:hidden"
+              style={{ top: '5.5rem' }}
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ delay: 0.4 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              onClick={() => setMobileMenuOpen(false)}
+            />
+
+            {/* Panel compacto */}
+            <motion.div
+              className="fixed left-0 right-0 z-50 md:hidden bg-black/95 backdrop-blur-md border-b border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.7)]"
+              style={{ top: '5.5rem' }}
+              initial={{ opacity: 0, y: -12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -12 }}
+              transition={{ duration: 0.22, ease: 'easeOut' }}
             >
-              AESGYM BOLIVIA · SINCE 2010
-            </motion.p>
-          </motion.div>
+              {/* Acento izquierdo */}
+              <div className="absolute left-0 top-0 bottom-0 w-[3px] bg-primary" />
+
+              {/* Grid de links */}
+              <div className="px-4 py-3 grid grid-cols-2 gap-2">
+                {navLinks.map((item, i) => renderMobileLink(item, i))}
+              </div>
+
+              {/* CTA */}
+              <div className="px-4 pb-3">
+                <motion.a
+                  href="https://wa.me/59161533893"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ delay: 0.15 }}
+                  className="block w-full text-center bg-primary text-black font-heading font-black tracking-widest uppercase py-3 px-6 rounded-sm text-sm hover:bg-white transition-colors"
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  INSCRÍBETE AHORA
+                </motion.a>
+              </div>
+            </motion.div>
+          </>
         )}
       </AnimatePresence>
     </>

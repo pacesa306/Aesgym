@@ -212,7 +212,7 @@ export default function ZonaFitnessPage() {
       </AnimatePresence>
 
       {/* ── HERO ──────────────────────────────────────── */}
-      <section className="relative overflow-hidden pt-10 pb-16 md:pt-24 md:pb-32">
+      <section className="relative overflow-hidden pt-10 pb-3 md:pt-24 md:pb-4">
         {/* Fondo degradado */}
         <div className="absolute inset-0 bg-gradient-to-br from-black via-zinc-950 to-black" />
         <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/60 to-transparent" />
@@ -333,7 +333,7 @@ export default function ZonaFitnessPage() {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="mb-8 md:mb-14"
+            className="mb-5 md:mb-10"
           >
             <p className="text-primary font-heading font-bold text-sm tracking-widest uppercase mb-3 drop-shadow-[0_0_8px_var(--color-primary)]">
               Zona Fitness · Catálogo
