@@ -54,7 +54,7 @@ export default function InscripcionPage() {
     ].filter(l => l !== null).join('\n');
 
     const url = `${whatsapp}?text=${encodeURIComponent(lines)}`;
-    window.open(url, '_blank');
+    window.location.href = url;
     setStep('success');
   };
 

@@ -31,7 +31,7 @@ export default function BuzonPage() {
     ].filter(Boolean).join('\n');
 
     const url = `https://wa.me/59162239239?text=${encodeURIComponent(lines)}`;
-    window.open(url, '_blank');
+    window.location.href = url;
     setEnviado(true);
     setTimeout(() => setEnviado(false), 4000);
   };
