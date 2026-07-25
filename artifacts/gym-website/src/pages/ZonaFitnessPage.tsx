@@ -212,7 +212,7 @@ export default function ZonaFitnessPage() {
       </AnimatePresence>
 
       {/* ── HERO ──────────────────────────────────────── */}
-      <section className="relative overflow-hidden pt-10 pb-16 md:pt-24 md:pb-32">
+      <section className="relative overflow-hidden pt-6 pb-8 md:pt-10 md:pb-10">
         {/* Fondo degradado */}
         <div className="absolute inset-0 bg-gradient-to-br from-black via-zinc-950 to-black" />
         <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/60 to-transparent" />
@@ -316,7 +316,7 @@ export default function ZonaFitnessPage() {
           <img
             src="/suplementos/zona-fitness-banner.jpg"
             alt="Zona Fitness Bolivia — Suplementos de Calidad"
-            className="w-full object-cover max-h-[600px]"
+            className="w-full object-contain block"
           />
           {/* Overlay gradient top & bottom */}
           <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-transparent to-[#050505]/60 pointer-events-none" />
@@ -325,7 +325,7 @@ export default function ZonaFitnessPage() {
       </section>
 
       {/* ── PRODUCTOS DESTACADOS ──────────────────────── */}
-      <section className="pt-0 pb-16 md:pb-28 bg-[#050505]">
+      <section className="pt-0 pb-10 md:pb-14 bg-[#050505]">
         <div className="container mx-auto px-6 md:px-16">
 
           {/* Header */}
@@ -333,21 +333,20 @@ export default function ZonaFitnessPage() {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="mb-12 md:mb-20"
+            className="mb-6 md:mb-8"
           >
-            <p className="text-primary font-heading font-bold text-sm tracking-widest uppercase mb-3 drop-shadow-[0_0_8px_var(--color-primary)]">
+            <p className="text-primary font-heading font-bold text-xs tracking-widest uppercase mb-2 drop-shadow-[0_0_8px_var(--color-primary)]">
               Zona Fitness · Catálogo
             </p>
-            <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
-              <h2 className="text-4xl md:text-6xl font-heading font-black text-white leading-none">
-                SUPLEMENTACIÓN<br />
-                <span className="text-primary drop-shadow-[0_0_24px_rgba(220,38,38,0.7)]">PROFESIONAL</span>
+            <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-2">
+              <h2 className="text-2xl md:text-4xl font-heading font-black text-white leading-none whitespace-nowrap">
+                SUPLEMENTACIÓN <span className="text-primary drop-shadow-[0_0_24px_rgba(220,38,38,0.7)]">PROFESIONAL</span>
               </h2>
-              <p className="text-white/45 text-sm max-w-xs leading-relaxed">
+              <p className="text-white/40 text-xs max-w-xs leading-relaxed">
                 Toca cualquier producto para ver el detalle completo con precios y presentaciones disponibles.
               </p>
             </div>
-            <div className="mt-6 h-px bg-gradient-to-r from-primary/60 via-primary/20 to-transparent" />
+            <div className="mt-3 h-px bg-gradient-to-r from-primary/60 via-primary/20 to-transparent" />
           </motion.div>
 
           {/* Grid — 3 cols desktop / 2 tablet / 1 mobile */}
@@ -411,7 +410,7 @@ export default function ZonaFitnessPage() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.2 }}
-            className="mt-14 md:mt-20 flex flex-col sm:flex-row items-center justify-center gap-4"
+            className="mt-8 md:mt-10 flex flex-col sm:flex-row items-center justify-center gap-3"
           >
             <a
               href="https://wa.me/59176321802"
@@ -436,7 +435,7 @@ export default function ZonaFitnessPage() {
       </section>
 
       {/* ── INFO RÁPIDA ───────────────────────────────── */}
-      <section className="py-8 md:py-16 border-y border-white/8 bg-white/[0.02]">
+      <section className="py-5 md:py-8 border-y border-white/8 bg-white/[0.02]">
         <div className="container mx-auto px-6 md:px-16">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-10">
             {[
@@ -478,13 +477,13 @@ export default function ZonaFitnessPage() {
       </section>
 
       {/* ── CATEGORÍAS ────────────────────────────────── */}
-      <section className="py-16 md:py-28">
+      <section className="py-8 md:py-12">
         <div className="container mx-auto px-6 md:px-16">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="mb-10 md:mb-16"
+            className="mb-6 md:mb-8"
           >
             <p className="text-primary font-heading font-bold text-sm tracking-widest uppercase mb-3 drop-shadow-[0_0_8px_var(--color-primary)]">
               Zona Fitness · Catálogo Completo
@@ -549,13 +548,13 @@ export default function ZonaFitnessPage() {
       </section>
 
       {/* ── MARCAS ────────────────────────────────────── */}
-      <section className="py-12 md:py-20 border-y border-white/8 bg-white/[0.015]">
+      <section className="py-6 md:py-10 border-y border-white/8 bg-white/[0.015]">
         <div className="container mx-auto px-6 md:px-16">
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="mb-8 text-center"
+            className="mb-5 text-center"
           >
             <p className="text-white/40 text-[10px] font-black tracking-[0.4em] uppercase mb-2">Marcas disponibles</p>
             <h3 className="text-2xl font-heading font-black text-white">
@@ -581,13 +580,13 @@ export default function ZonaFitnessPage() {
       </section>
 
       {/* ── SUCURSALES CON TIENDA ──────────────────────── */}
-      <section className="py-16 md:py-28">
+      <section className="py-8 md:py-12">
         <div className="container mx-auto px-6 md:px-16">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="mb-8 md:mb-14"
+            className="mb-5 md:mb-8"
           >
             <p className="text-primary font-heading font-bold text-sm tracking-widest uppercase mb-3 drop-shadow-[0_0_8px_var(--color-primary)]">
               Zona Fitness · Ubicaciones
@@ -600,7 +599,7 @@ export default function ZonaFitnessPage() {
             </p>
           </motion.div>
 
-          <div className="flex flex-col gap-2 md:gap-4 mb-10 md:mb-16">
+          <div className="flex flex-col gap-2 md:gap-3 mb-6 md:mb-8">
             {sucursalesConTienda.map((suc, i) => (
               <motion.div
                 key={suc}
