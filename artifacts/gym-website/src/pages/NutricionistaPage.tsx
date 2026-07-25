@@ -1,6 +1,6 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { CheckCircle2, Phone } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { CheckCircle2, Phone, X } from 'lucide-react';
 import { FaWhatsapp } from 'react-icons/fa';
 
 const paquetes = [
@@ -10,7 +10,7 @@ const paquetes = [
     precio: '+ 30 Bs',
     subtitulo: 'Medición Antropométrica',
     highlight: false,
-    badge: null,
+    badge: null as string | null,
     items: [
       'Evaluación física antropométrica completa',
       'Interpretación y explicación de resultados',
@@ -36,8 +36,48 @@ const paquetes = [
 ];
 
 export default function NutricionistaPage() {
+  const [imgLightbox, setImgLightbox] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!imgLightbox) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setImgLightbox(null); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [imgLightbox]);
+
   return (
     <div className="min-h-screen bg-[#050505]">
+
+      {/* Lightbox zoom */}
+      <AnimatePresence>
+        {imgLightbox && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-50 bg-black/98 flex items-center justify-center"
+            onClick={() => setImgLightbox(null)}
+          >
+            <button
+              className="absolute top-5 right-5 text-white hover:text-primary transition-colors z-10"
+              onClick={() => setImgLightbox(null)}
+              aria-label="Cerrar"
+            >
+              <X size={32} />
+            </button>
+            <motion.img
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0 }}
+              src={imgLightbox}
+              alt="Zoom"
+              className="max-h-[92vh] max-w-[92vw] object-contain rounded-sm"
+              onClick={e => e.stopPropagation()}
+            />
+          </motion.div>
+        )}
+      </AnimatePresence>
+
       <section className="py-20">
         <div className="container mx-auto px-6">
 
@@ -81,13 +121,18 @@ export default function NutricionistaPage() {
                   </div>
                 )}
 
-                <div className="relative overflow-hidden">
+                {/* Imagen con zoom */}
+                <div
+                  className="relative overflow-hidden cursor-zoom-in group"
+                  onClick={() => setImgLightbox(pkg.img)}
+                >
                   <img
                     src={pkg.img}
                     alt={pkg.alt}
                     loading="lazy"
-                    className="w-full h-auto object-contain"
+                    className="w-full h-auto object-contain transition-transform duration-300 group-hover:scale-[1.02]"
                   />
+                  <div className="absolute inset-0 bg-black/0 group-hover:bg-black/15 transition-colors duration-300" />
                 </div>
 
                 <div className="p-5 flex flex-col flex-1">

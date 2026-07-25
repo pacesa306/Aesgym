@@ -165,6 +165,15 @@ export default function HomePage() {
   const qsTouchStartX = useRef<number>(0);
   const [atletaVideo, setAtletaVideo] = useState<number | null>(null);
   const [fotoLightbox, setFotoLightbox] = useState<number | null>(null);
+  const [imgLightbox, setImgLightbox] = useState<string | null>(null);
+
+  // Cerrar imgLightbox con Escape
+  useEffect(() => {
+    if (!imgLightbox) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setImgLightbox(null); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [imgLightbox]);
 
   // Cerrar foto lightbox con Escape, navegar con flechas
   useEffect(() => {
@@ -407,6 +416,32 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Lightbox general — nutricionista, cumpleañero, etc. */}
+      <AnimatePresence>
+        {imgLightbox && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-[70] bg-black/98 flex items-center justify-center"
+            onClick={() => setImgLightbox(null)}
+          >
+            <button className="absolute top-5 right-5 text-white hover:text-primary transition-colors z-10" onClick={() => setImgLightbox(null)} aria-label="Cerrar">
+              <X size={32} />
+            </button>
+            <motion.img
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0 }}
+              src={imgLightbox}
+              alt="Zoom"
+              className="max-h-[92vh] max-w-[92vw] object-contain rounded-sm"
+              onClick={e => e.stopPropagation()}
+            />
+          </motion.div>
+        )}
+      </AnimatePresence>
+
       {/* Lightbox foto dentro del modal atleta */}
       <AnimatePresence>
         {fotoLightbox !== null && atletaVideo !== null && (
@@ -532,6 +567,7 @@ export default function HomePage() {
                         src={v}
                         controls
                         playsInline
+                        poster={atletas[atletaVideo!].fotos[0] || atletas[atletaVideo!].cover}
                         initial={{ opacity: 0, y: 12 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: vi * 0.08 }}
@@ -577,7 +613,7 @@ export default function HomePage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.08 }}
-                className="group relative overflow-hidden rounded-xl bg-zinc-900 aspect-[3/4] cursor-pointer shadow-[0_0_0_1px_rgba(255,255,255,0.06)]"
+                className="group relative overflow-hidden rounded-xl bg-zinc-900 aspect-[3/4] cursor-pointer border border-white/25 shadow-[0_0_18px_rgba(255,255,255,0.18),0_0_36px_rgba(220,38,38,0.12)] hover:shadow-[0_0_28px_rgba(255,255,255,0.35),0_0_56px_rgba(220,38,38,0.25)] transition-shadow duration-500"
                 onClick={() => setAtletaVideo(i)}
               >
                 {/* Foto portada */}
@@ -719,14 +755,16 @@ export default function HomePage() {
                 initial={{ opacity: 0, scale: 0.97 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
-                className="relative overflow-hidden rounded-xl border border-primary/40 shadow-[0_0_28px_rgba(220,38,38,0.35)]"
+                className="relative overflow-hidden rounded-xl border border-primary/40 shadow-[0_0_28px_rgba(220,38,38,0.35)] cursor-zoom-in group"
+                onClick={() => setImgLightbox("/promos/cumpleanero-flyer.jpg")}
               >
                 <img
                   src="/promos/cumpleanero-flyer.jpg"
                   alt="Celebra tu Cumpleaños en AESGYM"
-                  className="w-full h-auto object-contain"
+                  className="w-full h-auto object-contain transition-transform duration-300 group-hover:scale-[1.02]"
                   loading="lazy"
                 />
+                <div className="absolute inset-0 bg-black/0 group-hover:bg-black/15 transition-colors duration-300" />
               </motion.div>
 
               {/* Video promo */}
@@ -849,13 +887,14 @@ export default function HomePage() {
               transition={{ delay: 0 }}
               className="rounded-xl overflow-hidden border border-white/10 bg-zinc-900/60 shadow-[0_0_20px_rgba(255,255,255,0.05)] flex flex-col"
             >
-              <div className="relative overflow-hidden">
+              <div className="relative overflow-hidden cursor-zoom-in group" onClick={() => setImgLightbox("/promos/nutricionista-30bs.jpg")}>
                 <img
                   src="/promos/nutricionista-30bs.jpg"
                   alt="Paquete Especial +30 Bs"
                   loading="lazy"
-                  className="w-full h-auto object-contain"
+                  className="w-full h-auto object-contain transition-transform duration-300 group-hover:scale-[1.02]"
                 />
+                <div className="absolute inset-0 bg-black/0 group-hover:bg-black/15 transition-colors duration-300" />
               </div>
               <div className="p-5 flex flex-col flex-1">
                 <div className="flex items-baseline gap-2 mb-1">
@@ -891,13 +930,14 @@ export default function HomePage() {
               <div className="bg-primary px-4 py-1.5 flex items-center justify-center">
                 <p className="text-black font-heading font-black text-xs tracking-[0.2em] uppercase">Paquete Más Completo</p>
               </div>
-              <div className="relative overflow-hidden">
+              <div className="relative overflow-hidden cursor-zoom-in group" onClick={() => setImgLightbox("/promos/nutricionista-100bs.jpg")}>
                 <img
                   src="/promos/nutricionista-100bs.jpg"
                   alt="Paquete Especial +100 Bs"
                   loading="lazy"
-                  className="w-full h-auto object-contain"
+                  className="w-full h-auto object-contain transition-transform duration-300 group-hover:scale-[1.02]"
                 />
+                <div className="absolute inset-0 bg-black/0 group-hover:bg-black/15 transition-colors duration-300" />
               </div>
               <div className="p-5 flex flex-col flex-1">
                 <div className="flex items-baseline gap-2 mb-1">
