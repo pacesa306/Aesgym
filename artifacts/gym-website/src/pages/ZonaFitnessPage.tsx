@@ -1,7 +1,52 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FaInstagram, FaWhatsapp } from 'react-icons/fa';
-import { MapPin, Clock, ShoppingBag, Star, ChevronRight } from 'lucide-react';
+import { MapPin, Clock, ShoppingBag, Star, ChevronRight, X, ChevronLeft } from 'lucide-react';
+
+const productos = [
+  {
+    img: '/suplementos/whey-isolate-scitec.png',
+    nombre: 'Whey Isolate Scitec',
+    categoria: 'Proteína Isolada',
+    tag: 'MEJOR PRECIO',
+  },
+  {
+    img: '/suplementos/whey-protein-scitec.png',
+    nombre: '100% Whey Protein Scitec',
+    categoria: 'Proteína Whey',
+    tag: 'POPULAR',
+  },
+  {
+    img: '/suplementos/iso-pwdr-metabolic.png',
+    nombre: 'ISO PWDR Metabolic',
+    categoria: 'Proteína Isolada',
+    tag: '0G AZÚCAR',
+  },
+  {
+    img: '/suplementos/whey-protein-nutrex.png',
+    nombre: 'Whey Protein Nutrex',
+    categoria: 'Proteína Whey',
+    tag: 'NATURAL',
+  },
+  {
+    img: '/suplementos/iso-fit-nutrex.png',
+    nombre: 'ISO FIT Nutrex',
+    categoria: '100% Whey Isolate',
+    tag: 'PREMIUM',
+  },
+  {
+    img: '/suplementos/whey-100-pure-nutrex.png',
+    nombre: 'Whey 100% Pure Nutrex',
+    categoria: 'Proteína Whey',
+    tag: 'OFERTA',
+  },
+  {
+    img: '/suplementos/creatina-cell-tech.png',
+    nombre: 'Suplemento Zona Fitness',
+    categoria: 'Alta Performance',
+    tag: 'NUEVO',
+  },
+];
 
 const categorias = [
   {
@@ -96,9 +141,75 @@ const sucursalesConTienda = [
 
 export default function ZonaFitnessPage() {
   const [categoriaActiva, setCategoriaActiva] = useState<number | null>(null);
+  const [lightbox, setLightbox] = useState<number | null>(null);
+
+  // Teclado: Escape cierra, flechas navegan
+  useEffect(() => {
+    if (lightbox === null) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setLightbox(null);
+      if (e.key === 'ArrowLeft')  setLightbox(i => i !== null ? (i - 1 + productos.length) % productos.length : null);
+      if (e.key === 'ArrowRight') setLightbox(i => i !== null ? (i + 1) % productos.length : null);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [lightbox]);
 
   return (
     <div className="min-h-screen bg-[#050505]">
+
+      {/* ── LIGHTBOX ──────────────────────────────────── */}
+      <AnimatePresence>
+        {lightbox !== null && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="fixed inset-0 z-[80] bg-black/97 flex items-center justify-center"
+            onClick={() => setLightbox(null)}
+          >
+            <button
+              className="absolute top-5 right-5 w-11 h-11 rounded-full border border-white/20 flex items-center justify-center text-white hover:text-primary hover:border-primary/50 transition-all z-10"
+              onClick={() => setLightbox(null)}
+              aria-label="Cerrar"
+            >
+              <X size={20} />
+            </button>
+            <button
+              className="absolute left-4 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full border border-white/15 flex items-center justify-center text-white/70 hover:text-primary hover:border-primary/50 transition-all z-10"
+              onClick={e => { e.stopPropagation(); setLightbox(i => i !== null ? (i - 1 + productos.length) % productos.length : null); }}
+              aria-label="Anterior"
+            >
+              <ChevronLeft size={22} />
+            </button>
+            <motion.img
+              key={lightbox}
+              initial={{ opacity: 0, scale: 0.93 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              src={productos[lightbox].img}
+              alt={productos[lightbox].nombre}
+              className="max-h-[90vh] max-w-[90vw] object-contain rounded-xl shadow-[0_0_80px_rgba(220,38,38,0.2)]"
+              onClick={e => e.stopPropagation()}
+            />
+            <button
+              className="absolute right-4 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full border border-white/15 flex items-center justify-center text-white/70 hover:text-primary hover:border-primary/50 transition-all z-10"
+              onClick={e => { e.stopPropagation(); setLightbox(i => i !== null ? (i + 1) % productos.length : null); }}
+              aria-label="Siguiente"
+            >
+              <ChevronRight size={22} />
+            </button>
+            {/* Nombre del producto */}
+            <div className="absolute bottom-6 left-1/2 -translate-x-1/2 text-center pointer-events-none">
+              <p className="text-white/40 text-[10px] font-black tracking-[0.35em] uppercase mb-1">{productos[lightbox].categoria}</p>
+              <p className="text-white font-heading font-black text-base tracking-wider">{productos[lightbox].nombre}</p>
+              <p className="text-white/30 text-xs mt-2">{lightbox + 1} / {productos.length}</p>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* ── HERO ──────────────────────────────────────── */}
       <section className="relative overflow-hidden pt-10 pb-16 md:pt-24 md:pb-32">
@@ -188,6 +299,137 @@ export default function ZonaFitnessPage() {
             >
               <FaWhatsapp size={20} />
               Consultar
+            </a>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ── BANNER ZONA FITNESS ───────────────────────── */}
+      <section className="relative overflow-hidden">
+        <motion.div
+          initial={{ opacity: 0, scale: 1.04 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8 }}
+          className="relative w-full"
+        >
+          <img
+            src="/suplementos/zona-fitness-banner.jpg"
+            alt="Zona Fitness Bolivia — Suplementos de Calidad"
+            className="w-full object-cover max-h-[600px]"
+          />
+          {/* Overlay gradient top & bottom */}
+          <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-transparent to-[#050505]/60 pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#050505]/30 to-transparent pointer-events-none" />
+        </motion.div>
+      </section>
+
+      {/* ── PRODUCTOS DESTACADOS ──────────────────────── */}
+      <section className="py-16 md:py-28 bg-[#050505]">
+        <div className="container mx-auto px-6 md:px-16">
+
+          {/* Header */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="mb-12 md:mb-20"
+          >
+            <p className="text-primary font-heading font-bold text-sm tracking-widest uppercase mb-3 drop-shadow-[0_0_8px_var(--color-primary)]">
+              Zona Fitness · Catálogo
+            </p>
+            <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+              <h2 className="text-4xl md:text-6xl font-heading font-black text-white leading-none">
+                PRODUCTOS<br />
+                <span className="text-primary drop-shadow-[0_0_24px_rgba(220,38,38,0.7)]">DESTACADOS</span>
+              </h2>
+              <p className="text-white/45 text-sm max-w-xs leading-relaxed">
+                Toca cualquier producto para ver el detalle completo con precios y presentaciones disponibles.
+              </p>
+            </div>
+            <div className="mt-6 h-px bg-gradient-to-r from-primary/60 via-primary/20 to-transparent" />
+          </motion.div>
+
+          {/* Grid — 3 cols desktop / 2 tablet / 1 mobile */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+            {productos.map((prod, i) => (
+              <motion.div
+                key={prod.img}
+                initial={{ opacity: 0, y: 32 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-40px' }}
+                transition={{ delay: i * 0.07, duration: 0.5 }}
+                className="group relative overflow-hidden rounded-2xl bg-zinc-950 border border-white/8 cursor-pointer shadow-[0_4px_30px_rgba(0,0,0,0.6)] hover:border-primary/40 hover:shadow-[0_4px_40px_rgba(220,38,38,0.18)] transition-all duration-400"
+                onClick={() => setLightbox(i)}
+              >
+                {/* Imagen */}
+                <div className="relative overflow-hidden aspect-square">
+                  <img
+                    src={prod.img}
+                    alt={prod.nombre}
+                    loading="lazy"
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                  {/* Overlay oscuro en hover */}
+                  <div className="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition-colors duration-400" />
+                  {/* Glow rojo en hover */}
+                  <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-400 bg-gradient-to-t from-primary/20 via-transparent to-transparent pointer-events-none" />
+                  {/* Botón ver detalle */}
+                  <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300">
+                    <div className="bg-primary text-black font-black text-xs tracking-[0.2em] uppercase px-5 py-2.5 rounded-full shadow-[0_0_30px_rgba(220,38,38,0.7)] translate-y-3 group-hover:translate-y-0 transition-transform duration-300">
+                      VER DETALLE
+                    </div>
+                  </div>
+                  {/* Tag badge */}
+                  <div className="absolute top-3 left-3">
+                    <span className="bg-primary text-black font-black text-[9px] tracking-[0.25em] uppercase px-2.5 py-1 rounded-full shadow-[0_0_12px_rgba(220,38,38,0.5)]">
+                      {prod.tag}
+                    </span>
+                  </div>
+                </div>
+
+                {/* Pie de tarjeta */}
+                <div className="px-5 py-4 flex items-center justify-between bg-gradient-to-r from-zinc-950 to-zinc-900/80">
+                  <div>
+                    <p className="text-white/40 text-[9px] font-black tracking-[0.3em] uppercase mb-0.5">{prod.categoria}</p>
+                    <p className="text-white font-heading font-black text-sm leading-tight group-hover:text-primary transition-colors duration-300">{prod.nombre}</p>
+                  </div>
+                  <div className="w-8 h-8 rounded-full border border-white/10 group-hover:border-primary/50 flex items-center justify-center shrink-0 transition-colors duration-300">
+                    <ChevronRight size={14} className="text-white/30 group-hover:text-primary transition-colors duration-300" />
+                  </div>
+                </div>
+
+                {/* Línea glow inferior */}
+                <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-primary/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-400" />
+              </motion.div>
+            ))}
+          </div>
+
+          {/* CTA WhatsApp */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.2 }}
+            className="mt-14 md:mt-20 flex flex-col sm:flex-row items-center justify-center gap-4"
+          >
+            <a
+              href="https://wa.me/59176321802"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-3 bg-primary text-black font-black py-4 px-8 rounded-xl hover:bg-white transition-colors tracking-wider text-sm shadow-[0_4px_30px_rgba(220,38,38,0.4)]"
+            >
+              <FaWhatsapp size={20} />
+              Consultar precios y disponibilidad
+            </a>
+            <a
+              href="https://www.instagram.com/zonafitness_bolivia"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-3 bg-white/5 border border-white/20 text-white font-bold py-4 px-8 rounded-xl hover:border-white/40 hover:bg-white/10 transition-all tracking-wider text-sm"
+            >
+              <FaInstagram size={20} />
+              Ver más en Instagram
             </a>
           </motion.div>
         </div>
