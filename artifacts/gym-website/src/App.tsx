@@ -58,8 +58,8 @@ function App() {
             <IntroAnimation />
             <MarqueeBanner />
             <Navbar />
-            {/* pt-16 mobile topbar / md:pt-14 desktop topbar */}
-            <main className="pt-16 md:pt-14">
+            {/* pt = MarqueeBanner(2rem) + Navbar(3.5rem) = 5.5rem */}
+            <main className="pt-[5.5rem]">
               <Router />
             </main>
             <Footer />

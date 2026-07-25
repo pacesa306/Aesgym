@@ -158,7 +158,8 @@ export default function Navbar() {
   return (
     <>
       {/* ── DESKTOP TOPBAR ─────────────────────────────── */}
-      <header className="hidden md:flex fixed top-0 left-0 right-0 z-50 h-14 items-stretch bg-black/95 border-b border-white/8 backdrop-blur-md">
+      {/* top-8 = debajo del MarqueeBanner (h-8) */}
+      <header className="hidden md:flex fixed top-8 left-0 right-0 z-50 h-14 items-stretch bg-black/95 border-b border-white/8 backdrop-blur-md">
         {/* Logo */}
         <Link
           href="/"
@@ -175,7 +176,8 @@ export default function Navbar() {
       </header>
 
       {/* ── MOBILE TOPBAR ───────────────────────────────── */}
-      <div className="md:hidden fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-5 h-16 bg-black/90 backdrop-blur-md border-b border-white/8">
+      {/* top-8 = debajo del MarqueeBanner (h-8) */}
+      <div className="md:hidden fixed top-8 left-0 right-0 z-50 flex items-center justify-between px-5 h-14 bg-black/90 backdrop-blur-md border-b border-white/8">
         <Link href="/" className="flex items-center gap-1 font-heading font-black tracking-[0.2em] uppercase text-xl">
           <span className="text-white">AESGYM</span>
           <span className="gold-gradient-text">BOLIVIA</span>
