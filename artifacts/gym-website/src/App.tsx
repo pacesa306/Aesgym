@@ -58,11 +58,11 @@ function App() {
             <IntroAnimation />
             <MarqueeBanner />
             <Navbar />
-            {/* md:pl-52 matches the sidebar width (w-52 = 13rem) */}
-            <main className="pt-16 md:pt-0 md:pl-52">
+            {/* pt-16 mobile topbar / md:pt-14 desktop topbar */}
+            <main className="pt-16 md:pt-14">
               <Router />
             </main>
-            <div className="md:pl-52"><Footer /></div>
+            <Footer />
             <FloatingWhatsApp />
             <AudioPlayer />
           </div>

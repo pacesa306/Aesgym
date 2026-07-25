@@ -278,19 +278,6 @@ export default function HomePage() {
             viewport={{ once: true }}
             className="max-w-3xl"
           >
-            {/* Header badges */}
-            <div className="flex flex-wrap items-center gap-3 mb-5">
-              <span className="inline-flex items-center gap-1.5 bg-white/10 border border-white/40 rounded-full px-4 py-1.5 text-xs font-bold tracking-widest uppercase text-white shadow-[0_0_10px_rgba(255,255,255,0.15)] backdrop-blur-sm">
-                Familia AESGYM 🇧🇴
-              </span>
-              <span className="inline-flex items-center gap-1.5 bg-white/10 border border-white/40 rounded-full px-4 py-1.5 text-xs font-bold tracking-widest uppercase text-white shadow-[0_0_10px_rgba(255,255,255,0.15)] backdrop-blur-sm">
-                Desde 2010 🚀
-              </span>
-              <span className="inline-flex items-center gap-1.5 bg-white/10 border border-white/40 rounded-full px-4 py-1.5 text-xs font-bold tracking-widest uppercase text-white shadow-[0_0_10px_rgba(255,255,255,0.15)] backdrop-blur-sm">
-                +16 años de experiencia 🏅
-              </span>
-            </div>
-
             <p className="text-primary font-heading font-bold text-sm tracking-widest uppercase mb-4 drop-shadow-[0_0_8px_var(--color-primary)]">
               AESGYM 🇧🇴 · Bodybuilding Training Center
             </p>

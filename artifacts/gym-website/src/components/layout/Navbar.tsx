@@ -57,29 +57,29 @@ export default function Navbar() {
     return false;
   };
 
-  /* ── SIDEBAR DESKTOP LINK ── */
-  const renderSidebarLink = (item: NavItem, i: number) => {
+  /* ── DESKTOP TOPBAR LINK ── */
+  const renderTopbarLink = (item: NavItem, i: number) => {
     const active = isActive(item);
     const base =
-      'relative w-full flex items-center gap-3 px-5 py-3.5 text-[12px] font-bold tracking-[0.15em] uppercase transition-all duration-200 ' +
+      'relative flex items-center justify-center px-1 py-1 text-[11px] font-bold tracking-[0.08em] uppercase transition-all duration-200 whitespace-nowrap flex-1 min-w-0 ' +
       (active
-        ? 'text-black bg-primary shadow-[0_0_16px_rgba(220,38,38,0.5)] before:absolute before:left-0 before:top-0 before:bottom-0 before:w-[3px] before:bg-white'
-        : 'text-gray-400 hover:text-white hover:bg-white/6');
+        ? 'text-primary'
+        : 'text-gray-400 hover:text-white');
 
     const inner = (
       <>
-        {/* active indicator bar */}
+        <span className="relative truncate">{item.label}</span>
+        {/* active underline */}
         {active && (
-          <span className="absolute left-0 top-0 bottom-0 w-[3px] bg-white rounded-r-full" />
+          <span className="absolute bottom-0 left-1 right-1 h-[2px] bg-primary rounded-full shadow-[0_0_8px_rgba(220,38,38,0.7)]" />
         )}
-        <span className="relative">{item.label}</span>
         {/* hover underline */}
         {!active && (
           <motion.span
-            className="absolute bottom-2 left-5 h-[1px] bg-primary rounded-full"
-            initial={{ width: 0 }}
-            whileHover={{ width: 'calc(100% - 2.5rem)' }}
-            transition={{ duration: 0.2 }}
+            className="absolute bottom-0 left-1 right-1 h-[2px] bg-primary/50 rounded-full"
+            initial={{ scaleX: 0 }}
+            whileHover={{ scaleX: 1 }}
+            transition={{ duration: 0.18 }}
           />
         )}
       </>
@@ -87,7 +87,11 @@ export default function Navbar() {
 
     if (item.kind === 'section') {
       return (
-        <button key={i} onClick={() => goToSection(item.sectionId)} className={base + ' text-left border-none bg-transparent'}>
+        <button
+          key={i}
+          onClick={() => goToSection(item.sectionId)}
+          className={base + ' border-none bg-transparent cursor-pointer'}
+        >
           {inner}
         </button>
       );
@@ -153,30 +157,22 @@ export default function Navbar() {
 
   return (
     <>
-      {/* ── DESKTOP SIDEBAR ─────────────────────────────── */}
-      <aside className="hidden md:flex fixed left-0 top-0 bottom-0 z-50 w-52 flex-col bg-black/95 border-r border-white/8 backdrop-blur-md">
+      {/* ── DESKTOP TOPBAR ─────────────────────────────── */}
+      <header className="hidden md:flex fixed top-0 left-0 right-0 z-50 h-14 items-stretch bg-black/95 border-b border-white/8 backdrop-blur-md">
         {/* Logo */}
-        <Link href="/" className="flex flex-col gap-0 px-5 pt-8 pb-6 font-heading font-black tracking-[0.18em] uppercase leading-tight shrink-0">
-          <span className="text-white text-xl">AESGYM</span>
-          <span className="gold-gradient-text text-xl">BOLIVIA</span>
+        <Link
+          href="/"
+          className="flex items-center gap-1.5 px-4 font-heading font-black tracking-[0.18em] uppercase shrink-0 border-r border-white/8"
+        >
+          <span className="text-white text-base leading-tight">AESGYM</span>
+          <span className="gold-gradient-text text-base leading-tight">BOLIVIA</span>
         </Link>
 
-        {/* Divider */}
-        <div className="mx-5 h-px bg-white/10 mb-2 shrink-0" />
-
-        {/* Nav links — vertical stack */}
-        <nav className="flex flex-col flex-1 overflow-y-auto py-2">
-          {navLinks.map((item, i) => renderSidebarLink(item, i))}
+        {/* Nav links — horizontal row, fill remaining width */}
+        <nav className="flex flex-1 items-stretch overflow-hidden">
+          {navLinks.map((item, i) => renderTopbarLink(item, i))}
         </nav>
-
-        {/* Bottom glow accent */}
-        <div className="shrink-0 px-5 py-5">
-          <div className="h-px bg-gradient-to-r from-transparent via-primary/60 to-transparent" />
-          <p className="text-white/20 text-[9px] tracking-[0.35em] uppercase mt-4 text-center">
-            Since 2010 · Bolivia
-          </p>
-        </div>
-      </aside>
+      </header>
 
       {/* ── MOBILE TOPBAR ───────────────────────────────── */}
       <div className="md:hidden fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-5 h-16 bg-black/90 backdrop-blur-md border-b border-white/8">
