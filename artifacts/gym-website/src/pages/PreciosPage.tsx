@@ -12,7 +12,6 @@ export default function PreciosPage() {
   return (
     <div className="min-h-screen bg-[#050505]">
       <section className="relative overflow-hidden border-b border-white/10 py-14 md:py-24">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(220,38,38,0.16),transparent_42%)]" />
         <div className="container mx-auto px-6 md:px-16">
           <div className="relative mx-auto max-w-4xl text-center">
             <p className="mb-4 text-xs font-black uppercase tracking-[0.3em] text-primary drop-shadow-[0_0_8px_rgba(220,38,38,0.7)]">
