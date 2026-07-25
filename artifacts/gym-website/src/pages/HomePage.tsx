@@ -1012,16 +1012,15 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ── SUPLEMENTOS ─────────────────────────────────── */}
+      {/* ── SUPLEMENTOS — teaser ─────────────────────────── */}
       <section id="suplementos" className="pt-4 pb-24">
         <div className="container mx-auto px-6">
 
-          {/* Header */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="mb-10"
+            className="mb-8"
           >
             <p className="text-primary font-heading font-bold text-sm tracking-widest uppercase mb-3 drop-shadow-[0_0_8px_var(--color-primary)]">
               AESGYM · Tienda Oficial
@@ -1030,90 +1029,71 @@ export default function HomePage() {
               SUPLE<span className="text-primary drop-shadow-[0_0_18px_var(--color-primary)]">MENTOS</span>
             </h2>
             <p className="text-white/60 text-sm mt-3 max-w-xl">
-              Los mejores suplementos para potenciar tu rendimiento. Disponibles en todas nuestras sucursales a través de <span className="text-white font-semibold">Zona Fitness Bolivia</span>.
+              Tienda especializada <span className="text-white font-semibold">dentro del gym</span>. Las mejores marcas internacionales y nacionales, con asesoría experta incluida.
             </p>
           </motion.div>
 
-          {/* Categorías grid */}
-          <div className="grid grid-cols-2 gap-3 mb-8">
+          {/* Categorías — mini preview */}
+          <div className="grid grid-cols-4 gap-2 mb-6">
             {[
-              { emoji: "🥛", nombre: "Proteínas", desc: "Whey, caseína, isolada y vegana" },
-              { emoji: "⚡", nombre: "Pre-Entrenos", desc: "Energía y foco para tu training" },
-              { emoji: "💪", nombre: "Creatina", desc: "Fuerza, potencia y recuperación" },
-              { emoji: "🔋", nombre: "Aminoácidos", desc: "BCAA, EAA y glutamina" },
-              { emoji: "🔥", nombre: "Quemadores", desc: "Termogénicos y fat burners" },
-              { emoji: "🌿", nombre: "Vitaminas", desc: "Multivitamínicos y omega-3" },
+              { emoji: "🥛", nombre: "Proteínas" },
+              { emoji: "⚡", nombre: "Pre-Entrenos" },
+              { emoji: "💪", nombre: "Creatina" },
+              { emoji: "🔋", nombre: "Aminoácidos" },
+              { emoji: "🔥", nombre: "Quemadores" },
+              { emoji: "🌿", nombre: "Vitaminas" },
+              { emoji: "📈", nombre: "Mass Gainers" },
+              { emoji: "🎽", nombre: "Accesorios" },
             ].map((cat, i) => (
               <motion.div
                 key={cat.nombre}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={{ opacity: 0, scale: 0.9 }}
+                whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
-                transition={{ delay: i * 0.06 }}
-                className="relative overflow-hidden rounded-xl border border-white/10 bg-white/[0.03] p-4 hover:border-primary/40 hover:bg-primary/5 transition-all duration-300 group shadow-[0_2px_12px_rgba(0,0,0,0.4)]"
+                transition={{ delay: i * 0.04 }}
+                className="rounded-xl border border-white/10 bg-white/[0.03] p-3 text-center"
               >
-                <div className="text-2xl mb-2">{cat.emoji}</div>
-                <p className="text-white font-heading font-black text-sm leading-tight group-hover:text-primary transition-colors duration-300">
-                  {cat.nombre}
-                </p>
-                <p className="text-white/40 text-[11px] mt-1 leading-snug">{cat.desc}</p>
-                {/* Línea roja inferior al hover */}
-                <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-primary to-transparent scale-x-0 group-hover:scale-x-100 transition-transform duration-400 origin-center" />
+                <div className="text-xl mb-1">{cat.emoji}</div>
+                <p className="text-white/70 text-[10px] font-bold leading-tight">{cat.nombre}</p>
               </motion.div>
             ))}
           </div>
 
-          {/* Banner Zona Fitness Bolivia */}
+          {/* CTA card */}
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ delay: 0.15 }}
             className="relative overflow-hidden rounded-2xl border border-primary/50 bg-gradient-to-br from-primary/10 via-black to-zinc-900 shadow-[0_0_40px_rgba(220,38,38,0.25)] p-7"
           >
-            {/* Glow de fondo */}
             <div className="absolute -top-10 -right-10 w-48 h-48 rounded-full bg-primary/15 blur-3xl pointer-events-none" />
-            <div className="absolute -bottom-10 -left-10 w-36 h-36 rounded-full bg-primary/10 blur-2xl pointer-events-none" />
-
-            <div className="relative flex flex-col gap-5">
-              {/* Branding */}
+            <div className="relative flex flex-col gap-4">
               <div>
                 <p className="text-primary text-[10px] font-black tracking-[0.35em] uppercase mb-2 drop-shadow-[0_0_6px_var(--color-primary)]">
-                  Partner Oficial · Santa Cruz, Bolivia
+                  Zona Fitness Bolivia · Partner Oficial
                 </p>
                 <h3 className="text-white font-heading font-black text-2xl leading-tight">
-                  Zona Fitness <span className="text-primary drop-shadow-[0_0_12px_var(--color-primary)]">Bolivia</span>
+                  Tu suplemento ideal,<br />
+                  <span className="text-primary drop-shadow-[0_0_12px_var(--color-primary)]">a un paso del gym.</span>
                 </h3>
                 <p className="text-white/55 text-sm mt-2 leading-relaxed">
-                  Tienda especializada en suplementación deportiva. Encuentran los mejores productos de las marcas más reconocidas, con asesoría experta para alcanzar tus objetivos.
+                  Disponible en las 7 sucursales AESGYM. Compra antes o después de entrenar, sin salir.
                 </p>
               </div>
-
-              {/* Puntos clave */}
               <div className="flex flex-col gap-2.5">
-                {[
-                  "Marcas internacionales y nacionales",
-                  "Asesoría personalizada gratuita",
-                  "Disponible en las sucursales AESGYM",
-                  "Productos 100% originales y garantizados",
-                ].map((item) => (
+                {["Marcas internacionales y nacionales", "Asesoría experta gratuita", "Productos 100% originales"].map(item => (
                   <div key={item} className="flex items-center gap-2.5">
                     <div className="w-1.5 h-1.5 rounded-full bg-primary shrink-0 shadow-[0_0_6px_var(--color-primary)]" />
                     <span className="text-white/75 text-sm">{item}</span>
                   </div>
                 ))}
               </div>
-
-              {/* CTA */}
-              <a
-                href="https://www.instagram.com/zonafitness_bolivia"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-3 w-full bg-gradient-to-r from-[#E1306C] to-[#833AB4] text-white font-bold py-3.5 px-6 rounded-xl hover:brightness-110 active:scale-95 transition-all duration-200 tracking-wider text-sm shadow-[0_4px_20px_rgba(225,48,108,0.35)]"
+              <Link
+                href="/suplementos"
+                className="inline-flex items-center justify-center gap-3 w-full bg-primary text-black font-black py-3.5 px-6 rounded-xl hover:bg-white transition-colors tracking-wider text-sm shadow-[0_0_20px_rgba(220,38,38,0.4)]"
               >
-                <FaInstagram size={20} />
-                @zonafitness_bolivia
-              </a>
+                Ver tienda completa <ArrowRight size={16} />
+              </Link>
             </div>
           </motion.div>
 

@@ -14,6 +14,22 @@ const resultados = [
   '/nutricionista/resultado8.jpg',
   '/nutricionista/resultado9.jpg',
   '/nutricionista/resultado10.jpg',
+  '/nutricionista/resultado11.jpg',
+  '/nutricionista/resultado13.jpg',
+  '/nutricionista/resultado14.jpg',
+  '/nutricionista/resultado15.jpg',
+  '/nutricionista/resultado16.jpg',
+  '/nutricionista/resultado17.jpg',
+  '/nutricionista/resultado18.jpg',
+  '/nutricionista/resultado19.jpg',
+  '/nutricionista/resultado20.jpg',
+  '/nutricionista/resultado21.jpg',
+  '/nutricionista/resultado22.jpg',
+  '/nutricionista/resultado23.jpg',
+  '/nutricionista/resultado24.jpg',
+  '/nutricionista/resultado25.jpg',
+  '/nutricionista/resultado26.jpg',
+  '/nutricionista/resultado27.jpg',
 ];
 
 const paquetes = [
