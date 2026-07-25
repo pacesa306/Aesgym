@@ -20,6 +20,7 @@ import AudioPlayer from '@/components/AudioPlayer';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import FloatingWhatsApp from '@/components/FloatingWhatsApp';
+import MobileBottomBar from '@/components/MobileBottomBar';
 
 function ScrollToTop() {
   const [location] = useLocation();
@@ -60,12 +61,13 @@ function App() {
             <IntroAnimation />
             <MarqueeBanner />
             <Navbar />
-            {/* pt = MarqueeBanner(2rem) + Navbar(3.5rem) = 5.5rem */}
-            <main className="pt-[5.5rem]">
+            {/* pt = MarqueeBanner(2rem) + Navbar(3.5rem) = 5.5rem; pb-16 mobile = bottom bar */}
+            <main className="pt-[5.5rem] pb-16 md:pb-0">
               <Router />
             </main>
             <Footer />
             <FloatingWhatsApp />
+            <MobileBottomBar />
             <AudioPlayer />
           </div>
         </WouterRouter>
