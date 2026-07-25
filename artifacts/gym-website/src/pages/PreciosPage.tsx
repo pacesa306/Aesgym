@@ -45,7 +45,7 @@ export default function PreciosPage() {
                   </div>
                   <div>
                     <h3 className="text-white font-heading font-bold text-lg leading-tight">{branch.name}</h3>
-                    <p className="text-gray-500 text-xs">{branch.address}</p>
+                    <p className="text-white/60 text-xs">{branch.address}</p>
                   </div>
                 </div>
 
@@ -62,8 +62,8 @@ export default function PreciosPage() {
                       viewport={{ once: true }}
                       transition={{ delay: i * 0.04 }}
                       className={`relative flex flex-col gap-1 rounded-lg p-4 border transition-all duration-200 bg-[#111] hover:bg-zinc-900
-                        border-white/70 shadow-[0_0_16px_rgba(255,255,255,0.5)] hover:shadow-[0_0_30px_rgba(255,255,255,0.8)]
-                        ${plan.highlight ? '!border-white !shadow-[0_0_28px_rgba(255,255,255,0.9)]' : ''}`}
+                        border-red-700/60 shadow-[0_0_14px_rgba(220,38,38,0.45)] hover:shadow-[0_0_28px_rgba(220,38,38,0.75)]
+                        ${plan.highlight ? '!border-primary !shadow-[0_0_32px_rgba(220,38,38,0.9),0_0_8px_rgba(220,38,38,0.6)]' : ''}`}
                     >
                       {plan.highlight && (
                         <span className="absolute -top-3 left-1/2 -translate-x-1/2 bg-primary text-black text-[10px] font-black tracking-wider px-3 py-0.5 rounded-full whitespace-nowrap shadow-lg">
@@ -79,7 +79,7 @@ export default function PreciosPage() {
                       <p className="text-3xl font-heading font-black leading-none text-white">
                         {plan.price} <span className="text-lg font-bold">Bs.</span>
                       </p>
-                      <p className="text-gray-500 text-xs leading-snug mt-1">{plan.desc}</p>
+                      <p className="text-white/80 text-xs leading-snug mt-1">{plan.desc}</p>
                     </motion.a>
                   ))}
                 </div>
