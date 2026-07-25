@@ -10,7 +10,7 @@ const items = [
   { href: '/',            icon: Home,       label: 'Inicio'      },
   { href: '/sucursales',  icon: MapPin,     label: 'Sucursales'  },
   { href: '/precios',     icon: DollarSign, label: 'Precios'     },
-  { href: '/sucursales',  icon: UserPlus,   label: 'Inscríbete'  },
+  { href: '/inscripcion', icon: UserPlus,   label: 'Inscríbete'  },
 ];
 
 export default function MobileBottomBar() {

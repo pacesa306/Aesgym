@@ -283,7 +283,7 @@ export default function HomePage() {
               className="mt-7 flex flex-col gap-3 sm:flex-row"
             >
               <Link
-                href="/inscripcion"
+                href="/sucursales"
                 className="group inline-flex items-center justify-center gap-3 bg-primary px-7 py-4 font-heading text-xs font-black uppercase tracking-[0.16em] text-white shadow-[0_0_22px_rgba(220,38,38,0.35)] transition-all hover:bg-red-500 hover:shadow-[0_0_32px_rgba(220,38,38,0.58)]"
               >
                 Inscríbete ahora
