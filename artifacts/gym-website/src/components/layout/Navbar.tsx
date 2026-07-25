@@ -16,8 +16,8 @@ const navLinks: NavItem[] = [
   { label: "¿Quiénes somos?", kind: 'section', sectionId: 'quienes-somos'  },
   { label: "Nutricionista",   kind: 'page',    href: '/nutricionista'     },
   { label: "Suplementos",     kind: 'page',    href: '/suplementos'       },
-  { label: "Redes Sociales",  kind: 'page',    href: '/redes'             },
-  { label: "Buzón de Sugerencias", kind: 'page',    href: '/buzon'             },
+  { label: "Redes",           kind: 'page',    href: '/redes'             },
+  { label: "Buzón",           kind: 'page',    href: '/buzon'             },
 ];
 
 // Sección pendiente de scroll después de navegar a /
@@ -34,8 +34,6 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Cuando la ruta cambia a '/', ejecuta el scroll pendiente usando doble
-  // requestAnimationFrame para garantizar que el DOM ya renderizó la página.
   useEffect(() => {
     if (location === '/' && pendingSectionId) {
       const id = pendingSectionId;
@@ -67,41 +65,66 @@ export default function Navbar() {
 
   const renderDesktopLink = (item: NavItem, i: number) => {
     const active = isActive(item);
-    const base =
-      "relative text-[13px] font-bold tracking-widest uppercase px-4 py-2 rounded-full transition-all duration-200 " +
-      (active
-        ? "text-black bg-primary shadow-[0_0_14px_rgba(220,38,38,0.5)]"
-        : "text-gray-300 hover:text-white hover:bg-white/8");
 
     const inner = (
+      <span className="relative z-10 whitespace-nowrap">{item.label}</span>
+    );
+
+    const baseClass = `
+      relative group flex items-center justify-center
+      text-[11px] font-black tracking-wider uppercase
+      px-3 py-1.5 rounded-full
+      transition-all duration-200 cursor-pointer
+      ${active
+        ? 'text-black'
+        : 'text-gray-300 hover:text-white'
+      }
+    `;
+
+    const content = (
       <>
-        {item.label}
-        {!active && (
-          <motion.span
-            className="absolute bottom-1 left-1/2 -translate-x-1/2 h-[2px] bg-primary rounded-full"
-            initial={{ width: 0 }}
-            whileHover={{ width: '60%' }}
-            transition={{ duration: 0.2 }}
-          />
+        {/* Active glow background */}
+        {active && (
+          <span className="absolute inset-0 rounded-full bg-gradient-to-br from-red-400 via-primary to-red-700 shadow-[0_0_18px_rgba(220,38,38,0.8),0_0_40px_rgba(220,38,38,0.35)] z-0" />
         )}
+
+        {/* Hover shimmer background */}
+        {!active && (
+          <span className="absolute inset-0 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-200
+            bg-gradient-to-br from-white/10 via-white/5 to-transparent
+            border border-white/15 shadow-[0_0_12px_rgba(255,255,255,0.08)]
+            z-0" />
+        )}
+
+        {/* Shine sweep */}
+        {active && (
+          <span className="absolute inset-0 rounded-full overflow-hidden z-10 pointer-events-none">
+            <span className="absolute -inset-y-1 -left-4 w-8 bg-white/30 rotate-12 blur-sm translate-x-0 animate-[shine_2.5s_ease-in-out_infinite]" />
+          </span>
+        )}
+
+        {inner}
       </>
     );
 
     if (item.kind === 'section') {
       return (
-        <button key={i} onClick={() => goToSection(item.sectionId)} className={base}>
-          {inner}
+        <button key={i} onClick={() => goToSection(item.sectionId)} className={baseClass}>
+          {content}
         </button>
       );
     }
     return (
-      <Link key={i} href={item.href} className={base}>
-        {inner}
+      <Link key={i} href={item.href} className={baseClass}>
+        {content}
       </Link>
     );
   };
 
   const renderMobileLink = (item: NavItem, i: number) => {
+    const fullLabel = item.kind === 'page' && item.href === '/redes' ? 'Redes Sociales'
+      : item.kind === 'page' && item.href === '/buzon' ? 'Buzón de Sugerencias'
+      : item.label;
     const cls = "relative text-2xl font-heading font-semibold text-white hover:text-primary transition-colors duration-200";
     if (item.kind === 'section') {
       return (
@@ -113,7 +136,7 @@ export default function Navbar() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: i * 0.06, ease: 'easeOut' }}
         >
-          {item.label}
+          {fullLabel}
         </motion.button>
       );
     }
@@ -125,7 +148,7 @@ export default function Navbar() {
         transition={{ delay: i * 0.06, ease: 'easeOut' }}
       >
         <Link href={item.href} onClick={() => setMobileMenuOpen(false)} className={cls}>
-          {item.label}
+          {fullLabel}
         </Link>
       </motion.div>
     );
@@ -133,30 +156,53 @@ export default function Navbar() {
 
   return (
     <>
+      <style>{`
+        @keyframes shine {
+          0%   { transform: translateX(-200%) rotate(12deg); }
+          60%  { transform: translateX(400%) rotate(12deg); }
+          100% { transform: translateX(400%) rotate(12deg); }
+        }
+      `}</style>
+
       <nav
-        className={`fixed top-8 left-0 right-0 z-50 transition-all duration-300 ${
-          scrolled ? 'backdrop-blur-md bg-black/85 border-b border-white/8 shadow-[0_4px_30px_rgba(0,0,0,0.5)]' : 'bg-transparent'
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+          scrolled
+            ? 'backdrop-blur-md bg-black/90 border-b border-white/8 shadow-[0_4px_30px_rgba(0,0,0,0.6)]'
+            : 'bg-gradient-to-b from-black/70 to-transparent'
         }`}
       >
-        <div className="container mx-auto px-6 h-20 flex items-center justify-between">
+        {/* Top shimmer line */}
+        <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/70 to-transparent" />
+
+        <div className="container mx-auto px-4 h-16 flex items-center justify-between gap-3">
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-1 font-heading font-black tracking-[0.2em] uppercase text-2xl shrink-0">
+          <Link href="/" className="flex items-center gap-1 font-heading font-black tracking-[0.18em] uppercase text-xl shrink-0">
             <span className="text-white">AESGYM</span>
             <span className="gold-gradient-text">BOLIVIA</span>
           </Link>
 
-          {/* Desktop nav — pill container */}
-          <div className="hidden md:flex items-center gap-1 bg-white/5 border border-white/10 rounded-full px-2 py-1.5 backdrop-blur-sm">
+          {/* Desktop nav */}
+          <div className="hidden lg:flex items-center gap-0.5
+            bg-gradient-to-b from-white/[0.07] to-white/[0.03]
+            border border-white/12
+            rounded-full px-2 py-1.5
+            backdrop-blur-sm
+            shadow-[0_2px_20px_rgba(0,0,0,0.4),inset_0_1px_0_rgba(255,255,255,0.1)]
+            flex-wrap justify-center
+          ">
             {navLinks.map((item, i) => renderDesktopLink(item, i))}
           </div>
 
           {/* Mobile burger */}
           <button
-            className="md:hidden flex items-center justify-center w-12 h-12 rounded-full bg-transparent text-white hover:text-primary transition-all"
+            className="lg:hidden flex items-center justify-center w-10 h-10 rounded-full
+              bg-white/5 border border-white/15
+              text-white hover:text-primary hover:border-primary/40
+              transition-all shadow-[0_0_12px_rgba(255,255,255,0.05)]"
             onClick={() => setMobileMenuOpen(true)}
             aria-label="Abrir menú"
           >
-            <Menu size={32} />
+            <Menu size={22} />
           </button>
         </div>
       </nav>
@@ -171,9 +217,7 @@ export default function Navbar() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
           >
-            {/* Background */}
             <div className="absolute inset-0 bg-black" />
-            {/* Red accent bar */}
             <motion.div
               className="absolute left-0 top-0 bottom-0 w-1 bg-primary"
               initial={{ scaleY: 0 }}
@@ -183,7 +227,6 @@ export default function Navbar() {
               transition={{ duration: 0.4, ease: 'easeInOut' }}
             />
 
-            {/* Close */}
             <div className="relative flex justify-end p-6">
               <button
                 className="flex items-center justify-center w-10 h-10 rounded-full border border-white/20 text-white hover:text-primary hover:border-primary/50 transition-all"
@@ -194,11 +237,9 @@ export default function Navbar() {
               </button>
             </div>
 
-            {/* Links */}
             <div className="relative flex flex-col justify-center flex-1 px-8 gap-8">
               {navLinks.map((item, i) => renderMobileLink(item, i))}
 
-              {/* CTA button */}
               <motion.a
                 href="https://wa.me/59161533893"
                 target="_blank"
@@ -213,7 +254,6 @@ export default function Navbar() {
               </motion.a>
             </div>
 
-            {/* Bottom label */}
             <motion.p
               className="relative text-center text-gray-600 text-xs tracking-[0.3em] uppercase pb-8"
               initial={{ opacity: 0 }}

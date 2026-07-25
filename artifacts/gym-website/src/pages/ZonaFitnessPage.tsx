@@ -181,7 +181,7 @@ export default function ZonaFitnessPage() {
               @zonafitness_bolivia
             </a>
             <a
-              href="https://wa.me/59162239239"
+              href="https://wa.me/59176321802"
               target="_blank"
               rel="noopener noreferrer"
               className="flex-1 inline-flex items-center justify-center gap-3 bg-primary text-black font-black py-4 px-6 rounded-xl hover:bg-white transition-colors tracking-wider text-sm shadow-[0_4px_24px_rgba(220,38,38,0.4)]"
@@ -414,7 +414,7 @@ export default function ZonaFitnessPage() {
                   Seguir @zonafitness_bolivia
                 </a>
                 <a
-                  href="https://wa.me/59162239239"
+                  href="https://wa.me/59176321802"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-3 w-full border border-white/20 text-white font-bold py-4 px-6 rounded-xl hover:border-white/50 hover:bg-white/5 transition-all tracking-wider text-sm"
