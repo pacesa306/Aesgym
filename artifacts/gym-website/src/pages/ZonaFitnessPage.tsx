@@ -40,6 +40,24 @@ const productosAminoacidos = [
     precio: '410BS',
     detalle: '570Gr · 30 Serv.',
   },
+  {
+    img: '/aminoacidos/creatina-insane-labz.png',
+    nombre: 'Creatina Insane Labz',
+    precio: '350BS',
+    detalle: '60 Serv.',
+  },
+  {
+    img: '/aminoacidos/creatina-nutrex.png',
+    nombre: 'Creatina Nutrex',
+    precio: '350BS / 750BS',
+    detalle: '300Gr · 1000Gr 200Serv.',
+  },
+  {
+    img: '/aminoacidos/creatina-dragon-pharma.png',
+    nombre: 'Creatina Dragon Pharma',
+    precio: '400BS / 850BS',
+    detalle: '300Gr · 1000Gr 200Serv.',
+  },
 ];
 
 const productosGanadorPeso = [
