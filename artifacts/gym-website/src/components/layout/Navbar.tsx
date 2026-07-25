@@ -86,7 +86,7 @@ export default function Navbar() {
     );
 
     const vibrateProps = item.label === 'Sucursales' ? {
-      animate: { rotate: [0, -25, 25, -20, 20, -12, 12, -5, 5, 0], scale: [1, 5, 5, 4, 4, 2.5, 2.5, 1, 1, 1] },
+      animate: { rotate: [0, -25, 25, -20, 20, -12, 12, -5, 5, 0], scale: [1, 0.5, 0.5, 0.65, 0.65, 0.8, 0.8, 1, 1, 1] },
       transition: { repeat: Infinity, duration: 0.45, ease: 'easeInOut' as const, repeatDelay: 0.25 },
     } : {};
 
