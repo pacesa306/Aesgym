@@ -215,6 +215,109 @@ export default function HomePage() {
   return (
     <div className="min-h-screen bg-[#050505]">
 
+      {/* ── HERO PRINCIPAL ─────────────────────────────── */}
+      <section className="relative isolate min-h-[calc(100svh-5.5rem)] overflow-hidden border-b border-white/10 bg-black">
+        {/* Poster first, video on top: the image remains a dependable fallback on slow connections. */}
+        <img
+          src="/hero-cover.jpg"
+          alt=""
+          aria-hidden="true"
+          className="absolute inset-0 h-full w-full object-cover object-center opacity-80 md:object-[center_42%]"
+        />
+        <video
+          className="absolute inset-0 h-full w-full object-cover object-center opacity-75 mix-blend-screen md:object-[center_38%]"
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="metadata"
+          poster="/hero-cover.jpg"
+          aria-hidden="true"
+        >
+          <source src="/promos/cumpleanero-video.mp4" type="video/mp4" />
+        </video>
+
+        {/* Keep the footage dramatic without losing legibility. */}
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0.72)_0%,rgba(0,0,0,0.18)_38%,rgba(0,0,0,0.82)_100%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_72%_38%,rgba(220,38,38,0.18),transparent_36%)]" />
+        <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black via-black/55 to-transparent" />
+
+        <div className="relative z-10 flex min-h-[calc(100svh-5.5rem)] flex-col justify-between px-6 pb-9 pt-10 md:px-16 md:pb-14 md:pt-16">
+          <div className="flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.3em] text-white/75 md:text-xs">
+            <span className="h-px w-10 bg-primary shadow-[0_0_10px_rgba(220,38,38,0.9)]" />
+            <span>Santa Cruz de la Sierra · Bolivia</span>
+          </div>
+
+          <div className="max-w-4xl">
+            <motion.p
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.15, duration: 0.6 }}
+              className="mb-4 font-heading text-xs font-black uppercase tracking-[0.34em] text-primary drop-shadow-[0_0_12px_rgba(220,38,38,0.75)] md:text-sm"
+            >
+              Bodybuilding Training Center
+            </motion.p>
+            <motion.h1
+              initial={{ opacity: 0, y: 22 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.25, duration: 0.7 }}
+              className="max-w-4xl font-heading text-[clamp(2.7rem,9vw,7.8rem)] font-black uppercase leading-[0.88] tracking-[-0.045em] text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.65)]"
+            >
+              Tu mejor versión
+              <span className="mt-2 block text-primary drop-shadow-[0_0_22px_rgba(220,38,38,0.45)]">se entrena.</span>
+            </motion.h1>
+            <motion.p
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.42, duration: 0.6 }}
+              className="mt-6 max-w-xl text-sm leading-relaxed text-white/75 md:text-lg"
+            >
+              Equipamiento, comunidad y disciplina para construir resultados que se notan.
+              Entrena en AESGYM, donde cada repetición cuenta.
+            </motion.p>
+
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.56, duration: 0.6 }}
+              className="mt-7 flex flex-col gap-3 sm:flex-row"
+            >
+              <Link
+                href="/inscripcion"
+                className="group inline-flex items-center justify-center gap-3 bg-primary px-7 py-4 font-heading text-xs font-black uppercase tracking-[0.16em] text-white shadow-[0_0_22px_rgba(220,38,38,0.35)] transition-all hover:bg-red-500 hover:shadow-[0_0_32px_rgba(220,38,38,0.58)]"
+              >
+                Inscríbete ahora
+                <ArrowRight size={17} className="transition-transform group-hover:translate-x-1" />
+              </Link>
+              <Link
+                href="/sucursales"
+                className="inline-flex items-center justify-center gap-3 border border-white/45 bg-black/35 px-7 py-4 font-heading text-xs font-black uppercase tracking-[0.16em] text-white backdrop-blur-sm transition-all hover:border-white hover:bg-white hover:text-black"
+              >
+                Ver sucursales
+                <span className="text-primary">07</span>
+              </Link>
+            </motion.div>
+          </div>
+
+          <div className="mt-10 flex items-end justify-between gap-5 border-t border-white/20 pt-5">
+            <div className="flex gap-6 md:gap-10">
+              <div>
+                <p className="font-heading text-xl font-black text-white md:text-3xl">07</p>
+                <p className="mt-1 text-[9px] font-bold uppercase tracking-[0.18em] text-white/55 md:text-[10px]">Sucursales</p>
+              </div>
+              <div>
+                <p className="font-heading text-xl font-black text-white md:text-3xl">24/7</p>
+                <p className="mt-1 text-[9px] font-bold uppercase tracking-[0.18em] text-white/55 md:text-[10px]">Entrena sin excusas</p>
+              </div>
+            </div>
+            <div className="hidden items-center gap-3 text-right text-[10px] font-bold uppercase tracking-[0.18em] text-white/60 sm:flex">
+              <span>Desliza para conocer AESGYM</span>
+              <span className="h-8 w-px bg-primary" />
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Lightbox — ¿Quiénes somos? images */}
       <AnimatePresence>
         {qsLightbox !== null && (

@@ -113,6 +113,9 @@ export default function IntroAnimation() {
   const [flash, setFlash] = useState(false);
 
   useEffect(() => {
+    // Permite revisar páginas profundas sin esperar la intro en previews automatizados.
+    if (new URLSearchParams(window.location.search).has('no-intro')) return;
+
     const hasShown = sessionStorage.getItem('gym-intro-shown');
     if (!hasShown) {
       setShow(true);
