@@ -3,6 +3,45 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { FaInstagram, FaWhatsapp } from 'react-icons/fa';
 import { MapPin, Clock, ShoppingBag, Star, ChevronRight, X, ChevronLeft } from 'lucide-react';
 
+const productosAminoacidos = [
+  {
+    img: '/aminoacidos/beta-alanine-metabolic.png',
+    nombre: 'Beta Alanine Metabolic',
+    precio: '250BS',
+    detalle: '300gr',
+  },
+  {
+    img: '/aminoacidos/glutamina-pure-nutrex.png',
+    nombre: 'Glutamina Pure Nutrex',
+    precio: '300BS / 610BS',
+    detalle: '300gr 60Serv. · 1000gr 200Serv.',
+  },
+  {
+    img: '/aminoacidos/eaa-hydratation-nutrex.png',
+    nombre: 'EAA+Hydratation Nutrex',
+    precio: '380BS',
+    detalle: '30 Serv.',
+  },
+  {
+    img: '/aminoacidos/glutamina-scitec.png',
+    nombre: 'Glutamina Scitec',
+    precio: '380BS',
+    detalle: '600gr',
+  },
+  {
+    img: '/aminoacidos/bcaa-glutamina-scitec.png',
+    nombre: 'BCAA+Glutamina Scitec',
+    precio: '460BS',
+    detalle: '600Gr',
+  },
+  {
+    img: '/aminoacidos/amino-charge-scitec.png',
+    nombre: 'Amino Charge Scitec',
+    precio: '410BS',
+    detalle: '570Gr · 30 Serv.',
+  },
+];
+
 const productosGanadorPeso = [
   {
     img: '/ganador-de-peso/nitrohard.png',
@@ -181,6 +220,7 @@ export default function ZonaFitnessPage() {
   const [categoriaActiva, setCategoriaActiva] = useState<number | null>(null);
   const [lightbox, setLightbox] = useState<number | null>(null);
   const [lightboxGP, setLightboxGP] = useState<number | null>(null);
+  const [lightboxAA, setLightboxAA] = useState<number | null>(null);
 
   // Teclado: Escape cierra, flechas navegan (suplementos)
   useEffect(() => {
@@ -193,6 +233,18 @@ export default function ZonaFitnessPage() {
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [lightbox]);
+
+  // Teclado: Escape cierra, flechas navegan (aminoácidos)
+  useEffect(() => {
+    if (lightboxAA === null) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setLightboxAA(null);
+      if (e.key === 'ArrowLeft')  setLightboxAA(i => i !== null ? (i - 1 + productosAminoacidos.length) % productosAminoacidos.length : null);
+      if (e.key === 'ArrowRight') setLightboxAA(i => i !== null ? (i + 1) % productosAminoacidos.length : null);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [lightboxAA]);
 
   // Teclado: Escape cierra, flechas navegan (ganador de peso)
   useEffect(() => {
@@ -257,6 +309,59 @@ export default function ZonaFitnessPage() {
               <p className="text-white/40 text-[10px] font-black tracking-[0.35em] uppercase mb-1">{productos[lightbox].categoria}</p>
               <p className="text-white font-heading font-black text-base tracking-wider">{productos[lightbox].nombre}</p>
               <p className="text-white/30 text-xs mt-2">{lightbox + 1} / {productos.length}</p>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* ── LIGHTBOX AMINOÁCIDOS ─────────────────────── */}
+      <AnimatePresence>
+        {lightboxAA !== null && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="fixed inset-0 z-[80] bg-black/97 flex items-center justify-center"
+            onClick={() => setLightboxAA(null)}
+          >
+            <button
+              className="absolute top-5 right-5 w-11 h-11 rounded-full border border-white/20 flex items-center justify-center text-white hover:text-primary hover:border-primary/50 transition-all z-10"
+              onClick={() => setLightboxAA(null)}
+              aria-label="Cerrar"
+            >
+              <X size={20} />
+            </button>
+            <button
+              className="absolute left-4 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full border border-white/15 flex items-center justify-center text-white/70 hover:text-primary hover:border-primary/50 transition-all z-10"
+              onClick={e => { e.stopPropagation(); setLightboxAA(i => i !== null ? (i - 1 + productosAminoacidos.length) % productosAminoacidos.length : null); }}
+              aria-label="Anterior"
+            >
+              <ChevronLeft size={22} />
+            </button>
+            <motion.img
+              key={lightboxAA}
+              initial={{ opacity: 0, scale: 0.93 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              src={productosAminoacidos[lightboxAA].img}
+              alt={productosAminoacidos[lightboxAA].nombre}
+              className="max-h-[90vh] max-w-[90vw] object-contain rounded-xl shadow-[0_0_80px_rgba(220,38,38,0.2)]"
+              onClick={e => e.stopPropagation()}
+            />
+            <button
+              className="absolute right-4 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full border border-white/15 flex items-center justify-center text-white/70 hover:text-primary hover:border-primary/50 transition-all z-10"
+              onClick={e => { e.stopPropagation(); setLightboxAA(i => i !== null ? (i + 1) % productosAminoacidos.length : null); }}
+              aria-label="Siguiente"
+            >
+              <ChevronRight size={22} />
+            </button>
+            <div className="absolute bottom-6 left-1/2 -translate-x-1/2 text-center pointer-events-none">
+              <p className="text-white/40 text-[10px] font-black tracking-[0.35em] uppercase mb-1">Aminoácidos</p>
+              <p className="text-white font-heading font-black text-base tracking-wider">{productosAminoacidos[lightboxAA].nombre}</p>
+              <p className="text-primary font-black text-lg mt-1">{productosAminoacidos[lightboxAA].precio}</p>
+              <p className="text-white/30 text-xs mt-1">{lightboxAA + 1} / {productosAminoacidos.length}</p>
             </div>
           </motion.div>
         )}
@@ -628,6 +733,131 @@ export default function ZonaFitnessPage() {
                 {/* Botón WhatsApp */}
                 <a
                   href={`https://wa.me/59176321802?text=${encodeURIComponent(`Hola! Me interesa el producto: ${prod.nombre} (${prod.precio}${prod.peso ? ' - ' + prod.peso : ''})`)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-center gap-2 w-full bg-[#25D366]/10 hover:bg-[#25D366] border border-[#25D366]/40 hover:border-[#25D366] text-[#25D366] hover:text-black font-black text-xs tracking-[0.15em] uppercase py-3 rounded-xl transition-all duration-250 shadow-[0_0_16px_rgba(37,211,102,0.1)] hover:shadow-[0_0_24px_rgba(37,211,102,0.4)] active:scale-[0.97]"
+                  onClick={e => e.stopPropagation()}
+                >
+                  <FaWhatsapp size={16} />
+                  Consultar precio
+                </a>
+              </motion.div>
+            ))}
+          </div>
+
+          {/* CTA WhatsApp */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.2 }}
+            className="mt-14 md:mt-20 flex flex-col sm:flex-row items-center justify-center gap-4"
+          >
+            <a
+              href="https://wa.me/59176321802"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-3 bg-primary text-black font-black py-4 px-8 rounded-xl hover:bg-white transition-colors tracking-wider text-sm shadow-[0_4px_30px_rgba(220,38,38,0.4)]"
+            >
+              <FaWhatsapp size={20} />
+              Consultar precios y disponibilidad
+            </a>
+            <a
+              href="https://www.instagram.com/zonafitness_bolivia"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-3 bg-white/5 border border-white/20 text-white font-bold py-4 px-8 rounded-xl hover:border-white/40 hover:bg-white/10 transition-all tracking-wider text-sm"
+            >
+              <FaInstagram size={20} />
+              Ver más en Instagram
+            </a>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ── AMINOÁCIDOS ───────────────────────────────── */}
+      <section className="pt-0 pb-16 md:pb-28 bg-[#050505]">
+        <div className="container mx-auto px-6 md:px-16">
+
+          {/* Header */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="mb-5 md:mb-10"
+          >
+            <p className="text-primary font-heading font-bold text-sm tracking-widest uppercase mb-3 drop-shadow-[0_0_8px_var(--color-primary)]">
+              Zona Fitness · Catálogo
+            </p>
+            <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+              <h2 className="text-3xl md:text-6xl font-heading font-black text-white leading-none">
+                AMINO<br />
+                <span className="text-primary drop-shadow-[0_0_24px_rgba(220,38,38,0.7)]">ÁCIDOS</span>
+              </h2>
+              <p className="text-white/45 text-sm max-w-xs leading-relaxed">
+                BCAA, EAA, glutamina y más. Recuperación y crecimiento muscular óptimos. Toca cualquier producto para ver el detalle.
+              </p>
+            </div>
+            <div className="mt-6 h-px bg-gradient-to-r from-primary/60 via-primary/20 to-transparent" />
+          </motion.div>
+
+          {/* Grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+            {productosAminoacidos.map((prod, i) => (
+              <motion.div
+                key={prod.img}
+                initial={{ opacity: 0, y: 32 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-40px' }}
+                transition={{ delay: i * 0.07, duration: 0.5 }}
+                className="flex flex-col gap-2"
+              >
+                {/* Tarjeta */}
+                <div
+                  className="group relative overflow-hidden rounded-2xl bg-black cursor-pointer transition-all duration-400"
+                  style={{ border: '1.5px solid rgba(255,255,255,0.18)', boxShadow: '0 0 0 1px rgba(255,255,255,0.06), 0 0 16px rgba(255,255,255,0.18), 0 0 28px rgba(220,38,38,0.12)' }}
+                  onClick={() => setLightboxAA(i)}
+                >
+                  {/* Imagen */}
+                  <div className="relative overflow-hidden bg-black">
+                    <div className="absolute inset-0 z-10 pointer-events-none rounded-t-2xl" style={{ boxShadow: 'inset 0 0 0 1px rgba(255,255,255,0.12), inset 0 1px 0 rgba(255,255,255,0.28)' }} />
+                    <img
+                      src={prod.img}
+                      alt={prod.nombre}
+                      loading="lazy"
+                      className="w-full h-auto block transition-transform duration-700 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition-colors duration-400" />
+                    <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-400 bg-gradient-to-t from-primary/20 via-transparent to-transparent pointer-events-none" />
+                    <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300">
+                      <div className="bg-primary text-black font-black text-xs tracking-[0.2em] uppercase px-5 py-2.5 rounded-full shadow-[0_0_30px_rgba(220,38,38,0.7)] translate-y-3 group-hover:translate-y-0 transition-transform duration-300">
+                        VER DETALLE
+                      </div>
+                    </div>
+                    <div className="absolute top-3 left-3">
+                      <span className="bg-primary text-black font-black text-[9px] tracking-[0.25em] uppercase px-2.5 py-1 rounded-full shadow-[0_0_12px_rgba(220,38,38,0.5)]">
+                        {prod.precio}
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Pie de tarjeta */}
+                  <div className="px-5 py-4 flex items-center justify-between bg-gradient-to-r from-zinc-950 to-zinc-900/80">
+                    <div>
+                      <p className="text-white/40 text-[9px] font-black tracking-[0.3em] uppercase mb-0.5">{prod.detalle || 'Aminoácidos'}</p>
+                      <p className="text-white font-heading font-black text-sm leading-tight group-hover:text-primary transition-colors duration-300">{prod.nombre}</p>
+                    </div>
+                    <div className="w-8 h-8 rounded-full border border-white/10 group-hover:border-primary/50 flex items-center justify-center shrink-0 transition-colors duration-300">
+                      <ChevronRight size={14} className="text-white/30 group-hover:text-primary transition-colors duration-300" />
+                    </div>
+                  </div>
+
+                  <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-primary/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-400" />
+                </div>
+
+                {/* Botón WhatsApp */}
+                <a
+                  href={`https://wa.me/59176321802?text=${encodeURIComponent(`Hola! Me interesa el producto: ${prod.nombre} (${prod.precio})`)}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center justify-center gap-2 w-full bg-[#25D366]/10 hover:bg-[#25D366] border border-[#25D366]/40 hover:border-[#25D366] text-[#25D366] hover:text-black font-black text-xs tracking-[0.15em] uppercase py-3 rounded-xl transition-all duration-250 shadow-[0_0_16px_rgba(37,211,102,0.1)] hover:shadow-[0_0_24px_rgba(37,211,102,0.4)] active:scale-[0.97]"
