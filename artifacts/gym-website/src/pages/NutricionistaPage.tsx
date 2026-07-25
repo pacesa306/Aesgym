@@ -1,7 +1,20 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { CheckCircle2, Phone, X } from 'lucide-react';
-import { FaWhatsapp } from 'react-icons/fa';
+import { CheckCircle2, Phone, X, ChevronLeft, ChevronRight } from 'lucide-react';
+import { FaWhatsapp, FaInstagram } from 'react-icons/fa';
+
+const resultados = [
+  '/nutricionista/resultado1.jpg',
+  '/nutricionista/resultado2.jpg',
+  '/nutricionista/resultado3.jpg',
+  '/nutricionista/resultado4.jpg',
+  '/nutricionista/resultado5.jpg',
+  '/nutricionista/resultado6.jpg',
+  '/nutricionista/resultado7.jpg',
+  '/nutricionista/resultado8.jpg',
+  '/nutricionista/resultado9.jpg',
+  '/nutricionista/resultado10.jpg',
+];
 
 const paquetes = [
   {
@@ -37,6 +50,8 @@ const paquetes = [
 
 export default function NutricionistaPage() {
   const [imgLightbox, setImgLightbox] = useState<string | null>(null);
+  const [resultadoLightbox, setResultadoLightbox] = useState<number | null>(null);
+  const touchStartX = useRef<number>(0);
 
   useEffect(() => {
     if (!imgLightbox) return;
@@ -45,10 +60,21 @@ export default function NutricionistaPage() {
     return () => window.removeEventListener('keydown', onKey);
   }, [imgLightbox]);
 
+  useEffect(() => {
+    if (resultadoLightbox === null) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setResultadoLightbox(null);
+      if (e.key === 'ArrowLeft') setResultadoLightbox(i => i !== null ? (i - 1 + resultados.length) % resultados.length : null);
+      if (e.key === 'ArrowRight') setResultadoLightbox(i => i !== null ? (i + 1) % resultados.length : null);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [resultadoLightbox]);
+
   return (
     <div className="min-h-screen bg-[#050505]">
 
-      {/* Lightbox zoom */}
+      {/* Lightbox zoom — paquetes */}
       <AnimatePresence>
         {imgLightbox && (
           <motion.div
@@ -74,6 +100,42 @@ export default function NutricionistaPage() {
               className="max-h-[92vh] max-w-[92vw] object-contain rounded-sm"
               onClick={e => e.stopPropagation()}
             />
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Lightbox resultados — navegable */}
+      <AnimatePresence>
+        {resultadoLightbox !== null && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-[60] bg-black/98 flex items-center justify-center"
+            onClick={() => setResultadoLightbox(null)}
+            onTouchStart={e => { touchStartX.current = e.touches[0].clientX; }}
+            onTouchEnd={e => {
+              const dx = e.changedTouches[0].clientX - touchStartX.current;
+              if (Math.abs(dx) > 50)
+                setResultadoLightbox(i => i !== null
+                  ? (dx < 0 ? (i + 1) % resultados.length : (i - 1 + resultados.length) % resultados.length)
+                  : null);
+            }}
+          >
+            <button className="absolute top-5 right-5 text-white hover:text-primary transition-colors z-10" onClick={() => setResultadoLightbox(null)} aria-label="Cerrar"><X size={32} /></button>
+            <button className="absolute left-4 top-1/2 -translate-y-1/2 text-white/70 hover:text-primary transition-colors z-10 p-2" onClick={e => { e.stopPropagation(); setResultadoLightbox(i => i !== null ? (i - 1 + resultados.length) % resultados.length : null); }} aria-label="Anterior"><ChevronLeft size={40} /></button>
+            <motion.img
+              key={resultadoLightbox}
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0 }}
+              src={resultados[resultadoLightbox]}
+              alt={`Resultado ${resultadoLightbox + 1}`}
+              className="max-h-[92vh] max-w-[92vw] object-contain rounded-sm"
+              onClick={e => e.stopPropagation()}
+            />
+            <button className="absolute right-4 top-1/2 -translate-y-1/2 text-white/70 hover:text-primary transition-colors z-10 p-2" onClick={e => { e.stopPropagation(); setResultadoLightbox(i => i !== null ? (i + 1) % resultados.length : null); }} aria-label="Siguiente"><ChevronRight size={40} /></button>
+            <p className="absolute bottom-5 left-1/2 -translate-x-1/2 text-gray-400 text-sm tracking-wider">{resultadoLightbox + 1} / {resultados.length}</p>
           </motion.div>
         )}
       </AnimatePresence>
@@ -175,7 +237,7 @@ export default function NutricionistaPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.25 }}
-            className="rounded-xl border border-white/10 bg-white/[0.03] p-6 flex flex-col sm:flex-row items-center justify-between gap-5 max-w-2xl mx-auto"
+            className="rounded-xl border border-white/10 bg-white/[0.03] p-6 flex flex-col sm:flex-row items-center justify-between gap-5 max-w-2xl mx-auto mb-20"
           >
             <div>
               <p className="text-white/50 text-xs font-bold uppercase tracking-widest mb-1">
@@ -201,6 +263,124 @@ export default function NutricionistaPage() {
               >
                 <FaWhatsapp size={16} /> CONSULTAR
               </a>
+            </div>
+          </motion.div>
+
+          {/* ── RESULTADOS ─────────────────────────────── */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="mb-8"
+          >
+            <p className="text-primary font-heading font-bold text-sm tracking-widest uppercase mb-3 drop-shadow-[0_0_8px_var(--color-primary)]">
+              NutriWellness · Transformaciones Reales
+            </p>
+            <h2 className="text-4xl md:text-5xl font-heading font-bold text-white drop-shadow-[0_2px_12px_rgba(255,255,255,0.2)]">
+              NUESTROS <span className="text-primary drop-shadow-[0_0_18px_var(--color-primary)]">RESULTADOS</span>
+            </h2>
+            <p className="text-white/60 text-sm mt-3 max-w-xl">
+              Transformaciones reales de personas reales. Disciplina, nutrición y entrenamiento inteligente.
+            </p>
+          </motion.div>
+
+          {/* Grid resultados con marco rojo brilloso */}
+          <div className="grid grid-cols-2 gap-3 mb-10">
+            {resultados.map((src, i) => (
+              <motion.div
+                key={src}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.05 }}
+                className="relative group cursor-pointer"
+                onClick={() => setResultadoLightbox(i)}
+              >
+                {/* Marco brilloso rojo */}
+                <div className="absolute -inset-[2px] rounded-2xl bg-gradient-to-br from-primary via-red-700 to-primary/40 opacity-80 group-hover:opacity-100 transition-opacity duration-300 shadow-[0_0_18px_rgba(220,38,38,0.6)] group-hover:shadow-[0_0_30px_rgba(220,38,38,0.9)]" />
+                {/* Contenido */}
+                <div className="relative rounded-2xl overflow-hidden bg-zinc-900">
+                  <img
+                    src={src}
+                    alt={`Resultado ${i + 1}`}
+                    loading="lazy"
+                    className="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                  />
+                  {/* Overlay hover */}
+                  <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-300 flex items-center justify-center">
+                    <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-primary/90 rounded-full px-4 py-1.5 shadow-[0_0_16px_rgba(220,38,38,0.7)]">
+                      <span className="text-white text-[10px] font-black tracking-widest uppercase">Ver</span>
+                    </div>
+                  </div>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+
+          {/* Frase motivacional */}
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-center mb-10"
+          >
+            <p className="text-primary font-heading font-black text-lg md:text-xl tracking-widest uppercase drop-shadow-[0_0_12px_var(--color-primary)]">
+              "No es suerte, no es genética, es disciplina."
+            </p>
+          </motion.div>
+
+          {/* Banner NutriWellness */}
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="relative overflow-hidden rounded-2xl border border-primary/50 bg-gradient-to-br from-primary/10 via-black to-zinc-900 shadow-[0_0_40px_rgba(220,38,38,0.25)] p-7 max-w-2xl mx-auto"
+          >
+            <div className="absolute -top-10 -right-10 w-44 h-44 rounded-full bg-primary/15 blur-3xl pointer-events-none" />
+            <div className="relative flex flex-col gap-5">
+              <div>
+                <p className="text-primary text-[10px] font-black tracking-[0.35em] uppercase mb-2 drop-shadow-[0_0_6px_var(--color-primary)]">
+                  Empresa Oficial · Nutrición y Bienestar
+                </p>
+                <h3 className="text-white font-heading font-black text-2xl leading-tight">
+                  Nutri<span className="text-primary drop-shadow-[0_0_12px_var(--color-primary)]">Wellness</span> Bolivia
+                </h3>
+                <p className="text-white/55 text-sm mt-2 leading-relaxed">
+                  La empresa de nutrición y bienestar de Valeri Werli. Planes personalizados, evaluaciones físicas y asesoría profesional para alcanzar tu mejor versión.
+                </p>
+              </div>
+              <div className="flex flex-col gap-2.5">
+                {[
+                  "Planes de alimentación 100% personalizados",
+                  "Seguimiento y ajustes periódicos",
+                  "Atención online y presencial",
+                  "Experiencia en atletas de competencia y público general",
+                ].map(item => (
+                  <div key={item} className="flex items-center gap-2.5">
+                    <div className="w-1.5 h-1.5 rounded-full bg-primary shrink-0 shadow-[0_0_6px_var(--color-primary)]" />
+                    <span className="text-white/75 text-sm">{item}</span>
+                  </div>
+                ))}
+              </div>
+              <div className="flex flex-col gap-3">
+                <a
+                  href="https://www.instagram.com/nutriwellness_bo"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-3 w-full bg-gradient-to-r from-[#E1306C] to-[#833AB4] text-white font-bold py-3.5 px-6 rounded-xl hover:brightness-110 active:scale-95 transition-all duration-200 tracking-wider text-sm shadow-[0_4px_20px_rgba(225,48,108,0.35)]"
+                >
+                  <FaInstagram size={20} />
+                  @nutriwellness_bo
+                </a>
+                <a
+                  href="https://wa.me/59178646366"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-3 w-full bg-primary text-black font-bold py-3.5 px-6 rounded-xl hover:bg-white transition-colors tracking-wider text-sm shadow-[0_0_20px_rgba(220,38,38,0.4)]"
+                >
+                  <FaWhatsapp size={20} /> CONTACTAR NUTRICIONISTA
+                </a>
+              </div>
             </div>
           </motion.div>
 
