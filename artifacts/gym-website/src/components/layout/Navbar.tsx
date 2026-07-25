@@ -8,24 +8,24 @@ type NavItem =
   | { label: string; kind: 'section'; sectionId: string };
 
 const navLinks: NavItem[] = [
-  { label: "Inicio",                kind: 'page',    href: '/'              },
-  { label: "Sucursales",            kind: 'page',    href: '/sucursales'    },
-  { label: "Precios",               kind: 'page',    href: '/precios'       },
-  { label: "Atletas",               kind: 'section', sectionId: 'atletas'        },
-  { label: "Promociones",           kind: 'section', sectionId: 'promociones'    },
-  { label: "¿Quiénes somos?",      kind: 'section', sectionId: 'quienes-somos'  },
-  { label: "Nutricionista",         kind: 'page',    href: '/nutricionista'     },
-  { label: "Tienda Virtual",         kind: 'page',    href: '/suplementos'       },
-  { label: "Redes Sociales",        kind: 'page',    href: '/redes'             },
-  { label: "Buzón de Sugerencias",  kind: 'page',    href: '/buzon'             },
+  { label: "Inicio",               kind: 'page',    href: '/'              },
+  { label: "Sucursales",           kind: 'page',    href: '/sucursales'    },
+  { label: "Precios",              kind: 'page',    href: '/precios'       },
+  { label: "Tienda",               kind: 'page',    href: '/suplementos'   },
+  { label: "Atletas",              kind: 'section', sectionId: 'atletas'       },
+  { label: "Promociones",          kind: 'section', sectionId: 'promociones'   },
+  { label: "Nutricionista",        kind: 'page',    href: '/nutricionista'     },
+  { label: "¿Quiénes somos?",     kind: 'section', sectionId: 'quienes-somos' },
+  { label: "Redes Sociales",       kind: 'page',    href: '/redes'             },
+  { label: "Buzón de Sugerencias", kind: 'page',    href: '/buzon'             },
 ];
 
 const desktopPrimaryLinks: NavItem[] = navLinks.filter((item) =>
-  ['Inicio', 'Sucursales', 'Precios', 'Atletas', 'Promociones', '¿Quiénes somos?'].includes(item.label),
+  ['Inicio', 'Sucursales', 'Precios', 'Tienda', 'Atletas', 'Promociones'].includes(item.label),
 );
 
 const desktopMoreLinks = navLinks.filter((item) =>
-  ['Nutricionista', 'Tienda Virtual', 'Redes Sociales', 'Buzón de Sugerencias'].includes(item.label),
+  ['Nutricionista', '¿Quiénes somos?', 'Redes Sociales', 'Buzón de Sugerencias'].includes(item.label),
 );
 
 // Sección pendiente de scroll después de navegar a /
