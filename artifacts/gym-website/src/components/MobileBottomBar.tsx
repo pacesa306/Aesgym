@@ -4,6 +4,8 @@ import { motion } from 'framer-motion';
 import { Home, MapPin, DollarSign, UserPlus } from 'lucide-react';
 import { FaWhatsapp } from 'react-icons/fa';
 
+const iconGlow = 'drop-shadow(0 0 8px rgba(255,255,255,1)) drop-shadow(0 0 16px rgba(255,255,255,0.7))';
+
 const items = [
   { href: '/',            icon: Home,       label: 'Inicio'      },
   { href: '/sucursales',  icon: MapPin,     label: 'Sucursales'  },
@@ -34,7 +36,7 @@ export default function MobileBottomBar() {
               <Icon
                 size={20}
                 className="text-white"
-                style={{ filter: active ? 'drop-shadow(0 0 8px rgba(255,255,255,1)) drop-shadow(0 0 16px rgba(255,255,255,0.7))' : 'drop-shadow(0 0 4px rgba(255,255,255,0.55))' }}
+                style={{ filter: iconGlow }}
               />
               <span className="text-[10px] font-bold uppercase tracking-wider text-primary"
                 style={{ textShadow: active ? '0 0 8px rgba(220,38,38,0.9)' : '0 0 4px rgba(220,38,38,0.4)' }}
@@ -52,7 +54,7 @@ export default function MobileBottomBar() {
           rel="noopener noreferrer"
           className="flex-1 flex flex-col items-center justify-center py-2.5 gap-1"
         >
-          <FaWhatsapp size={20} className="text-white" style={{ filter: 'drop-shadow(0 0 4px rgba(255,255,255,0.55))' }} />
+          <FaWhatsapp size={20} className="text-white" style={{ filter: iconGlow }} />
           <span className="text-[10px] font-bold uppercase tracking-wider text-primary" style={{ textShadow: '0 0 4px rgba(220,38,38,0.4)' }}>
             WhatsApp
           </span>
