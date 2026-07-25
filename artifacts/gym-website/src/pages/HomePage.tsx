@@ -533,15 +533,23 @@ export default function HomePage() {
                         initial={{ opacity: 0, y: 12 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: fi * 0.07 }}
-                        className="relative overflow-hidden rounded-xl bg-zinc-900 aspect-[3/4] cursor-pointer group shadow-[0_0_0_1px_rgba(255,255,255,0.06)]"
+                        className="relative overflow-hidden rounded-xl bg-black aspect-[3/4] cursor-pointer group"
+                        style={{
+                          border: '1.5px solid rgba(255,255,255,0.18)',
+                          boxShadow: '0 0 0 1.5px rgba(255,255,255,0.08), 0 0 14px rgba(255,255,255,0.22), 0 0 28px rgba(220,38,38,0.18), inset 0 0 20px rgba(0,0,0,0.6)',
+                        }}
                         onClick={() => setFotoLightbox(fi)}
                       >
+                        {/* Marco brilloso interno */}
+                        <div className="absolute inset-0 rounded-xl pointer-events-none z-10"
+                          style={{ boxShadow: 'inset 0 0 0 1px rgba(255,255,255,0.12), inset 0 1px 0 rgba(255,255,255,0.3)' }}
+                        />
                         <img
                           src={f}
                           alt={`${atletas[atletaVideo!].nombre} foto ${fi + 1}`}
-                          className="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
+                          className="absolute inset-0 w-full h-full object-contain transition-transform duration-300 group-hover:scale-105"
                         />
-                        <div className="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-colors duration-300 flex items-center justify-center">
+                        <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-300 flex items-center justify-center z-20">
                           <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 w-10 h-10 rounded-full bg-primary/90 flex items-center justify-center shadow-[0_0_16px_rgba(220,38,38,0.6)]">
                             <Play size={16} className="text-white fill-white ml-0.5" />
                           </div>
