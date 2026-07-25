@@ -230,7 +230,7 @@ export default function HomePage() {
           autoPlay
           muted
           playsInline
-          preload="auto"
+          preload="metadata"
           poster="/hero-video-poster.webp"
           src={heroVideos[heroVideo]}
           onEnded={() => setHeroVideo((current) => (current + 1) % heroVideos.length)}
@@ -688,6 +688,7 @@ export default function HomePage() {
                         src={v}
                         controls
                         playsInline
+                        preload="none"
                         poster={atletas[atletaVideo!].fotos[0] || atletas[atletaVideo!].cover}
                         initial={{ opacity: 0, y: 12 }}
                         animate={{ opacity: 1, y: 0 }}
@@ -911,6 +912,7 @@ export default function HomePage() {
                   src="/promos/cumpleanero-video.mp4"
                   controls
                   playsInline
+                  preload="none"
                   poster="/promos/cumpleanero-flyer.webp"
                   className="w-full rounded-b-xl"
                 />

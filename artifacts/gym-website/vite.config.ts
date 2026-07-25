@@ -60,11 +60,21 @@ export default defineConfig({
     dedupe: ['react', 'react-dom'],
   },
   root: path.resolve(import.meta.dirname),
+  esbuild: {
+    // Strip console.* and debugger from production builds for smaller output
+    drop: process.env.NODE_ENV === 'production' ? ['console', 'debugger'] : [],
+  },
   build: {
     outDir: path.resolve(import.meta.dirname, 'dist/public'),
     emptyOutDir: true,
+    // Target modern browsers — smaller, faster output
+    target: 'esnext',
+    // Inline assets ≤ 4 KB as base64 (saves round-trips for tiny icons/svgs)
+    assetsInlineLimit: 4096,
     // Raise the chunk-size warning threshold (large vendor libs are expected)
     chunkSizeWarningLimit: 600,
+    // Minify CSS in production
+    cssMinify: true,
     rollupOptions: {
       output: {
         // Split vendors into stable named chunks so browsers cache them
