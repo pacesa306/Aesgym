@@ -368,13 +368,13 @@ export default function ZonaFitnessPage() {
                   onClick={() => setLightbox(i)}
                 >
                   {/* Imagen */}
-                  <div className="relative overflow-hidden aspect-square bg-black">
+                  <div className="relative overflow-hidden bg-black">
                     <div className="absolute inset-0 z-10 pointer-events-none rounded-t-2xl" style={{ boxShadow: 'inset 0 0 0 1px rgba(255,255,255,0.12), inset 0 1px 0 rgba(255,255,255,0.28)' }} />
                     <img
                       src={prod.img}
                       alt={prod.nombre}
                       loading="lazy"
-                      className="w-full h-full object-contain transition-transform duration-700 group-hover:scale-105"
+                      className="w-full h-auto block transition-transform duration-700 group-hover:scale-105"
                     />
                     {/* Overlay oscuro en hover */}
                     <div className="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition-colors duration-400" />
