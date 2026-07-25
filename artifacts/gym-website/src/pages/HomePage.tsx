@@ -366,9 +366,9 @@ export default function HomePage() {
           >
             <motion.div
               animate={{
-                x: [0, -8, 8, -6, 6, -4, 4, -2, 2, 0],
+                scale: [1, 1.12, 1, 1.08, 1],
               }}
-              transition={{ repeat: Infinity, duration: 0.45, ease: 'easeInOut', repeatDelay: 0.25 }}
+              transition={{ repeat: Infinity, duration: 0.6, ease: 'easeInOut', repeatDelay: 0.6 }}
               style={{ display: 'inline-block', transformOrigin: 'center' }}
             >
             <Link
