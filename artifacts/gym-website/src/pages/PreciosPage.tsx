@@ -7,9 +7,9 @@ import { branches } from '@/data/branches';
 export default function PreciosPage() {
   return (
     <div className="min-h-screen bg-[#050505]">
-      <section className="py-24">
-        <div className="container mx-auto px-6">
-          <div className="text-center mb-14">
+      <section className="py-24 md:py-40">
+        <div className="container mx-auto px-6 md:px-16">
+          <div className="text-center mb-14 md:mb-24">
             <motion.h2
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -27,7 +27,7 @@ export default function PreciosPage() {
             </motion.p>
           </div>
 
-          <div className="flex flex-col gap-12">
+          <div className="flex flex-col gap-12 md:gap-20">
             {branches.map((branch, bi) => (
               <motion.div
                 key={branch.id}
@@ -37,7 +37,7 @@ export default function PreciosPage() {
                 transition={{ delay: bi * 0.05 }}
               >
                 {/* Branch header */}
-                <div className="flex items-center gap-4 mb-5">
+                <div className="flex items-center gap-4 mb-5 md:mb-8">
                   <div className="w-12 h-12 rounded-full overflow-hidden bg-zinc-800 border border-white/10 shrink-0">
                     {branch.cardImage && (
                       <img src={branch.cardImage} alt={branch.name} loading="lazy" className="w-full h-full object-cover" />
@@ -50,7 +50,7 @@ export default function PreciosPage() {
                 </div>
 
                 {/* Plans grid */}
-                <div className="grid grid-cols-2 gap-3 mb-4">
+                <div className="grid grid-cols-2 gap-3 md:gap-5 mb-4 md:mb-6">
                   {branch.plans.map((plan, i) => (
                     <motion.a
                       key={plan.name}
@@ -96,7 +96,7 @@ export default function PreciosPage() {
 
                 {/* Divider */}
                 {bi < branches.length - 1 && (
-                  <div className="mt-12 border-t border-white/8" />
+                  <div className="mt-12 md:mt-20 border-t border-white/8" />
                 )}
               </motion.div>
             ))}

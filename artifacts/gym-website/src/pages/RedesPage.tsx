@@ -6,9 +6,9 @@ import { branches } from '@/data/branches';
 export default function RedesPage() {
   return (
     <div className="min-h-screen bg-[#050505]">
-      <section className="py-24">
-        <div className="container mx-auto px-6">
-          <div className="mb-12 text-center">
+      <section className="py-24 md:py-40">
+        <div className="container mx-auto px-6 md:px-16">
+          <div className="mb-12 md:mb-20 text-center">
             <motion.h2
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -26,7 +26,7 @@ export default function RedesPage() {
             </motion.p>
           </div>
 
-          <div className="flex flex-col gap-4 max-w-2xl mx-auto">
+          <div className="flex flex-col gap-4 md:gap-7 max-w-2xl md:max-w-4xl mx-auto">
             {branches.map((branch, i) => (
               <motion.div
                 key={branch.id}

@@ -5,9 +5,9 @@ import { branches } from '@/data/branches';
 
 export default function Footer() {
   return (
-    <footer className="bg-black border-t border-white/10 py-16">
-      <div className="container mx-auto px-6">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-10 mb-12">
+    <footer className="bg-black border-t border-white/10 py-16 md:py-24">
+      <div className="container mx-auto px-6 md:px-16">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-20 mb-12 md:mb-20">
           {/* Col 1 */}
           <div>
             <div className="flex items-center gap-1 font-heading font-black tracking-[0.2em] uppercase text-2xl mb-4">

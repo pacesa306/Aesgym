@@ -156,14 +156,14 @@ export default function NutricionistaPage() {
         )}
       </AnimatePresence>
 
-      <section className="py-20">
-        <div className="container mx-auto px-6">
+      <section className="py-20 md:py-36">
+        <div className="container mx-auto px-6 md:px-16">
 
           {/* Header */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="mb-12"
+            className="mb-12 md:mb-20"
           >
             <p className="text-primary font-heading font-bold text-sm tracking-widest uppercase mb-3 drop-shadow-[0_0_8px_var(--color-primary)]">
               AESGYM · Servicio Profesional
@@ -178,7 +178,7 @@ export default function NutricionistaPage() {
           </motion.div>
 
           {/* Tarjetas de paquetes */}
-          <div className="grid md:grid-cols-2 gap-6 mb-10">
+          <div className="grid md:grid-cols-2 gap-6 md:gap-10 mb-10 md:mb-16">
             {paquetes.map((pkg, i) => (
               <motion.div
                 key={pkg.precio}
@@ -253,7 +253,7 @@ export default function NutricionistaPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.25 }}
-            className="rounded-xl border border-white/10 bg-white/[0.03] p-6 flex flex-col sm:flex-row items-center justify-between gap-5 max-w-2xl mx-auto mb-20"
+            className="rounded-xl border border-white/10 bg-white/[0.03] p-6 md:p-8 flex flex-col sm:flex-row items-center justify-between gap-5 max-w-2xl md:max-w-4xl mx-auto mb-20 md:mb-32"
           >
             <div>
               <p className="text-white/50 text-xs font-bold uppercase tracking-widest mb-1">
@@ -287,7 +287,7 @@ export default function NutricionistaPage() {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="mb-8"
+            className="mb-8 md:mb-14"
           >
             <p className="text-primary font-heading font-bold text-sm tracking-widest uppercase mb-3 drop-shadow-[0_0_8px_var(--color-primary)]">
               NutriWellness · Transformaciones Reales
@@ -301,7 +301,7 @@ export default function NutricionistaPage() {
           </motion.div>
 
           {/* Grid resultados con marco rojo brilloso */}
-          <div className="grid grid-cols-2 gap-3 mb-10">
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-5 mb-10 md:mb-16">
             {resultados.map((src, i) => (
               <motion.div
                 key={src}

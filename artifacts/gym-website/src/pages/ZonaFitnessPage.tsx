@@ -101,14 +101,14 @@ export default function ZonaFitnessPage() {
     <div className="min-h-screen bg-[#050505]">
 
       {/* ── HERO ──────────────────────────────────────── */}
-      <section className="relative overflow-hidden pt-10 pb-16">
+      <section className="relative overflow-hidden pt-10 pb-16 md:pt-24 md:pb-32">
         {/* Fondo degradado */}
         <div className="absolute inset-0 bg-gradient-to-br from-black via-zinc-950 to-black" />
         <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/60 to-transparent" />
         {/* Glow rojo de fondo */}
         <div className="absolute top-20 left-1/2 -translate-x-1/2 w-96 h-96 rounded-full bg-primary/8 blur-[100px] pointer-events-none" />
 
-        <div className="relative container mx-auto px-6">
+        <div className="relative container mx-auto px-6 md:px-16">
           {/* Badge */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
@@ -194,9 +194,9 @@ export default function ZonaFitnessPage() {
       </section>
 
       {/* ── INFO RÁPIDA ───────────────────────────────── */}
-      <section className="py-8 border-y border-white/8 bg-white/[0.02]">
-        <div className="container mx-auto px-6">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <section className="py-8 md:py-16 border-y border-white/8 bg-white/[0.02]">
+        <div className="container mx-auto px-6 md:px-16">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-10">
             {[
               {
                 icon: <MapPin size={22} className="text-primary" />,
@@ -236,13 +236,13 @@ export default function ZonaFitnessPage() {
       </section>
 
       {/* ── CATEGORÍAS ────────────────────────────────── */}
-      <section className="py-16">
-        <div className="container mx-auto px-6">
+      <section className="py-16 md:py-28">
+        <div className="container mx-auto px-6 md:px-16">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="mb-10"
+            className="mb-10 md:mb-16"
           >
             <p className="text-primary font-heading font-bold text-sm tracking-widest uppercase mb-3 drop-shadow-[0_0_8px_var(--color-primary)]">
               Zona Fitness · Catálogo Completo
@@ -255,7 +255,7 @@ export default function ZonaFitnessPage() {
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-5">
             {categorias.map((cat, i) => (
               <motion.div
                 key={cat.nombre}
@@ -307,8 +307,8 @@ export default function ZonaFitnessPage() {
       </section>
 
       {/* ── MARCAS ────────────────────────────────────── */}
-      <section className="py-12 border-y border-white/8 bg-white/[0.015]">
-        <div className="container mx-auto px-6">
+      <section className="py-12 md:py-20 border-y border-white/8 bg-white/[0.015]">
+        <div className="container mx-auto px-6 md:px-16">
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -339,13 +339,13 @@ export default function ZonaFitnessPage() {
       </section>
 
       {/* ── SUCURSALES CON TIENDA ──────────────────────── */}
-      <section className="py-16">
-        <div className="container mx-auto px-6">
+      <section className="py-16 md:py-28">
+        <div className="container mx-auto px-6 md:px-16">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="mb-8"
+            className="mb-8 md:mb-14"
           >
             <p className="text-primary font-heading font-bold text-sm tracking-widest uppercase mb-3 drop-shadow-[0_0_8px_var(--color-primary)]">
               Zona Fitness · Ubicaciones
@@ -358,7 +358,7 @@ export default function ZonaFitnessPage() {
             </p>
           </motion.div>
 
-          <div className="flex flex-col gap-2 mb-10">
+          <div className="flex flex-col gap-2 md:gap-4 mb-10 md:mb-16">
             {sucursalesConTienda.map((suc, i) => (
               <motion.div
                 key={suc}

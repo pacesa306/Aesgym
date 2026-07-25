@@ -9,9 +9,9 @@ export default function SucursalesPage() {
   return (
     <div className="min-h-screen bg-[#050505]">
       {/* Section 1 — Branch listing grid */}
-      <section className="py-24">
-        <div className="container mx-auto px-6">
-          <div className="text-center mb-16">
+      <section className="py-24 md:py-40">
+        <div className="container mx-auto px-6 md:px-16">
+          <div className="text-center mb-16 md:mb-24">
             <motion.h2
               initial={{ opacity: 0, y: 20 }} 
               whileInView={{ opacity: 1, y: 0 }} 
@@ -31,7 +31,7 @@ export default function SucursalesPage() {
             </motion.p>
           </div>
           
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-10">
             {branches.map((branch, i) => (
               <motion.div
                 key={branch.id}
@@ -89,9 +89,9 @@ export default function SucursalesPage() {
       </section>
 
       {/* Section 2 — Redes sociales por sucursal */}
-      <section className="py-24 bg-[#080808]">
-        <div className="container mx-auto px-6">
-          <div className="mb-12 text-center">
+      <section className="py-24 md:py-40 bg-[#080808]">
+        <div className="container mx-auto px-6 md:px-16">
+          <div className="mb-12 md:mb-20 text-center">
             <motion.h2
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -111,7 +111,7 @@ export default function SucursalesPage() {
             </motion.p>
           </div>
 
-          <div className="flex flex-col gap-4 max-w-2xl mx-auto">
+          <div className="flex flex-col gap-4 md:gap-7 max-w-2xl md:max-w-4xl mx-auto">
             {branches.map((branch, i) => (
               <motion.div
                 key={branch.id}
@@ -119,7 +119,7 @@ export default function SucursalesPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.06 }}
-                className="bg-[#111] border border-white/80 rounded-2xl p-5 flex flex-col gap-4 shadow-[0_0_22px_rgba(255,255,255,0.45)] hover:shadow-[0_0_38px_rgba(255,255,255,0.75)] transition-all duration-300"
+                className="bg-[#111] border border-white/80 rounded-2xl p-5 md:p-7 flex flex-col gap-4 md:gap-6 shadow-[0_0_22px_rgba(255,255,255,0.45)] hover:shadow-[0_0_38px_rgba(255,255,255,0.75)] transition-all duration-300"
               >
                 {/* Top row: logo + name */}
                 <div className="flex items-center gap-4">

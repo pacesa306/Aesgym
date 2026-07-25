@@ -269,8 +269,8 @@ export default function HomePage() {
       </AnimatePresence>
 
       {/* ¿Quiénes somos? */}
-      <section id="quienes-somos" className="pt-10">
-        <div className="container mx-auto px-6 pb-4">
+      <section id="quienes-somos" className="pt-10 md:pt-28">
+        <div className="container mx-auto px-6 md:px-16 pb-4 md:pb-16">
           {/* Text block */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -365,7 +365,7 @@ export default function HomePage() {
           ))}
         </motion.div>
 
-        <div className="container mx-auto px-6">
+        <div className="container mx-auto px-6 md:px-16">
 
           {/* Arrow CTA → Sucursales */}
           <motion.div
@@ -373,7 +373,7 @@ export default function HomePage() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.3 }}
-            className="flex justify-center mt-12"
+            className="flex justify-center mt-12 md:mt-20"
           >
             <Link
               href="/sucursales"
@@ -592,15 +592,15 @@ export default function HomePage() {
       </AnimatePresence>
 
       {/* Atletas */}
-      <section id="atletas" className="pt-16 pb-10">
-        <div className="container mx-auto px-6">
+      <section id="atletas" className="pt-16 pb-10 md:pt-32 md:pb-24">
+        <div className="container mx-auto px-6 md:px-16">
 
           {/* Header */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="mb-10"
+            className="mb-10 md:mb-16"
           >
             <p className="text-primary font-heading font-bold text-sm tracking-widest uppercase mb-3 drop-shadow-[0_0_8px_var(--color-primary)]">
               AESGYM · Bodybuilding Training Center
@@ -614,7 +614,7 @@ export default function HomePage() {
           </motion.div>
 
           {/* Grid 2×2 — estilo Netflix */}
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-2 gap-3 md:gap-8">
             {atletas.map((atleta, i) => (
               <motion.div
                 key={i}
@@ -677,9 +677,9 @@ export default function HomePage() {
       </section>
 
       {/* Promociones mes de julio */}
-      <section id="promociones" className="pt-2 pb-24">
-        <div className="container mx-auto px-6">
-          <div className="text-center mb-12">
+      <section id="promociones" className="pt-2 pb-24 md:pt-16 md:pb-40">
+        <div className="container mx-auto px-6 md:px-16">
+          <div className="text-center mb-12 md:mb-20">
             <motion.h2
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -740,15 +740,15 @@ export default function HomePage() {
       </section>
 
       {/* ── PROMOCIÓN CUMPLEAÑERO ─────────────────────────── */}
-      <section id="cumpleanero" className="pt-4 pb-20">
-        <div className="container mx-auto px-6">
+      <section id="cumpleanero" className="pt-4 pb-20 md:pt-16 md:pb-36">
+        <div className="container mx-auto px-6 md:px-16">
 
           {/* Header */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="mb-10"
+            className="mb-10 md:mb-16"
           >
             <p className="text-primary font-heading font-bold text-sm tracking-widest uppercase mb-3 drop-shadow-[0_0_8px_var(--color-primary)]">
               AESGYM · Válido en las 7 sucursales
@@ -761,7 +761,7 @@ export default function HomePage() {
             </p>
           </motion.div>
 
-          <div className="grid md:grid-cols-2 gap-6 items-start">
+          <div className="grid md:grid-cols-2 gap-6 md:gap-10 items-start">
 
             {/* Left — flyer + video */}
             <div className="flex flex-col gap-4">
@@ -870,15 +870,15 @@ export default function HomePage() {
       </section>
 
       {/* ── NUTRICIONISTA ────────────────────────────────── */}
-      <section id="nutricionista" className="pt-4 pb-24">
-        <div className="container mx-auto px-6">
+      <section id="nutricionista" className="pt-4 pb-24 md:pt-16 md:pb-40">
+        <div className="container mx-auto px-6 md:px-16">
 
           {/* Header */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="mb-10"
+            className="mb-10 md:mb-16"
           >
             <p className="text-primary font-heading font-bold text-sm tracking-widest uppercase mb-3 drop-shadow-[0_0_8px_var(--color-primary)]">
               AESGYM · Servicio Profesional
@@ -892,7 +892,7 @@ export default function HomePage() {
           </motion.div>
 
           {/* Dos paquetes */}
-          <div className="grid md:grid-cols-2 gap-6 mb-8">
+          <div className="grid md:grid-cols-2 gap-6 md:gap-10 mb-8 md:mb-14">
 
             {/* Paquete +30 Bs */}
             <motion.div
@@ -1013,14 +1013,14 @@ export default function HomePage() {
       </section>
 
       {/* ── SUPLEMENTOS — teaser ─────────────────────────── */}
-      <section id="suplementos" className="pt-4 pb-24">
-        <div className="container mx-auto px-6">
+      <section id="suplementos" className="pt-4 pb-24 md:pt-16 md:pb-40">
+        <div className="container mx-auto px-6 md:px-16">
 
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="mb-8"
+            className="mb-8 md:mb-14"
           >
             <p className="text-primary font-heading font-bold text-sm tracking-widest uppercase mb-3 drop-shadow-[0_0_8px_var(--color-primary)]">
               AESGYM · Tienda Oficial
@@ -1034,7 +1034,7 @@ export default function HomePage() {
           </motion.div>
 
           {/* Categorías — mini preview */}
-          <div className="grid grid-cols-4 gap-2 mb-6">
+          <div className="grid grid-cols-4 md:grid-cols-8 gap-2 md:gap-4 mb-6 md:mb-10">
             {[
               { emoji: "🥛", nombre: "Proteínas" },
               { emoji: "⚡", nombre: "Pre-Entrenos" },

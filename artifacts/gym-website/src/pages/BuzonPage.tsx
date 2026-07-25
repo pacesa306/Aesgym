@@ -38,14 +38,14 @@ export default function BuzonPage() {
 
   return (
     <div className="min-h-screen bg-[#050505]">
-      <section className="py-24">
-        <div className="container mx-auto px-6 max-w-xl">
+      <section className="py-24 md:py-40">
+        <div className="container mx-auto px-6 md:px-16 max-w-xl md:max-w-2xl">
 
           {/* Tagline superior */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            className="mb-8 text-center"
+            className="mb-8 md:mb-14 text-center"
           >
             <p className="text-white/50 text-xs uppercase tracking-[0.25em] font-bold mb-2">AESGYM Bolivia</p>
             <h2 className="text-2xl md:text-3xl font-heading font-black text-white leading-snug">
