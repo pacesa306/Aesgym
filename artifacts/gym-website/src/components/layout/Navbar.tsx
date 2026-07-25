@@ -185,13 +185,16 @@ export default function Navbar() {
           <span className="text-white">AESGYM</span>
           <span className="gold-gradient-text">BOLIVIA</span>
         </Link>
-        <button
-          className="flex items-center justify-center w-11 h-11 rounded-full text-red-900 hover:text-red-700 transition-all"
+        <motion.button
+          className="flex items-center justify-center w-11 h-11 rounded-full"
+          style={{ color: '#ef4444', filter: 'drop-shadow(0 0 8px #ef4444) drop-shadow(0 0 16px #dc2626)' }}
+          animate={{ rotate: [0, -6, 6, -4, 4, -2, 2, 0] }}
+          transition={{ repeat: Infinity, duration: 1.4, ease: 'easeInOut', repeatDelay: 0.6 }}
           onClick={() => setMobileMenuOpen(prev => !prev)}
           aria-label="Abrir/cerrar menú"
         >
           <Menu size={28} />
-        </button>
+        </motion.button>
       </div>
 
       {/* ── MOBILE DROPDOWN MENU ─────────────────────── */}
