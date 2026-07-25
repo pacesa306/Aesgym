@@ -120,7 +120,10 @@ export default function Navbar() {
     const inner = (
       <>
         {pillBg}
-        <span className="relative z-10 text-white">
+        <span
+          className="relative z-10 text-white"
+          style={{ WebkitTextStroke: '0.4px #7f1d1d' }}
+        >
           {item.label}
         </span>
       </>
@@ -208,18 +211,13 @@ export default function Navbar() {
 
             {/* Panel compacto */}
             <motion.div
-              className="fixed left-0 right-0 z-50 md:hidden border-b-2 border-red-600 shadow-[0_8px_40px_rgba(220,38,38,0.5)]"
-              style={{
-                top: '5.5rem',
-                background: 'linear-gradient(135deg, #b91c1c 0%, #dc2626 40%, #ef4444 70%, #b91c1c 100%)',
-              }}
+              className="fixed left-0 right-0 z-50 md:hidden border-b border-red-900/60 shadow-[0_8px_24px_rgba(0,0,0,0.8)]"
+              style={{ top: '5.5rem', background: '#0a0a0a' }}
               initial={{ opacity: 0, y: -12 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -12 }}
               transition={{ duration: 0.22, ease: 'easeOut' }}
             >
-              {/* Brillo superior */}
-              <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-transparent via-white/60 to-transparent pointer-events-none" />
 
               {/* Grid de links */}
               <div className="px-4 py-3 grid grid-cols-2 gap-2">
@@ -242,8 +240,6 @@ export default function Navbar() {
                 </motion.a>
               </div>
 
-              {/* Brillo inferior */}
-              <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-white/30 to-transparent pointer-events-none" />
             </motion.div>
           </>
         )}
