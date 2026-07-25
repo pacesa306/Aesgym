@@ -54,9 +54,9 @@ const atletas = [
     cover: "/atletas/atleta4_cover.jpg",
     fotos: [] as string[],
     videos: [] as string[],
-    nombre: "Atleta 4",
-    categoria: "Categoría",
-    logro: "Logro destacado",
+    nombre: "Fenix / Klauss",
+    categoria: "Influencer Fitness",
+    logro: "Atleta NutreExplosion · Atleta Señor Maca",
   },
 ];
 
@@ -164,6 +164,20 @@ export default function HomePage() {
   const [qsLightbox, setQsLightbox] = useState<number | null>(null);
   const qsTouchStartX = useRef<number>(0);
   const [atletaVideo, setAtletaVideo] = useState<number | null>(null);
+  const [fotoLightbox, setFotoLightbox] = useState<number | null>(null);
+
+  // Cerrar foto lightbox con Escape, navegar con flechas
+  useEffect(() => {
+    if (fotoLightbox === null || atletaVideo === null) return;
+    const fotos = atletas[atletaVideo].fotos;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setFotoLightbox(null);
+      if (e.key === 'ArrowLeft')  setFotoLightbox(i => i !== null ? (i - 1 + fotos.length) % fotos.length : null);
+      if (e.key === 'ArrowRight') setFotoLightbox(i => i !== null ? (i + 1) % fotos.length : null);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [fotoLightbox, atletaVideo]);
 
   // Cerrar con Escape, navegar con flechas
   useEffect(() => {
@@ -393,6 +407,58 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Lightbox foto dentro del modal atleta */}
+      <AnimatePresence>
+        {fotoLightbox !== null && atletaVideo !== null && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-[60] bg-black/98 flex items-center justify-center"
+            onClick={() => setFotoLightbox(null)}
+          >
+            <button
+              className="absolute top-5 right-5 text-white hover:text-primary transition-colors z-10"
+              onClick={() => setFotoLightbox(null)}
+              aria-label="Cerrar"
+            >
+              <X size={32} />
+            </button>
+            {atletas[atletaVideo].fotos.length > 1 && (
+              <button
+                className="absolute left-4 top-1/2 -translate-y-1/2 text-white/70 hover:text-primary transition-colors z-10 p-2"
+                onClick={e => { e.stopPropagation(); setFotoLightbox(i => i !== null ? (i - 1 + atletas[atletaVideo!].fotos.length) % atletas[atletaVideo!].fotos.length : null); }}
+                aria-label="Anterior"
+              >
+                <ChevronLeft size={40} />
+              </button>
+            )}
+            <motion.img
+              key={fotoLightbox}
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0 }}
+              src={atletas[atletaVideo].fotos[fotoLightbox]}
+              alt={`${atletas[atletaVideo].nombre} foto ${fotoLightbox + 1}`}
+              className="max-h-[92vh] max-w-[92vw] object-contain rounded-sm"
+              onClick={e => e.stopPropagation()}
+            />
+            {atletas[atletaVideo].fotos.length > 1 && (
+              <button
+                className="absolute right-4 top-1/2 -translate-y-1/2 text-white/70 hover:text-primary transition-colors z-10 p-2"
+                onClick={e => { e.stopPropagation(); setFotoLightbox(i => i !== null ? (i + 1) % atletas[atletaVideo!].fotos.length : null); }}
+                aria-label="Siguiente"
+              >
+                <ChevronRight size={40} />
+              </button>
+            )}
+            <p className="absolute bottom-5 left-1/2 -translate-x-1/2 text-gray-400 text-sm tracking-wider">
+              {fotoLightbox + 1} / {atletas[atletaVideo].fotos.length}
+            </p>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
       {/* Modal perfil atleta */}
       <AnimatePresence>
         {atletaVideo !== null && (
@@ -425,21 +491,31 @@ export default function HomePage() {
               {/* Bio */}
               <p className="text-white/50 text-sm mb-8 leading-relaxed">{atletas[atletaVideo].logro}</p>
 
-              {/* Fotos */}
+              {/* Fotos — grid simétrico 2 columnas */}
               {atletas[atletaVideo].fotos.length > 0 && (
                 <div className="mb-10">
                   <p className="text-white/30 text-[10px] font-black tracking-[0.3em] uppercase mb-4">Fotos</p>
-                  <div className="columns-2 gap-2 space-y-2">
+                  <div className="grid grid-cols-2 gap-2">
                     {atletas[atletaVideo].fotos.map((f, fi) => (
-                      <motion.img
+                      <motion.div
                         key={fi}
-                        src={f}
-                        alt={`${atletas[atletaVideo!].nombre} foto ${fi + 1}`}
                         initial={{ opacity: 0, y: 12 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: fi * 0.07 }}
-                        className="w-full rounded-xl object-cover shadow-[0_0_0_1px_rgba(255,255,255,0.06)] break-inside-avoid"
-                      />
+                        className="relative overflow-hidden rounded-xl bg-zinc-900 aspect-[3/4] cursor-pointer group shadow-[0_0_0_1px_rgba(255,255,255,0.06)]"
+                        onClick={() => setFotoLightbox(fi)}
+                      >
+                        <img
+                          src={f}
+                          alt={`${atletas[atletaVideo!].nombre} foto ${fi + 1}`}
+                          className="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
+                        />
+                        <div className="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-colors duration-300 flex items-center justify-center">
+                          <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 w-10 h-10 rounded-full bg-primary/90 flex items-center justify-center shadow-[0_0_16px_rgba(220,38,38,0.6)]">
+                            <Play size={16} className="text-white fill-white ml-0.5" />
+                          </div>
+                        </div>
+                      </motion.div>
                     ))}
                   </div>
                 </div>
