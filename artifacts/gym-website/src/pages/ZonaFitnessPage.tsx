@@ -325,7 +325,7 @@ export default function ZonaFitnessPage() {
       </section>
 
       {/* ── PRODUCTOS DESTACADOS ──────────────────────── */}
-      <section className="py-16 md:py-28 bg-[#050505]">
+      <section className="pt-0 pb-16 md:pb-28 bg-[#050505]">
         <div className="container mx-auto px-6 md:px-16">
 
           {/* Header */}
@@ -340,8 +340,8 @@ export default function ZonaFitnessPage() {
             </p>
             <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
               <h2 className="text-4xl md:text-6xl font-heading font-black text-white leading-none">
-                PRODUCTOS<br />
-                <span className="text-primary drop-shadow-[0_0_24px_rgba(220,38,38,0.7)]">DESTACADOS</span>
+                SUPLEMENTACIÓN<br />
+                <span className="text-primary drop-shadow-[0_0_24px_rgba(220,38,38,0.7)]">PROFESIONAL</span>
               </h2>
               <p className="text-white/45 text-sm max-w-xs leading-relaxed">
                 Toca cualquier producto para ver el detalle completo con precios y presentaciones disponibles.
