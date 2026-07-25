@@ -19,15 +19,26 @@
     <meta name="twitter:title" content="AESGYM Bolivia — Gimnasios en Santa Cruz de la Sierra" />
     <meta name="twitter:description" content="7 sucursales en Santa Cruz. Los mejores atletas, entrenadores y planes de membresía de Bolivia." />
     <meta name="twitter:image" content="/sucursales-collage.jpg" />
+    <meta property="og:url" content="/" />
     <meta name="keywords" content="gimnasio Santa Cruz, gym Bolivia, AESGYM, membresía gym, bodybuilding Bolivia, entrenamiento Santa Cruz" />
     <meta name="author" content="AESGYM Bolivia" />
     <meta name="theme-color" content="#dc2626" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <!-- Preload del audio de fondo: descarga con máxima prioridad antes de que React arranque -->
-    <link rel="preload" as="audio" href="/music/background.mp3" type="audio/mpeg" />
+    <link rel="preload" as="image" href="/hero-video-poster.jpg" fetchpriority="high" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "LocalBusiness",
+        "name": "AESGYM Bolivia",
+        "description": "Cadena de gimnasios y centro de bodybuilding en Santa Cruz de la Sierra, Bolivia.",
+        "image": "/sucursales-collage.jpg",
+        "areaServed": "Santa Cruz de la Sierra, Bolivia",
+        "priceRange": "Bs.",
+        "sameAs": ["https://www.instagram.com/aesgym_bolivia/"]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

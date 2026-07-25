@@ -29,12 +29,74 @@ function ScrollToTop() {
   return null;
 }
 
+const pageMeta: Record<string, { title: string; description: string }> = {
+  '/': {
+    title: 'AESGYM Bolivia | Gimnasios en Santa Cruz',
+    description: 'Entrena en AESGYM Bolivia: 7 sucursales, planes de membresía, atletas y comunidad fitness en Santa Cruz de la Sierra.',
+  },
+  '/sucursales': {
+    title: 'Sucursales AESGYM | Gimnasios en Santa Cruz',
+    description: 'Encuentra tu sucursal AESGYM en Santa Cruz: horarios, teléfonos, WhatsApp, fotos y cómo llegar.',
+  },
+  '/precios': {
+    title: 'Precios y planes AESGYM Bolivia',
+    description: 'Compara planes mensuales, trimestrales, semestrales y anuales de AESGYM en Santa Cruz de la Sierra.',
+  },
+  '/inscripcion': {
+    title: 'Inscríbete a AESGYM Bolivia',
+    description: 'Elige tu sucursal y plan AESGYM. Envíanos tus datos por WhatsApp y comienza a entrenar en Santa Cruz.',
+  },
+  '/nutricionista': {
+    title: 'Nutricionista AESGYM | Planes y resultados',
+    description: 'Conoce el servicio de nutrición AESGYM y recibe orientación para alcanzar tus objetivos de fitness.',
+  },
+  '/suplementos': {
+    title: 'Suplementos deportivos | Zona Fitness AESGYM',
+    description: 'Encuentra suplementos deportivos y productos de nutrición en Zona Fitness, disponible en AESGYM Bolivia.',
+  },
+  '/redes': {
+    title: 'Redes sociales AESGYM Bolivia',
+    description: 'Sigue a AESGYM Bolivia en redes sociales y descubre entrenamientos, atletas, promociones y novedades.',
+  },
+  '/buzon': {
+    title: 'Buzón de sugerencias AESGYM',
+    description: 'Comparte tu opinión y ayúdanos a mejorar tu experiencia en AESGYM Bolivia.',
+  },
+};
+
+function SeoManager() {
+  const [location] = useLocation();
+
+  useEffect(() => {
+    const meta = pageMeta[location] ?? {
+      title: 'AESGYM Bolivia | Bodybuilding Training Center',
+      description: 'AESGYM Bolivia, gimnasios y entrenamiento en Santa Cruz de la Sierra.',
+    };
+    document.title = meta.title;
+    document.querySelector('meta[name="description"]')?.setAttribute('content', meta.description);
+    document.querySelector('meta[property="og:title"]')?.setAttribute('content', meta.title);
+    document.querySelector('meta[property="og:description"]')?.setAttribute('content', meta.description);
+    document.querySelector('meta[name="twitter:title"]')?.setAttribute('content', meta.title);
+    document.querySelector('meta[name="twitter:description"]')?.setAttribute('content', meta.description);
+
+    let canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement('link');
+      canonical.rel = 'canonical';
+      document.head.appendChild(canonical);
+    }
+    canonical.href = `${window.location.origin}${location === '/' ? '/' : location}`;
+  }, [location]);
+
+  return null;
+}
 const queryClient = new QueryClient();
 
 function Router() {
   return (
     <>
       <ScrollToTop />
+      <SeoManager />
       <Switch>
         <Route path="/" component={HomePage} />
         <Route path="/sucursales" component={SucursalesPage} />

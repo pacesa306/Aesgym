@@ -94,7 +94,39 @@ export default function InscripcionPage() {
 
       {/* Form / Success */}
       <section className="pb-20">
-        <div className="container mx-auto px-6 md:px-16 max-w-lg">
+        <div className="container mx-auto grid max-w-6xl gap-10 px-6 md:grid-cols-[0.8fr_1.2fr] md:px-16">
+          <aside className="h-fit border border-white/10 bg-white/[0.03] p-6 md:sticky md:top-28 md:p-8">
+            <p className="text-[10px] font-black uppercase tracking-[0.25em] text-primary">Tu siguiente paso</p>
+            <h2 className="mt-3 font-heading text-2xl font-black uppercase leading-tight text-white md:text-3xl">
+              Entrena con el equipo correcto.
+            </h2>
+            <p className="mt-4 text-sm leading-relaxed text-white/55">
+              Déjanos tus datos y te conectamos con la sucursal y el plan que elegiste. Sin llamadas interminables.
+            </p>
+            <div className="mt-7 space-y-4 border-t border-white/10 pt-6">
+              {[
+                'Respuesta directa por WhatsApp',
+                'Planes para cada objetivo',
+                '7 sucursales en Santa Cruz',
+              ].map((item) => (
+                <div key={item} className="flex items-center gap-3 text-sm text-white/75">
+                  <CheckCircle2 size={17} className="shrink-0 text-primary" />
+                  <span>{item}</span>
+                </div>
+              ))}
+            </div>
+            {selectedBranch && (
+              <div className="mt-7 border-t border-white/10 pt-6">
+                <p className="text-[10px] font-black uppercase tracking-[0.2em] text-white/40">Sucursal seleccionada</p>
+                <p className="mt-2 font-heading text-sm font-black uppercase text-white">
+                  {selectedBranch.name.replace('AESGYM BOLIVIA — ', '')}
+                </p>
+                <p className="mt-1 text-xs leading-relaxed text-white/45">{selectedBranch.address}</p>
+              </div>
+            )}
+          </aside>
+
+          <div className="max-w-lg">
           <AnimatePresence mode="wait">
             {step === 'form' ? (
               <motion.form
@@ -264,6 +296,7 @@ export default function InscripcionPage() {
               </motion.div>
             )}
           </AnimatePresence>
+          </div>
         </div>
       </section>
     </div>

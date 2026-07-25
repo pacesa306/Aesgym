@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'wouter';
-import { Menu, X } from 'lucide-react';
+import { ChevronDown, Menu } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 
 type NavItem =
@@ -20,11 +20,20 @@ const navLinks: NavItem[] = [
   { label: "Buzón de Sugerencias",  kind: 'page',    href: '/buzon'             },
 ];
 
+const desktopPrimaryLinks: NavItem[] = navLinks.filter((item) =>
+  ['Inicio', 'Sucursales', 'Precios', 'Atletas', 'Promociones', '¿Quiénes somos?'].includes(item.label),
+);
+
+const desktopMoreLinks = navLinks.filter((item) =>
+  ['Nutricionista', 'Suplementos', 'Redes Sociales', 'Buzón de Sugerencias'].includes(item.label),
+);
+
 // Sección pendiente de scroll después de navegar a /
 let pendingSectionId: string | null = null;
 
 export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [moreMenuOpen, setMoreMenuOpen] = useState(false);
   const [location, navigate] = useLocation();
 
   // Cuando la ruta cambia a '/', ejecuta el scroll pendiente
@@ -43,6 +52,7 @@ export default function Navbar() {
 
   const goToSection = (sectionId: string) => {
     setMobileMenuOpen(false);
+    setMoreMenuOpen(false);
     if (location === '/') {
       const el = document.getElementById(sectionId);
       if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -108,6 +118,30 @@ export default function Navbar() {
           {inner}
         </Link>
       </motion.div>
+    );
+  };
+
+  const renderMoreLink = (item: NavItem) => {
+    if (item.kind === 'section') {
+      return (
+        <button
+          key={item.label}
+          onClick={() => goToSection(item.sectionId)}
+          className="block w-full px-4 py-3 text-left text-[11px] font-bold uppercase tracking-wider text-white/70 transition-colors hover:bg-white/10 hover:text-white"
+        >
+          {item.label}
+        </button>
+      );
+    }
+    return (
+      <Link
+        key={item.label}
+        href={item.href}
+        onClick={() => setMoreMenuOpen(false)}
+        className="block px-4 py-3 text-[11px] font-bold uppercase tracking-wider text-white/70 transition-colors hover:bg-white/10 hover:text-white"
+      >
+        {item.label}
+      </Link>
     );
   };
 
@@ -199,9 +233,38 @@ export default function Navbar() {
         </Link>
 
         {/* Nav links — horizontal row, fill remaining width */}
-        <nav className="flex flex-1 items-stretch overflow-hidden">
-          {navLinks.map((item, i) => renderTopbarLink(item, i))}
+        <nav className="flex min-w-0 flex-1 items-stretch overflow-hidden">
+          {desktopPrimaryLinks.map((item, i) => renderTopbarLink(item, i))}
         </nav>
+        <div className="relative flex shrink-0 items-center border-l border-white/10">
+          <button
+            type="button"
+            onClick={() => setMoreMenuOpen((open) => !open)}
+            aria-expanded={moreMenuOpen}
+            className="flex h-full items-center gap-1 px-4 text-[11px] font-bold uppercase tracking-wider text-white/60 transition-colors hover:bg-white/5 hover:text-white"
+          >
+            Más
+            <ChevronDown size={14} className={`transition-transform ${moreMenuOpen ? 'rotate-180' : ''}`} />
+          </button>
+          <AnimatePresence>
+            {moreMenuOpen && (
+              <motion.div
+                initial={{ opacity: 0, y: -6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                className="absolute right-0 top-full z-50 min-w-56 overflow-hidden border border-white/10 bg-[#0a0a0a] shadow-2xl"
+              >
+                {desktopMoreLinks.map(renderMoreLink)}
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+        <Link
+          href="/inscripcion"
+          className="flex shrink-0 items-center bg-primary px-5 text-[11px] font-black uppercase tracking-wider text-white transition-colors hover:bg-red-500"
+        >
+          Inscríbete
+        </Link>
       </header>
 
       {/* ── MOBILE TOPBAR ───────────────────────────────── */}
