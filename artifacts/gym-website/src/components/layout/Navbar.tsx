@@ -68,7 +68,7 @@ export default function Navbar() {
   const renderDesktopLink = (item: NavItem, i: number) => {
     const active = isActive(item);
     const base =
-      "relative text-[13px] font-bold tracking-widest uppercase px-4 py-2 rounded-full transition-all duration-200 " +
+      "relative text-[11px] font-bold tracking-wider uppercase px-2.5 py-1.5 rounded-full transition-all duration-200 whitespace-nowrap " +
       (active
         ? "text-black bg-primary shadow-[0_0_14px_rgba(220,38,38,0.5)]"
         : "text-gray-300 hover:text-white hover:bg-white/8");
@@ -102,30 +102,55 @@ export default function Navbar() {
   };
 
   const renderMobileLink = (item: NavItem, i: number) => {
-    const cls = "relative text-2xl font-heading font-semibold text-white hover:text-primary transition-colors duration-200";
+    const pillClass =
+      "relative w-full flex items-center justify-center overflow-hidden " +
+      "py-3.5 px-5 rounded-2xl font-heading font-black tracking-widest uppercase text-[15px] " +
+      "cursor-pointer transition-all duration-200 active:scale-[0.97] text-white";
+
+    const pillBg = (
+      <>
+        {/* red gradient background */}
+        <span className="absolute inset-0 bg-gradient-to-br from-red-500 via-primary to-red-900" />
+        {/* glass shine top */}
+        <span className="absolute top-0 left-2 right-2 h-[45%] rounded-t-2xl bg-gradient-to-b from-white/30 to-transparent pointer-events-none" />
+        {/* glow border */}
+        <span className="absolute inset-0 rounded-2xl border border-red-300/40 pointer-events-none" />
+        {/* outer glow */}
+        <span className="absolute inset-0 rounded-2xl shadow-[0_0_18px_rgba(220,38,38,0.5),0_0_36px_rgba(220,38,38,0.18)] pointer-events-none" />
+      </>
+    );
+
+    const inner = (
+      <>
+        {pillBg}
+        <span className="relative z-10">{item.label}</span>
+      </>
+    );
+
     if (item.kind === 'section') {
       return (
         <motion.button
           key={i}
           onClick={() => goToSection(item.sectionId)}
-          className={cls + " bg-transparent border-none p-0 text-left"}
+          className={pillClass + " border-none bg-transparent"}
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: i * 0.06, ease: 'easeOut' }}
+          transition={{ delay: i * 0.055, ease: 'easeOut' }}
         >
-          {item.label}
+          {inner}
         </motion.button>
       );
     }
     return (
       <motion.div
         key={i}
+        className="w-full"
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: i * 0.06, ease: 'easeOut' }}
+        transition={{ delay: i * 0.055, ease: 'easeOut' }}
       >
-        <Link href={item.href} onClick={() => setMobileMenuOpen(false)} className={cls}>
-          {item.label}
+        <Link href={item.href} onClick={() => setMobileMenuOpen(false)} className={pillClass + " block text-center"}>
+          {inner}
         </Link>
       </motion.div>
     );
@@ -146,7 +171,7 @@ export default function Navbar() {
           </Link>
 
           {/* Desktop nav — pill container */}
-          <div className="hidden md:flex items-center gap-1 bg-white/5 border border-white/10 rounded-full px-2 py-1.5 backdrop-blur-sm">
+          <div className="hidden md:flex items-center flex-wrap gap-0.5 bg-white/5 border border-white/10 rounded-2xl px-2 py-1.5 backdrop-blur-sm max-w-[calc(100vw-220px)]">
             {navLinks.map((item, i) => renderDesktopLink(item, i))}
           </div>
 
