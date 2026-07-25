@@ -8,34 +8,26 @@ type NavItem =
   | { label: string; kind: 'section'; sectionId: string };
 
 const navLinks: NavItem[] = [
-  { label: "Inicio",           kind: 'page',    href: '/'              },
-  { label: "Sucursales",       kind: 'page',    href: '/sucursales'    },
-  { label: "Precios",          kind: 'page',    href: '/precios'       },
-  { label: "Atletas",          kind: 'section', sectionId: 'atletas'        },
-  { label: "Promociones",      kind: 'section', sectionId: 'promociones'    },
-  { label: "¿Quiénes somos?", kind: 'section', sectionId: 'quienes-somos'  },
-  { label: "Nutricionista",   kind: 'page',    href: '/nutricionista'     },
-  { label: "Suplementos",     kind: 'page',    href: '/suplementos'       },
-  { label: "Redes Sociales",  kind: 'page',    href: '/redes'             },
-  { label: "Buzón de Sugerencias", kind: 'page',    href: '/buzon'             },
+  { label: "Inicio",                kind: 'page',    href: '/'              },
+  { label: "Sucursales",            kind: 'page',    href: '/sucursales'    },
+  { label: "Precios",               kind: 'page',    href: '/precios'       },
+  { label: "Atletas",               kind: 'section', sectionId: 'atletas'        },
+  { label: "Promociones",           kind: 'section', sectionId: 'promociones'    },
+  { label: "¿Quiénes somos?",      kind: 'section', sectionId: 'quienes-somos'  },
+  { label: "Nutricionista",         kind: 'page',    href: '/nutricionista'     },
+  { label: "Suplementos",           kind: 'page',    href: '/suplementos'       },
+  { label: "Redes Sociales",        kind: 'page',    href: '/redes'             },
+  { label: "Buzón de Sugerencias",  kind: 'page',    href: '/buzon'             },
 ];
 
 // Sección pendiente de scroll después de navegar a /
 let pendingSectionId: string | null = null;
 
 export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [location, navigate] = useLocation();
 
-  useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  // Cuando la ruta cambia a '/', ejecuta el scroll pendiente usando doble
-  // requestAnimationFrame para garantizar que el DOM ya renderizó la página.
+  // Cuando la ruta cambia a '/', ejecuta el scroll pendiente
   useEffect(() => {
     if (location === '/' && pendingSectionId) {
       const id = pendingSectionId;
@@ -65,22 +57,28 @@ export default function Navbar() {
     return false;
   };
 
-  const renderDesktopLink = (item: NavItem, i: number) => {
+  /* ── SIDEBAR DESKTOP LINK ── */
+  const renderSidebarLink = (item: NavItem, i: number) => {
     const active = isActive(item);
     const base =
-      "relative text-[11px] font-bold tracking-wider uppercase px-2.5 py-1.5 rounded-full transition-all duration-200 whitespace-nowrap " +
+      'relative w-full flex items-center gap-3 px-5 py-3.5 text-[12px] font-bold tracking-[0.15em] uppercase transition-all duration-200 ' +
       (active
-        ? "text-black bg-primary shadow-[0_0_14px_rgba(220,38,38,0.5)]"
-        : "text-gray-300 hover:text-white hover:bg-white/8");
+        ? 'text-black bg-primary shadow-[0_0_16px_rgba(220,38,38,0.5)] before:absolute before:left-0 before:top-0 before:bottom-0 before:w-[3px] before:bg-white'
+        : 'text-gray-400 hover:text-white hover:bg-white/6');
 
     const inner = (
       <>
-        {item.label}
+        {/* active indicator bar */}
+        {active && (
+          <span className="absolute left-0 top-0 bottom-0 w-[3px] bg-white rounded-r-full" />
+        )}
+        <span className="relative">{item.label}</span>
+        {/* hover underline */}
         {!active && (
           <motion.span
-            className="absolute bottom-1 left-1/2 -translate-x-1/2 h-[2px] bg-primary rounded-full"
+            className="absolute bottom-2 left-5 h-[1px] bg-primary rounded-full"
             initial={{ width: 0 }}
-            whileHover={{ width: '60%' }}
+            whileHover={{ width: 'calc(100% - 2.5rem)' }}
             transition={{ duration: 0.2 }}
           />
         )}
@@ -89,7 +87,7 @@ export default function Navbar() {
 
     if (item.kind === 'section') {
       return (
-        <button key={i} onClick={() => goToSection(item.sectionId)} className={base}>
+        <button key={i} onClick={() => goToSection(item.sectionId)} className={base + ' text-left border-none bg-transparent'}>
           {inner}
         </button>
       );
@@ -101,21 +99,18 @@ export default function Navbar() {
     );
   };
 
+  /* ── MOBILE LINK ── */
   const renderMobileLink = (item: NavItem, i: number) => {
     const pillClass =
-      "relative w-full flex items-center justify-center overflow-hidden " +
-      "py-3.5 px-5 rounded-2xl font-heading font-black tracking-widest uppercase text-[15px] " +
-      "cursor-pointer transition-all duration-200 active:scale-[0.97] text-white";
+      'relative w-full flex items-center justify-center overflow-hidden ' +
+      'py-3.5 px-5 rounded-2xl font-heading font-black tracking-widest uppercase text-[15px] ' +
+      'cursor-pointer transition-all duration-200 active:scale-[0.97] text-white';
 
     const pillBg = (
       <>
-        {/* red gradient background */}
         <span className="absolute inset-0 bg-gradient-to-br from-red-500 via-primary to-red-900" />
-        {/* glass shine top */}
         <span className="absolute top-0 left-2 right-2 h-[45%] rounded-t-2xl bg-gradient-to-b from-white/30 to-transparent pointer-events-none" />
-        {/* glow border */}
         <span className="absolute inset-0 rounded-2xl border border-red-300/40 pointer-events-none" />
-        {/* outer glow */}
         <span className="absolute inset-0 rounded-2xl shadow-[0_0_18px_rgba(220,38,38,0.5),0_0_36px_rgba(220,38,38,0.18)] pointer-events-none" />
       </>
     );
@@ -132,7 +127,7 @@ export default function Navbar() {
         <motion.button
           key={i}
           onClick={() => goToSection(item.sectionId)}
-          className={pillClass + " border-none bg-transparent"}
+          className={pillClass + ' border-none bg-transparent'}
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: i * 0.055, ease: 'easeOut' }}
@@ -149,7 +144,7 @@ export default function Navbar() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: i * 0.055, ease: 'easeOut' }}
       >
-        <Link href={item.href} onClick={() => setMobileMenuOpen(false)} className={pillClass + " block text-center"}>
+        <Link href={item.href} onClick={() => setMobileMenuOpen(false)} className={pillClass + ' block text-center'}>
           {inner}
         </Link>
       </motion.div>
@@ -158,47 +153,57 @@ export default function Navbar() {
 
   return (
     <>
-      <nav
-        className={`fixed top-8 left-0 right-0 z-50 transition-all duration-300 ${
-          scrolled ? 'backdrop-blur-md bg-black/85 border-b border-white/8 shadow-[0_4px_30px_rgba(0,0,0,0.5)]' : 'bg-transparent'
-        }`}
-      >
-        <div className="container mx-auto px-6 h-20 flex items-center justify-between">
-          {/* Logo */}
-          <Link href="/" className="flex items-center gap-1 font-heading font-black tracking-[0.2em] uppercase text-2xl shrink-0">
-            <span className="text-white">AESGYM</span>
-            <span className="gold-gradient-text">BOLIVIA</span>
-          </Link>
+      {/* ── DESKTOP SIDEBAR ─────────────────────────────── */}
+      <aside className="hidden md:flex fixed left-0 top-0 bottom-0 z-50 w-52 flex-col bg-black/95 border-r border-white/8 backdrop-blur-md">
+        {/* Logo */}
+        <Link href="/" className="flex flex-col gap-0 px-5 pt-8 pb-6 font-heading font-black tracking-[0.18em] uppercase leading-tight shrink-0">
+          <span className="text-white text-xl">AESGYM</span>
+          <span className="gold-gradient-text text-xl">BOLIVIA</span>
+        </Link>
 
-          {/* Desktop nav — pill container */}
-          <div className="hidden md:flex items-center flex-wrap gap-0.5 bg-white/5 border border-white/10 rounded-2xl px-2 py-1.5 backdrop-blur-sm max-w-[calc(100vw-220px)]">
-            {navLinks.map((item, i) => renderDesktopLink(item, i))}
-          </div>
+        {/* Divider */}
+        <div className="mx-5 h-px bg-white/10 mb-2 shrink-0" />
 
-          {/* Mobile burger */}
-          <button
-            className="md:hidden flex items-center justify-center w-12 h-12 rounded-full bg-transparent text-white hover:text-primary transition-all"
-            onClick={() => setMobileMenuOpen(true)}
-            aria-label="Abrir menú"
-          >
-            <Menu size={32} />
-          </button>
+        {/* Nav links — vertical stack */}
+        <nav className="flex flex-col flex-1 overflow-y-auto py-2">
+          {navLinks.map((item, i) => renderSidebarLink(item, i))}
+        </nav>
+
+        {/* Bottom glow accent */}
+        <div className="shrink-0 px-5 py-5">
+          <div className="h-px bg-gradient-to-r from-transparent via-primary/60 to-transparent" />
+          <p className="text-white/20 text-[9px] tracking-[0.35em] uppercase mt-4 text-center">
+            Since 2010 · Bolivia
+          </p>
         </div>
-      </nav>
+      </aside>
 
-      {/* Mobile full-screen menu */}
+      {/* ── MOBILE TOPBAR ───────────────────────────────── */}
+      <div className="md:hidden fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-5 h-16 bg-black/90 backdrop-blur-md border-b border-white/8">
+        <Link href="/" className="flex items-center gap-1 font-heading font-black tracking-[0.2em] uppercase text-xl">
+          <span className="text-white">AESGYM</span>
+          <span className="gold-gradient-text">BOLIVIA</span>
+        </Link>
+        <button
+          className="flex items-center justify-center w-11 h-11 rounded-full text-white hover:text-primary transition-all"
+          onClick={() => setMobileMenuOpen(true)}
+          aria-label="Abrir menú"
+        >
+          <Menu size={28} />
+        </button>
+      </div>
+
+      {/* ── MOBILE FULL-SCREEN MENU ─────────────────────── */}
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
-            className="fixed inset-0 z-50 flex flex-col"
+            className="fixed inset-0 z-50 flex flex-col md:hidden"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
           >
-            {/* Background */}
             <div className="absolute inset-0 bg-black" />
-            {/* Red accent bar */}
             <motion.div
               className="absolute left-0 top-0 bottom-0 w-1 bg-primary"
               initial={{ scaleY: 0 }}
@@ -223,7 +228,6 @@ export default function Navbar() {
             <div className="relative flex flex-col justify-center flex-1 px-8 gap-8">
               {navLinks.map((item, i) => renderMobileLink(item, i))}
 
-              {/* CTA button */}
               <motion.a
                 href="https://wa.me/59161533893"
                 target="_blank"
@@ -238,7 +242,6 @@ export default function Navbar() {
               </motion.a>
             </div>
 
-            {/* Bottom label */}
             <motion.p
               className="relative text-center text-gray-600 text-xs tracking-[0.3em] uppercase pb-8"
               initial={{ opacity: 0 }}
