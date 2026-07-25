@@ -124,8 +124,8 @@ export default function Navbar() {
           <motion.span
             key={idx}
             style={{ color: '#ef4444', filter: 'drop-shadow(0 0 6px #ef4444)', display: 'inline-block' }}
-            animate={{ rotate: [0, -8, 8, -5, 5, -2, 2, 0] }}
-            transition={{ repeat: Infinity, duration: 1.4, ease: 'easeInOut', repeatDelay: 0.8 }}
+            animate={{ rotate: [0, -25, 25, -20, 20, -12, 12, -5, 5, 0], scale: [1, 1.5, 1.5, 1.35, 1.35, 1.2, 1.2, 1, 1, 1] }}
+            transition={{ repeat: Infinity, duration: 0.45, ease: 'easeInOut', repeatDelay: 0.25 }}
           >
             {chunk}
           </motion.span>
@@ -206,8 +206,8 @@ export default function Navbar() {
         <motion.button
           className="flex items-center justify-center w-11 h-11 rounded-full"
           style={{ color: '#ef4444', filter: 'drop-shadow(0 0 8px #ef4444) drop-shadow(0 0 16px #dc2626)' }}
-          animate={{ rotate: [0, -6, 6, -4, 4, -2, 2, 0] }}
-          transition={{ repeat: Infinity, duration: 1.4, ease: 'easeInOut', repeatDelay: 0.6 }}
+          animate={{ rotate: [0, -18, 18, -14, 14, -8, 8, -3, 3, 0], scale: [1, 1.15, 1.15, 1.1, 1.1, 1.05, 1.05, 1, 1, 1] }}
+          transition={{ repeat: Infinity, duration: 0.55, ease: 'easeInOut', repeatDelay: 0.3 }}
           onClick={() => setMobileMenuOpen(prev => !prev)}
           aria-label="Abrir/cerrar menú"
         >
