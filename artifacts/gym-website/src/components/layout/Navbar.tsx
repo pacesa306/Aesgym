@@ -18,7 +18,6 @@ const navLinks: NavItem[] = [
   { label: "Suplementos",           kind: 'page',    href: '/suplementos'       },
   { label: "Redes Sociales",        kind: 'page',    href: '/redes'             },
   { label: "Buzón de Sugerencias",  kind: 'page',    href: '/buzon'             },
-  { label: "🔴 INSCRÍBETE",         kind: 'page',    href: '/inscripcion'       },
 ];
 
 // Sección pendiente de scroll después de navegar a /
@@ -256,18 +255,19 @@ export default function Navbar() {
 
               {/* CTA */}
               <div className="px-4 pb-3">
-                <motion.a
-                  href="https://wa.me/59161533893"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ delay: 0.15 }}
-                  className="block w-full text-center bg-black text-white font-heading font-black tracking-widest uppercase py-3 px-6 rounded-sm text-sm border border-white/20 shadow-[0_0_12px_rgba(255,255,255,0.15)] hover:bg-white hover:text-black transition-colors"
+                <Link
+                  href="/inscripcion"
                   onClick={() => setMobileMenuOpen(false)}
                 >
-                  INSCRÍBETE AHORA
-                </motion.a>
+                  <motion.span
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ delay: 0.15 }}
+                    className="block w-full text-center bg-black text-white font-heading font-black tracking-widest uppercase py-3 px-6 rounded-sm text-sm border border-white/20 shadow-[0_0_12px_rgba(255,255,255,0.15)] hover:bg-white hover:text-black transition-colors"
+                  >
+                    INSCRÍBETE AHORA
+                  </motion.span>
+                </Link>
               </div>
 
             </motion.div>
