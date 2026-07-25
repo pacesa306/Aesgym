@@ -25,7 +25,7 @@ const desktopPrimaryLinks: NavItem[] = navLinks.filter((item) =>
 );
 
 const desktopMoreLinks = navLinks.filter((item) =>
-  ['Nutricionista', 'Suplementos', 'Redes Sociales', 'Buzón de Sugerencias'].includes(item.label),
+  ['Nutricionista', 'Tienda Virtual', 'Redes Sociales', 'Buzón de Sugerencias'].includes(item.label),
 );
 
 // Sección pendiente de scroll después de navegar a /
