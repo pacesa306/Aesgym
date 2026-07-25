@@ -10,6 +10,7 @@ import BuzonPage from '@/pages/BuzonPage';
 import RedesPage from '@/pages/RedesPage';
 import NutricionistaPage from '@/pages/NutricionistaPage';
 import ZonaFitnessPage from '@/pages/ZonaFitnessPage';
+import InscripcionPage from '@/pages/InscripcionPage';
 import { Route, Switch, Router as WouterRouter, useLocation } from 'wouter';
 import { useEffect } from 'react';
 
@@ -43,6 +44,7 @@ function Router() {
         <Route path="/redes" component={RedesPage} />
         <Route path="/nutricionista" component={NutricionistaPage} />
         <Route path="/suplementos" component={ZonaFitnessPage} />
+        <Route path="/inscripcion" component={InscripcionPage} />
         <Route component={NotFound} />
       </Switch>
     </>

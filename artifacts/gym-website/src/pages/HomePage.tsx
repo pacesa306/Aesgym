@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronLeft, ChevronRight, X, ArrowRight, Play, Gift, CheckCircle2, Phone } from 'lucide-react';
 import { FaWhatsapp, FaInstagram } from 'react-icons/fa';
 import { Link } from 'wouter';
+import StatsCounter from '@/components/StatsCounter';
 
 const promoImages = [
   { src: "/promos/promo-150.jpg", alt: "Promoción Plan 150 Bs" },
@@ -421,6 +422,9 @@ export default function HomePage() {
           </motion.div>
         </div>
       </section>
+
+      {/* ── STATS COUNTER ─────────────────────────── */}
+      <StatsCounter />
 
       {/* Lightbox general — nutricionista, cumpleañero, etc. */}
       <AnimatePresence>

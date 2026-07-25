@@ -18,6 +18,7 @@ const navLinks: NavItem[] = [
   { label: "Suplementos",           kind: 'page',    href: '/suplementos'       },
   { label: "Redes Sociales",        kind: 'page',    href: '/redes'             },
   { label: "Buzón de Sugerencias",  kind: 'page',    href: '/buzon'             },
+  { label: "🔴 INSCRÍBETE",         kind: 'page',    href: '/inscripcion'       },
 ];
 
 // Sección pendiente de scroll después de navegar a /
