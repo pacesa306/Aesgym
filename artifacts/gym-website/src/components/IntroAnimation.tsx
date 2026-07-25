@@ -151,7 +151,21 @@ export default function IntroAnimation() {
           {flash && <ExplosionFlash onDone={() => setShow(false)} />}
 
           {/* Logo */}
-          <div className="flex flex-col items-center gap-6">
+          <div className="flex flex-col items-center gap-5">
+            {/* AE Monogram */}
+            <motion.img
+              src="/logo-ae.webp"
+              alt="AESGYM"
+              width={120}
+              height={120}
+              fetchPriority="high"
+              decoding="sync"
+              className="w-24 h-24 md:w-32 md:h-32 object-contain drop-shadow-[0_0_32px_rgba(255,255,255,0.25)]"
+              initial={{ opacity: 0, scale: 0.7 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.7, ease: 'easeOut' }}
+            />
+
             <motion.div
               className="flex items-center gap-3 font-heading font-black text-3xl md:text-5xl uppercase"
               initial={{ opacity: 0, scale: 0.85 }}

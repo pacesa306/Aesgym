@@ -210,6 +210,7 @@ export default function NutricionistaPage() {
                     src={pkg.img}
                     alt={pkg.alt}
                     loading="lazy"
+                    decoding="async"
                     className="w-full h-auto object-contain transition-transform duration-300 group-hover:scale-[1.02]"
                   />
                   <div className="absolute inset-0 bg-black/0 group-hover:bg-black/15 transition-colors duration-300 z-20" />
@@ -322,6 +323,7 @@ export default function NutricionistaPage() {
                     src={src}
                     alt={`Resultado ${i + 1}`}
                     loading="lazy"
+                    decoding="async"
                     className="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                   />
                   {/* Overlay hover */}

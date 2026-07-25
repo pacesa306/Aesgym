@@ -268,6 +268,7 @@ export default function SucursalDetailPage() {
                         src={src}
                         alt={`${branch.name} - instalaciones ${i + 1}`}
                         loading="lazy"
+                        decoding="async"
                         className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105"
                       />
                       <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-300" />

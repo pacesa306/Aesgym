@@ -2,6 +2,7 @@ import path from 'path';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'vite';
+import { compression } from 'vite-plugin-compression2';
 
 import runtimeErrorOverlay from '@replit/vite-plugin-runtime-error-modal';
 
@@ -33,6 +34,10 @@ export default defineConfig({
     react(),
     tailwindcss(),
     runtimeErrorOverlay(),
+    // Generate .gz + .br pre-compressed files alongside every asset so
+    // the production CDN/server can serve them without runtime cost.
+    compression({ algorithm: 'gzip',   exclude: [/\.(webp|mp4|woff2)$/] }),
+    compression({ algorithm: 'brotliCompress', exclude: [/\.(webp|mp4|woff2)$/] }),
     ...(process.env.NODE_ENV !== 'production' &&
     process.env.REPL_ID !== undefined
       ? [
@@ -109,6 +114,10 @@ export default defineConfig({
     allowedHosts: true,
     fs: {
       strict: true,
+    },
+    // Aggressive cache headers for static assets in dev
+    headers: {
+      'Cache-Control': 'public, max-age=31536000, immutable',
     },
   },
   preview: {

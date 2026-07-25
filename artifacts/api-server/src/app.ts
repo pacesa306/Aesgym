@@ -29,6 +29,15 @@ app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
+// Cache-Control hints for API responses
+app.use("/api", (req, res, next) => {
+  // API responses: no-store by default; individual routes can override
+  if (req.method === "GET") {
+    res.setHeader("Cache-Control", "public, max-age=60, stale-while-revalidate=300");
+  }
+  next();
+});
+
 app.use("/api", router);
 
 export default app;

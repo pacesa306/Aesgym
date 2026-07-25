@@ -478,7 +478,7 @@ function ProductCard({ img, nombre, precio, detalle, badge, onView, onAddToCart 
         onClick={onView}>
         <div className="relative overflow-hidden bg-black">
           <div className="absolute inset-0 z-10 pointer-events-none rounded-t-2xl" style={{ boxShadow: 'inset 0 0 0 1px rgba(255,255,255,0.12), inset 0 1px 0 rgba(255,255,255,0.28)' }} />
-          <img src={img} alt={nombre} loading="lazy" className="w-full h-auto block transition-transform duration-700 group-hover:scale-105" />
+          <img src={img} alt={nombre} loading="lazy" decoding="async" className="w-full h-auto block transition-transform duration-700 group-hover:scale-105" />
           <div className="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition-colors duration-400" />
           <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-400 bg-gradient-to-t from-primary/20 via-transparent to-transparent pointer-events-none" />
           <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300">
