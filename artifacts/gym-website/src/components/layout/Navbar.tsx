@@ -71,14 +71,14 @@ export default function Navbar() {
   const renderTopbarLink = (item: NavItem, i: number) => {
     const active = isActive(item);
     const base =
-      'relative flex items-center justify-center px-1 py-1 text-[11px] font-bold tracking-[0.08em] uppercase transition-all duration-200 whitespace-nowrap flex-1 min-w-0 ' +
+      'relative flex items-center justify-center px-2 py-1 text-[11px] font-bold tracking-[0.06em] uppercase transition-all duration-200 whitespace-nowrap shrink-0 ' +
       (active
         ? 'text-primary'
         : 'text-gray-400 hover:text-white');
 
     const inner = (
       <>
-        <span className="relative truncate">{item.label}</span>
+        <span className="relative">{item.label}</span>
         {/* active underline */}
         {active && (
           <span className="absolute bottom-0 left-1 right-1 h-[2px] bg-primary rounded-full shadow-[0_0_8px_rgba(220,38,38,0.7)]" />
@@ -113,8 +113,8 @@ export default function Navbar() {
       );
     }
     return (
-      <motion.div key={i} className="flex-1 min-w-0 flex items-stretch" {...vibrateProps}>
-        <Link href={item.href} className={base + ' flex-1'}>
+      <motion.div key={i} className="flex items-stretch shrink-0" {...vibrateProps}>
+        <Link href={item.href} className={base}>
           {inner}
         </Link>
       </motion.div>
@@ -233,7 +233,7 @@ export default function Navbar() {
         </Link>
 
         {/* Nav links — horizontal row, fill remaining width */}
-        <nav className="flex min-w-0 flex-1 items-stretch overflow-hidden">
+        <nav className="flex min-w-0 flex-1 items-stretch overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {desktopPrimaryLinks.map((item, i) => renderTopbarLink(item, i))}
         </nav>
         <div className="relative flex shrink-0 items-center border-l border-white/10">

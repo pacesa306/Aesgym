@@ -226,7 +226,7 @@ export default function HomePage() {
       <section className="relative isolate min-h-[calc(100svh-5.5rem)] overflow-hidden border-b border-white/10 bg-black">
         <video
           key={heroVideos[heroVideo]}
-          className="absolute inset-0 h-full w-full object-cover object-center opacity-75 mix-blend-screen md:object-[center_38%]"
+          className="absolute inset-0 h-full w-full object-cover object-center opacity-75 mix-blend-screen md:opacity-95 md:mix-blend-normal md:object-[center_38%]"
           autoPlay
           muted
           playsInline
