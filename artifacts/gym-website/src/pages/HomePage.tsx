@@ -364,6 +364,14 @@ export default function HomePage() {
             transition={{ delay: 0.3 }}
             className="flex justify-center mt-12 md:mt-20"
           >
+            <motion.div
+              animate={{
+                rotate: [0, -25, 25, -20, 20, -12, 12, -5, 5, 0],
+                scaleX: [1, 0.5, 0.5, 0.65, 0.65, 0.8, 0.8, 1, 1, 1],
+              }}
+              transition={{ repeat: Infinity, duration: 0.45, ease: 'easeInOut', repeatDelay: 0.25 }}
+              style={{ display: 'inline-block', transformOrigin: 'center' }}
+            >
             <Link
               href="/sucursales"
               className="group flex items-center gap-4 bg-white/5 hover:bg-white/10 border border-red-800 hover:border-red-600 rounded-full px-5 py-3 transition-all duration-300"
@@ -389,6 +397,7 @@ export default function HomePage() {
                 <ArrowRight size={20} className="text-primary" />
               </motion.div>
             </Link>
+            </motion.div>
           </motion.div>
 
           {/* Collage sucursales */}
