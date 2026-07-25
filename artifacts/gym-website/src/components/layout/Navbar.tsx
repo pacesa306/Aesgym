@@ -4,23 +4,22 @@ import { Menu, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 
 type NavItem =
-  | { label: string; kind: 'page'; href: string }
-  | { label: string; kind: 'section'; sectionId: string };
+  | { label: string; fullLabel?: string; kind: 'page'; href: string }
+  | { label: string; fullLabel?: string; kind: 'section'; sectionId: string };
 
 const navLinks: NavItem[] = [
-  { label: "Inicio",           kind: 'page',    href: '/'              },
-  { label: "Sucursales",       kind: 'page',    href: '/sucursales'    },
-  { label: "Precios",          kind: 'page',    href: '/precios'       },
-  { label: "Atletas",          kind: 'section', sectionId: 'atletas'        },
-  { label: "Promociones",      kind: 'section', sectionId: 'promociones'    },
-  { label: "¿Quiénes somos?", kind: 'section', sectionId: 'quienes-somos'  },
-  { label: "Nutricionista",   kind: 'page',    href: '/nutricionista'     },
-  { label: "Suplementos",     kind: 'page',    href: '/suplementos'       },
-  { label: "Redes",           kind: 'page',    href: '/redes'             },
-  { label: "Buzón",           kind: 'page',    href: '/buzon'             },
+  { label: "Inicio",         fullLabel: "Inicio",                  kind: 'page',    href: '/'              },
+  { label: "Sucursales",     fullLabel: "Sucursales",               kind: 'page',    href: '/sucursales'    },
+  { label: "Precios",        fullLabel: "Precios",                  kind: 'page',    href: '/precios'       },
+  { label: "Atletas",        fullLabel: "Atletas",                  kind: 'section', sectionId: 'atletas'        },
+  { label: "Promos",         fullLabel: "Promociones",              kind: 'section', sectionId: 'promociones'    },
+  { label: "¿Quiénes?",     fullLabel: "¿Quiénes somos?",         kind: 'section', sectionId: 'quienes-somos'  },
+  { label: "Nutricionista",  fullLabel: "Nutricionista",            kind: 'page',    href: '/nutricionista'     },
+  { label: "Suplementos",    fullLabel: "Suplementos",              kind: 'page',    href: '/suplementos'       },
+  { label: "Redes",          fullLabel: "Redes Sociales",           kind: 'page',    href: '/redes'             },
+  { label: "Buzón",          fullLabel: "Buzón de Sugerencias",     kind: 'page',    href: '/buzon'             },
 ];
 
-// Sección pendiente de scroll después de navegar a /
 let pendingSectionId: string | null = null;
 
 export default function Navbar() {
@@ -63,92 +62,121 @@ export default function Navbar() {
     return false;
   };
 
+  /* ── Desktop tab ── */
   const renderDesktopLink = (item: NavItem, i: number) => {
     const active = isActive(item);
 
-    const inner = (
-      <span className="relative z-10 whitespace-nowrap">{item.label}</span>
-    );
-
-    const baseClass = `
+    const tabClass = `
       relative group flex items-center justify-center
-      text-[11px] font-black tracking-wider uppercase
-      px-3 py-1.5 rounded-full
-      transition-all duration-200 cursor-pointer
-      ${active
-        ? 'text-black'
-        : 'text-gray-300 hover:text-white'
-      }
+      text-[10.5px] font-black tracking-wider uppercase
+      px-2.5 py-1.5 rounded-full cursor-pointer
+      transition-all duration-200 select-none
+      ${active ? 'text-black' : 'text-gray-300 hover:text-white'}
     `;
 
-    const content = (
+    const inner = (
       <>
-        {/* Active glow background */}
+        {/* Active: red gradient + glow */}
         {active && (
-          <span className="absolute inset-0 rounded-full bg-gradient-to-br from-red-400 via-primary to-red-700 shadow-[0_0_18px_rgba(220,38,38,0.8),0_0_40px_rgba(220,38,38,0.35)] z-0" />
-        )}
-
-        {/* Hover shimmer background */}
-        {!active && (
-          <span className="absolute inset-0 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-200
-            bg-gradient-to-br from-white/10 via-white/5 to-transparent
-            border border-white/15 shadow-[0_0_12px_rgba(255,255,255,0.08)]
-            z-0" />
-        )}
-
-        {/* Shine sweep */}
-        {active && (
-          <span className="absolute inset-0 rounded-full overflow-hidden z-10 pointer-events-none">
-            <span className="absolute -inset-y-1 -left-4 w-8 bg-white/30 rotate-12 blur-sm translate-x-0 animate-[shine_2.5s_ease-in-out_infinite]" />
+          <span className="absolute inset-0 rounded-full z-0
+            bg-gradient-to-br from-red-400 via-primary to-red-800
+            shadow-[0_0_16px_rgba(220,38,38,0.9),0_0_36px_rgba(220,38,38,0.4),inset_0_1px_0_rgba(255,255,255,0.3)]
+          ">
+            {/* glass shine top */}
+            <span className="absolute top-0 left-1 right-1 h-[45%] rounded-t-full bg-gradient-to-b from-white/35 to-transparent" />
           </span>
         )}
 
-        {inner}
+        {/* Hover glow */}
+        {!active && (
+          <span className="absolute inset-0 rounded-full z-0
+            opacity-0 group-hover:opacity-100 transition-opacity duration-200
+            bg-gradient-to-br from-white/10 via-white/5 to-transparent
+            border border-white/20
+            shadow-[0_0_10px_rgba(255,255,255,0.07)]
+          " />
+        )}
+
+        <span className="relative z-10 whitespace-nowrap">{item.label}</span>
+      </>
+    );
+
+    if (item.kind === 'section') {
+      return <button key={i} onClick={() => goToSection(item.sectionId)} className={tabClass}>{inner}</button>;
+    }
+    return <Link key={i} href={item.href} className={tabClass}>{inner}</Link>;
+  };
+
+  /* ── Mobile menu link — same decorative pill style ── */
+  const renderMobileLink = (item: NavItem, i: number) => {
+    const active = isActive(item);
+    const label = item.fullLabel ?? item.label;
+
+    const pillClass = `
+      relative flex items-center justify-center
+      w-full py-3.5 px-5 rounded-xl
+      font-heading font-black tracking-widest uppercase text-sm
+      cursor-pointer transition-all duration-200 active:scale-[0.98]
+      overflow-hidden
+      ${active
+        ? 'text-black shadow-[0_0_20px_rgba(220,38,38,0.7),0_0_40px_rgba(220,38,38,0.3)]'
+        : 'text-white hover:text-black'
+      }
+    `;
+
+    const bgActive = (
+      <>
+        <span className="absolute inset-0 bg-gradient-to-br from-red-400 via-primary to-red-800 z-0" />
+        {/* glass shine */}
+        <span className="absolute top-0 left-2 right-2 h-[45%] rounded-t-xl bg-gradient-to-b from-white/30 to-transparent z-10 pointer-events-none" />
+        {/* border glow */}
+        <span className="absolute inset-0 rounded-xl border border-red-400/60 z-10 pointer-events-none" />
+      </>
+    );
+
+    const bgHover = (
+      <>
+        <span className="absolute inset-0 bg-gradient-to-br from-primary/0 to-primary/0
+          group-hover:from-red-500 group-hover:via-primary group-hover:to-red-800
+          transition-all duration-250 rounded-xl z-0" />
+        <span className="absolute inset-0 rounded-xl border border-white/15 group-hover:border-red-400/50 transition-colors duration-200 z-10 pointer-events-none" />
+        <span className="absolute top-0 left-2 right-2 h-[45%] rounded-t-xl bg-gradient-to-b from-white/10 to-transparent z-10 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-200" />
+        {/* subtle bg */}
+        <span className="absolute inset-0 bg-white/[0.04] rounded-xl z-0" />
+      </>
+    );
+
+    const content = (
+      <>
+        {active ? bgActive : bgHover}
+        <span className="relative z-20">{label}</span>
       </>
     );
 
     if (item.kind === 'section') {
       return (
-        <button key={i} onClick={() => goToSection(item.sectionId)} className={baseClass}>
-          {content}
-        </button>
-      );
-    }
-    return (
-      <Link key={i} href={item.href} className={baseClass}>
-        {content}
-      </Link>
-    );
-  };
-
-  const renderMobileLink = (item: NavItem, i: number) => {
-    const fullLabel = item.kind === 'page' && item.href === '/redes' ? 'Redes Sociales'
-      : item.kind === 'page' && item.href === '/buzon' ? 'Buzón de Sugerencias'
-      : item.label;
-    const cls = "relative text-2xl font-heading font-semibold text-white hover:text-primary transition-colors duration-200";
-    if (item.kind === 'section') {
-      return (
         <motion.button
           key={i}
           onClick={() => goToSection(item.sectionId)}
-          className={cls + " bg-transparent border-none p-0 text-left"}
-          initial={{ opacity: 0, y: 16 }}
+          className={pillClass + ' group border-none bg-transparent'}
+          initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: i * 0.06, ease: 'easeOut' }}
+          transition={{ delay: i * 0.05, ease: 'easeOut' }}
         >
-          {fullLabel}
+          {content}
         </motion.button>
       );
     }
     return (
       <motion.div
         key={i}
-        initial={{ opacity: 0, y: 16 }}
+        className="w-full"
+        initial={{ opacity: 0, y: 14 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: i * 0.06, ease: 'easeOut' }}
+        transition={{ delay: i * 0.05, ease: 'easeOut' }}
       >
-        <Link href={item.href} onClick={() => setMobileMenuOpen(false)} className={cls}>
-          {fullLabel}
+        <Link href={item.href} onClick={() => setMobileMenuOpen(false)} className={pillClass + ' group block text-center'}>
+          {content}
         </Link>
       </motion.div>
     );
@@ -156,61 +184,48 @@ export default function Navbar() {
 
   return (
     <>
-      <style>{`
-        @keyframes shine {
-          0%   { transform: translateX(-200%) rotate(12deg); }
-          60%  { transform: translateX(400%) rotate(12deg); }
-          100% { transform: translateX(400%) rotate(12deg); }
-        }
-      `}</style>
-
+      {/* Navbar sits below the 32px MarqueeBanner */}
       <nav
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        className={`fixed top-8 left-0 right-0 z-50 transition-all duration-300 ${
           scrolled
             ? 'backdrop-blur-md bg-black/90 border-b border-white/8 shadow-[0_4px_30px_rgba(0,0,0,0.6)]'
-            : 'bg-gradient-to-b from-black/70 to-transparent'
+            : 'bg-gradient-to-b from-black/60 to-transparent'
         }`}
       >
-        {/* Top shimmer line */}
-        <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/70 to-transparent" />
+        {/* Decorative top line */}
+        <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/60 to-transparent" />
 
-        <div className="container mx-auto px-4 h-16 flex items-center justify-between gap-3">
+        <div className="container mx-auto px-4 h-16 flex items-center justify-between gap-2">
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-1 font-heading font-black tracking-[0.18em] uppercase text-xl shrink-0">
+          <Link href="/" className="flex items-center gap-1 font-heading font-black tracking-[0.18em] uppercase text-lg shrink-0">
             <span className="text-white">AESGYM</span>
             <span className="gold-gradient-text">BOLIVIA</span>
           </Link>
 
-          {/* Desktop nav */}
-          <div className="hidden lg:flex items-center gap-0.5
+          {/* Desktop nav pill — all tabs */}
+          <div className="hidden lg:flex items-center gap-0.5 flex-1 justify-center
             bg-gradient-to-b from-white/[0.07] to-white/[0.03]
-            border border-white/12
-            rounded-full px-2 py-1.5
+            border border-white/12 rounded-full px-2 py-1.5
             backdrop-blur-sm
-            shadow-[0_2px_20px_rgba(0,0,0,0.4),inset_0_1px_0_rgba(255,255,255,0.1)]
-            flex-wrap justify-center
+            shadow-[0_2px_20px_rgba(0,0,0,0.4),inset_0_1px_0_rgba(255,255,255,0.08)]
           ">
             {navLinks.map((item, i) => renderDesktopLink(item, i))}
           </div>
 
-          {/* Mobile burger */}
+          {/* Mobile burger — shiny red button */}
           <button
-            className="lg:hidden relative flex items-center justify-center w-11 h-11 rounded-xl
-              bg-gradient-to-br from-primary/80 via-red-600 to-red-800
-              border border-red-400/60
-              text-white
-              transition-all duration-200 active:scale-95
-              shadow-[0_0_18px_rgba(220,38,38,0.6),0_0_40px_rgba(220,38,38,0.25),inset_0_1px_0_rgba(255,255,255,0.25)]
-              overflow-hidden
+            className="lg:hidden relative flex items-center justify-center w-11 h-11 rounded-xl overflow-hidden
+              transition-all duration-200 active:scale-95 shrink-0
+              shadow-[0_0_18px_rgba(220,38,38,0.6),0_0_36px_rgba(220,38,38,0.25)]
             "
             onClick={() => setMobileMenuOpen(true)}
             aria-label="Abrir menú"
           >
-            {/* shine streak */}
-            <span className="absolute inset-0 pointer-events-none">
-              <span className="absolute top-0 left-1 right-1 h-[40%] rounded-t-xl bg-gradient-to-b from-white/30 to-transparent" />
-            </span>
-            <Menu size={20} strokeWidth={2.5} className="relative z-10" />
+            <span className="absolute inset-0 bg-gradient-to-br from-red-400 via-primary to-red-800" />
+            <span className="absolute inset-0 border border-red-400/60 rounded-xl" />
+            {/* glass shine */}
+            <span className="absolute top-0 left-1 right-1 h-[45%] rounded-t-xl bg-gradient-to-b from-white/35 to-transparent" />
+            <Menu size={20} strokeWidth={2.5} className="relative z-10 text-white" />
           </button>
         </div>
       </nav>
@@ -219,57 +234,72 @@ export default function Navbar() {
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
-            className="fixed inset-0 z-50 flex flex-col"
+            className="fixed inset-0 z-[55] flex flex-col overflow-y-auto"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.25 }}
+            transition={{ duration: 0.2 }}
           >
-            <div className="absolute inset-0 bg-black" />
-            <motion.div
-              className="absolute left-0 top-0 bottom-0 w-1 bg-primary"
-              initial={{ scaleY: 0 }}
-              animate={{ scaleY: 1 }}
-              exit={{ scaleY: 0 }}
-              style={{ originY: 0 }}
-              transition={{ duration: 0.4, ease: 'easeInOut' }}
-            />
+            {/* Dark bg */}
+            <div className="absolute inset-0 bg-black/97 backdrop-blur-sm" />
 
-            <div className="relative flex justify-end p-6">
+            {/* Decorative red glow */}
+            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-80 h-80 rounded-full bg-primary/10 blur-[80px] pointer-events-none" />
+            <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/70 to-transparent" />
+
+            {/* Close row */}
+            <div className="relative flex justify-between items-center px-5 pt-12 pb-4 shrink-0">
+              <Link href="/" onClick={() => setMobileMenuOpen(false)}
+                className="font-heading font-black tracking-[0.18em] uppercase text-lg"
+              >
+                <span className="text-white">AESGYM</span>
+                <span className="gold-gradient-text"> BOLIVIA</span>
+              </Link>
               <button
-                className="flex items-center justify-center w-10 h-10 rounded-full border border-white/20 text-white hover:text-primary hover:border-primary/50 transition-all"
+                className="relative flex items-center justify-center w-10 h-10 rounded-xl overflow-hidden
+                  shadow-[0_0_14px_rgba(220,38,38,0.5)]
+                  active:scale-95 transition-all duration-150
+                "
                 onClick={() => setMobileMenuOpen(false)}
                 aria-label="Cerrar menú"
               >
-                <X size={22} />
+                <span className="absolute inset-0 bg-gradient-to-br from-red-400 via-primary to-red-800" />
+                <span className="absolute top-0 left-0.5 right-0.5 h-[45%] rounded-t-xl bg-gradient-to-b from-white/30 to-transparent" />
+                <span className="absolute inset-0 border border-red-400/50 rounded-xl" />
+                <X size={18} strokeWidth={2.5} className="relative z-10 text-white" />
               </button>
             </div>
 
-            <div className="relative flex flex-col justify-center flex-1 px-8 gap-8">
+            {/* Nav links grid */}
+            <div className="relative flex flex-col flex-1 px-5 pb-4 gap-2">
               {navLinks.map((item, i) => renderMobileLink(item, i))}
 
+              {/* CTA */}
               <motion.a
                 href="https://wa.me/59161533893"
                 target="_blank"
                 rel="noopener noreferrer"
-                initial={{ opacity: 0, y: 16 }}
+                initial={{ opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: navLinks.length * 0.06 + 0.1 }}
-                className="mt-2 w-full text-center bg-primary text-black font-heading font-black tracking-widest uppercase py-4 px-6 rounded-sm text-lg hover:bg-white transition-colors"
+                transition={{ delay: navLinks.length * 0.05 + 0.08 }}
+                className="relative mt-2 w-full text-center font-heading font-black tracking-widest uppercase py-4 px-6 rounded-xl text-black text-base overflow-hidden active:scale-[0.98] transition-all"
                 onClick={() => setMobileMenuOpen(false)}
               >
-                INSCRÍBETE AHORA
+                <span className="absolute inset-0 bg-white" />
+                <span className="absolute top-0 left-2 right-2 h-[40%] rounded-t-xl bg-gradient-to-b from-white/60 to-transparent" />
+                <span className="absolute inset-0 border border-white/40 rounded-xl" />
+                <span className="relative z-10">INSCRÍBETE AHORA</span>
               </motion.a>
-            </div>
 
-            <motion.p
-              className="relative text-center text-gray-600 text-xs tracking-[0.3em] uppercase pb-8"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.4 }}
-            >
-              AESGYM BOLIVIA · SINCE 2010
-            </motion.p>
+              <motion.p
+                className="relative text-center text-white/25 text-[10px] tracking-[0.3em] uppercase py-3"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 0.5 }}
+              >
+                AESGYM BOLIVIA · SINCE 2010
+              </motion.p>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
