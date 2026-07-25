@@ -117,6 +117,24 @@ export default function Navbar() {
       </>
     );
 
+    // Resalta ¿ y ? con rojo brillante + vibración
+    const renderLabel = (text: string) => {
+      return text.split(/(¿|\?)/).map((chunk, idx) =>
+        chunk === '¿' || chunk === '?' ? (
+          <motion.span
+            key={idx}
+            style={{ color: '#ef4444', filter: 'drop-shadow(0 0 6px #ef4444)', display: 'inline-block' }}
+            animate={{ rotate: [0, -8, 8, -5, 5, -2, 2, 0] }}
+            transition={{ repeat: Infinity, duration: 1.4, ease: 'easeInOut', repeatDelay: 0.8 }}
+          >
+            {chunk}
+          </motion.span>
+        ) : (
+          <span key={idx}>{chunk}</span>
+        )
+      );
+    };
+
     const inner = (
       <>
         {pillBg}
@@ -124,7 +142,7 @@ export default function Navbar() {
           className="relative z-10 text-white"
           style={{ WebkitTextStroke: '0.4px #7f1d1d' }}
         >
-          {item.label}
+          {renderLabel(item.label)}
         </span>
       </>
     );
