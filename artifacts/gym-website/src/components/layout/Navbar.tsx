@@ -195,14 +195,22 @@ export default function Navbar() {
 
           {/* Mobile burger */}
           <button
-            className="lg:hidden flex items-center justify-center w-10 h-10 rounded-full
-              bg-white/5 border border-white/15
-              text-white hover:text-primary hover:border-primary/40
-              transition-all shadow-[0_0_12px_rgba(255,255,255,0.05)]"
+            className="lg:hidden relative flex items-center justify-center w-11 h-11 rounded-xl
+              bg-gradient-to-br from-primary/80 via-red-600 to-red-800
+              border border-red-400/60
+              text-white
+              transition-all duration-200 active:scale-95
+              shadow-[0_0_18px_rgba(220,38,38,0.6),0_0_40px_rgba(220,38,38,0.25),inset_0_1px_0_rgba(255,255,255,0.25)]
+              overflow-hidden
+            "
             onClick={() => setMobileMenuOpen(true)}
             aria-label="Abrir menú"
           >
-            <Menu size={22} />
+            {/* shine streak */}
+            <span className="absolute inset-0 pointer-events-none">
+              <span className="absolute top-0 left-1 right-1 h-[40%] rounded-t-xl bg-gradient-to-b from-white/30 to-transparent" />
+            </span>
+            <Menu size={20} strokeWidth={2.5} className="relative z-10" />
           </button>
         </div>
       </nav>
