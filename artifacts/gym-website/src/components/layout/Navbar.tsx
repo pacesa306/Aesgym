@@ -73,8 +73,8 @@ export default function Navbar() {
     const base =
       'relative flex items-center justify-center px-2 py-1 text-[11px] font-bold tracking-[0.06em] uppercase transition-all duration-200 whitespace-nowrap shrink-0 ' +
       (active
-        ? 'text-primary'
-        : 'text-gray-400 hover:text-white');
+        ? 'text-primary drop-shadow-[0_0_8px_rgba(220,38,38,0.8)]'
+        : 'text-white/90 hover:text-white drop-shadow-[0_0_6px_rgba(255,255,255,0.55)] hover:drop-shadow-[0_0_10px_rgba(255,255,255,0.9)]');
 
     const inner = (
       <>
