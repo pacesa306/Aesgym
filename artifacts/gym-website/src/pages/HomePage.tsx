@@ -17,6 +17,12 @@ const quienesSomosImages = [
   { src: "/quienes-somos/vision.jpg", label: "Visión" },
 ];
 
+const heroVideos = [
+  "/hero-video-1.mp4",
+  "/hero-video-2.mp4",
+  "/hero-video-3.mp4",
+];
+
 const atletas = [
   {
     cover: "/atletas/atleta1_cover.jpg",
@@ -178,6 +184,7 @@ export default function HomePage() {
   const [atletaVideo, setAtletaVideo] = useState<number | null>(null);
   const [fotoLightbox, setFotoLightbox] = useState<number | null>(null);
   const [imgLightbox, setImgLightbox] = useState<string | null>(null);
+  const [heroVideo, setHeroVideo] = useState(0);
 
   // Cerrar imgLightbox con Escape
   useEffect(() => {
@@ -225,17 +232,17 @@ export default function HomePage() {
           className="absolute inset-0 h-full w-full object-cover object-center opacity-80 md:object-[center_42%]"
         />
         <video
+          key={heroVideos[heroVideo]}
           className="absolute inset-0 h-full w-full object-cover object-center opacity-75 mix-blend-screen md:object-[center_38%]"
           autoPlay
-          loop
           muted
           playsInline
           preload="metadata"
           poster="/hero-cover.jpg"
+          src={heroVideos[heroVideo]}
+          onEnded={() => setHeroVideo((current) => (current + 1) % heroVideos.length)}
           aria-hidden="true"
-        >
-          <source src="/promos/cumpleanero-video.mp4" type="video/mp4" />
-        </video>
+        />
 
         {/* Keep the footage dramatic without losing legibility. */}
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0.72)_0%,rgba(0,0,0,0.18)_38%,rgba(0,0,0,0.82)_100%)]" />
