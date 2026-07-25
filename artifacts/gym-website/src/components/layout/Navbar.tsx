@@ -113,15 +113,24 @@ export default function Navbar() {
 
     const pillBg = (
       <>
-        <span className={`absolute inset-0 rounded-xl ${active ? 'bg-primary' : 'bg-white/8 border border-white/12'}`} />
-        {active && <span className="absolute top-0 left-1 right-1 h-[40%] rounded-t-xl bg-gradient-to-b from-white/25 to-transparent pointer-events-none" />}
+        {/* fondo negro con sutil brillo interno */}
+        <span className="absolute inset-0 rounded-xl bg-black" />
+        <span className="absolute top-0 left-1 right-1 h-[45%] rounded-t-xl bg-gradient-to-b from-white/10 to-transparent pointer-events-none" />
+        {active && (
+          <span className="absolute inset-0 rounded-xl ring-1 ring-white/40 shadow-[0_0_10px_rgba(255,255,255,0.2)] pointer-events-none" />
+        )}
       </>
     );
 
     const inner = (
       <>
         {pillBg}
-        <span className={`relative z-10 ${active ? 'text-white' : 'text-gray-300'}`}>{item.label}</span>
+        <span
+          className="relative z-10 drop-shadow-[0_0_6px_rgba(255,255,255,0.9)]"
+          style={{ color: '#fff', textShadow: '0 0 8px rgba(255,255,255,0.8), 0 0 16px rgba(255,255,255,0.4)' }}
+        >
+          {item.label}
+        </span>
       </>
     );
 
@@ -183,8 +192,8 @@ export default function Navbar() {
         </Link>
         <button
           className="flex items-center justify-center w-11 h-11 rounded-full text-white hover:text-primary transition-all"
-          onClick={() => setMobileMenuOpen(true)}
-          aria-label="Abrir menú"
+          onClick={() => setMobileMenuOpen(prev => !prev)}
+          aria-label="Abrir/cerrar menú"
         >
           <Menu size={28} />
         </button>
@@ -207,15 +216,18 @@ export default function Navbar() {
 
             {/* Panel compacto */}
             <motion.div
-              className="fixed left-0 right-0 z-50 md:hidden bg-black/95 backdrop-blur-md border-b border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.7)]"
-              style={{ top: '5.5rem' }}
+              className="fixed left-0 right-0 z-50 md:hidden border-b-2 border-red-600 shadow-[0_8px_40px_rgba(220,38,38,0.5)]"
+              style={{
+                top: '5.5rem',
+                background: 'linear-gradient(135deg, #b91c1c 0%, #dc2626 40%, #ef4444 70%, #b91c1c 100%)',
+              }}
               initial={{ opacity: 0, y: -12 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -12 }}
               transition={{ duration: 0.22, ease: 'easeOut' }}
             >
-              {/* Acento izquierdo */}
-              <div className="absolute left-0 top-0 bottom-0 w-[3px] bg-primary" />
+              {/* Brillo superior */}
+              <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-transparent via-white/60 to-transparent pointer-events-none" />
 
               {/* Grid de links */}
               <div className="px-4 py-3 grid grid-cols-2 gap-2">
@@ -231,12 +243,15 @@ export default function Navbar() {
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   transition={{ delay: 0.15 }}
-                  className="block w-full text-center bg-primary text-black font-heading font-black tracking-widest uppercase py-3 px-6 rounded-sm text-sm hover:bg-white transition-colors"
+                  className="block w-full text-center bg-black text-white font-heading font-black tracking-widest uppercase py-3 px-6 rounded-sm text-sm border border-white/20 shadow-[0_0_12px_rgba(255,255,255,0.15)] hover:bg-white hover:text-black transition-colors"
                   onClick={() => setMobileMenuOpen(false)}
                 >
                   INSCRÍBETE AHORA
                 </motion.a>
               </div>
+
+              {/* Brillo inferior */}
+              <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-white/30 to-transparent pointer-events-none" />
             </motion.div>
           </>
         )}
