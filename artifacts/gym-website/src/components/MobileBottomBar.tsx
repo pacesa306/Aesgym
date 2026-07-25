@@ -27,17 +27,18 @@ export default function MobileBottomBar() {
               href={href}
               className="flex-1 flex flex-col items-center justify-center py-2.5 gap-1 relative"
             >
-              {active && (
-                <motion.div
-                  layoutId="bottombar-active"
-                  className="absolute top-0 left-2 right-2 h-[2px] bg-primary rounded-full shadow-[0_0_8px_rgba(220,38,38,0.8)]"
-                />
-              )}
+              <motion.div
+                layoutId={active ? "bottombar-active" : undefined}
+                className="absolute top-0 left-2 right-2 h-[2px] bg-primary rounded-full shadow-[0_0_8px_rgba(220,38,38,0.8)]"
+              />
               <Icon
                 size={20}
-                className={active ? 'text-primary' : 'text-white/45'}
+                className="text-primary"
+                style={{ filter: active ? 'drop-shadow(0 0 6px rgba(220,38,38,0.9))' : 'drop-shadow(0 0 3px rgba(220,38,38,0.45))' }}
               />
-              <span className={`text-[10px] font-bold uppercase tracking-wider ${active ? 'text-primary' : 'text-white/40'}`}>
+              <span className="text-[10px] font-bold uppercase tracking-wider text-primary"
+                style={{ textShadow: active ? '0 0 8px rgba(220,38,38,0.8)' : '0 0 4px rgba(220,38,38,0.4)' }}
+              >
                 {label}
               </span>
             </Link>
@@ -51,8 +52,8 @@ export default function MobileBottomBar() {
           rel="noopener noreferrer"
           className="flex-1 flex flex-col items-center justify-center py-2.5 gap-1"
         >
-          <FaWhatsapp size={20} className="text-white/45" />
-          <span className="text-[10px] font-bold uppercase tracking-wider text-white/40">
+          <FaWhatsapp size={20} className="text-primary" style={{ filter: 'drop-shadow(0 0 3px rgba(220,38,38,0.45))' }} />
+          <span className="text-[10px] font-bold uppercase tracking-wider text-primary" style={{ textShadow: '0 0 4px rgba(220,38,38,0.4)' }}>
             WhatsApp
           </span>
         </a>
