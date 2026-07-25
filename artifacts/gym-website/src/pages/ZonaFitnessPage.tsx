@@ -304,28 +304,8 @@ export default function ZonaFitnessPage() {
         </div>
       </section>
 
-      {/* ── BANNER ZONA FITNESS ───────────────────────── */}
-      <section className="relative overflow-hidden">
-        <motion.div
-          initial={{ opacity: 0, scale: 1.04 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-          className="relative w-full"
-        >
-          <img
-            src="/suplementos/zona-fitness-banner.jpg"
-            alt="Zona Fitness Bolivia — Suplementos de Calidad"
-            className="w-full object-cover max-h-[600px]"
-          />
-          {/* Overlay gradient top & bottom */}
-          <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-transparent to-[#050505]/60 pointer-events-none" />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#050505]/30 to-transparent pointer-events-none" />
-        </motion.div>
-      </section>
-
       {/* ── PRODUCTOS DESTACADOS ──────────────────────── */}
-      <section className="pt-0 pb-16 md:pb-28 bg-[#050505]">
+      <section className="pt-16 pb-16 md:pb-28 bg-[#050505]">
         <div className="container mx-auto px-6 md:px-16">
 
           {/* Header */}
