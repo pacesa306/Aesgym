@@ -2,6 +2,7 @@ import React from 'react';
 import { FaWhatsapp, FaInstagram, FaFacebook, FaTiktok } from 'react-icons/fa';
 import { Link } from 'wouter';
 import { branches } from '@/data/branches';
+import { prefetch } from '@/lib/prefetch';
 
 export default function Footer() {
   return (
@@ -26,7 +27,11 @@ export default function Footer() {
             <ul className="flex flex-col gap-2">
               {branches.map((branch) => (
                 <li key={branch.id}>
-                  <Link href={`/sucursales/${branch.id}`} className="text-gray-400 hover:text-primary transition-colors text-sm">
+                  <Link
+                    href={`/sucursales/${branch.id}`}
+                    className="text-gray-400 hover:text-primary transition-colors text-sm"
+                    onMouseEnter={() => prefetch('/sucursales')}
+                  >
                     {branch.name}
                   </Link>
                 </li>
@@ -41,7 +46,11 @@ export default function Footer() {
               <p>WhatsApp: <a href="https://wa.me/59162239239" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">+591 62239239</a></p>
               <p>Santa Cruz de la Sierra, Bolivia</p>
             </div>
-            <Link href="/redes" className="text-xs text-gray-500 hover:text-primary transition-colors uppercase tracking-widest">
+            <Link
+              href="/redes"
+              className="text-xs text-gray-500 hover:text-primary transition-colors uppercase tracking-widest"
+              onMouseEnter={() => prefetch('/redes')}
+            >
               Ver redes por sucursal →
             </Link>
           </div>

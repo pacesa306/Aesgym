@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'wouter';
 import { ChevronDown, Menu } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
+import { prefetch } from '@/lib/prefetch';
 
 type NavItem =
   | { label: string; kind: 'page'; href: string }
@@ -114,7 +115,7 @@ export default function Navbar() {
     }
     return (
       <motion.div key={i} className="flex items-stretch shrink-0" {...vibrateProps}>
-        <Link href={item.href} className={base}>
+        <Link href={item.href} className={base} onMouseEnter={() => prefetch(item.href)}>
           {inner}
         </Link>
       </motion.div>
@@ -138,6 +139,7 @@ export default function Navbar() {
         key={item.label}
         href={item.href}
         onClick={() => setMoreMenuOpen(false)}
+        onMouseEnter={() => prefetch(item.href)}
         className="block px-4 py-3 text-[11px] font-bold uppercase tracking-wider text-white/70 transition-colors hover:bg-white/10 hover:text-white"
       >
         {item.label}
@@ -262,6 +264,7 @@ export default function Navbar() {
         <Link
           href="/inscripcion"
           className="flex shrink-0 items-center bg-primary px-5 text-[11px] font-black uppercase tracking-wider text-white transition-colors hover:bg-red-500"
+          onMouseEnter={() => prefetch('/inscripcion')}
         >
           Inscríbete
         </Link>
