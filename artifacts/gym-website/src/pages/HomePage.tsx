@@ -19,6 +19,7 @@ const quienesSomosImages = [
 const atletas = [
   {
     cover: "/atletas/atleta1_cover.jpg",
+    coverPosition: "object-top",
     fotos: [
       "/atletas/atleta1_f1.jpg",
       "/atletas/atleta1_f2.jpg",
@@ -36,6 +37,7 @@ const atletas = [
   },
   {
     cover: "/atletas/atleta2_cover.jpg",
+    coverPosition: "object-top",
     fotos: ["/atletas/atleta2_f1.jpg", "/atletas/atleta2_f2.jpg", "/atletas/atleta2_f3.jpg", "/atletas/atleta2_f4.jpg"],
     videos: ["/atletas/atleta2_v1.mp4"],
     nombre: "Ana Balderas Aranavia",
@@ -44,6 +46,7 @@ const atletas = [
   },
   {
     cover: "/atletas/atleta3_cover.jpg",
+    coverPosition: "object-center",
     fotos: ["/atletas/atleta3_f1.jpg", "/atletas/atleta3_f2.jpg", "/atletas/atleta3_f3.jpg", "/atletas/atleta3_f4.jpg"],
     videos: ["/atletas/atleta3_v1.mp4"],
     nombre: "Erick Flores",
@@ -52,6 +55,7 @@ const atletas = [
   },
   {
     cover: "/atletas/atleta4_cover.jpg",
+    coverPosition: "object-top",
     fotos: [
       "/atletas/atleta4_f1.jpg",
       "/atletas/atleta4_f2.jpg",
@@ -629,7 +633,7 @@ export default function HomePage() {
                   src={atleta.cover}
                   alt={atleta.nombre}
                   loading="lazy"
-                  className="absolute inset-0 w-full h-full object-cover object-top transition-all duration-700 group-hover:scale-110 group-hover:brightness-110"
+                  className={`absolute inset-0 w-full h-full object-cover ${atleta.coverPosition} transition-all duration-700 group-hover:scale-110 group-hover:brightness-110`}
                   onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }}
                 />
 
