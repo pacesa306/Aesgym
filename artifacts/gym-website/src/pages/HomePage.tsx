@@ -366,8 +366,7 @@ export default function HomePage() {
           >
             <motion.div
               animate={{
-                rotate: [0, -25, 25, -20, 20, -12, 12, -5, 5, 0],
-                scaleX: [1, 0.5, 0.5, 0.65, 0.65, 0.8, 0.8, 1, 1, 1],
+                x: [0, -8, 8, -6, 6, -4, 4, -2, 2, 0],
               }}
               transition={{ repeat: Infinity, duration: 0.45, ease: 'easeInOut', repeatDelay: 0.25 }}
               style={{ display: 'inline-block', transformOrigin: 'center' }}
