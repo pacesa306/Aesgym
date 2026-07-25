@@ -625,7 +625,7 @@ export default function ZonaFitnessPage() {
                   onClick={e => e.stopPropagation()}
                 >
                   <FaWhatsapp size={16} />
-                  Consultar precio
+                  COMPRAR
                 </a>
               </motion.div>
             ))}
@@ -757,7 +757,7 @@ export default function ZonaFitnessPage() {
                   onClick={e => e.stopPropagation()}
                 >
                   <FaWhatsapp size={16} />
-                  Consultar precio
+                  COMPRAR
                 </a>
               </motion.div>
             ))}
@@ -882,7 +882,7 @@ export default function ZonaFitnessPage() {
                   onClick={e => e.stopPropagation()}
                 >
                   <FaWhatsapp size={16} />
-                  Consultar precio
+                  COMPRAR
                 </a>
               </motion.div>
             ))}
