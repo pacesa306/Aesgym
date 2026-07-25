@@ -36,7 +36,7 @@ const atletas = [
   },
   {
     cover: "/atletas/atleta2_cover.jpg",
-    fotos: ["/atletas/atleta2_f1.jpg"],
+    fotos: ["/atletas/atleta2_f1.jpg", "/atletas/atleta2_f2.jpg", "/atletas/atleta2_f3.jpg"],
     videos: ["/atletas/atleta2_v1.mp4"],
     nombre: "Ana Balderas Aranavia",
     categoria: "Wellness IFFBB Pro",
