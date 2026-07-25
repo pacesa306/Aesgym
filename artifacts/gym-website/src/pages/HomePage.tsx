@@ -224,21 +224,14 @@ export default function HomePage() {
 
       {/* ── HERO PRINCIPAL ─────────────────────────────── */}
       <section className="relative isolate min-h-[calc(100svh-5.5rem)] overflow-hidden border-b border-white/10 bg-black">
-        {/* Poster first, video on top: the image remains a dependable fallback on slow connections. */}
-        <img
-          src="/hero-cover.jpg"
-          alt=""
-          aria-hidden="true"
-          className="absolute inset-0 h-full w-full object-cover object-center opacity-80 md:object-[center_42%]"
-        />
         <video
           key={heroVideos[heroVideo]}
           className="absolute inset-0 h-full w-full object-cover object-center opacity-75 mix-blend-screen md:object-[center_38%]"
           autoPlay
           muted
           playsInline
-          preload="metadata"
-          poster="/hero-cover.jpg"
+          preload="auto"
+          poster="/hero-video-poster.jpg"
           src={heroVideos[heroVideo]}
           onEnded={() => setHeroVideo((current) => (current + 1) % heroVideos.length)}
           aria-hidden="true"

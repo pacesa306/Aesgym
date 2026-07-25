@@ -14,7 +14,6 @@ import InscripcionPage from '@/pages/InscripcionPage';
 import { Route, Switch, Router as WouterRouter, useLocation } from 'wouter';
 import { useEffect } from 'react';
 
-import IntroAnimation from '@/components/IntroAnimation';
 import MarqueeBanner from '@/components/MarqueeBanner';
 import AudioPlayer from '@/components/AudioPlayer';
 import Navbar from '@/components/layout/Navbar';
@@ -57,7 +56,6 @@ function App() {
       <TooltipProvider>
         <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, '')}>
           <div className="bg-background min-h-[100dvh] text-foreground overflow-x-hidden selection:bg-primary selection:text-black">
-            <IntroAnimation />
             <MarqueeBanner />
             <Navbar />
             {/* pt = MarqueeBanner(2rem) + Navbar(3.5rem) = 5.5rem; pb-16 mobile = bottom bar */}
