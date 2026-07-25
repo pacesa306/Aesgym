@@ -113,22 +113,14 @@ export default function Navbar() {
 
     const pillBg = (
       <>
-        {/* fondo rojo oscuro */}
-        <span className="absolute inset-0 rounded-xl bg-red-950" />
-        <span className="absolute top-0 left-1 right-1 h-[45%] rounded-t-xl bg-gradient-to-b from-white/10 to-transparent pointer-events-none" />
-        {active && (
-          <span className="absolute inset-0 rounded-xl ring-1 ring-red-700/60 shadow-[0_0_10px_rgba(185,28,28,0.4)] pointer-events-none" />
-        )}
+        <span className="absolute inset-0 rounded-xl bg-black" />
       </>
     );
 
     const inner = (
       <>
         {pillBg}
-        <span
-          className="relative z-10 drop-shadow-[0_0_6px_rgba(255,255,255,0.9)]"
-          style={{ color: '#fff', textShadow: '0 0 8px rgba(255,255,255,0.8), 0 0 16px rgba(255,255,255,0.4)' }}
-        >
+        <span className="relative z-10 text-white">
           {item.label}
         </span>
       </>
