@@ -19,7 +19,6 @@ import MarqueeBanner from '@/components/MarqueeBanner';
 import AudioPlayer from '@/components/AudioPlayer';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
-import FloatingWhatsApp from '@/components/FloatingWhatsApp';
 import MobileBottomBar from '@/components/MobileBottomBar';
 
 function ScrollToTop() {
@@ -66,7 +65,6 @@ function App() {
               <Router />
             </main>
             <Footer />
-            <FloatingWhatsApp />
             <MobileBottomBar />
             <AudioPlayer />
           </div>
