@@ -44,7 +44,7 @@ const atletas = [
   },
   {
     cover: "/atletas/atleta3_cover.jpg",
-    fotos: ["/atletas/atleta3_f1.jpg", "/atletas/atleta3_f2.jpg", "/atletas/atleta3_f3.jpg"],
+    fotos: ["/atletas/atleta3_f1.jpg", "/atletas/atleta3_f2.jpg", "/atletas/atleta3_f3.jpg", "/atletas/atleta3_f4.jpg"],
     videos: ["/atletas/atleta3_v1.mp4"],
     nombre: "Erick Flores",
     categoria: "Classic Physique · IFFBB Pro",
