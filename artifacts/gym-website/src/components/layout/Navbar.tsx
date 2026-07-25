@@ -102,30 +102,61 @@ export default function Navbar() {
   };
 
   const renderMobileLink = (item: NavItem, i: number) => {
-    const cls = "relative text-2xl font-heading font-semibold text-white hover:text-primary transition-colors duration-200";
+    const active = isActive(item);
+
+    const pillBase =
+      "relative w-full flex items-center justify-center overflow-hidden " +
+      "py-3.5 px-5 rounded-xl font-heading font-black tracking-widest uppercase text-sm " +
+      "cursor-pointer transition-all duration-200 active:scale-[0.98] " +
+      (active ? "text-white" : "text-white");
+
+    const bg = active ? (
+      <>
+        <span className="absolute inset-0 bg-gradient-to-br from-red-400 via-primary to-red-800" />
+        <span className="absolute top-0 left-2 right-2 h-[45%] rounded-t-xl bg-gradient-to-b from-white/30 to-transparent pointer-events-none" />
+        <span className="absolute inset-0 rounded-xl border border-red-400/50 pointer-events-none
+          shadow-[0_0_18px_rgba(220,38,38,0.6),0_0_36px_rgba(220,38,38,0.2)]" />
+      </>
+    ) : (
+      <>
+        <span className="absolute inset-0 bg-gradient-to-br from-red-500 via-primary to-red-800" />
+        <span className="absolute top-0 left-2 right-2 h-[45%] rounded-t-xl bg-gradient-to-b from-white/25 to-transparent pointer-events-none" />
+        <span className="absolute inset-0 rounded-xl border border-red-400/40 pointer-events-none
+          shadow-[0_0_14px_rgba(220,38,38,0.45),0_0_28px_rgba(220,38,38,0.15)]" />
+      </>
+    );
+
+    const inner = (
+      <>
+        {bg}
+        <span className="relative z-10">{item.label}</span>
+      </>
+    );
+
     if (item.kind === 'section') {
       return (
         <motion.button
           key={i}
           onClick={() => goToSection(item.sectionId)}
-          className={cls + " bg-transparent border-none p-0 text-left"}
+          className={pillBase + " border-none bg-transparent"}
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: i * 0.06, ease: 'easeOut' }}
         >
-          {item.label}
+          {inner}
         </motion.button>
       );
     }
     return (
       <motion.div
         key={i}
+        className="w-full"
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: i * 0.06, ease: 'easeOut' }}
       >
-        <Link href={item.href} onClick={() => setMobileMenuOpen(false)} className={cls}>
-          {item.label}
+        <Link href={item.href} onClick={() => setMobileMenuOpen(false)} className={pillBase + " block text-center"}>
+          {inner}
         </Link>
       </motion.div>
     );
