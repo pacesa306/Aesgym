@@ -58,7 +58,7 @@ function App() {
             <IntroAnimation />
             <MarqueeBanner />
             <Navbar />
-            <main className="pt-24">
+            <main className="pt-28">
               <Router />
             </main>
             <Footer />
