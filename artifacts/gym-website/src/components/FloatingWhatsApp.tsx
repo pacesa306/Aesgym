@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { MapPin } from 'lucide-react';
+import { FaWhatsapp } from 'react-icons/fa';
 import { Link } from 'wouter';
 
 export default function FloatingWhatsApp() {
@@ -14,7 +14,7 @@ export default function FloatingWhatsApp() {
         }}
         transition={{ repeat: Infinity, duration: 0.45, ease: 'easeInOut', repeatDelay: 0.25 }}
       >
-        <MapPin size={28} className="md:w-8 md:h-8" />
+        <FaWhatsapp size={28} className="md:w-8 md:h-8" />
       </motion.span>
     </Link>
   );
