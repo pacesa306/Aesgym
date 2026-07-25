@@ -604,7 +604,7 @@ export default function HomePage() {
             </p>
           </motion.div>
 
-          {/* Grid 2×2 */}
+          {/* Grid 2×2 — estilo Netflix */}
           <div className="grid grid-cols-2 gap-3">
             {atletas.map((atleta, i) => (
               <motion.div
@@ -613,47 +613,53 @@ export default function HomePage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.08 }}
-                className="group relative overflow-hidden rounded-xl bg-zinc-900 aspect-[3/4] cursor-pointer border border-white/25 shadow-[0_0_18px_rgba(255,255,255,0.18),0_0_36px_rgba(220,38,38,0.12)] hover:shadow-[0_0_28px_rgba(255,255,255,0.35),0_0_56px_rgba(220,38,38,0.25)] transition-shadow duration-500"
+                className="group relative overflow-hidden rounded-2xl aspect-[3/4] cursor-pointer border border-white/15 shadow-[0_8px_32px_rgba(0,0,0,0.6),0_0_0_1px_rgba(255,255,255,0.08)] hover:shadow-[0_12px_48px_rgba(0,0,0,0.8),0_0_24px_rgba(220,38,38,0.3)] transition-all duration-500"
                 onClick={() => setAtletaVideo(i)}
               >
-                {/* Foto portada */}
+                {/* Placeholder fondo */}
+                <div className="absolute inset-0 bg-gradient-to-br from-zinc-900 to-black" />
+
+                {/* Foto portada — elemento principal */}
                 <img
                   src={atleta.cover}
                   alt={atleta.nombre}
-                  className="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                  loading="lazy"
+                  className="absolute inset-0 w-full h-full object-cover object-top transition-all duration-700 group-hover:scale-110 group-hover:brightness-110"
                   onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }}
                 />
 
-                {/* Placeholder cuando no hay foto */}
-                <div className="absolute inset-0 bg-gradient-to-br from-zinc-800 to-zinc-950 flex items-center justify-center -z-0">
-                  <span className="text-white/10 text-6xl font-heading font-black select-none">{i + 1}</span>
-                </div>
+                {/* Vignette superior suave */}
+                <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-transparent" />
 
-                {/* Gradiente inferior */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent" />
+                {/* Degradado inferior fuerte para texto */}
+                <div className="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-transparent" />
 
-                {/* Línea roja superior al hover */}
-                <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-primary to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 shadow-[0_0_12px_var(--color-primary)]" />
+                {/* Borde rojo brillante al hover */}
+                <div className="absolute inset-0 rounded-2xl ring-0 group-hover:ring-2 group-hover:ring-primary/70 transition-all duration-500 shadow-[inset_0_0_0_0] group-hover:shadow-[inset_0_0_24px_rgba(220,38,38,0.15)]" />
 
-                {/* Botón play centrado */}
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <motion.div
-                    className="w-14 h-14 rounded-full bg-primary/90 backdrop-blur-sm flex items-center justify-center shadow-[0_0_24px_rgba(220,38,38,0.6)] opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                    whileHover={{ scale: 1.1 }}
-                  >
-                    <Play size={22} className="text-white fill-white ml-1" />
-                  </motion.div>
+                {/* Línea roja superior */}
+                <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-primary to-transparent scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-center shadow-[0_0_12px_var(--color-primary)]" />
+
+                {/* Número placeholder cuando no hay foto */}
+                <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+                  <span className="text-white/5 text-8xl font-heading font-black select-none">{i + 1}</span>
                 </div>
 
                 {/* Info inferior */}
-                <div className="absolute bottom-0 left-0 right-0 p-4">
-                  <p className="text-primary text-[10px] font-black tracking-[0.25em] uppercase mb-0.5 drop-shadow-[0_0_6px_var(--color-primary)]">
+                <div className="absolute bottom-0 left-0 right-0 p-4 translate-y-1 group-hover:translate-y-0 transition-transform duration-300">
+                  <p className="text-primary text-[10px] font-black tracking-[0.25em] uppercase mb-1 drop-shadow-[0_0_8px_var(--color-primary)]">
                     {atleta.categoria}
                   </p>
-                  <h3 className="text-white font-heading font-black text-lg leading-tight drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">
+                  <h3 className="text-white font-heading font-black text-base leading-tight drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">
                     {atleta.nombre}
                   </h3>
-                  <p className="text-white/55 text-xs mt-1 leading-snug">{atleta.logro}</p>
+                  <p className="text-white/60 text-[11px] mt-1 leading-snug line-clamp-2">{atleta.logro}</p>
+
+                  {/* Indicador ver perfil */}
+                  <div className="flex items-center gap-1.5 mt-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    <Play size={11} className="text-primary fill-primary" />
+                    <span className="text-primary text-[10px] font-black tracking-widest uppercase">Ver perfil</span>
+                  </div>
                 </div>
               </motion.div>
             ))}
