@@ -333,13 +333,13 @@ export default function ZonaFitnessPage() {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="mb-12 md:mb-20"
+            className="mb-8 md:mb-14"
           >
             <p className="text-primary font-heading font-bold text-sm tracking-widest uppercase mb-3 drop-shadow-[0_0_8px_var(--color-primary)]">
               Zona Fitness · Catálogo
             </p>
             <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
-              <h2 className="text-4xl md:text-6xl font-heading font-black text-white leading-none">
+              <h2 className="text-3xl md:text-6xl font-heading font-black text-white leading-none">
                 SUPLEMENTACIÓN<br />
                 <span className="text-primary drop-shadow-[0_0_24px_rgba(220,38,38,0.7)]">PROFESIONAL</span>
               </h2>
@@ -359,48 +359,65 @@ export default function ZonaFitnessPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-40px' }}
                 transition={{ delay: i * 0.07, duration: 0.5 }}
-                className="group relative overflow-hidden rounded-2xl bg-zinc-950 border border-white/8 cursor-pointer shadow-[0_4px_30px_rgba(0,0,0,0.6)] hover:border-primary/40 hover:shadow-[0_4px_40px_rgba(220,38,38,0.18)] transition-all duration-400"
-                onClick={() => setLightbox(i)}
+                className="flex flex-col gap-2"
               >
-                {/* Imagen */}
-                <div className="relative overflow-hidden aspect-square">
-                  <img
-                    src={prod.img}
-                    alt={prod.nombre}
-                    loading="lazy"
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
-                  {/* Overlay oscuro en hover */}
-                  <div className="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition-colors duration-400" />
-                  {/* Glow rojo en hover */}
-                  <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-400 bg-gradient-to-t from-primary/20 via-transparent to-transparent pointer-events-none" />
-                  {/* Botón ver detalle */}
-                  <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300">
-                    <div className="bg-primary text-black font-black text-xs tracking-[0.2em] uppercase px-5 py-2.5 rounded-full shadow-[0_0_30px_rgba(220,38,38,0.7)] translate-y-3 group-hover:translate-y-0 transition-transform duration-300">
-                      VER DETALLE
+                {/* Tarjeta */}
+                <div
+                  className="group relative overflow-hidden rounded-2xl bg-zinc-950 border border-white/8 cursor-pointer shadow-[0_4px_30px_rgba(0,0,0,0.6)] hover:border-primary/40 hover:shadow-[0_4px_40px_rgba(220,38,38,0.18)] transition-all duration-400"
+                  onClick={() => setLightbox(i)}
+                >
+                  {/* Imagen */}
+                  <div className="relative overflow-hidden aspect-square">
+                    <img
+                      src={prod.img}
+                      alt={prod.nombre}
+                      loading="lazy"
+                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                    {/* Overlay oscuro en hover */}
+                    <div className="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition-colors duration-400" />
+                    {/* Glow rojo en hover */}
+                    <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-400 bg-gradient-to-t from-primary/20 via-transparent to-transparent pointer-events-none" />
+                    {/* Botón ver detalle */}
+                    <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300">
+                      <div className="bg-primary text-black font-black text-xs tracking-[0.2em] uppercase px-5 py-2.5 rounded-full shadow-[0_0_30px_rgba(220,38,38,0.7)] translate-y-3 group-hover:translate-y-0 transition-transform duration-300">
+                        VER DETALLE
+                      </div>
+                    </div>
+                    {/* Tag badge */}
+                    <div className="absolute top-3 left-3">
+                      <span className="bg-primary text-black font-black text-[9px] tracking-[0.25em] uppercase px-2.5 py-1 rounded-full shadow-[0_0_12px_rgba(220,38,38,0.5)]">
+                        {prod.tag}
+                      </span>
                     </div>
                   </div>
-                  {/* Tag badge */}
-                  <div className="absolute top-3 left-3">
-                    <span className="bg-primary text-black font-black text-[9px] tracking-[0.25em] uppercase px-2.5 py-1 rounded-full shadow-[0_0_12px_rgba(220,38,38,0.5)]">
-                      {prod.tag}
-                    </span>
+
+                  {/* Pie de tarjeta */}
+                  <div className="px-5 py-4 flex items-center justify-between bg-gradient-to-r from-zinc-950 to-zinc-900/80">
+                    <div>
+                      <p className="text-white/40 text-[9px] font-black tracking-[0.3em] uppercase mb-0.5">{prod.categoria}</p>
+                      <p className="text-white font-heading font-black text-sm leading-tight group-hover:text-primary transition-colors duration-300">{prod.nombre}</p>
+                    </div>
+                    <div className="w-8 h-8 rounded-full border border-white/10 group-hover:border-primary/50 flex items-center justify-center shrink-0 transition-colors duration-300">
+                      <ChevronRight size={14} className="text-white/30 group-hover:text-primary transition-colors duration-300" />
+                    </div>
                   </div>
+
+                  {/* Línea glow inferior */}
+                  <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-primary/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-400" />
                 </div>
 
-                {/* Pie de tarjeta */}
-                <div className="px-5 py-4 flex items-center justify-between bg-gradient-to-r from-zinc-950 to-zinc-900/80">
-                  <div>
-                    <p className="text-white/40 text-[9px] font-black tracking-[0.3em] uppercase mb-0.5">{prod.categoria}</p>
-                    <p className="text-white font-heading font-black text-sm leading-tight group-hover:text-primary transition-colors duration-300">{prod.nombre}</p>
-                  </div>
-                  <div className="w-8 h-8 rounded-full border border-white/10 group-hover:border-primary/50 flex items-center justify-center shrink-0 transition-colors duration-300">
-                    <ChevronRight size={14} className="text-white/30 group-hover:text-primary transition-colors duration-300" />
-                  </div>
-                </div>
-
-                {/* Línea glow inferior */}
-                <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-primary/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-400" />
+                {/* Botón WhatsApp */}
+                <a
+                  href={`https://wa.me/59176321802?text=${encodeURIComponent(`Hola! Me interesa el producto: ${prod.nombre}`)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-center gap-2 w-full bg-[#25D366]/10 hover:bg-[#25D366] border border-[#25D366]/40 hover:border-[#25D366] text-[#25D366] hover:text-black font-black text-xs tracking-[0.15em] uppercase py-3 rounded-xl transition-all duration-250 shadow-[0_0_16px_rgba(37,211,102,0.1)] hover:shadow-[0_0_24px_rgba(37,211,102,0.4)] active:scale-[0.97]"
+                  onClick={e => e.stopPropagation()}
+                >
+                  <FaWhatsapp size={16} />
+                  Consultar precio
+                </a>
               </motion.div>
             ))}
           </div>
