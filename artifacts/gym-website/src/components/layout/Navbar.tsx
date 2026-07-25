@@ -113,11 +113,11 @@ export default function Navbar() {
 
     const pillBg = (
       <>
-        {/* fondo negro con sutil brillo interno */}
-        <span className="absolute inset-0 rounded-xl bg-black" />
+        {/* fondo rojo oscuro */}
+        <span className="absolute inset-0 rounded-xl bg-red-950" />
         <span className="absolute top-0 left-1 right-1 h-[45%] rounded-t-xl bg-gradient-to-b from-white/10 to-transparent pointer-events-none" />
         {active && (
-          <span className="absolute inset-0 rounded-xl ring-1 ring-white/40 shadow-[0_0_10px_rgba(255,255,255,0.2)] pointer-events-none" />
+          <span className="absolute inset-0 rounded-xl ring-1 ring-red-700/60 shadow-[0_0_10px_rgba(185,28,28,0.4)] pointer-events-none" />
         )}
       </>
     );
@@ -191,7 +191,7 @@ export default function Navbar() {
           <span className="gold-gradient-text">BOLIVIA</span>
         </Link>
         <button
-          className="flex items-center justify-center w-11 h-11 rounded-full text-white hover:text-primary transition-all"
+          className="flex items-center justify-center w-11 h-11 rounded-full text-red-900 hover:text-red-700 transition-all"
           onClick={() => setMobileMenuOpen(prev => !prev)}
           aria-label="Abrir/cerrar menú"
         >
