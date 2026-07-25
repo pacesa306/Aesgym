@@ -107,12 +107,15 @@ export default function SucursalDetailPage() {
         >
           {/* LEFT COLUMN */}
           <div className="w-full lg:w-1/2 flex flex-col gap-4">
-            <div className={`relative w-full overflow-hidden rounded-sm bg-zinc-900 ${branch.imageAspect} shadow-[0_0_28px_rgba(255,255,255,0.55)] border border-white/70`}>
+            <div className={`relative w-full overflow-hidden rounded-sm bg-black ${branch.imageAspect}`}
+              style={{ border: '1.5px solid rgba(255,255,255,0.25)', boxShadow: '0 0 0 1px rgba(255,255,255,0.08), 0 0 22px rgba(255,255,255,0.3), 0 0 40px rgba(220,38,38,0.15)' }}>
+              {/* Marco interior brilloso */}
+              <div className="absolute inset-0 z-10 pointer-events-none rounded-sm" style={{ boxShadow: 'inset 0 0 0 1px rgba(255,255,255,0.12), inset 0 1px 0 rgba(255,255,255,0.3)' }} />
               {heroImage ? (
                 <img
                   src={heroImage}
                   alt={branch.name}
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-contain"
                 />
               ) : (
                 <div className="w-full h-full flex items-center justify-center">
@@ -254,18 +257,20 @@ export default function SucursalDetailPage() {
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true, margin: '-40px' }}
                       transition={{ delay: i * 0.04 }}
-                      className="relative overflow-hidden rounded-sm bg-zinc-900 aspect-square cursor-pointer group border border-white/65 shadow-[0_0_16px_rgba(255,255,255,0.45)]"
+                      className="relative overflow-hidden rounded-sm bg-black aspect-square cursor-pointer group"
+                      style={{ border: '1.5px solid rgba(255,255,255,0.18)', boxShadow: '0 0 0 1px rgba(255,255,255,0.07), 0 0 14px rgba(255,255,255,0.22), 0 0 24px rgba(220,38,38,0.12)' }}
                       role="button"
                       aria-label={`Ver foto ${i + 1}`}
                       onClick={() => openLightbox(i)}
                     >
+                      <div className="absolute inset-0 z-10 pointer-events-none rounded-sm" style={{ boxShadow: 'inset 0 0 0 1px rgba(255,255,255,0.1), inset 0 1px 0 rgba(255,255,255,0.25)' }} />
                       <img
                         src={src}
                         alt={`${branch.name} - instalaciones ${i + 1}`}
                         loading="lazy"
-                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                        className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105"
                       />
-                      <div className="absolute inset-0 bg-black/0 group-hover:bg-black/25 transition-colors duration-300" />
+                      <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-300" />
                     </motion.div>
                   ))}
                 </div>

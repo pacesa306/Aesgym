@@ -201,16 +201,18 @@ export default function NutricionistaPage() {
 
                 {/* Imagen con zoom */}
                 <div
-                  className="relative overflow-hidden cursor-zoom-in group"
+                  className="relative overflow-hidden cursor-zoom-in group bg-black"
+                  style={{ border: '1.5px solid rgba(255,255,255,0.18)', boxShadow: '0 0 0 1px rgba(255,255,255,0.06), 0 0 16px rgba(255,255,255,0.2), 0 0 28px rgba(220,38,38,0.12)' }}
                   onClick={() => setImgLightbox(pkg.img)}
                 >
+                  <div className="absolute inset-0 z-10 pointer-events-none" style={{ boxShadow: 'inset 0 0 0 1px rgba(255,255,255,0.1), inset 0 1px 0 rgba(255,255,255,0.25)' }} />
                   <img
                     src={pkg.img}
                     alt={pkg.alt}
                     loading="lazy"
                     className="w-full h-auto object-contain transition-transform duration-300 group-hover:scale-[1.02]"
                   />
-                  <div className="absolute inset-0 bg-black/0 group-hover:bg-black/15 transition-colors duration-300" />
+                  <div className="absolute inset-0 bg-black/0 group-hover:bg-black/15 transition-colors duration-300 z-20" />
                 </div>
 
                 <div className="p-5 flex flex-col flex-1">

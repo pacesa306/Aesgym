@@ -363,16 +363,18 @@ export default function ZonaFitnessPage() {
               >
                 {/* Tarjeta */}
                 <div
-                  className="group relative overflow-hidden rounded-2xl bg-zinc-950 border border-white/8 cursor-pointer shadow-[0_4px_30px_rgba(0,0,0,0.6)] hover:border-primary/40 hover:shadow-[0_4px_40px_rgba(220,38,38,0.18)] transition-all duration-400"
+                  className="group relative overflow-hidden rounded-2xl bg-black cursor-pointer transition-all duration-400"
+                  style={{ border: '1.5px solid rgba(255,255,255,0.18)', boxShadow: '0 0 0 1px rgba(255,255,255,0.06), 0 0 16px rgba(255,255,255,0.18), 0 0 28px rgba(220,38,38,0.12)' }}
                   onClick={() => setLightbox(i)}
                 >
                   {/* Imagen */}
-                  <div className="relative overflow-hidden aspect-square">
+                  <div className="relative overflow-hidden aspect-square bg-black">
+                    <div className="absolute inset-0 z-10 pointer-events-none rounded-t-2xl" style={{ boxShadow: 'inset 0 0 0 1px rgba(255,255,255,0.12), inset 0 1px 0 rgba(255,255,255,0.28)' }} />
                     <img
                       src={prod.img}
                       alt={prod.nombre}
                       loading="lazy"
-                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                      className="w-full h-full object-contain transition-transform duration-700 group-hover:scale-105"
                     />
                     {/* Overlay oscuro en hover */}
                     <div className="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition-colors duration-400" />

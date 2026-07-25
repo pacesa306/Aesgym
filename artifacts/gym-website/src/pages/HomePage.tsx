@@ -152,16 +152,18 @@ function PromoGrid() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: i * 0.1 }}
-            className="relative overflow-hidden rounded-sm bg-zinc-900 cursor-pointer group w-full"
+            className="relative overflow-hidden rounded-sm bg-black cursor-pointer group w-full"
+            style={{ border: '1.5px solid rgba(255,255,255,0.18)', boxShadow: '0 0 0 1px rgba(255,255,255,0.07), 0 0 16px rgba(255,255,255,0.2), 0 0 28px rgba(220,38,38,0.1)' }}
             onClick={() => setLightbox(i)}
           >
+            <div className="absolute inset-0 z-10 pointer-events-none rounded-sm" style={{ boxShadow: 'inset 0 0 0 1px rgba(255,255,255,0.1), inset 0 1px 0 rgba(255,255,255,0.22)' }} />
             <img
               src={img.src}
               alt={img.alt}
               loading="lazy"
               className="w-full h-auto object-contain transition-transform duration-500 group-hover:scale-[1.02]"
             />
-            <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-300" />
+            <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-300 z-20" />
           </motion.div>
         ))}
       </div>
