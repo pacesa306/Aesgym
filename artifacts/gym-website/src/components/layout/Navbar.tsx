@@ -8,16 +8,16 @@ type NavItem =
   | { label: string; fullLabel?: string; kind: 'section'; sectionId: string };
 
 const navLinks: NavItem[] = [
-  { label: "Inicio",         fullLabel: "Inicio",                  kind: 'page',    href: '/'              },
-  { label: "Sucursales",     fullLabel: "Sucursales",               kind: 'page',    href: '/sucursales'    },
-  { label: "Precios",        fullLabel: "Precios",                  kind: 'page',    href: '/precios'       },
-  { label: "Atletas",        fullLabel: "Atletas",                  kind: 'section', sectionId: 'atletas'        },
-  { label: "Promos",         fullLabel: "Promociones",              kind: 'section', sectionId: 'promociones'    },
-  { label: "¿Quiénes?",     fullLabel: "¿Quiénes somos?",         kind: 'section', sectionId: 'quienes-somos'  },
-  { label: "Nutricionista",  fullLabel: "Nutricionista",            kind: 'page',    href: '/nutricionista'     },
-  { label: "Suplementos",    fullLabel: "Suplementos",              kind: 'page',    href: '/suplementos'       },
-  { label: "Redes",          fullLabel: "Redes Sociales",           kind: 'page',    href: '/redes'             },
-  { label: "Buzón",          fullLabel: "Buzón de Sugerencias",     kind: 'page',    href: '/buzon'             },
+  { label: "Inicio",              fullLabel: "Inicio",               kind: 'page',    href: '/'              },
+  { label: "Sucursales",          fullLabel: "Sucursales",            kind: 'page',    href: '/sucursales'    },
+  { label: "Precios",             fullLabel: "Precios",               kind: 'page',    href: '/precios'       },
+  { label: "Atletas",             fullLabel: "Atletas",               kind: 'section', sectionId: 'atletas'        },
+  { label: "Promociones",         fullLabel: "Promociones",           kind: 'section', sectionId: 'promociones'    },
+  { label: "¿Quiénes somos?",    fullLabel: "¿Quiénes somos?",      kind: 'section', sectionId: 'quienes-somos'  },
+  { label: "Nutricionista",       fullLabel: "Nutricionista",         kind: 'page',    href: '/nutricionista'     },
+  { label: "Suplementos",         fullLabel: "Suplementos",           kind: 'page',    href: '/suplementos'       },
+  { label: "Redes Sociales",      fullLabel: "Redes Sociales",        kind: 'page',    href: '/redes'             },
+  { label: "Buzón",               fullLabel: "Buzón de Sugerencias",  kind: 'page',    href: '/buzon'             },
 ];
 
 let pendingSectionId: string | null = null;
@@ -68,36 +68,28 @@ export default function Navbar() {
 
     const tabClass = `
       relative group flex items-center justify-center
-      text-[10.5px] font-black tracking-wider uppercase
-      px-2.5 py-1.5 rounded-full cursor-pointer
-      transition-all duration-200 select-none
-      ${active ? 'text-black' : 'text-gray-300 hover:text-white'}
+      text-[11px] font-black tracking-widest uppercase
+      px-3 py-1.5 rounded-full cursor-pointer
+      transition-all duration-200 select-none whitespace-nowrap
+      ${active
+        ? 'text-black'
+        : 'text-white/80 hover:text-white'
+      }
     `;
 
     const inner = (
       <>
-        {/* Active: red gradient + glow */}
+        {/* Active: red pill + glow */}
         {active && (
           <span className="absolute inset-0 rounded-full z-0
             bg-gradient-to-br from-red-400 via-primary to-red-800
-            shadow-[0_0_16px_rgba(220,38,38,0.9),0_0_36px_rgba(220,38,38,0.4),inset_0_1px_0_rgba(255,255,255,0.3)]
+            shadow-[0_0_14px_rgba(220,38,38,0.85),0_0_30px_rgba(220,38,38,0.35),inset_0_1px_0_rgba(255,255,255,0.28)]
           ">
-            {/* glass shine top */}
-            <span className="absolute top-0 left-1 right-1 h-[45%] rounded-t-full bg-gradient-to-b from-white/35 to-transparent" />
+            <span className="absolute top-0 left-1 right-1 h-[45%] rounded-t-full bg-gradient-to-b from-white/30 to-transparent" />
           </span>
         )}
 
-        {/* Hover glow */}
-        {!active && (
-          <span className="absolute inset-0 rounded-full z-0
-            opacity-0 group-hover:opacity-100 transition-opacity duration-200
-            bg-gradient-to-br from-white/10 via-white/5 to-transparent
-            border border-white/20
-            shadow-[0_0_10px_rgba(255,255,255,0.07)]
-          " />
-        )}
-
-        <span className="relative z-10 whitespace-nowrap">{item.label}</span>
+        <span className="relative z-10">{item.label}</span>
       </>
     );
 
@@ -202,13 +194,8 @@ export default function Navbar() {
             <span className="gold-gradient-text">BOLIVIA</span>
           </Link>
 
-          {/* Desktop nav pill — all tabs */}
-          <div className="hidden lg:flex items-center gap-0.5 flex-1 justify-center
-            bg-gradient-to-b from-white/[0.07] to-white/[0.03]
-            border border-white/12 rounded-full px-2 py-1.5
-            backdrop-blur-sm
-            shadow-[0_2px_20px_rgba(0,0,0,0.4),inset_0_1px_0_rgba(255,255,255,0.08)]
-          ">
+          {/* Desktop nav — tabs floating, no container */}
+          <div className="hidden lg:flex items-center gap-1 flex-1 justify-center flex-wrap">
             {navLinks.map((item, i) => renderDesktopLink(item, i))}
           </div>
 
