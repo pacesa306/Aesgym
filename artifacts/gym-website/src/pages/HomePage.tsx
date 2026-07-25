@@ -6,15 +6,15 @@ import { Link } from 'wouter';
 import StatsCounter from '@/components/StatsCounter';
 
 const promoImages = [
-  { src: "/promos/promo-150.jpg", alt: "Promoción Plan 150 Bs" },
-  { src: "/promos/promo-170.jpg", alt: "Promoción Plan 170 Bs" },
-  { src: "/promos/promo-200.jpg", alt: "Promoción Plan 200 Bs" },
+  { src: "/promos/promo-150.webp", alt: "Promoción Plan 150 Bs" },
+  { src: "/promos/promo-170.webp", alt: "Promoción Plan 170 Bs" },
+  { src: "/promos/promo-200.webp", alt: "Promoción Plan 200 Bs" },
 ];
 
 const quienesSomosImages = [
-  { src: "/quienes-somos/qs.jpg", label: "¿Quiénes Somos?" },
-  { src: "/quienes-somos/mision.jpg", label: "Misión" },
-  { src: "/quienes-somos/vision.jpg", label: "Visión" },
+  { src: "/quienes-somos/qs.webp", label: "¿Quiénes Somos?" },
+  { src: "/quienes-somos/mision.webp", label: "Misión" },
+  { src: "/quienes-somos/vision.webp", label: "Visión" },
 ];
 
 const heroVideos = [
@@ -25,13 +25,13 @@ const heroVideos = [
 
 const atletas = [
   {
-    cover: "/atletas/atleta1_cover.jpg",
+    cover: "/atletas/atleta1_cover.webp",
     coverPosition: "object-top",
     fotos: [
-      "/atletas/atleta1_f1.jpg",
-      "/atletas/atleta1_f2.jpg",
-      "/atletas/atleta1_f3.jpg",
-      "/atletas/atleta1_f4.jpg",
+      "/atletas/atleta1_f1.webp",
+      "/atletas/atleta1_f2.webp",
+      "/atletas/atleta1_f3.webp",
+      "/atletas/atleta1_f4.webp",
     ],
     videos: [
       "/atletas/atleta1_v1.mp4",
@@ -43,31 +43,31 @@ const atletas = [
     logro: "Nutricionista · CEO de NutriWellness · CEO de NutriFit Bolivia",
   },
   {
-    cover: "/atletas/atleta2_cover.jpg",
+    cover: "/atletas/atleta2_cover.webp",
     coverPosition: "object-top",
-    fotos: ["/atletas/atleta2_f1.jpg", "/atletas/atleta2_f2.jpg", "/atletas/atleta2_f3.jpg", "/atletas/atleta2_f4.jpg"],
+    fotos: ["/atletas/atleta2_f1.webp", "/atletas/atleta2_f2.webp", "/atletas/atleta2_f3.webp", "/atletas/atleta2_f4.webp"],
     videos: ["/atletas/atleta2_v1.mp4"],
     nombre: "Ana Balderas Aranavia",
     categoria: "Wellness IFFBB Pro",
     logro: "Mr. Olympia Amateur 2024 Argentina · Overall Sergio Urey Classic 2024",
   },
   {
-    cover: "/atletas/atleta3_cover.jpg",
+    cover: "/atletas/atleta3_cover.webp",
     coverPosition: "object-center",
-    fotos: ["/atletas/atleta3_f1.jpg", "/atletas/atleta3_f2.jpg", "/atletas/atleta3_f3.jpg", "/atletas/atleta3_f4.jpg"],
+    fotos: ["/atletas/atleta3_f1.webp", "/atletas/atleta3_f2.webp", "/atletas/atleta3_f3.webp", "/atletas/atleta3_f4.webp"],
     videos: ["/atletas/atleta3_v1.mp4"],
     nombre: "Erick Flores",
     categoria: "Classic Physique · IFFBB Pro",
     logro: "Overall Classic 2024 · IFFBB Pro Sudamericano · Mr. O / NPC · Coach Online",
   },
   {
-    cover: "/atletas/atleta4_cover.jpg",
+    cover: "/atletas/atleta4_cover.webp",
     coverPosition: "object-top",
     fotos: [
-      "/atletas/atleta4_f1.jpg",
-      "/atletas/atleta4_f2.jpg",
-      "/atletas/atleta4_f3.jpg",
-      "/atletas/atleta4_f6.jpg",
+      "/atletas/atleta4_f1.webp",
+      "/atletas/atleta4_f2.webp",
+      "/atletas/atleta4_f3.webp",
+      "/atletas/atleta4_f6.webp",
     ],
     videos: [] as string[],
     nombre: "Fenix / Klauss",
@@ -231,7 +231,7 @@ export default function HomePage() {
           muted
           playsInline
           preload="auto"
-          poster="/hero-video-poster.jpg"
+          poster="/hero-video-poster.webp"
           src={heroVideos[heroVideo]}
           onEnded={() => setHeroVideo((current) => (current + 1) % heroVideos.length)}
           aria-hidden="true"
@@ -481,7 +481,7 @@ export default function HomePage() {
             >
               <div className="w-10 h-10 rounded-full overflow-hidden border border-white/20 shrink-0 shadow-[0_0_12px_rgba(255,255,255,0.1)]">
                 <img
-                  src="/aesgym-logo-tiktok.jpg"
+                  src="/aesgym-logo-tiktok.webp"
                   alt="AESGYM Bodybuilding"
                   loading="lazy"
                   className="w-full scale-[1.6] object-cover"
@@ -514,7 +514,7 @@ export default function HomePage() {
             <Link href="/sucursales">
               <div className="relative overflow-hidden rounded-xl border border-white/65 shadow-[0_0_24px_rgba(255,255,255,0.45)] cursor-pointer group">
                 <img
-                  src="/sucursales-collage.jpg"
+                  src="/sucursales-collage.webp"
                   alt="AESGYM Sucursales"
                   loading="lazy"
                   className="w-full object-cover transition-transform duration-700 group-hover:scale-[1.02]"
@@ -883,10 +883,10 @@ export default function HomePage() {
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
                 className="relative overflow-hidden rounded-xl border border-primary/40 shadow-[0_0_28px_rgba(220,38,38,0.35)] cursor-zoom-in group"
-                onClick={() => setImgLightbox("/promos/cumpleanero-flyer.jpg")}
+                onClick={() => setImgLightbox("/promos/cumpleanero-flyer.webp")}
               >
                 <img
-                  src="/promos/cumpleanero-flyer.jpg"
+                  src="/promos/cumpleanero-flyer.webp"
                   alt="Celebra tu Cumpleaños en AESGYM"
                   className="w-full h-auto object-contain transition-transform duration-300 group-hover:scale-[1.02]"
                   loading="lazy"
@@ -911,7 +911,7 @@ export default function HomePage() {
                   src="/promos/cumpleanero-video.mp4"
                   controls
                   playsInline
-                  poster="/promos/cumpleanero-flyer.jpg"
+                  poster="/promos/cumpleanero-flyer.webp"
                   className="w-full rounded-b-xl"
                 />
               </motion.div>
@@ -1014,9 +1014,9 @@ export default function HomePage() {
               transition={{ delay: 0 }}
               className="rounded-xl overflow-hidden border border-white/10 bg-zinc-900/60 shadow-[0_0_20px_rgba(255,255,255,0.05)] flex flex-col"
             >
-              <div className="relative overflow-hidden cursor-zoom-in group" onClick={() => setImgLightbox("/promos/nutricionista-30bs.jpg")}>
+              <div className="relative overflow-hidden cursor-zoom-in group" onClick={() => setImgLightbox("/promos/nutricionista-30bs.webp")}>
                 <img
-                  src="/promos/nutricionista-30bs.jpg"
+                  src="/promos/nutricionista-30bs.webp"
                   alt="Paquete Especial +30 Bs"
                   loading="lazy"
                   className="w-full h-auto object-contain transition-transform duration-300 group-hover:scale-[1.02]"
@@ -1057,9 +1057,9 @@ export default function HomePage() {
               <div className="bg-primary px-4 py-1.5 flex items-center justify-center">
                 <p className="text-black font-heading font-black text-xs tracking-[0.2em] uppercase">Paquete Más Completo</p>
               </div>
-              <div className="relative overflow-hidden cursor-zoom-in group" onClick={() => setImgLightbox("/promos/nutricionista-100bs.jpg")}>
+              <div className="relative overflow-hidden cursor-zoom-in group" onClick={() => setImgLightbox("/promos/nutricionista-100bs.webp")}>
                 <img
-                  src="/promos/nutricionista-100bs.jpg"
+                  src="/promos/nutricionista-100bs.webp"
                   alt="Paquete Especial +100 Bs"
                   loading="lazy"
                   className="w-full h-auto object-contain transition-transform duration-300 group-hover:scale-[1.02]"
