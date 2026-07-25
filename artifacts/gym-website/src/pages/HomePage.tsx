@@ -56,8 +56,6 @@ const atletas = [
       "/atletas/atleta4_f1.jpg",
       "/atletas/atleta4_f2.jpg",
       "/atletas/atleta4_f3.jpg",
-      "/atletas/atleta4_f4.jpg",
-      "/atletas/atleta4_f5.jpg",
       "/atletas/atleta4_f6.jpg",
     ],
     videos: [] as string[],
