@@ -192,16 +192,16 @@ export default function ShareInstallWidget() {
                   </div>
                 )}
 
-                {/* Manual install hint for iOS (no beforeinstallprompt) */}
+                {/* Android install hint when no beforeinstallprompt */}
                 {!canInstall && !installed && (
                   <div className="flex items-start gap-4 w-full px-4 py-3.5 rounded-xl bg-white/5 border border-white/8">
                     <span className="flex items-center justify-center w-10 h-10 rounded-full bg-white/10 shrink-0 mt-0.5">
                       <Smartphone size={18} className="text-white/60" />
                     </span>
                     <div>
-                      <p className="text-white font-bold text-sm">Instalar en iPhone / Safari</p>
+                      <p className="text-white font-bold text-sm">Instalar en Android / Google</p>
                       <p className="text-white/40 text-[11px] mt-0.5 leading-relaxed">
-                        Toca <span className="text-white/70">Compartir ↑</span> en Safari → <span className="text-white/70">"Añadir a pantalla de inicio"</span>
+                        Abre en <span className="text-white/70">Chrome</span> → toca los <span className="text-white/70">3 puntos ⋮</span> → <span className="text-white/70">"Añadir a pantalla de inicio"</span>
                       </p>
                     </div>
                   </div>
