@@ -6,6 +6,7 @@
 
     <!-- Primary SEO -->
     <title>AESGYM Bolivia — Gimnasios en Santa Cruz de la Sierra</title>
+    <link rel="manifest" href="manifest.json">
     <meta name="description" content="Cadena de gimnasios en Santa Cruz de la Sierra, Bolivia. 7 sucursales con los mejores atletas y entrenadores del país. Planes desde 200 Bs. ¡Inscríbete hoy!" />
     <meta name="keywords" content="gimnasio Santa Cruz, gym Bolivia, AESGYM, membresía gym, bodybuilding Bolivia, entrenamiento Santa Cruz, gimnasio 24 horas Bolivia, fitness Santa Cruz" />
     <meta name="author" content="AESGYM Bolivia" />
@@ -220,5 +221,11 @@
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
+    <script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('/sw.js')
+    .then(() => console.log('SW registrado'));
+}
+    </script>
   </body>
 </html>
