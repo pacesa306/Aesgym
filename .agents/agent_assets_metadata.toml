@@ -6,3 +6,9 @@ id = "DQ-5Dy2CZSbDhuaVZJEBZ"
 uri = "file://artifacts/gym-website/public/music/background.mp3"
 type = "audio"
 title = "gym-background"
+
+[[outputs]]
+id = "k1YlTG-nq994Zlzv_Xp2z"
+uri = "file://aesgym-app.zip"
+type = "unspecified"
+title = "AESGYM Bolivia — Código fuente"
