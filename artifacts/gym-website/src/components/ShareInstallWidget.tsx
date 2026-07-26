@@ -194,17 +194,20 @@ export default function ShareInstallWidget() {
 
                 {/* Android install hint when no beforeinstallprompt */}
                 {!canInstall && !installed && (
-                  <div className="flex items-start gap-4 w-full px-4 py-3.5 rounded-xl bg-white/5 border border-white/8">
-                    <span className="flex items-center justify-center w-10 h-10 rounded-full bg-white/10 shrink-0 mt-0.5">
+                  <a
+                    href={`intent://${APP_URL.replace('https://', '')}#Intent;scheme=https;package=com.android.chrome;end`}
+                    className="flex items-center gap-4 w-full px-4 py-3.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/8 transition-colors text-left no-underline"
+                  >
+                    <span className="flex items-center justify-center w-10 h-10 rounded-full bg-white/10 shrink-0">
                       <Smartphone size={18} className="text-white/60" />
                     </span>
                     <div>
                       <p className="text-white font-bold text-sm">Instalar en Android / Google</p>
                       <p className="text-white/40 text-[11px] mt-0.5 leading-relaxed">
-                        Abre en <span className="text-white/70">Chrome</span> → toca los <span className="text-white/70">3 puntos ⋮</span> → <span className="text-white/70">"Añadir a pantalla de inicio"</span>
+                        Toca aquí → Chrome abrirá la app → <span className="text-white/70">3 puntos ⋮</span> → <span className="text-white/70">"Añadir a pantalla de inicio"</span>
                       </p>
                     </div>
-                  </div>
+                  </a>
                 )}
 
                 {/* URL preview */}
