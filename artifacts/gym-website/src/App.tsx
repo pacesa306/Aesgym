@@ -10,6 +10,7 @@ import AudioPlayer from '@/components/AudioPlayer';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import MobileBottomBar from '@/components/MobileBottomBar';
+import ShareInstallWidget from '@/components/ShareInstallWidget';
 
 // ── Lazy-loaded pages (code-split per route) ──────────────────────────────
 // Each page is loaded only when the user navigates to it, shrinking the
@@ -240,6 +241,7 @@ function App() {
             <Footer />
             <MobileBottomBar />
             <AudioPlayer />
+            <ShareInstallWidget />
           </div>
         </WouterRouter>
         <Toaster />
