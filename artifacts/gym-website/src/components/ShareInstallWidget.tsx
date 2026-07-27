@@ -2,7 +2,7 @@ import React, { useEffect, useState, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Share2, Download, Copy, Check, X, Smartphone } from 'lucide-react';
 
-const APP_URL   = 'https://ooooopp--bakihanma2026.replit.app';
+const APP_URL   = 'https://zx--juanmaite.replit.app';
 const APP_TITLE = 'AESGYM Bolivia — Gimnasios en Santa Cruz';
 const APP_TEXT  = '💪 Entrena con AESGYM Bolivia. 7 sucursales, los mejores atletas y planes desde 200 Bs. ¡Míralo aquí!';
 
