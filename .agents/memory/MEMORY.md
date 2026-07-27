@@ -1,0 +1,1 @@
+- [PWA cache behavior](pwa-cache-behavior.md) — stale installed-app caches can keep removed UI visible; invalidate service workers when shipping shell changes.

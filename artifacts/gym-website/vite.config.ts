@@ -3,8 +3,6 @@ import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'vite';
 import { compression } from 'vite-plugin-compression2';
-import { VitePWA } from 'vite-plugin-pwa';
-
 import runtimeErrorOverlay from '@replit/vite-plugin-runtime-error-modal';
 
 const rawPort = process.env.PORT;
@@ -39,31 +37,6 @@ export default defineConfig({
     // the production CDN/server can serve them without runtime cost.
     compression({ algorithm: 'gzip',   exclude: [/\.(webp|mp4|woff2)$/] }),
     compression({ algorithm: 'brotliCompress', exclude: [/\.(webp|mp4|woff2)$/] }),
-    VitePWA({
-      registerType: 'autoUpdate',
-      // Inline service worker so no extra network request
-      injectRegister: 'inline',
-      manifest: false, // we have our own site.webmanifest in /public
-      workbox: {
-        // Pre-cache the app shell (HTML + JS + CSS)
-        globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2}'],
-        // Runtime cache for WebP images (network-first, fast fallback)
-        runtimeCaching: [
-          {
-            urlPattern: /\.webp$/,
-            handler: 'CacheFirst',
-            options: {
-              cacheName: 'images-cache',
-              expiration: { maxEntries: 200, maxAgeSeconds: 60 * 60 * 24 * 30 },
-            },
-          },
-          {
-            urlPattern: /\.mp4$/,
-            handler: 'NetworkOnly',
-          },
-        ],
-      },
-    }),
     ...(process.env.NODE_ENV !== 'production' &&
     process.env.REPL_ID !== undefined
       ? [
@@ -141,9 +114,8 @@ export default defineConfig({
     fs: {
       strict: true,
     },
-    // Aggressive cache headers for static assets in dev
     headers: {
-      'Cache-Control': 'public, max-age=31536000, immutable',
+      'Cache-Control': 'no-store',
     },
   },
   preview: {

@@ -5,8 +5,3 @@ import App from './App';
 import './index.css';
 
 createRoot(document.getElementById('root')!).render(<App />);
-if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('/sw.js')
-    .then(() => console.log('SW activo'))
-    .catch(err => console.log(err));
-}
