@@ -212,7 +212,7 @@ const branchCatalog: Branch[] = [
     hours: "Lun–Sáb: 24 horas\nDom y feriados: 06:00 a.m. – 10:00 p.m.",
     phone: "+591 77882128",
     whatsappUrl: "https://wa.me/59177882128",
-    mapsUrl: "https://maps.app.goo.gl/mNyXTkuep6mxfU3g9",
+    mapsUrl: "https://maps.app.goo.gl/f3Ai74X9Bf5M5BQN6?g_st=ac",
     mapEmbedUrl: "https://www.openstreetmap.org/export/embed.html?bbox=-63.195%2C-17.755%2C-63.165%2C-17.735&layer=mapnik&marker=-17.745%2C-63.180",
     instagramUrl: "https://www.instagram.com/aesgym_bolivia?igsh=MXQybHgxZmw1a2FxYw==",
     instagramHandle: "@aesgym_bolivia",
