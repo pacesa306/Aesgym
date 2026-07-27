@@ -1,8 +1,8 @@
 import React from 'react';
 import { Link, useLocation } from 'wouter';
 import { motion } from 'framer-motion';
-import { Home, MapPin, DollarSign, UserPlus, Share2 } from 'lucide-react';
-import { triggerShare } from '@/components/ShareInstallWidget';
+import { Home, MapPin, DollarSign, UserPlus } from 'lucide-react';
+import { FaWhatsapp } from 'react-icons/fa';
 
 const iconGlow = 'drop-shadow(0 0 8px rgba(255,255,255,1)) drop-shadow(0 0 16px rgba(255,255,255,0.7))';
 
@@ -47,16 +47,18 @@ export default function MobileBottomBar() {
           );
         })}
 
-        {/* Compartir / Instalar */}
-        <button
-          onClick={triggerShare}
-          className="flex-1 flex flex-col items-center justify-center py-2.5 gap-1 border-none bg-transparent"
+        {/* WhatsApp CTA */}
+        <a
+          href="https://wa.me/59161533893"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex-1 flex flex-col items-center justify-center py-2.5 gap-1"
         >
-          <Share2 size={20} className="text-white" style={{ filter: iconGlow }} />
+          <FaWhatsapp size={20} className="text-white" style={{ filter: iconGlow }} />
           <span className="text-[10px] font-bold uppercase tracking-wider text-primary" style={{ textShadow: '0 0 4px rgba(220,38,38,0.4)' }}>
-            Compartir
+            WhatsApp
           </span>
-        </button>
+        </a>
       </div>
     </nav>
   );
