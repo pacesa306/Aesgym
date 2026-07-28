@@ -23,6 +23,7 @@ const RedesPage          = lazy(() => import('@/pages/RedesPage'));
 const NutricionistaPage  = lazy(() => import('@/pages/NutricionistaPage'));
 const ZonaFitnessPage    = lazy(() => import('@/pages/ZonaFitnessPage'));
 const InscripcionPage    = lazy(() => import('@/pages/InscripcionPage'));
+const SuperShowPage      = lazy(() => import('@/pages/SuperShowPage'));
 const NotFound           = lazy(() => import('@/pages/not-found'));
 
 // Canonical origin — update to your production domain when deploying
@@ -217,6 +218,7 @@ function Router() {
           <Route path="/nutricionista" component={NutricionistaPage} />
           <Route path="/suplementos" component={ZonaFitnessPage} />
           <Route path="/inscripcion" component={InscripcionPage} />
+          <Route path="/super-show" component={SuperShowPage} />
           <Route component={NotFound} />
         </Switch>
       </Suspense>
