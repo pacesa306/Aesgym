@@ -820,35 +820,6 @@ export default function HomePage() {
           >
             <PromoGrid />
           </motion.div>
-
-          {/* CTA block */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2 }}
-            className="mt-10 flex justify-center"
-          >
-            <div className="rounded-sm p-6 border border-white/70 max-w-lg w-full bg-black shadow-[0_0_26px_rgba(255,255,255,0.5)]">
-              <p className="text-white/60 font-bold text-xs uppercase tracking-widest mb-3">Promo Amigos — Julio 2025</p>
-              <h3 className="text-white font-heading font-bold text-2xl mb-3 leading-tight">
-                Trae a un amigo y ambos entrenan juntos
-              </h3>
-              <ul className="flex flex-col gap-2 text-white/80 text-sm mb-5">
-                <li className="flex items-center gap-2"><span className="font-bold text-white">Bs 150</span> — Satélite Norte</li>
-                <li className="flex items-center gap-2"><span className="font-bold text-white">Bs 170</span> — Radial 17/2, Piraí, Centro</li>
-                <li className="flex items-center gap-2"><span className="font-bold text-white">Bs 200</span> — Banzer, UTEPSA, Melchor Pinto</li>
-              </ul>
-              <a
-                href="https://wa.me/59162239239"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-3 w-full bg-primary text-black font-bold py-3 px-6 rounded-sm hover:bg-white transition-colors tracking-wider text-sm"
-              >
-                <FaWhatsapp size={18} /> CONSULTAR PROMO
-              </a>
-            </div>
-          </motion.div>
         </div>
       </section>
 
