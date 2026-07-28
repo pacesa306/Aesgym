@@ -47,13 +47,22 @@ export default function Footer() {
               <p>Super Show: <a href="tel:77651025" className="hover:text-primary transition-colors">77651025</a></p>
               <p>Santa Cruz de la Sierra, Bolivia</p>
             </div>
-            <Link
-              href="/redes"
-              className="text-xs text-gray-500 hover:text-primary transition-colors uppercase tracking-widest"
-              onMouseEnter={() => prefetch('/redes')}
-            >
-              Ver redes por sucursal →
-            </Link>
+            <div className="flex flex-col gap-2">
+              <Link
+                href="/super-show"
+                className="text-xs text-white/80 hover:text-primary transition-colors uppercase tracking-widest font-bold"
+                onMouseEnter={() => prefetch('/super-show')}
+              >
+                🏆 Super Show Clausura 2026 →
+              </Link>
+              <Link
+                href="/redes"
+                className="text-xs text-gray-500 hover:text-primary transition-colors uppercase tracking-widest"
+                onMouseEnter={() => prefetch('/redes')}
+              >
+                Ver redes por sucursal →
+              </Link>
+            </div>
           </div>
         </div>
 
