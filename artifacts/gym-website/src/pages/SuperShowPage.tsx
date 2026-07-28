@@ -1,12 +1,9 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import {
-  CheckCircle2, ChevronDown, Send, User, Phone,
-  Trophy, Dumbbell,
-} from 'lucide-react';
+import { CheckCircle2, ChevronDown, Send, Trophy } from 'lucide-react';
 
 const fieldClass =
-  'w-full bg-[#111] border border-white/15 rounded-xl px-4 py-3.5 text-white text-sm placeholder-white/30 focus:outline-none focus:border-primary/70 focus:ring-1 focus:ring-primary/40 transition-all duration-200 appearance-none';
+  'w-full bg-[#0a0a0a] border border-white/15 rounded-lg px-4 py-3.5 text-white text-sm placeholder-white/30 focus:outline-none focus:border-primary/70 focus:ring-1 focus:ring-primary/40 transition-all duration-200 appearance-none';
 
 const PHOTOS = [
   { src: '/super-show/cronograma.webp',  alt: 'Cronograma Super Show' },
@@ -25,39 +22,35 @@ const PRECIOS = [
 ];
 
 const CATEGORIES = [
-  { value: 'bodybuilding',     label: 'Bodybuilding',     prize: '2000 Bs' },
-  { value: 'classic_physique', label: 'Classic Physique', prize: '2000 Bs' },
-  { value: 'mens_physique',    label: "Men's Physique",   prize: '1000 Bs' },
-  { value: 'wellness',         label: 'Wellness',         prize: '2000 Bs' },
-  { value: 'bikini_fitness',   label: 'Bikini Fitness',   prize: '1000 Bs' },
-  { value: 'fit_model',        label: 'Fit Model',        prize: '1000 Bs' },
+  { value: 'bodybuilding',     label: 'Bodybuilding' },
+  { value: 'classic_physique', label: 'Classic Physique' },
+  { value: 'mens_physique',    label: "Men's Physique" },
+  { value: 'wellness',         label: 'Wellness' },
+  { value: 'bikini_fitness',   label: 'Bikini Fitness' },
+  { value: 'fit_model',        label: 'Fit Model' },
 ];
 
-const GYMS = [
-  'AESGYM Piraí', 'AESGYM Banzer', 'AESGYM Satélite Norte',
-  'AESGYM Radial 17/5', 'AESGYM Bolívar', 'AESGYM Equipetrol', 'Otro gimnasio',
-];
+const currentPrecio = PRECIOS.find(p => p.active) ?? PRECIOS[0];
 
 type Step = 'form' | 'success';
+type Tipo = 'atleta' | 'espectador';
 
 export default function SuperShowPage() {
   const [lightbox, setLightbox]   = useState<number | null>(null);
   const [step, setStep]           = useState<Step>('form');
+  const [tipo, setTipo]           = useState<Tipo>('atleta');
   const [nombre, setNombre]       = useState('');
   const [telefono, setTelefono]   = useState('');
   const [categoria, setCategoria] = useState('');
-  const [gimnasio, setGimnasio]   = useState('');
-  const [coach, setCoach]         = useState('');
   const [errors, setErrors]       = useState<Record<string, string>>({});
 
-  const selectedCat = CATEGORIES.find(c => c.value === categoria);
+  const precio = tipo === 'atleta' ? currentPrecio.atleta : currentPrecio.espectador;
 
   const validate = () => {
     const e: Record<string, string> = {};
-    if (!nombre.trim())   e.nombre    = 'Ingresa tu nombre completo';
-    if (!telefono.trim()) e.telefono  = 'Ingresa tu número de WhatsApp';
-    if (!categoria)       e.categoria = 'Selecciona una categoría';
-    if (!gimnasio)        e.gimnasio  = 'Selecciona tu gimnasio';
+    if (!nombre.trim())                      e.nombre    = 'Ingresa tu nombre completo';
+    if (!telefono.trim())                    e.telefono  = 'Ingresa tu número de WhatsApp';
+    if (tipo === 'atleta' && !categoria)     e.categoria = 'Selecciona una categoría';
     setErrors(e);
     return Object.keys(e).length === 0;
   };
@@ -65,14 +58,18 @@ export default function SuperShowPage() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!validate()) return;
+    const tipoLabel = tipo === 'atleta' ? 'Atleta' : 'Espectador';
+    const catLine = tipo === 'atleta'
+      ? `🏅 Categoría: ${CATEGORIES.find(c => c.value === categoria)?.label ?? categoria}`
+      : '';
     const lines = [
       `🏆 *PRE-INSCRIPCIÓN — SUPER SHOW CLAUSURA 2026*`,
       ``,
       `👤 Nombre: ${nombre}`,
       `📞 WhatsApp: ${telefono}`,
-      `🏅 Categoría: ${selectedCat?.label ?? categoria}`,
-      `🏋️ Gimnasio: ${gimnasio}`,
-      coach.trim() ? `👨‍🏫 Coach: ${coach.trim()}` : '',
+      `🎟️ Participa como: ${tipoLabel}`,
+      catLine,
+      `💰 Pre-inscripción ${currentPrecio.mes}: Bs ${precio}`,
       ``,
       `📅 Evento: 13 y 14 de Noviembre`,
       `📍 Cine Teatro René Moreno`,
@@ -86,43 +83,61 @@ export default function SuperShowPage() {
   const reset = () => {
     setStep('form');
     setNombre(''); setTelefono(''); setCategoria('');
-    setGimnasio(''); setCoach(''); setErrors({});
+    setTipo('atleta'); setErrors({});
   };
 
   return (
     <div className="min-h-screen bg-[#050505] text-white">
 
       {/* ── Header ── */}
-      <div className="px-4 pt-8 pb-4 text-center">
+      <div className="px-4 pt-8 pb-5">
         <motion.p
           initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}
-          className="text-xs font-bold uppercase tracking-[0.25em] text-primary mb-1"
+          className="text-xs font-bold uppercase tracking-[0.2em] text-primary mb-2"
         >
-          AESGYM Bolivia presenta
+          AESGYM - EVENTO OFICIAL 2026
         </motion.p>
-        <motion.h1
+        <motion.div
           initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}
-          className="font-heading font-black text-4xl md:text-5xl tracking-tight text-white"
         >
-          SUPER SHOW
-        </motion.h1>
-        <motion.p
-          initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}
-          className="text-white/50 font-bold uppercase tracking-[0.12em] text-sm mt-1"
+          <h1 className="font-heading font-black text-5xl md:text-6xl tracking-tight leading-none text-white">
+            SUPER SHOW
+          </h1>
+          <h1 className="font-heading font-black text-5xl md:text-6xl tracking-tight leading-none text-primary">
+            BOLIVIA
+          </h1>
+        </motion.div>
+
+        {/* Pills */}
+        <motion.div
+          initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35 }}
+          className="flex flex-wrap gap-2 mt-4"
         >
-          CLAUSURA 2026 · 13 y 14 de Noviembre
-        </motion.p>
+          {[
+            { icon: '🏆', label: 'CLAUSURA 2026' },
+            { icon: null, label: '13 Y 14 DE NOVIEMBRE' },
+            { icon: null, label: 'CINE TEATRO RENÉ MORENO' },
+          ].map(pill => (
+            <span
+              key={pill.label}
+              className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest border border-white/20 rounded-full px-3 py-1 text-white/70"
+            >
+              {pill.icon && <span>{pill.icon}</span>}
+              {pill.label}
+            </span>
+          ))}
+        </motion.div>
       </div>
 
       {/* ── Photo gallery ── */}
-      <div className="pb-8">
+      <div className="pb-4">
         {/* Cover — full bleed */}
         <motion.button
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.1 }}
           onClick={() => setLightbox(0)}
-          className="w-full focus:outline-none block mb-1"
+          className="w-full focus:outline-none block mb-[2px]"
         >
           <img
             src={PHOTOS[0].src}
@@ -136,7 +151,7 @@ export default function SuperShowPage() {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2 }}
-          className="px-4 py-4"
+          className="px-4 py-3"
         >
           <a
             href="https://wa.me/59177651025"
@@ -151,7 +166,7 @@ export default function SuperShowPage() {
           </a>
         </motion.div>
 
-        {/* 2-column grid — remaining 4 photos, no gaps, no padding */}
+        {/* 2-column grid — remaining 4 photos */}
         <div className="grid grid-cols-2" style={{ gap: '2px' }}>
           {PHOTOS.slice(1).map((p, i) => (
             <motion.button
@@ -184,14 +199,11 @@ export default function SuperShowPage() {
             className="fixed inset-0 z-50 bg-black/95 flex items-center justify-center"
             onClick={() => setLightbox(null)}
           >
-            {/* Prev */}
             {lightbox > 0 && (
               <button
                 onClick={e => { e.stopPropagation(); setLightbox(lightbox - 1); }}
                 className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white text-xl font-bold z-10"
-              >
-                ‹
-              </button>
+              >‹</button>
             )}
             <motion.img
               key={lightbox}
@@ -204,23 +216,16 @@ export default function SuperShowPage() {
               className="max-w-[92vw] max-h-[88svh] object-contain rounded-xl"
               onClick={e => e.stopPropagation()}
             />
-            {/* Next */}
             {lightbox < PHOTOS.length - 1 && (
               <button
                 onClick={e => { e.stopPropagation(); setLightbox(lightbox + 1); }}
                 className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white text-xl font-bold z-10"
-              >
-                ›
-              </button>
+              >›</button>
             )}
-            {/* Close */}
             <button
               onClick={() => setLightbox(null)}
               className="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-white text-lg z-10"
-            >
-              ✕
-            </button>
-            {/* Counter */}
+            >✕</button>
             <p className="absolute bottom-5 left-1/2 -translate-x-1/2 text-white/40 text-xs tracking-widest">
               {lightbox + 1} / {PHOTOS.length}
             </p>
@@ -230,23 +235,18 @@ export default function SuperShowPage() {
 
       {/* ── Pricing table ── */}
       <div className="px-4 pb-10">
-        <motion.div
-          initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }}
-        >
-          <h2 className="font-heading font-black text-xl md:text-2xl uppercase tracking-widest text-white mb-1">
-            Precios pre-venta
-          </h2>
-          <p className="text-primary text-xs font-bold uppercase tracking-widest mb-5">
-            MIENTRAS ANTES, MÁS BARATO
+        <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }}>
+          <p className="text-xs font-black uppercase tracking-widest text-white/50 mb-5">
+            PRECIOS PRE-VENTA — <span className="text-primary">MIENTRAS ANTES, MÁS BARATO</span>
           </p>
 
           <div className="overflow-x-auto">
             <table className="w-full text-sm border-collapse">
               <thead>
                 <tr className="border-b border-white/10">
-                  <th className="py-3 text-left text-xs uppercase tracking-widest text-white/40 font-bold w-1/3">Mes</th>
-                  <th className="py-3 text-right text-xs uppercase tracking-widest text-primary font-bold">Atleta</th>
-                  <th className="py-3 text-right text-xs uppercase tracking-widest text-white/40 font-bold">Espectador</th>
+                  <th className="py-3 text-left text-xs uppercase tracking-widest text-white/40 font-bold w-1/3">MES</th>
+                  <th className="py-3 text-right text-xs uppercase tracking-widest text-primary font-bold">ATLETA</th>
+                  <th className="py-3 text-right text-xs uppercase tracking-widest text-white/40 font-bold">ESPECTADOR</th>
                 </tr>
               </thead>
               <tbody>
@@ -281,28 +281,27 @@ export default function SuperShowPage() {
             </table>
           </div>
 
-          {/* Extra note */}
           <div className="mt-4 flex flex-col gap-1 text-xs text-white/30 border-t border-white/8 pt-4">
-            <p>Inscripción día del pesaje: <span className="text-white/50">Bs 600</span></p>
-            <p>Categoría adicional: <span className="text-white/50">Bs 200</span></p>
-            <p className="mt-1">Compra en cualquier sucursal AESGYM · Telf: <span className="text-white/50">77651025</span></p>
+            <p>Inscripción día del pesaje: <span className="text-white/50">Bs 600</span> · Categoría adicional: <span className="text-white/50">Bs 200</span></p>
+            <p>Pago QR o en sucursales AESGYM</p>
           </div>
         </motion.div>
       </div>
 
-      {/* ── Pre-registration form ── */}
+      {/* ── Registration form ── */}
       <div className="px-4 pb-16">
         <motion.div
-          initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6 }}
-          className="border border-white/10 rounded-2xl p-6 bg-white/3 max-w-lg mx-auto"
+          initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5 }}
+          className="max-w-lg mx-auto"
         >
-          <div className="mb-6 text-center">
-            <p className="text-xs uppercase tracking-widest text-primary font-bold mb-1">Participar</p>
-            <h2 className="font-heading font-black text-2xl text-white">Pre-inscripción</h2>
-            <p className="text-white/40 text-sm mt-1">
-              Completa el formulario — te contactaremos por WhatsApp para confirmar
-            </p>
-          </div>
+          {/* Form header */}
+          <p className="text-xs font-black uppercase tracking-widest text-primary mb-1">FORMULARIO OFICIAL</p>
+          <h2 className="font-heading font-black text-2xl text-white leading-tight mb-1">
+            Preinscripción <span className="text-primary">Super Show</span>
+          </h2>
+          <p className="text-white/40 text-sm mb-6">
+            Te contactaremos por WhatsApp para confirmar tu lugar.
+          </p>
 
           <AnimatePresence mode="wait">
             {step === 'form' ? (
@@ -316,14 +315,46 @@ export default function SuperShowPage() {
                 noValidate
                 className="flex flex-col gap-5"
               >
-                {/* Nombre */}
+
+                {/* PARTICIPAS COMO */}
+                <div className="flex flex-col gap-2">
+                  <label className="text-xs font-black uppercase tracking-widest text-white/50">
+                    PARTICIPAS COMO <span className="text-primary">*</span>
+                  </label>
+                  <div className="grid grid-cols-2 gap-0 border border-white/15 rounded-lg overflow-hidden">
+                    <button
+                      type="button"
+                      onClick={() => { setTipo('atleta'); setCategoria(''); setErrors({}); }}
+                      className={`py-3 text-sm font-black uppercase tracking-widest transition-all duration-200 ${
+                        tipo === 'atleta'
+                          ? 'bg-primary text-black'
+                          : 'bg-transparent text-white/50 hover:text-white'
+                      }`}
+                    >
+                      ATLETA
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => { setTipo('espectador'); setCategoria(''); setErrors({}); }}
+                      className={`py-3 text-sm font-black uppercase tracking-widest border-l border-white/15 transition-all duration-200 ${
+                        tipo === 'espectador'
+                          ? 'bg-primary text-black'
+                          : 'bg-transparent text-white/50 hover:text-white'
+                      }`}
+                    >
+                      ESPECTADOR
+                    </button>
+                  </div>
+                </div>
+
+                {/* NOMBRE COMPLETO */}
                 <div className="flex flex-col gap-1.5">
-                  <label className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-white/50">
-                    <User size={13} /> Nombre completo
+                  <label className="text-xs font-black uppercase tracking-widest text-white/50">
+                    NOMBRE COMPLETO <span className="text-primary">*</span>
                   </label>
                   <input
                     type="text"
-                    placeholder="Ej: Carlos Mendoza"
+                    placeholder="Tu nombre completo"
                     value={nombre}
                     onChange={e => { setNombre(e.target.value); setErrors(ev => ({ ...ev, nombre: '' })); }}
                     className={fieldClass}
@@ -331,14 +362,14 @@ export default function SuperShowPage() {
                   {errors.nombre && <p className="text-red-400 text-xs">{errors.nombre}</p>}
                 </div>
 
-                {/* Teléfono */}
+                {/* TELÉFONO / WHATSAPP */}
                 <div className="flex flex-col gap-1.5">
-                  <label className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-white/50">
-                    <Phone size={13} /> WhatsApp
+                  <label className="text-xs font-black uppercase tracking-widest text-white/50">
+                    TELÉFONO / WHATSAPP <span className="text-primary">*</span>
                   </label>
                   <input
                     type="tel"
-                    placeholder="Ej: 70000000"
+                    placeholder="Ej. 70000000"
                     value={telefono}
                     onChange={e => { setTelefono(e.target.value); setErrors(ev => ({ ...ev, telefono: '' })); }}
                     className={fieldClass}
@@ -346,100 +377,55 @@ export default function SuperShowPage() {
                   {errors.telefono && <p className="text-red-400 text-xs">{errors.telefono}</p>}
                 </div>
 
-                {/* Categoría */}
-                <div className="flex flex-col gap-1.5">
-                  <label className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-white/50">
-                    <Trophy size={13} /> Categoría
-                  </label>
-                  <div className="relative">
-                    <select
-                      value={categoria}
-                      onChange={e => { setCategoria(e.target.value); setErrors(ev => ({ ...ev, categoria: '' })); }}
-                      className={fieldClass + ' pr-10 cursor-pointer'}
-                    >
-                      <option value="" disabled>Selecciona una categoría</option>
-                      {CATEGORIES.map(c => (
-                        <option key={c.value} value={c.value}>
-                          {c.label} — Premio: {c.prize}
-                        </option>
-                      ))}
-                    </select>
-                    <ChevronDown size={16} className="absolute right-3 top-1/2 -translate-y-1/2 text-white/40 pointer-events-none" />
-                  </div>
-                  {errors.categoria && <p className="text-red-400 text-xs">{errors.categoria}</p>}
-                </div>
-
-                {/* Premio highlight */}
+                {/* CATEGORÍA — solo atletas */}
                 <AnimatePresence>
-                  {selectedCat && (
+                  {tipo === 'atleta' && (
                     <motion.div
-                      key={selectedCat.value}
+                      key="categoria"
                       initial={{ opacity: 0, height: 0 }}
                       animate={{ opacity: 1, height: 'auto' }}
                       exit={{ opacity: 0, height: 0 }}
-                      className="overflow-hidden"
+                      className="overflow-hidden flex flex-col gap-1.5"
                     >
-                      <div className="bg-primary/10 border border-primary/30 rounded-xl px-4 py-3 flex items-center gap-3">
-                        <Trophy size={18} className="text-primary shrink-0" />
-                        <p className="text-sm text-white/70">
-                          Premio en <span className="text-white font-bold">{selectedCat.label}</span>:{' '}
-                          <span className="text-primary font-black">{selectedCat.prize}</span>
-                        </p>
+                      <label className="flex items-center gap-2 text-xs font-black uppercase tracking-widest text-white/50">
+                        <Trophy size={12} /> CATEGORÍA
+                      </label>
+                      <div className="relative">
+                        <select
+                          value={categoria}
+                          onChange={e => { setCategoria(e.target.value); setErrors(ev => ({ ...ev, categoria: '' })); }}
+                          className={fieldClass + ' pr-10 cursor-pointer'}
+                        >
+                          <option value="" disabled>Selecciona tu categoría</option>
+                          {CATEGORIES.map(c => (
+                            <option key={c.value} value={c.value}>{c.label}</option>
+                          ))}
+                        </select>
+                        <ChevronDown size={16} className="absolute right-3 top-1/2 -translate-y-1/2 text-white/40 pointer-events-none" />
                       </div>
+                      {errors.categoria && <p className="text-red-400 text-xs">{errors.categoria}</p>}
                     </motion.div>
                   )}
                 </AnimatePresence>
 
-                {/* Gimnasio */}
-                <div className="flex flex-col gap-1.5">
-                  <label className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-white/50">
-                    <Dumbbell size={13} /> Gimnasio donde entrenas
-                  </label>
-                  <div className="relative">
-                    <select
-                      value={gimnasio}
-                      onChange={e => { setGimnasio(e.target.value); setErrors(ev => ({ ...ev, gimnasio: '' })); }}
-                      className={fieldClass + ' pr-10 cursor-pointer'}
-                    >
-                      <option value="" disabled>Selecciona tu gimnasio</option>
-                      {GYMS.map(g => (
-                        <option key={g} value={g}>{g}</option>
-                      ))}
-                    </select>
-                    <ChevronDown size={16} className="absolute right-3 top-1/2 -translate-y-1/2 text-white/40 pointer-events-none" />
-                  </div>
-                  {errors.gimnasio && <p className="text-red-400 text-xs">{errors.gimnasio}</p>}
-                </div>
-
-                {/* Coach */}
-                <div className="flex flex-col gap-1.5">
-                  <label className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-white/50">
-                    Nombre de tu coach{' '}
-                    <span className="text-white/25 normal-case font-normal">(opcional)</span>
-                  </label>
-                  <input
-                    type="text"
-                    placeholder="Ej: Juan Ríos"
-                    value={coach}
-                    onChange={e => setCoach(e.target.value)}
-                    className={fieldClass}
-                  />
+                {/* Price summary */}
+                <div className="flex items-center justify-between border border-white/10 rounded-lg px-4 py-3 bg-white/3">
+                  <p className="text-xs font-black uppercase tracking-widest text-white/40">
+                    PRE-INSCRIPCIÓN {currentPrecio.mes}
+                  </p>
+                  <p className="text-primary font-black text-lg">Bs {precio}</p>
                 </div>
 
                 {/* Submit */}
                 <motion.button
                   type="submit"
                   whileTap={{ scale: 0.97 }}
-                  className="mt-2 w-full flex items-center justify-center gap-3 bg-primary text-black font-heading font-black uppercase tracking-widest text-sm py-4 rounded-xl shadow-[0_4px_24px_rgba(220,38,38,0.4)] hover:brightness-110 transition-all duration-200"
+                  className="w-full flex items-center justify-center gap-3 bg-primary text-black font-heading font-black uppercase tracking-widest text-sm py-4 rounded-xl shadow-[0_4px_24px_rgba(220,38,38,0.4)] hover:brightness-110 transition-all duration-200"
                 >
                   <Send size={18} />
                   Enviar por WhatsApp
                 </motion.button>
 
-                <p className="text-center text-white/25 text-xs leading-relaxed">
-                  Se abrirá WhatsApp con tu información pre-cargada.<br />
-                  Telf. evento: 77651025
-                </p>
               </motion.form>
             ) : (
               <motion.div
