@@ -160,7 +160,7 @@ function GiftModal({ productoPedido, onClose }: { productoPedido: Omit<CartItem,
   const handleReclamar = () => {
     if (selected === null) return;
     const regalo = REGALOS[selected].nombre;
-    const msg = `Hola, vengo de la tienda online de AESGYM Bolivia.\n\n📦 Producto: ${productoPedido.nombre}\n🎁 Regalo elegido: ${regalo}\n\nQuiero reclamar mi regalo.`;
+    const msg = `Hola! Quiero reclamar mi regalo por compra 🎁\n\n📦  Producto:  ${productoPedido.nombre}\n🎁  Regalo elegido:  ${regalo}`;
     window.open(`https://wa.me/59176321802?text=${encodeURIComponent(msg)}`, '_blank');
     onClose();
   };

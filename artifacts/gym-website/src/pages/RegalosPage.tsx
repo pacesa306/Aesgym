@@ -42,7 +42,7 @@ export default function RegalosPage() {
   const handleReclamar = () => {
     if (selected === null) return;
     const regalo = REGALOS[selected].nombre;
-    const msg = `Hola, vengo de la tienda online de AESGYM Bolivia.\n\n🎁 Regalo elegido: ${regalo}\n\nQuiero saber cómo reclamar mi regalo gratis.`;
+    const msg = `Hola! Quiero reclamar mi regalo por compra 🎁\n\n📦  Producto:  (compra en tienda)\n🎁  Regalo elegido:  ${regalo}`;
     window.open(`https://wa.me/59176321802?text=${encodeURIComponent(msg)}`, '_blank');
   };
 
