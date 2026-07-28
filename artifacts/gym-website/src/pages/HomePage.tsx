@@ -5,12 +5,6 @@ import { FaWhatsapp, FaInstagram } from 'react-icons/fa';
 import { Link } from 'wouter';
 import StatsCounter from '@/components/StatsCounter';
 
-const promoImages = [
-  { src: "/promos/promo-150.webp", alt: "Promoción Plan 150 Bs" },
-  { src: "/promos/promo-170.webp", alt: "Promoción Plan 170 Bs" },
-  { src: "/promos/promo-200.webp", alt: "Promoción Plan 200 Bs" },
-];
-
 const quienesSomosImages = [
   { src: "/quienes-somos/qs.webp", label: "¿Quiénes Somos?" },
   { src: "/quienes-somos/mision.webp", label: "Misión" },
@@ -76,107 +70,6 @@ const atletas = [
   },
 ];
 
-function PromoGrid() {
-  const [lightbox, setLightbox] = useState<number | null>(null);
-  const touchStartX = useRef<number>(0);
-
-  // Cerrar con Escape, navegar con flechas
-  useEffect(() => {
-    if (lightbox === null) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setLightbox(null);
-      if (e.key === 'ArrowLeft')  setLightbox(i => i !== null ? (i - 1 + promoImages.length) % promoImages.length : null);
-      if (e.key === 'ArrowRight') setLightbox(i => i !== null ? (i + 1) % promoImages.length : null);
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [lightbox]);
-
-  return (
-    <>
-      {/* Lightbox */}
-      <AnimatePresence>
-        {lightbox !== null && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 bg-black/95 flex items-center justify-center"
-            onClick={() => setLightbox(null)}
-            onTouchStart={(e) => { touchStartX.current = e.touches[0].clientX; }}
-            onTouchEnd={(e) => {
-              const dx = e.changedTouches[0].clientX - touchStartX.current;
-              if (Math.abs(dx) > 50)
-                setLightbox(i => i !== null
-                  ? (dx < 0 ? (i + 1) % promoImages.length : (i - 1 + promoImages.length) % promoImages.length)
-                  : null);
-            }}
-          >
-            <button
-              className="absolute top-5 right-5 text-white hover:text-primary transition-colors z-10"
-              onClick={() => setLightbox(null)}
-              aria-label="Cerrar"
-            >
-              <X size={32} />
-            </button>
-            <button
-              className="absolute left-4 top-1/2 -translate-y-1/2 text-white/70 hover:text-primary transition-colors z-10 p-2"
-              onClick={e => { e.stopPropagation(); setLightbox(i => i !== null ? (i - 1 + promoImages.length) % promoImages.length : null); }}
-              aria-label="Anterior"
-            >
-              <ChevronLeft size={40} />
-            </button>
-            <motion.img
-              key={lightbox}
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0 }}
-              src={promoImages[lightbox].src}
-              alt={promoImages[lightbox].alt}
-              className="max-h-[92vh] max-w-[92vw] object-contain rounded-sm"
-              onClick={e => e.stopPropagation()}
-            />
-            <button
-              className="absolute right-4 top-1/2 -translate-y-1/2 text-white/70 hover:text-primary transition-colors z-10 p-2"
-              onClick={e => { e.stopPropagation(); setLightbox(i => i !== null ? (i + 1) % promoImages.length : null); }}
-              aria-label="Siguiente"
-            >
-              <ChevronRight size={40} />
-            </button>
-            <p className="absolute bottom-5 left-1/2 -translate-x-1/2 text-gray-400 text-sm tracking-wider">
-              {promoImages[lightbox].alt}
-            </p>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      {/* Vertical stack */}
-      <div className="flex flex-col gap-0 w-full max-w-2xl mx-auto">
-        {promoImages.map((img, i) => (
-          <motion.div
-            key={img.src}
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: i * 0.1 }}
-            className="relative overflow-hidden rounded-sm bg-black cursor-pointer group w-full"
-            style={{ border: '1.5px solid rgba(255,255,255,0.18)', boxShadow: '0 0 0 1px rgba(255,255,255,0.07), 0 0 16px rgba(255,255,255,0.2), 0 0 28px rgba(220,38,38,0.1)' }}
-            onClick={() => setLightbox(i)}
-          >
-            <div className="absolute inset-0 z-10 pointer-events-none rounded-sm" style={{ boxShadow: 'inset 0 0 0 1px rgba(255,255,255,0.1), inset 0 1px 0 rgba(255,255,255,0.22)' }} />
-            <img
-              src={img.src}
-              alt={img.alt}
-              loading="lazy"
-              className="w-full h-auto object-contain transition-transform duration-500 group-hover:scale-[1.02]"
-            />
-            <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-300 z-20" />
-          </motion.div>
-        ))}
-      </div>
-    </>
-  );
-}
 
 export default function HomePage() {
   const [qsLightbox, setQsLightbox] = useState<number | null>(null);
