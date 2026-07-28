@@ -290,21 +290,6 @@ export default function SuperShowPage() {
         </motion.div>
       </div>
 
-      {/* ── Awards ── */}
-      <div className="px-4 pb-10">
-        <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5 }}>
-          <h2 className="font-heading font-black text-xl uppercase tracking-widest text-white mb-4">Premiación</h2>
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
-            {CATEGORIES.map(cat => (
-              <div key={cat.value} className="bg-white/4 border border-white/8 rounded-xl px-4 py-3 flex justify-between items-center">
-                <p className="text-white/80 text-sm font-bold">{cat.label}</p>
-                <p className="text-primary font-black text-sm">{cat.prize}</p>
-              </div>
-            ))}
-          </div>
-        </motion.div>
-      </div>
-
       {/* ── Pre-registration form ── */}
       <div className="px-4 pb-16">
         <motion.div
