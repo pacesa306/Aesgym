@@ -127,7 +127,8 @@ export default function SuperShowPage() {
           <img
             src={PHOTOS[0].src}
             alt={PHOTOS[0].alt}
-            className="w-full object-contain rounded-xl bg-black"
+            className="w-full rounded-xl"
+            style={{ display: 'block', aspectRatio: '9/16', objectFit: 'cover' }}
           />
         </motion.button>
 
@@ -140,12 +141,13 @@ export default function SuperShowPage() {
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: 0.15 + i * 0.06, ease: 'easeOut' }}
               onClick={() => setLightbox(i + 1)}
-              className="focus:outline-none rounded-xl overflow-hidden bg-black"
+              className="focus:outline-none rounded-xl overflow-hidden"
             >
               <img
                 src={p.src}
                 alt={p.alt}
-                className="w-full object-contain"
+                className="w-full"
+                style={{ display: 'block', aspectRatio: '9/16', objectFit: 'cover' }}
                 loading="lazy"
               />
             </motion.button>
