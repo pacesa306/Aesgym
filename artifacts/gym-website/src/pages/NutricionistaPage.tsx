@@ -278,13 +278,13 @@ export default function NutricionistaPage() {
             className="mb-8 md:mb-12 cursor-zoom-in group"
             onClick={() => setImgLightbox('/nutricionista/asesoramiento-personalizado.jpg')}
           >
-            <div className="relative overflow-hidden rounded-xl shadow-[0_0_32px_rgba(220,38,38,0.25)]">
+            <div className="relative overflow-hidden rounded-xl shadow-[0_0_32px_rgba(220,38,38,0.25)] -mx-6 md:-mx-16">
               <img
                 src="/nutricionista/asesoramiento-personalizado.jpg"
                 alt="Asesoramiento Nutricional Personalizado — Paquete 3 meses"
                 loading="lazy"
                 decoding="async"
-                className="w-full h-auto block transition-transform duration-300 group-hover:scale-[1.02]"
+                className="w-full h-auto block transition-transform duration-300 group-hover:scale-[1.02] scale-[1.38] origin-center"
               />
               <div className="absolute inset-0 bg-black/0 group-hover:bg-black/15 transition-colors duration-300 flex items-center justify-center">
                 <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-black/60 rounded-full px-4 py-2">
