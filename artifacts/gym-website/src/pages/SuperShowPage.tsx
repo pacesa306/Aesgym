@@ -233,81 +233,6 @@ export default function SuperShowPage() {
         )}
       </AnimatePresence>
 
-      {/* ── Pricing table ── */}
-      <div className="px-4 pb-10">
-        <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }}>
-          <p className="text-xs font-black uppercase tracking-widest text-white/50 mb-5">
-            PRECIOS PRE-VENTA — <span className="text-primary">MIENTRAS ANTES, MÁS BARATO</span>
-          </p>
-
-          {/* Header row */}
-          <div className="grid grid-cols-3 gap-2 mb-2">
-            <div className="flex items-center justify-center bg-white/[0.04] border border-white/10 rounded-xl py-3 px-2">
-              <span className="text-[10px] font-black uppercase tracking-widest text-white/40">MES</span>
-            </div>
-            <div className="flex items-center justify-center bg-primary/10 border border-primary/30 rounded-xl py-3 px-2">
-              <span className="text-[10px] font-black uppercase tracking-widest text-primary">ATLETA</span>
-            </div>
-            <div className="flex items-center justify-center bg-white/[0.04] border border-white/10 rounded-xl py-3 px-2">
-              <span className="text-[10px] font-black uppercase tracking-widest text-white/40">ESPECTADOR</span>
-            </div>
-          </div>
-
-          {/* Data rows */}
-          <div className="flex flex-col gap-2">
-            {PRECIOS.map(({ mes, atleta, espectador, active }) => (
-              <div
-                key={mes}
-                className={`grid grid-cols-3 gap-2 transition-all duration-200 ${active ? 'scale-[1.01]' : ''}`}
-              >
-                {/* Mes */}
-                <div className={`flex flex-col items-center justify-center rounded-xl py-4 px-2 border ${
-                  active
-                    ? 'bg-primary/10 border-primary/40 shadow-[0_0_18px_rgba(220,38,38,0.2)]'
-                    : 'bg-white/[0.03] border-white/8'
-                }`}>
-                  <span className={`font-black text-xs uppercase tracking-widest leading-tight text-center ${active ? 'text-white' : 'text-white/40'}`}>
-                    {mes}
-                  </span>
-                  {active && (
-                    <span className="mt-1.5 text-[9px] bg-primary text-black font-black px-2 py-0.5 rounded-full uppercase tracking-wide whitespace-nowrap">
-                      AHORA
-                    </span>
-                  )}
-                </div>
-
-                {/* Atleta */}
-                <div className={`flex items-center justify-center rounded-xl py-4 px-2 border ${
-                  active
-                    ? 'bg-primary/15 border-primary/50 shadow-[0_0_20px_rgba(220,38,38,0.25)]'
-                    : 'bg-white/[0.03] border-white/8'
-                }`}>
-                  <span className={`font-black text-lg leading-none ${active ? 'text-primary drop-shadow-[0_0_8px_rgba(220,38,38,0.7)]' : 'text-white/30'}`}>
-                    Bs {atleta}
-                  </span>
-                </div>
-
-                {/* Espectador */}
-                <div className={`flex items-center justify-center rounded-xl py-4 px-2 border ${
-                  active
-                    ? 'bg-white/[0.07] border-white/20'
-                    : 'bg-white/[0.03] border-white/8'
-                }`}>
-                  <span className={`font-bold text-lg leading-none ${active ? 'text-white/80' : 'text-white/25'}`}>
-                    Bs {espectador}
-                  </span>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-4 flex flex-col gap-1 text-xs text-white/30 border-t border-white/8 pt-4">
-            <p>Inscripción día del pesaje: <span className="text-white/50">Bs 600</span> · Categoría adicional: <span className="text-white/50">Bs 200</span></p>
-            <p>Pago QR o en sucursales AESGYM</p>
-          </div>
-        </motion.div>
-      </div>
-
       {/* ── Registration form ── */}
       <div className="px-4 pb-16">
         <motion.div
@@ -476,6 +401,70 @@ export default function SuperShowPage() {
               </motion.div>
             )}
           </AnimatePresence>
+        </motion.div>
+      </div>
+
+      {/* ── Pricing table ── */}
+      <div className="px-4 pb-16">
+        <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }}>
+          <p className="text-xs font-black uppercase tracking-widest text-white/50 mb-5">
+            PRECIOS PRE-VENTA — <span className="text-primary">MIENTRAS ANTES, MÁS BARATO</span>
+          </p>
+
+          {/* Header row */}
+          <div className="grid grid-cols-3 gap-2 mb-2">
+            <div className="flex items-center justify-center bg-white/[0.04] border border-white/10 rounded-xl py-3 px-2">
+              <span className="text-[10px] font-black uppercase tracking-widest text-white/40">MES</span>
+            </div>
+            <div className="flex items-center justify-center bg-primary/10 border border-primary/30 rounded-xl py-3 px-2">
+              <span className="text-[10px] font-black uppercase tracking-widest text-primary">ATLETA</span>
+            </div>
+            <div className="flex items-center justify-center bg-white/[0.04] border border-white/10 rounded-xl py-3 px-2">
+              <span className="text-[10px] font-black uppercase tracking-widest text-white/40">ESPECTADOR</span>
+            </div>
+          </div>
+
+          {/* Data rows */}
+          <div className="flex flex-col gap-2">
+            {PRECIOS.map(({ mes, atleta, espectador, active }) => (
+              <div
+                key={mes}
+                className={`grid grid-cols-3 gap-2 transition-all duration-200 ${active ? 'scale-[1.01]' : ''}`}
+              >
+                <div className={`flex flex-col items-center justify-center rounded-xl py-4 px-2 border ${
+                  active ? 'bg-primary/10 border-primary/40 shadow-[0_0_18px_rgba(220,38,38,0.2)]' : 'bg-white/[0.03] border-white/8'
+                }`}>
+                  <span className={`font-black text-xs uppercase tracking-widest leading-tight text-center ${active ? 'text-white' : 'text-white/40'}`}>
+                    {mes}
+                  </span>
+                  {active && (
+                    <span className="mt-1.5 text-[9px] bg-primary text-black font-black px-2 py-0.5 rounded-full uppercase tracking-wide whitespace-nowrap">
+                      AHORA
+                    </span>
+                  )}
+                </div>
+                <div className={`flex items-center justify-center rounded-xl py-4 px-2 border ${
+                  active ? 'bg-primary/15 border-primary/50 shadow-[0_0_20px_rgba(220,38,38,0.25)]' : 'bg-white/[0.03] border-white/8'
+                }`}>
+                  <span className={`font-black text-lg leading-none ${active ? 'text-primary drop-shadow-[0_0_8px_rgba(220,38,38,0.7)]' : 'text-white/30'}`}>
+                    Bs {atleta}
+                  </span>
+                </div>
+                <div className={`flex items-center justify-center rounded-xl py-4 px-2 border ${
+                  active ? 'bg-white/[0.07] border-white/20' : 'bg-white/[0.03] border-white/8'
+                }`}>
+                  <span className={`font-bold text-lg leading-none ${active ? 'text-white/80' : 'text-white/25'}`}>
+                    Bs {espectador}
+                  </span>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-4 flex flex-col gap-1 text-xs text-white/30 border-t border-white/8 pt-4">
+            <p>Inscripción día del pesaje: <span className="text-white/50">Bs 600</span> · Categoría adicional: <span className="text-white/50">Bs 200</span></p>
+            <p>Pago QR o en sucursales AESGYM</p>
+          </div>
         </motion.div>
       </div>
     </div>
