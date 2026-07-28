@@ -1,21 +1,11 @@
 <!DOCTYPE html>
 <html lang="es">
-  <head> 
-    <!-- Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-12N58X3XZX"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-12N58X3XZX');
-</script>
+  <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5" />
 
     <!-- Primary SEO -->
     <title>AESGYM Bolivia — Gimnasios en Santa Cruz de la Sierra</title>
-    <link rel="manifest" href="manifest.json">
     <meta name="description" content="Cadena de gimnasios en Santa Cruz de la Sierra, Bolivia. 7 sucursales con los mejores atletas y entrenadores del país. Planes desde 200 Bs. ¡Inscríbete hoy!" />
     <meta name="keywords" content="gimnasio Santa Cruz, gym Bolivia, AESGYM, membresía gym, bodybuilding Bolivia, entrenamiento Santa Cruz, gimnasio 24 horas Bolivia, fitness Santa Cruz" />
     <meta name="author" content="AESGYM Bolivia" />
@@ -116,12 +106,12 @@
               },
               "telephone": "+59177882128",
               "openingHours": ["Mo-Sa 00:00-24:00", "Su 06:00-22:00"],
-             "hasMap": "https://maps.app.goo.gl/f3Ai74X9Bf5M5BQN6?g_st=ac",
-"url": "https://aesgymbolivia.com/sucursales/banzer"
-                    
-     
-            
-    
+              "hasMap": "https://maps.app.goo.gl/f3Ai74X9Bf5M5BQN6?g_st=ac",
+              "url": "https://aesgymbolivia.com/sucursales/banzer"
+            },
+            {
+              "@type": "SportsActivityLocation",
+              "name": "AESGYM Bolivia — Melchor Pinto 24 Horas",
               "address": {
                 "@type": "PostalAddress",
                 "streetAddress": "Melchor Pinto",
@@ -229,18 +219,6 @@
   </head>
   <body>
     <div id="root"></div>
-    <script>
-      if ('serviceWorker' in navigator) {
-        navigator.serviceWorker.getRegistrations()
-          .then((registrations) => Promise.all(registrations.map((registration) => registration.unregister())))
-          .catch(() => undefined);
-      }
-      if ('caches' in window) {
-        caches.keys()
-          .then((keys) => Promise.all(keys.map((key) => caches.delete(key))))
-          .catch(() => undefined);
-      }
-    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
