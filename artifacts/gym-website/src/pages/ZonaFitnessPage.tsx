@@ -394,8 +394,7 @@ function ProductModal({ items, index, categoria, onClose, onPrev, onNext, addToC
   };
 
   const handleWhatsApp = () => {
-    const varInfo = varianteActual ? ` — ${varianteActual.detalle}` : ` (${prod.detalle})`;
-    const msg = `Hola! Me interesa:\n• ${prod.nombre}${varInfo} — ${precioMostrar} ×${qty}\n\n¿Está disponible?`;
+    const msg = `Hola, vengo de la tienda online de AESGYM Bolivia. Quiero consultar/comprar: ${prod.nombre}.`;
     window.location.href = `https://wa.me/59176321802?text=${encodeURIComponent(msg)}`;
   };
 
