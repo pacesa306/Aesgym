@@ -66,13 +66,15 @@ const productosGanadorPeso: Producto[] = [
 ];
 
 const productos: Producto[] = [
-  { img: '/suplementos/whey-isolate-scitec.webp',  nombre: 'Whey Isolate Scitec',      precio: 'Consultar', detalle: 'Proteína Isolada',  badge: 'Más vendido', sucursales: TODAS_SUCURSALES },
-  { img: '/suplementos/whey-protein-scitec.webp',  nombre: '100% Whey Protein Scitec', precio: 'Consultar', detalle: 'Proteína Whey',     badge: 'Más vendido', sucursales: TODAS_SUCURSALES },
-  { img: '/suplementos/iso-pwdr-metabolic.webp',   nombre: 'ISO PWDR Metabolic',       precio: 'Consultar', detalle: 'Proteína Isolada',  badge: 'Nuevo', sucursales: ['Banzer','Centro','Radial 17'] },
-  { img: '/suplementos/whey-protein-nutrex.webp',  nombre: 'Whey Protein Nutrex',      precio: 'Consultar', detalle: 'Proteína Whey',     sucursales: TODAS_SUCURSALES },
-  { img: '/suplementos/iso-fit-nutrex.webp',       nombre: 'ISO FIT Nutrex',           precio: 'Consultar', detalle: '100% Whey Isolate', sucursales: ['Banzer','Centro','Radial 17','Satélite'] },
-  { img: '/suplementos/whey-100-pure-nutrex.webp', nombre: 'Whey 100% Pure Nutrex',    precio: 'Consultar', detalle: 'Proteína Whey',     sucursales: ['Banzer','Centro','Radial 17','Piraí','Melchor Pinto'] },
-  { img: '/suplementos/creatina-cell-tech.webp',   nombre: 'Suplemento Zona Fitness',  precio: 'Consultar', detalle: 'Alta Performance',  sucursales: ['Banzer','Centro'] },
+  { img: '/suplementos/prot-whey-isolate-scitec.jpg', nombre: 'Whey Isolate Scitec',      precio: 'Consultar', detalle: 'Proteína Isolada',  badge: 'Más vendido', sucursales: TODAS_SUCURSALES },
+  { img: '/suplementos/prot-whey-100-scitec.jpg',     nombre: '100% Whey Protein Scitec', precio: 'Consultar', detalle: 'Proteína Whey',     badge: 'Más vendido', sucursales: TODAS_SUCURSALES },
+  { img: '/suplementos/prot-whey90-usn.jpg',          nombre: 'Proteína Whey 90 USN',     precio: 'Consultar', detalle: 'Premium Protein',                         sucursales: TODAS_SUCURSALES },
+  { img: '/suplementos/prot-super-whey-integral.jpg', nombre: 'Super Whey IntegralMedica',precio: 'Consultar', detalle: 'Whey 100% Pure',                          sucursales: TODAS_SUCURSALES },
+  { img: '/suplementos/prot-whey-pure-integral.jpg',  nombre: 'Whey 100% Pure Integral',  precio: 'Consultar', detalle: 'Proteína Whey',                           sucursales: TODAS_SUCURSALES },
+  { img: '/suplementos/prot-protein-phorm.jpg',       nombre: 'Protein Phorm Dragon',     precio: 'Consultar', detalle: 'Proteína Blend',    badge: 'Nuevo',       sucursales: TODAS_SUCURSALES },
+  { img: '/suplementos/prot-iso-rhorm.jpg',           nombre: 'ISO Rhorm Isolate Dragon', precio: 'Consultar', detalle: '100% Whey Isolate', badge: 'Nuevo',       sucursales: TODAS_SUCURSALES },
+  { img: '/suplementos/prot-whey-phorm.jpg',          nombre: 'Whey Phorm Isolate Dragon',precio: 'Consultar', detalle: 'Whey Isolate',      badge: 'Nuevo',       sucursales: TODAS_SUCURSALES },
+  { img: '/suplementos/prot-isojet-evogen.jpg',       nombre: 'Isojet Evogen',            precio: 'Consultar', detalle: 'Ultra-Pure Isolate',                      sucursales: TODAS_SUCURSALES },
 ];
 
 // Catálogo unificado para buscador
