@@ -288,6 +288,22 @@ export default function NutricionistaPage() {
             </p>
           </motion.div>
 
+          {/* Imagen asesoramiento personalizado */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="mb-8 md:mb-12"
+          >
+            <img
+              src="/nutricionista/asesoramiento-personalizado.jpg"
+              alt="Asesoramiento Nutricional Personalizado — Paquete 3 meses"
+              loading="lazy"
+              decoding="async"
+              className="w-full max-w-2xl mx-auto rounded-xl shadow-[0_0_32px_rgba(220,38,38,0.25)]"
+            />
+          </motion.div>
+
           {/* Grid resultados con marco rojo brilloso */}
           <div className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-5 mb-10 md:mb-16">
             {resultados.map((src, i) => (
