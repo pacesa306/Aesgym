@@ -116,45 +116,42 @@ export default function SuperShowPage() {
 
       {/* ── Photo gallery ── */}
       <div className="pb-8">
-        {/* Cover photo — full width */}
+        {/* Cover — full width */}
         <motion.button
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.1 }}
           onClick={() => setLightbox(0)}
-          className="w-full px-4 pb-3 focus:outline-none"
+          className="w-full pb-2 px-2 focus:outline-none"
         >
           <img
             src={PHOTOS[0].src}
             alt={PHOTOS[0].alt}
-            className="w-full object-contain rounded-xl border border-white/10 bg-black"
-            style={{ maxHeight: '70vh' }}
+            className="w-full object-contain rounded-xl bg-black"
           />
         </motion.button>
 
-        {/* Remaining 4 photos — horizontal scroll */}
-        <div className="flex gap-3 overflow-x-auto px-4 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden snap-x snap-mandatory">
+        {/* 2-column grid — remaining 4 photos */}
+        <div className="grid grid-cols-2 gap-2 px-2">
           {PHOTOS.slice(1).map((p, i) => (
             <motion.button
               key={p.src}
-              initial={{ opacity: 0, scale: 0.96 }}
+              initial={{ opacity: 0, scale: 0.97 }}
               animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: 0.2 + i * 0.06, ease: 'easeOut' }}
+              transition={{ delay: 0.15 + i * 0.06, ease: 'easeOut' }}
               onClick={() => setLightbox(i + 1)}
-              className="shrink-0 snap-center rounded-xl overflow-hidden bg-black border border-white/10 focus:outline-none"
-              style={{ width: 'min(72vw, 300px)' }}
+              className="focus:outline-none rounded-xl overflow-hidden bg-black"
             >
               <img
                 src={p.src}
                 alt={p.alt}
                 className="w-full object-contain"
-                style={{ maxHeight: '380px' }}
                 loading="lazy"
               />
             </motion.button>
           ))}
         </div>
-        <p className="text-center text-white/25 text-xs mt-2">← Desliza · Toca para ampliar →</p>
+        <p className="text-center text-white/25 text-xs mt-3">Toca cualquier foto para ampliar</p>
       </div>
 
       {/* ── Lightbox ── */}
