@@ -284,7 +284,7 @@ export default function NutricionistaPage() {
                 alt="Asesoramiento Nutricional Personalizado — Paquete 3 meses"
                 loading="lazy"
                 decoding="async"
-                className="w-full h-auto block transition-transform duration-300 group-hover:scale-[1.02] scale-[1.38] origin-center"
+                className="w-full h-auto block transition-transform duration-300 group-hover:scale-[1.02]"
               />
               <div className="absolute inset-0 bg-black/0 group-hover:bg-black/15 transition-colors duration-300 flex items-center justify-center">
                 <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-black/60 rounded-full px-4 py-2">
