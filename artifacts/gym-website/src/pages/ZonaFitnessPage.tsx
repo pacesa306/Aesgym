@@ -1,11 +1,20 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
+import { Link } from 'wouter';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FaInstagram, FaWhatsapp } from 'react-icons/fa';
 import {
   MapPin, Clock, ShoppingBag, Star, ChevronRight, X, ChevronLeft,
   ShoppingCart, Search, Plus, Minus, Trash2, Check, ArrowUp,
-  ChevronDown, User, Phone, Package, MessageCircle, Send, Sparkles,
+  ChevronDown, User, Phone, Package, MessageCircle, Send, Sparkles, Gift,
 } from 'lucide-react';
+
+// ─── REGALOS ─────────────────────────────────────────────────────────────────
+const REGALOS = [
+  { img: '/regalos/polera-daddy-aioli.jpg',      nombre: 'Camiseta Daddy Aioli',  detalle: 'Seamos Rivales — Edición limitada' },
+  { img: '/regalos/shaker-evogen.jpg',            nombre: 'Shaker Evogen',          detalle: 'Botella mezcladora 700ml — Azul' },
+  { img: '/regalos/shaker-insane-labz.jpg',       nombre: 'Shaker Insane Labz',     detalle: 'Botella mezcladora 700ml — Negro' },
+  { img: '/regalos/gorra-daddy-aioli-blanca.jpg', nombre: 'Gorra Daddy Aioli',      detalle: 'Snapback blanca — Edición exclusiva' },
+];
 
 // ─── TIPOS ───────────────────────────────────────────────────────────────────
 type Variante = { precio: string; detalle: string };
@@ -142,6 +151,86 @@ const FILTROS_RAPIDOS = [
   { label: 'Shorts',            id: 'shorts' },
   { label: 'Gorras & Medias',   id: 'gorras-medias' },
 ];
+
+// ─── FORMULARIO DE PEDIDO POR WHATSAPP ───────────────────────────────────────
+// ─── MODAL REGALOS ───────────────────────────────────────────────────────────
+function GiftModal({ productoPedido, onClose }: { productoPedido: Omit<CartItem,'qty'>; onClose: () => void }) {
+  const [selected, setSelected] = useState<number | null>(null);
+
+  const handleReclamar = () => {
+    if (selected === null) return;
+    const regalo = REGALOS[selected].nombre;
+    const msg = `Hola, vengo de la tienda online de AESGYM Bolivia.\n\n📦 Producto: ${productoPedido.nombre}\n🎁 Regalo elegido: ${regalo}\n\nQuiero reclamar mi regalo.`;
+    window.open(`https://wa.me/59176321802?text=${encodeURIComponent(msg)}`, '_blank');
+    onClose();
+  };
+
+  return (
+    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+      className="fixed inset-0 z-[100] bg-black/92 flex items-center justify-center p-4" onClick={onClose}>
+      <motion.div initial={{ scale: 0.94, opacity: 0, y: 20 }} animate={{ scale: 1, opacity: 1, y: 0 }} exit={{ scale: 0.94, opacity: 0 }}
+        transition={{ duration: 0.22 }}
+        className="relative w-full max-w-sm bg-[#0d0d0d] border border-white/12 rounded-2xl overflow-hidden shadow-[0_0_80px_rgba(0,0,0,0.8)] max-h-[92vh] flex flex-col"
+        onClick={e => e.stopPropagation()}>
+
+        {/* Header */}
+        <div className="flex items-center justify-between px-5 py-4 border-b border-white/8 shrink-0">
+          <div className="flex items-center gap-2">
+            <Gift size={18} className="text-primary" />
+            <span className="text-white font-heading font-black text-base tracking-wider">ELIGE TU REGALO</span>
+          </div>
+          <button onClick={onClose} className="w-8 h-8 rounded-full border border-white/15 flex items-center justify-center text-white/60 hover:text-white transition-all"><X size={15} /></button>
+        </div>
+
+        {/* Grid regalos */}
+        <div className="flex-1 overflow-y-auto p-4">
+          <p className="text-white/40 text-[10px] font-black tracking-widest uppercase mb-3">Lleva un producto y escoge un regalo gratis</p>
+          <div className="grid grid-cols-2 gap-3">
+            {REGALOS.map((r, i) => (
+              <button key={i} onClick={() => setSelected(i)}
+                className={`relative flex flex-col items-start text-left rounded-xl border overflow-hidden transition-all duration-200 ${selected === i ? 'border-primary shadow-[0_0_18px_rgba(220,38,38,0.45)] bg-primary/10' : 'border-white/12 bg-white/[0.03] hover:border-white/25'}`}>
+                {selected === i && (
+                  <div className="absolute top-2 right-2 z-10 w-5 h-5 rounded-full bg-primary flex items-center justify-center shadow">
+                    <Check size={11} className="text-black" />
+                  </div>
+                )}
+                <img src={r.img} alt={r.nombre} className="w-full aspect-square object-contain bg-black p-2" />
+                <div className="px-2.5 py-2">
+                  <p className={`font-black text-xs leading-tight ${selected === i ? 'text-primary' : 'text-white'}`}>{r.nombre}</p>
+                  <p className="text-white/40 text-[10px] mt-0.5 leading-snug">{r.detalle}</p>
+                </div>
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Tu selección + botón */}
+        <div className="px-5 pb-4 pt-3 border-t border-white/8 shrink-0 space-y-3">
+          <div className="bg-white/[0.04] border border-white/8 rounded-xl px-4 py-3 space-y-1.5">
+            <p className="text-white/35 text-[10px] font-black tracking-widest uppercase mb-2">Tu selección</p>
+            <div className="flex items-center gap-2">
+              <span className="text-base">📦</span>
+              <span className="text-white text-xs font-bold truncate">{productoPedido.nombre}</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="text-base">🎁</span>
+              <span className={`text-xs font-bold truncate ${selected !== null ? 'text-primary' : 'text-white/30'}`}>
+                {selected !== null ? REGALOS[selected].nombre : 'Aún no elegiste un regalo'}
+              </span>
+            </div>
+          </div>
+          <button onClick={handleReclamar} disabled={selected === null}
+            className={`w-full flex items-center justify-center gap-2 font-black py-4 rounded-xl tracking-wider text-sm transition-all active:scale-[0.98] ${selected !== null ? 'bg-primary hover:bg-red-600 text-black shadow-[0_4px_24px_rgba(220,38,38,0.5)]' : 'bg-white/10 text-white/30 cursor-not-allowed'}`}>
+            <FaWhatsapp size={18} /> Reclamar mi regalo
+          </button>
+          <button onClick={onClose} className="w-full text-white/30 text-xs font-bold pb-1 hover:text-white/50 transition-colors">
+            Omitir y continuar comprando
+          </button>
+        </div>
+      </motion.div>
+    </motion.div>
+  );
+}
 
 // ─── FORMULARIO DE PEDIDO POR WHATSAPP ───────────────────────────────────────
 interface OrderFormProps {
@@ -367,11 +456,12 @@ function OrderConfirmation({ cart, onClose, onNewOrder }: { cart: CartItem[]; on
 }
 
 // ─── MODAL DE PRODUCTO ────────────────────────────────────────────────────────
-function ProductModal({ items, index, categoria, onClose, onPrev, onNext, addToCart, onOpenCart }: {
+function ProductModal({ items, index, categoria, onClose, onPrev, onNext, addToCart, onOpenCart, onOpenGift }: {
   items: Producto[]; index: number; categoria: string;
   onClose: () => void; onPrev: () => void; onNext: () => void;
   addToCart: (item: Omit<CartItem,'qty'>, qty: number) => void;
   onOpenCart: () => void;
+  onOpenGift?: (item: Omit<CartItem,'qty'>) => void;
 }) {
   const [qty, setQty]             = useState(1);
   const [added, setAdded]         = useState(false);
@@ -390,7 +480,11 @@ function ProductModal({ items, index, categoria, onClose, onPrev, onNext, addToC
       variante: varianteActual?.detalle ?? '',
     }, qty);
     setAdded(true);
-    setTimeout(() => { setAdded(false); onClose(); onOpenCart(); }, 900);
+    setTimeout(() => {
+      setAdded(false); onClose();
+      if (onOpenGift) onOpenGift({ img: prod.img, nombre: prod.nombre, precio: precioMostrar, variante: varianteActual?.detalle ?? '' });
+      else onOpenCart();
+    }, 900);
   };
 
   const handleWhatsApp = () => {
@@ -556,11 +650,12 @@ function ProductCard({ img, nombre, precio, detalle, badge, onView, onAddToCart 
 }
 
 // ─── SECCIÓN DE PRODUCTOS ─────────────────────────────────────────────────────
-function SeccionProductos({ id, titulo, subtitulo, desc, items, categoria, addToCart, onOpenCart }: {
+function SeccionProductos({ id, titulo, subtitulo, desc, items, categoria, addToCart, onOpenCart, onOpenGift }: {
   id: string; titulo: string; subtitulo: string; desc: string;
   items: Producto[]; categoria: string;
   addToCart: (item: Omit<CartItem,'qty'>, qty: number) => void;
   onOpenCart: () => void;
+  onOpenGift?: (item: Omit<CartItem,'qty'>) => void;
 }) {
   const [modal, setModal] = useState<number | null>(null);
 
@@ -583,7 +678,7 @@ function SeccionProductos({ id, titulo, subtitulo, desc, items, categoria, addTo
             onClose={() => setModal(null)}
             onPrev={() => setModal(i => i !== null ? (i - 1 + items.length) % items.length : null)}
             onNext={() => setModal(i => i !== null ? (i + 1) % items.length : null)}
-            addToCart={addToCart} onOpenCart={onOpenCart} />
+            addToCart={addToCart} onOpenCart={onOpenCart} onOpenGift={onOpenGift} />
         )}
       </AnimatePresence>
       <div className="container mx-auto px-6 md:px-16">
@@ -599,7 +694,7 @@ function SeccionProductos({ id, titulo, subtitulo, desc, items, categoria, addTo
         </motion.div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
           {items.map((prod, i) => (
-            <motion.div key={prod.img} initial={{ opacity: 0, y: 32 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-40px' }} transition={{ delay: i * 0.07, duration: 0.5 }}>
+            <motion.div key={prod.img + prod.nombre} initial={{ opacity: 0, y: 32 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-40px' }} transition={{ delay: i * 0.07, duration: 0.5 }}>
               <ProductCard img={prod.img} nombre={prod.nombre} precio={prod.precio} detalle={prod.variantes?.[0]?.detalle ?? prod.detalle} badge={prod.badge}
                 onView={() => setModal(i)}
                 onAddToCart={() => addToCart({ img: prod.img, nombre: prod.nombre, precio: prod.precio, variante: prod.variantes?.[0]?.detalle ?? '' }, 1)} />
@@ -638,6 +733,9 @@ export default function ZonaFitnessPage() {
   const [orderFormOpen, setOrderFormOpen] = useState(false);
   const [orderSent, setOrderSent]         = useState(false);
   const [sentCart, setSentCart]           = useState<CartItem[]>([]);
+  const [giftModalOpen, setGiftModalOpen] = useState(false);
+  const [giftTriggerItem, setGiftTriggerItem] = useState<Omit<CartItem,'qty'> | null>(null);
+  const openGiftModal = useCallback((item: Omit<CartItem,'qty'>) => { setGiftTriggerItem(item); setGiftModalOpen(true); }, []);
 
   // Buscador
   const [searchQuery, setSearchQuery] = useState('');
@@ -735,6 +833,11 @@ export default function ZonaFitnessPage() {
       </AnimatePresence>
       <AnimatePresence>
         {orderSent && <OrderConfirmation cart={sentCart} onClose={() => setOrderSent(false)} onNewOrder={() => { setOrderSent(false); setCartOpen(true); }} />}
+      </AnimatePresence>
+      <AnimatePresence>
+        {giftModalOpen && giftTriggerItem && (
+          <GiftModal productoPedido={giftTriggerItem} onClose={() => setGiftModalOpen(false)} />
+        )}
       </AnimatePresence>
 
       {/* ── DRAWER CARRITO ───────────────────────────────── */}
@@ -834,7 +937,7 @@ export default function ZonaFitnessPage() {
             onClose={() => setModalProt(null)}
             onPrev={() => setModalProt(i => i !== null ? (i - 1 + productos.length) % productos.length : null)}
             onNext={() => setModalProt(i => i !== null ? (i + 1) % productos.length : null)}
-            addToCart={addToCart} onOpenCart={() => setCartOpen(true)} />
+            addToCart={addToCart} onOpenCart={() => setCartOpen(true)} onOpenGift={openGiftModal} />
         )}
       </AnimatePresence>
 
@@ -874,6 +977,46 @@ export default function ZonaFitnessPage() {
               <FaWhatsapp size={20} /> Consultar
             </a>
           </motion.div>
+        </div>
+      </section>
+
+      {/* ── BANNER REGALOS ────────────────────────────────── */}
+      <section className="px-4 md:px-16 pb-2 md:pb-0">
+        <div className="container mx-auto">
+          <Link href="/regalos">
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.25 }}
+              className="relative overflow-hidden rounded-2xl border border-primary/40 bg-gradient-to-r from-primary/15 via-black to-zinc-900/60 px-5 py-4 flex items-center gap-4 cursor-pointer hover:border-primary/70 hover:bg-primary/10 transition-all duration-300 group shadow-[0_0_30px_rgba(220,38,38,0.15)]"
+            >
+              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+              {/* Gift icons */}
+              <div className="relative shrink-0 flex items-center justify-center w-11 h-11 rounded-xl bg-primary/20 border border-primary/40 shadow-[0_0_16px_rgba(220,38,38,0.3)]">
+                <Gift size={22} className="text-primary drop-shadow-[0_0_8px_rgba(220,38,38,0.8)]" />
+              </div>
+              {/* Text */}
+              <div className="flex-1 min-w-0">
+                <p className="text-primary font-black text-sm tracking-wider leading-tight drop-shadow-[0_0_6px_rgba(220,38,38,0.5)]">
+                  🎁 REGALO GRATIS CON TU COMPRA
+                </p>
+                <p className="text-white/50 text-xs mt-0.5 truncate">
+                  Polera · Shaker Evogen · Shaker Insane Labz · Gorra — Elige el tuyo
+                </p>
+              </div>
+              {/* Avatares de regalos */}
+              <div className="hidden sm:flex items-center gap-1.5 shrink-0">
+                {REGALOS.map((r, i) => (
+                  <img key={i} src={r.img} alt={r.nombre}
+                    className="w-9 h-9 rounded-lg object-contain bg-black border border-white/10" />
+                ))}
+              </div>
+              {/* Arrow */}
+              <div className="shrink-0 text-primary/60 group-hover:text-primary group-hover:translate-x-1 transition-all">
+                <ChevronRight size={18} />
+              </div>
+            </motion.div>
+          </Link>
         </div>
       </section>
 
@@ -954,7 +1097,7 @@ export default function ZonaFitnessPage() {
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
                     {prods.map((prod, i) => (
-                      <SearchResultCard key={prod.img + i} prod={prod} addToCart={addToCart} onOpenCart={() => setCartOpen(true)} />
+                      <SearchResultCard key={prod.img + i} prod={prod} addToCart={addToCart} onOpenCart={() => setCartOpen(true)} onOpenGift={openGiftModal} />
                     ))}
                   </div>
                 </div>
@@ -1004,43 +1147,43 @@ export default function ZonaFitnessPage() {
       <SeccionProductos id="ganador-de-peso" titulo="GANADOR" subtitulo="DE PESO"
         desc="Hipercalóricos y mass gainers para maximizar tu volumen muscular."
         items={productosGanadorPeso} categoria="Ganador de Peso"
-        addToCart={addToCart} onOpenCart={() => setCartOpen(true)} />
+        addToCart={addToCart} onOpenCart={() => setCartOpen(true)} onOpenGift={openGiftModal} />
 
       {/* ── AMINOÁCIDOS ──────────────────────────────────── */}
       <SeccionProductos id="aminoacidos" titulo="AMINO" subtitulo="ÁCIDOS"
         desc="BCAA, EAA, glutamina y creatina. Recuperación y crecimiento muscular óptimos."
         items={productosAminoacidos} categoria="Aminoácidos"
-        addToCart={addToCart} onOpenCart={() => setCartOpen(true)} />
+        addToCart={addToCart} onOpenCart={() => setCartOpen(true)} onOpenGift={openGiftModal} />
 
       {/* ── QUEMA GRASA ──────────────────────────────────── */}
       <SeccionProductos id="quema-grasa" titulo="QUEMA" subtitulo="GRASA"
         desc="Termogénicos, fat burners y L-Carnitina para acelerar tu metabolismo y definición."
         items={productosQuemaGrasa} categoria="Quema Grasa"
-        addToCart={addToCart} onOpenCart={() => setCartOpen(true)} />
+        addToCart={addToCart} onOpenCart={() => setCartOpen(true)} onOpenGift={openGiftModal} />
 
       {/* ── SOLERAS ──────────────────────────────────────── */}
       <SeccionProductos id="soleras" titulo="SOLE" subtitulo="RAS"
         desc="Soleras AESGYM y Dragon Pharma. Entrena con estilo y representa tu gym."
         items={productosSoleras} categoria="Soleras"
-        addToCart={addToCart} onOpenCart={() => setCartOpen(true)} />
+        addToCart={addToCart} onOpenCart={() => setCartOpen(true)} onOpenGift={openGiftModal} />
 
       {/* ── POLERAS ──────────────────────────────────────── */}
       <SeccionProductos id="poleras" titulo="POLE" subtitulo="RAS"
         desc="Poleras Oversize AESGYM y Dragon Pharma. Comodidad y estilo para dentro y fuera del gym."
         items={productosPoleras} categoria="Poleras"
-        addToCart={addToCart} onOpenCart={() => setCartOpen(true)} />
+        addToCart={addToCart} onOpenCart={() => setCartOpen(true)} onOpenGift={openGiftModal} />
 
       {/* ── SHORTS ───────────────────────────────────────── */}
       <SeccionProductos id="shorts" titulo="SHOR" subtitulo="TS"
         desc="Shorts AESGYM para hombre y damas. Ligereza y estilo para cada entrenamiento."
         items={productosShorts} categoria="Shorts"
-        addToCart={addToCart} onOpenCart={() => setCartOpen(true)} />
+        addToCart={addToCart} onOpenCart={() => setCartOpen(true)} onOpenGift={openGiftModal} />
 
       {/* ── GORRAS & MEDIAS ──────────────────────────────── */}
       <SeccionProductos id="gorras-medias" titulo="GORRAS" subtitulo="& MEDIAS"
         desc="Gorras y medias AESGYM, Dragon Pharma y Daddy Aioli. El detalle que completa tu look."
         items={productosGorrasMedias} categoria="Gorras & Medias"
-        addToCart={addToCart} onOpenCart={() => setCartOpen(true)} />
+        addToCart={addToCart} onOpenCart={() => setCartOpen(true)} onOpenGift={openGiftModal} />
 
       {/* ── INFO RÁPIDA ──────────────────────────────────── */}
       <section className="py-8 md:py-16 border-y border-white/8 bg-white/[0.02]">
@@ -1180,10 +1323,11 @@ export default function ZonaFitnessPage() {
 }
 
 // ─── TARJETA DE RESULTADO DE BÚSQUEDA ────────────────────────────────────────
-function SearchResultCard({ prod, addToCart, onOpenCart }: {
+function SearchResultCard({ prod, addToCart, onOpenCart, onOpenGift }: {
   prod: Producto & { categoria: string };
   addToCart: (item: Omit<CartItem,'qty'>, qty: number) => void;
   onOpenCart: () => void;
+  onOpenGift?: (item: Omit<CartItem,'qty'>) => void;
 }) {
   const [open, setOpen] = useState(false);
   return (
@@ -1192,7 +1336,7 @@ function SearchResultCard({ prod, addToCart, onOpenCart }: {
         {open && (
           <ProductModal items={[prod]} index={0} categoria={prod.categoria}
             onClose={() => setOpen(false)} onPrev={() => {}} onNext={() => {}}
-            addToCart={addToCart} onOpenCart={onOpenCart} />
+            addToCart={addToCart} onOpenCart={onOpenCart} onOpenGift={onOpenGift} />
         )}
       </AnimatePresence>
       <ProductCard img={prod.img} nombre={prod.nombre} precio={prod.precio}

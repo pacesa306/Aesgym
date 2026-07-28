@@ -22,6 +22,7 @@ const BuzonPage          = lazy(() => import('@/pages/BuzonPage'));
 const RedesPage          = lazy(() => import('@/pages/RedesPage'));
 const NutricionistaPage  = lazy(() => import('@/pages/NutricionistaPage'));
 const ZonaFitnessPage    = lazy(() => import('@/pages/ZonaFitnessPage'));
+const RegalosPage        = lazy(() => import('@/pages/RegalosPage'));
 const InscripcionPage    = lazy(() => import('@/pages/InscripcionPage'));
 const SuperShowPage      = lazy(() => import('@/pages/SuperShowPage'));
 const NotFound           = lazy(() => import('@/pages/not-found'));
@@ -68,6 +69,11 @@ const pageMeta: Record<string, { title: string; description: string; keywords?: 
     title: 'Suplementos Deportivos | Zona Fitness AESGYM',
     description: 'Proteínas, creatina, aminoácidos y suplementos deportivos disponibles en Zona Fitness AESGYM Bolivia. Las mejores marcas al mejor precio.',
     keywords: 'suplementos deportivos Bolivia, proteína Santa Cruz, creatina Bolivia',
+  },
+  '/regalos': {
+    title: 'Regalos Gratis | Zona Fitness AESGYM Bolivia',
+    description: 'Con cada compra en Zona Fitness AESGYM Bolivia llevás un regalo gratis. Poleras, shakers, gorras y más. Válido en las 7 sucursales de Santa Cruz.',
+    keywords: 'regalo gratis gym Bolivia, promo AESGYM, shaker gratis Santa Cruz',
   },
   '/redes': {
     title: 'Redes Sociales AESGYM Bolivia | Instagram y TikTok',
@@ -217,6 +223,7 @@ function Router() {
           <Route path="/redes" component={RedesPage} />
           <Route path="/nutricionista" component={NutricionistaPage} />
           <Route path="/suplementos" component={ZonaFitnessPage} />
+          <Route path="/regalos" component={RegalosPage} />
           <Route path="/inscripcion" component={InscripcionPage} />
           <Route path="/super-show" component={SuperShowPage} />
           <Route component={NotFound} />
