@@ -680,7 +680,7 @@ export default function HomePage() {
 
 
       {/* ── PROMOCIÓN CUMPLEAÑERO ─────────────────────────── */}
-      <section id="cumpleanero" className="pt-4 pb-20 md:pt-16 md:pb-36">
+      <section id="promociones" className="pt-4 pb-20 md:pt-16 md:pb-36">
         <div className="container mx-auto px-6 md:px-16">
 
           {/* Header */}
