@@ -1,13 +1,10 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { motion } from 'framer-motion';
-import { Link } from 'wouter';
-import { Check, ChevronRight, Clock3, MapPin } from 'lucide-react';
+import { Check, Clock3, MapPin } from 'lucide-react';
 import { FaWhatsapp } from 'react-icons/fa';
 import { branches } from '@/data/branches';
 
 export default function PreciosPage() {
-  const [selectedBranchId, setSelectedBranchId] = useState(branches[0]?.id ?? '');
-  const selectedBranch = branches.find((branch) => branch.id === selectedBranchId) ?? branches[0];
 
   return (
     <div className="min-h-screen bg-[#050505]">
@@ -50,44 +47,6 @@ export default function PreciosPage() {
             </div>
           </div>
 
-          <div className="mt-12 border-y border-white/10 py-4 md:mt-16">
-            <p className="mb-3 text-[10px] font-black uppercase tracking-[0.25em] text-white/45">Selecciona una sucursal</p>
-            <div className="flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-              {branches.map((branch) => (
-                <button
-                  key={branch.id}
-                  type="button"
-                  onClick={() => setSelectedBranchId(branch.id)}
-                  className={`shrink-0 border px-4 py-2 text-[10px] font-black uppercase tracking-wider transition-all ${
-                    selectedBranch?.id === branch.id
-                      ? 'border-primary bg-primary text-white shadow-[0_0_18px_rgba(220,38,38,0.35)]'
-                      : 'border-white/15 bg-white/[0.03] text-white/55 hover:border-white/40 hover:text-white'
-                  }`}
-                >
-                  {branch.name.replace('AESGYM BOLIVIA — ', '')}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {selectedBranch && (
-            <div className="mt-8 flex flex-col justify-between gap-4 border border-primary/25 bg-primary/[0.06] p-5 md:flex-row md:items-center md:px-7">
-              <div>
-                <p className="text-[10px] font-black uppercase tracking-[0.24em] text-primary">Sucursal seleccionada</p>
-                <h2 className="mt-1 font-heading text-xl font-black uppercase text-white md:text-2xl">
-                  {selectedBranch.name.replace('AESGYM BOLIVIA — ', '')}
-                </h2>
-                <p className="mt-1 flex items-center gap-2 text-xs text-white/55"><MapPin size={13} /> {selectedBranch.address}</p>
-              </div>
-              <Link
-                href="/inscripcion"
-                className="inline-flex items-center justify-center gap-2 border border-white/25 px-5 py-3 text-[10px] font-black uppercase tracking-wider text-white transition-colors hover:border-white hover:bg-white hover:text-black"
-              >
-                Ir a inscripción <ChevronRight size={15} />
-              </Link>
-            </div>
-          )}
-
           <div className="mt-12 flex flex-col gap-12 md:gap-20">
             {branches.map((branch, bi) => (
               <motion.div
@@ -97,7 +56,7 @@ export default function PreciosPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: bi * 0.05 }}
-                className={selectedBranch?.id === branch.id ? 'scroll-mt-28' : 'scroll-mt-28 opacity-70 transition-opacity hover:opacity-100'}
+                className="scroll-mt-28"
               >
                 {/* Branch header */}
                 <div className="flex items-center gap-4 mb-5 md:mb-8">
