@@ -293,15 +293,24 @@ export default function NutricionistaPage() {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="mb-8 md:mb-12"
+            className="mb-8 md:mb-12 cursor-zoom-in group"
+            onClick={() => setImgLightbox('/nutricionista/asesoramiento-personalizado.jpg')}
           >
-            <img
-              src="/nutricionista/asesoramiento-personalizado.jpg"
-              alt="Asesoramiento Nutricional Personalizado — Paquete 3 meses"
-              loading="lazy"
-              decoding="async"
-              className="w-full max-w-2xl mx-auto rounded-xl shadow-[0_0_32px_rgba(220,38,38,0.25)]"
-            />
+            <div className="relative overflow-hidden rounded-xl shadow-[0_0_32px_rgba(220,38,38,0.25)]" style={{ aspectRatio: '4/3' }}>
+              <img
+                src="/nutricionista/asesoramiento-personalizado.jpg"
+                alt="Asesoramiento Nutricional Personalizado — Paquete 3 meses"
+                loading="lazy"
+                decoding="async"
+                className="w-full h-full object-cover object-center transition-transform duration-300 group-hover:scale-[1.02]"
+                style={{ objectPosition: 'center 35%' }}
+              />
+              <div className="absolute inset-0 bg-black/0 group-hover:bg-black/15 transition-colors duration-300 flex items-center justify-center">
+                <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-black/60 rounded-full px-4 py-2">
+                  <span className="text-white text-xs font-black tracking-widest uppercase">Toca para ampliar</span>
+                </div>
+              </div>
+            </div>
           </motion.div>
 
           {/* Grid resultados con marco rojo brilloso */}
