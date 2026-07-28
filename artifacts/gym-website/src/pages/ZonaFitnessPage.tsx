@@ -65,6 +65,35 @@ const productosGanadorPeso: Producto[] = [
   { img: '/ganador-de-peso/vitargo-scitec.webp',      nombre: 'Vitargo Scitec',      precio: '250BS', detalle: '900gr · 30 Serv.',sucursales: ['Banzer','Centro','Radial 17'] },
 ];
 
+const productosGorrasMedias: Producto[] = [
+  { img: '/accesorios/gorra-dragon-pharma.jpg',     nombre: 'Gorra Dragon Pharma',  precio: '50BS', detalle: 'Camel / Negro',  badge: 'Más vendido', sucursales: TODAS_SUCURSALES },
+  { img: '/accesorios/gorra-daddy-aioli-aesgym.jpg',nombre: 'Gorra Daddy Aioli',    precio: '50BS', detalle: 'Negro',          badge: 'Nuevo',       sucursales: TODAS_SUCURSALES },
+  { img: '/accesorios/gorra-daddy-aioli-aesgym.jpg',nombre: 'Gorra AESGYM',         precio: '60BS', detalle: 'Negro',                                sucursales: TODAS_SUCURSALES },
+  { img: '/accesorios/medias-aesgym.jpg',           nombre: 'Medias AESGYM',        precio: '40BS', detalle: 'Blanco / Negro',                       sucursales: TODAS_SUCURSALES },
+];
+
+const productosShorts: Producto[] = [
+  { img: '/shorts/short-hombre-oliva-gris.jpg',    nombre: 'Short Hombre AESGYM', precio: '150BS', detalle: 'Oliva / Gris',          badge: 'Más vendido', sucursales: TODAS_SUCURSALES },
+  { img: '/shorts/short-hombre-azul-negro.jpg',    nombre: 'Short Hombre AESGYM', precio: '150BS', detalle: 'Azul / Negro',           badge: 'Nuevo',       sucursales: TODAS_SUCURSALES },
+  { img: '/shorts/short-damas-azul-naranja.jpg',   nombre: 'Short Damas AESGYM',  precio: '140BS', detalle: 'Azul / Naranja',                               sucursales: TODAS_SUCURSALES },
+  { img: '/shorts/short-damas-negro-blanco.jpg',   nombre: 'Short Damas AESGYM',  precio: '140BS', detalle: 'Negro / Blanco',                               sucursales: TODAS_SUCURSALES },
+];
+
+const productosPoleras: Producto[] = [
+  { img: '/poleras/oversize-aesgym-azul-negro.jpg',    nombre: 'Polera Oversize AESGYM Bodybuilding', precio: '200BS', detalle: 'Azul / Negro',   badge: 'Más vendido', sucursales: TODAS_SUCURSALES },
+  { img: '/poleras/oversize-aesgym-marino.jpg',         nombre: 'Polera Oversize AESGYM Conquer',      precio: '200BS', detalle: 'Azul Marino',                         sucursales: TODAS_SUCURSALES },
+  { img: '/poleras/oversize-aesgym-dragon-negro.jpg',   nombre: 'Polera Oversize AESGYM Dragon Negro', precio: '230BS', detalle: 'Negro',          badge: 'Nuevo',       sucursales: TODAS_SUCURSALES },
+  { img: '/poleras/oversize-daddy-aioli.jpg',           nombre: 'Polera Oversize Daddy Aioli',         precio: '90BS',  detalle: 'Gris Oscuro',                         sucursales: TODAS_SUCURSALES },
+  { img: '/poleras/oversize-dragon-pharma-blanco.jpg',  nombre: 'Polera Oversize Dragon Pharma',       precio: '230BS', detalle: 'Blanco',                              sucursales: TODAS_SUCURSALES },
+];
+
+const productosSoleras: Producto[] = [
+  { img: '/soleras/solera-aesgym-black.jpg',              nombre: 'Solera AESGYM Modo Beast On', precio: '180BS', detalle: 'Negro',  badge: 'Más vendido', sucursales: TODAS_SUCURSALES },
+  { img: '/soleras/solera-aesgym-bodybuilding-blue.jpg',  nombre: 'Solera AESGYM Bodybuilding',  precio: '150BS', detalle: 'Azul',   badge: 'Nuevo',       sucursales: TODAS_SUCURSALES },
+  { img: '/soleras/solera-aesgym-bodybuilding-black.jpg', nombre: 'Solera AESGYM Bodybuilding',  precio: '150BS', detalle: 'Negro',                        sucursales: TODAS_SUCURSALES },
+  { img: '/soleras/solera-dragon-pharma.jpg',             nombre: 'Solera Dragon Pharma',        precio: '230BS', detalle: 'Azul Marino',                  sucursales: TODAS_SUCURSALES },
+];
+
 const productos: Producto[] = [
   { img: '/suplementos/prot-whey-isolate-scitec.jpg', nombre: 'Whey Isolate Scitec',      precio: 'Consultar', detalle: 'Proteína Isolada',  badge: 'Más vendido', sucursales: TODAS_SUCURSALES },
   { img: '/suplementos/prot-whey-100-scitec.jpg',     nombre: '100% Whey Protein Scitec', precio: 'Consultar', detalle: 'Proteína Whey',     badge: 'Más vendido', sucursales: TODAS_SUCURSALES },
@@ -83,6 +112,10 @@ const catalogoCompleto = [
   ...productosGanadorPeso.map(p=> ({ ...p, categoria: 'Ganador de Peso',seccion: 'ganador-de-peso' })),
   ...productosAminoacidos.map(p=> ({ ...p, categoria: 'Aminoácidos',    seccion: 'aminoacidos' })),
   ...productosQuemaGrasa.map(p => ({ ...p, categoria: 'Quema Grasa',    seccion: 'quema-grasa' })),
+  ...productosSoleras.map(p    => ({ ...p, categoria: 'Soleras',        seccion: 'soleras' })),
+  ...productosPoleras.map(p    => ({ ...p, categoria: 'Poleras',        seccion: 'poleras' })),
+  ...productosShorts.map(p         => ({ ...p, categoria: 'Shorts',         seccion: 'shorts' })),
+  ...productosGorrasMedias.map(p   => ({ ...p, categoria: 'Gorras & Medias', seccion: 'gorras-medias' })),
 ];
 
 const categorias = [
@@ -104,6 +137,10 @@ const FILTROS_RAPIDOS = [
   { label: 'Creatina',          id: 'aminoacidos' },
   { label: 'Quemadores',        id: 'quema-grasa' },
   { label: 'Ganadores',         id: 'ganador-de-peso' },
+  { label: 'Soleras',           id: 'soleras' },
+  { label: 'Poleras',           id: 'poleras' },
+  { label: 'Shorts',            id: 'shorts' },
+  { label: 'Gorras & Medias',   id: 'gorras-medias' },
 ];
 
 // ─── FORMULARIO DE PEDIDO POR WHATSAPP ───────────────────────────────────────
@@ -980,6 +1017,30 @@ export default function ZonaFitnessPage() {
       <SeccionProductos id="quema-grasa" titulo="QUEMA" subtitulo="GRASA"
         desc="Termogénicos, fat burners y L-Carnitina para acelerar tu metabolismo y definición."
         items={productosQuemaGrasa} categoria="Quema Grasa"
+        addToCart={addToCart} onOpenCart={() => setCartOpen(true)} />
+
+      {/* ── SOLERAS ──────────────────────────────────────── */}
+      <SeccionProductos id="soleras" titulo="SOLE" subtitulo="RAS"
+        desc="Soleras AESGYM y Dragon Pharma. Entrena con estilo y representa tu gym."
+        items={productosSoleras} categoria="Soleras"
+        addToCart={addToCart} onOpenCart={() => setCartOpen(true)} />
+
+      {/* ── POLERAS ──────────────────────────────────────── */}
+      <SeccionProductos id="poleras" titulo="POLE" subtitulo="RAS"
+        desc="Poleras Oversize AESGYM y Dragon Pharma. Comodidad y estilo para dentro y fuera del gym."
+        items={productosPoleras} categoria="Poleras"
+        addToCart={addToCart} onOpenCart={() => setCartOpen(true)} />
+
+      {/* ── SHORTS ───────────────────────────────────────── */}
+      <SeccionProductos id="shorts" titulo="SHOR" subtitulo="TS"
+        desc="Shorts AESGYM para hombre y damas. Ligereza y estilo para cada entrenamiento."
+        items={productosShorts} categoria="Shorts"
+        addToCart={addToCart} onOpenCart={() => setCartOpen(true)} />
+
+      {/* ── GORRAS & MEDIAS ──────────────────────────────── */}
+      <SeccionProductos id="gorras-medias" titulo="GORRAS" subtitulo="& MEDIAS"
+        desc="Gorras y medias AESGYM, Dragon Pharma y Daddy Aioli. El detalle que completa tu look."
+        items={productosGorrasMedias} categoria="Gorras & Medias"
         addToCart={addToCart} onOpenCart={() => setCartOpen(true)} />
 
       {/* ── INFO RÁPIDA ──────────────────────────────────── */}
