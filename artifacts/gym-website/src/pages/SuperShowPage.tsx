@@ -41,7 +41,8 @@ const GYMS = [
 type Step = 'form' | 'success';
 
 export default function SuperShowPage() {
-  const [step, setStep] = useState<Step>('form');
+  const [lightbox, setLightbox]   = useState<number | null>(null);
+  const [step, setStep]           = useState<Step>('form');
   const [nombre, setNombre]       = useState('');
   const [telefono, setTelefono]   = useState('');
   const [categoria, setCategoria] = useState('');
@@ -113,27 +114,102 @@ export default function SuperShowPage() {
         </motion.p>
       </div>
 
-      {/* ── Photo grid ── */}
-      <div className="px-4 pb-8">
-        <div className="grid grid-cols-2 gap-2 md:grid-cols-3">
-          {PHOTOS.map((p, i) => (
-            <motion.div
+      {/* ── Photo gallery ── */}
+      <div className="pb-8">
+        {/* Cover photo — full width */}
+        <motion.button
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.1 }}
+          onClick={() => setLightbox(0)}
+          className="w-full px-4 pb-3 focus:outline-none"
+        >
+          <img
+            src={PHOTOS[0].src}
+            alt={PHOTOS[0].alt}
+            className="w-full object-contain rounded-xl border border-white/10 bg-black"
+            style={{ maxHeight: '70vh' }}
+          />
+        </motion.button>
+
+        {/* Remaining 4 photos — horizontal scroll */}
+        <div className="flex gap-3 overflow-x-auto px-4 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden snap-x snap-mandatory">
+          {PHOTOS.slice(1).map((p, i) => (
+            <motion.button
               key={p.src}
               initial={{ opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: 0.1 + i * 0.06, ease: 'easeOut' }}
-              className={`overflow-hidden rounded-xl bg-black ${i === 0 ? 'col-span-2 md:col-span-1' : ''}`}
+              transition={{ delay: 0.2 + i * 0.06, ease: 'easeOut' }}
+              onClick={() => setLightbox(i + 1)}
+              className="shrink-0 snap-center rounded-xl overflow-hidden bg-black border border-white/10 focus:outline-none"
+              style={{ width: 'min(72vw, 300px)' }}
             >
               <img
                 src={p.src}
                 alt={p.alt}
-                className="w-full h-48 md:h-56 object-cover object-top"
+                className="w-full object-contain"
+                style={{ maxHeight: '380px' }}
                 loading="lazy"
               />
-            </motion.div>
+            </motion.button>
           ))}
         </div>
+        <p className="text-center text-white/25 text-xs mt-2">← Desliza · Toca para ampliar →</p>
       </div>
+
+      {/* ── Lightbox ── */}
+      <AnimatePresence>
+        {lightbox !== null && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-50 bg-black/95 flex items-center justify-center"
+            onClick={() => setLightbox(null)}
+          >
+            {/* Prev */}
+            {lightbox > 0 && (
+              <button
+                onClick={e => { e.stopPropagation(); setLightbox(lightbox - 1); }}
+                className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white text-xl font-bold z-10"
+              >
+                ‹
+              </button>
+            )}
+            <motion.img
+              key={lightbox}
+              initial={{ scale: 0.92, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.92, opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              src={PHOTOS[lightbox].src}
+              alt={PHOTOS[lightbox].alt}
+              className="max-w-[92vw] max-h-[88svh] object-contain rounded-xl"
+              onClick={e => e.stopPropagation()}
+            />
+            {/* Next */}
+            {lightbox < PHOTOS.length - 1 && (
+              <button
+                onClick={e => { e.stopPropagation(); setLightbox(lightbox + 1); }}
+                className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white text-xl font-bold z-10"
+              >
+                ›
+              </button>
+            )}
+            {/* Close */}
+            <button
+              onClick={() => setLightbox(null)}
+              className="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-white text-lg z-10"
+            >
+              ✕
+            </button>
+            {/* Counter */}
+            <p className="absolute bottom-5 left-1/2 -translate-x-1/2 text-white/40 text-xs tracking-widest">
+              {lightbox + 1} / {PHOTOS.length}
+            </p>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* ── Pricing table ── */}
       <div className="px-4 pb-10">
