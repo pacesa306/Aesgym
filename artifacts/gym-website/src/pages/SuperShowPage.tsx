@@ -2,11 +2,27 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   CheckCircle2, ChevronDown, Send, User, Phone,
-  Trophy, Calendar, MapPin, Dumbbell,
+  Trophy, Dumbbell,
 } from 'lucide-react';
 
 const fieldClass =
   'w-full bg-[#111] border border-white/15 rounded-xl px-4 py-3.5 text-white text-sm placeholder-white/30 focus:outline-none focus:border-primary/70 focus:ring-1 focus:ring-primary/40 transition-all duration-200 appearance-none';
+
+const PHOTOS = [
+  { src: '/super-show/cronograma.webp',  alt: 'Cronograma Super Show' },
+  { src: '/super-show/descripcion.webp', alt: 'Descripción Super Show' },
+  { src: '/super-show/clausura.webp',    alt: 'Super Show Clausura' },
+  { src: '/super-show/premiacion.webp',  alt: 'Premiación Super Show' },
+  { src: '/super-show/precios.webp',     alt: 'Precios Super Show' },
+];
+
+const PRECIOS = [
+  { mes: 'JULIO',      atleta: 200, espectador: 60,  active: true  },
+  { mes: 'AGOSTO',     atleta: 250, espectador: 70,  active: false },
+  { mes: 'SEPTIEMBRE', atleta: 300, espectador: 80,  active: false },
+  { mes: 'OCTUBRE',    atleta: 350, espectador: 90,  active: false },
+  { mes: 'NOVIEMBRE',  atleta: 400, espectador: 100, active: false },
+];
 
 const CATEGORIES = [
   { value: 'bodybuilding',     label: 'Bodybuilding',     prize: '2000 Bs' },
@@ -18,17 +34,9 @@ const CATEGORIES = [
 ];
 
 const GYMS = [
-  'AESGYM Piraí',
-  'AESGYM Banzer',
-  'AESGYM Satélite Norte',
-  'AESGYM Radial 17/5',
-  'AESGYM Bolívar',
-  'AESGYM Equipetrol',
-  'Otro gimnasio',
+  'AESGYM Piraí', 'AESGYM Banzer', 'AESGYM Satélite Norte',
+  'AESGYM Radial 17/5', 'AESGYM Bolívar', 'AESGYM Equipetrol', 'Otro gimnasio',
 ];
-
-// Pre-venta price by month (current month = July 2026)
-const PREVENTA_PRICE = '60 Bs';
 
 type Step = 'form' | 'success';
 
@@ -45,10 +53,10 @@ export default function SuperShowPage() {
 
   const validate = () => {
     const e: Record<string, string> = {};
-    if (!nombre.trim())    e.nombre    = 'Ingresa tu nombre completo';
-    if (!telefono.trim())  e.telefono  = 'Ingresa tu número de WhatsApp';
-    if (!categoria)        e.categoria = 'Selecciona una categoría';
-    if (!gimnasio)         e.gimnasio  = 'Selecciona tu gimnasio';
+    if (!nombre.trim())   e.nombre    = 'Ingresa tu nombre completo';
+    if (!telefono.trim()) e.telefono  = 'Ingresa tu número de WhatsApp';
+    if (!categoria)       e.categoria = 'Selecciona una categoría';
+    if (!gimnasio)        e.gimnasio  = 'Selecciona tu gimnasio';
     setErrors(e);
     return Object.keys(e).length === 0;
   };
@@ -56,7 +64,6 @@ export default function SuperShowPage() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!validate()) return;
-
     const lines = [
       `🏆 *PRE-INSCRIPCIÓN — SUPER SHOW CLAUSURA 2026*`,
       ``,
@@ -71,9 +78,7 @@ export default function SuperShowPage() {
       ``,
       `¡Quiero confirmar mi pre-inscripción! 💪`,
     ].filter(Boolean).join('\n');
-
-    const url = `https://wa.me/59177651025?text=${encodeURIComponent(lines)}`;
-    window.open(url, '_blank');
+    window.open(`https://wa.me/59177651025?text=${encodeURIComponent(lines)}`, '_blank');
     setStep('success');
   };
 
@@ -86,117 +91,116 @@ export default function SuperShowPage() {
   return (
     <div className="min-h-screen bg-[#050505] text-white">
 
-      {/* ── Hero banner ── */}
-      <div className="relative overflow-hidden">
-        <img
-          src="/super-show/clausura.webp"
-          alt="Super Show Clausura 2026"
-          className="w-full max-h-[420px] object-cover object-top opacity-60"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-[#050505]" />
-        <div className="absolute inset-0 flex flex-col items-center justify-end pb-8 px-4 text-center">
-          <motion.p
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2 }}
-            className="text-xs font-bold uppercase tracking-[0.25em] text-primary mb-2"
-          >
-            AESGYM Bolivia presenta
-          </motion.p>
-          <motion.h1
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3 }}
-            className="font-heading font-black text-4xl md:text-6xl tracking-tight text-white drop-shadow-[0_2px_16px_rgba(0,0,0,0.9)]"
-          >
-            SUPER SHOW
-          </motion.h1>
-          <motion.p
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.4 }}
-            className="text-white/70 font-bold uppercase tracking-[0.15em] text-sm mt-1"
-          >
-            CLAUSURA 2026
-          </motion.p>
+      {/* ── Header ── */}
+      <div className="px-4 pt-8 pb-4 text-center">
+        <motion.p
+          initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}
+          className="text-xs font-bold uppercase tracking-[0.25em] text-primary mb-1"
+        >
+          AESGYM Bolivia presenta
+        </motion.p>
+        <motion.h1
+          initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}
+          className="font-heading font-black text-4xl md:text-5xl tracking-tight text-white"
+        >
+          SUPER SHOW
+        </motion.h1>
+        <motion.p
+          initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}
+          className="text-white/50 font-bold uppercase tracking-[0.12em] text-sm mt-1"
+        >
+          CLAUSURA 2026 · 13 y 14 de Noviembre
+        </motion.p>
+      </div>
+
+      {/* ── Photo grid ── */}
+      <div className="px-4 pb-8">
+        <div className="grid grid-cols-2 gap-2 md:grid-cols-3">
+          {PHOTOS.map((p, i) => (
+            <motion.div
+              key={p.src}
+              initial={{ opacity: 0, scale: 0.96 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ delay: 0.1 + i * 0.06, ease: 'easeOut' }}
+              className={`overflow-hidden rounded-xl bg-black ${i === 0 ? 'col-span-2 md:col-span-1' : ''}`}
+            >
+              <img
+                src={p.src}
+                alt={p.alt}
+                className="w-full h-48 md:h-56 object-cover object-top"
+                loading="lazy"
+              />
+            </motion.div>
+          ))}
         </div>
       </div>
 
-      {/* ── Info cards ── */}
-      <div className="max-w-4xl mx-auto px-4 py-8 grid grid-cols-1 md:grid-cols-3 gap-4">
-        {/* Fecha */}
+      {/* ── Pricing table ── */}
+      <div className="px-4 pb-10">
         <motion.div
-          initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}
-          className="bg-white/5 border border-white/10 rounded-2xl p-5 flex flex-col gap-2"
+          initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }}
         >
-          <Calendar size={22} className="text-primary" />
-          <p className="text-xs uppercase tracking-widest text-white/40 font-bold">Fecha</p>
-          <p className="text-white font-black text-lg leading-tight">13 y 14 de<br />Noviembre</p>
-          <p className="text-white/40 text-xs">Día 13: Pesaje · Día 14: Competencia</p>
-        </motion.div>
+          <h2 className="font-heading font-black text-xl md:text-2xl uppercase tracking-widest text-white mb-1">
+            Precios pre-venta
+          </h2>
+          <p className="text-primary text-xs font-bold uppercase tracking-widest mb-5">
+            MIENTRAS ANTES, MÁS BARATO
+          </p>
 
-        {/* Lugar */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.18 }}
-          className="bg-white/5 border border-white/10 rounded-2xl p-5 flex flex-col gap-2"
-        >
-          <MapPin size={22} className="text-primary" />
-          <p className="text-xs uppercase tracking-widest text-white/40 font-bold">Lugar</p>
-          <p className="text-white font-black text-lg leading-tight">Cine Teatro<br />René Moreno</p>
-          <p className="text-white/40 text-xs">Santa Cruz de la Sierra</p>
-        </motion.div>
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm border-collapse">
+              <thead>
+                <tr className="border-b border-white/10">
+                  <th className="py-3 text-left text-xs uppercase tracking-widest text-white/40 font-bold w-1/3">Mes</th>
+                  <th className="py-3 text-right text-xs uppercase tracking-widest text-primary font-bold">Atleta</th>
+                  <th className="py-3 text-right text-xs uppercase tracking-widest text-white/40 font-bold">Espectador</th>
+                </tr>
+              </thead>
+              <tbody>
+                {PRECIOS.map(({ mes, atleta, espectador, active }) => (
+                  <tr
+                    key={mes}
+                    className={`border-b border-white/5 transition-colors ${active ? 'bg-primary/8' : ''}`}
+                  >
+                    <td className="py-4">
+                      <div className="flex items-center gap-2">
+                        <span className={`font-bold text-sm ${active ? 'text-white' : 'text-white/50'}`}>{mes}</span>
+                        {active && (
+                          <span className="text-[10px] bg-primary text-black font-black px-2 py-0.5 rounded-full uppercase tracking-wide">
+                            ← AHORA
+                          </span>
+                        )}
+                      </div>
+                    </td>
+                    <td className="py-4 text-right">
+                      <span className={`font-black text-base ${active ? 'text-primary' : 'text-white/50'}`}>
+                        Bs {atleta}
+                      </span>
+                    </td>
+                    <td className="py-4 text-right">
+                      <span className={`font-bold text-base ${active ? 'text-white/80' : 'text-white/30'}`}>
+                        Bs {espectador}
+                      </span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
 
-        {/* Pre-venta */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.26 }}
-          className="bg-primary/10 border border-primary/30 rounded-2xl p-5 flex flex-col gap-2"
-        >
-          <Trophy size={22} className="text-primary" />
-          <p className="text-xs uppercase tracking-widest text-white/40 font-bold">Pre-venta actual</p>
-          <p className="text-primary font-black text-3xl">{PREVENTA_PRICE}</p>
-          <p className="text-white/40 text-xs">Boletería: 100 Bs · Compra en cualquier sucursal AESGYM</p>
-        </motion.div>
-      </div>
-
-      {/* ── Pricing timeline ── */}
-      <div className="max-w-4xl mx-auto px-4 pb-8">
-        <motion.div
-          initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}
-          className="bg-white/4 border border-white/8 rounded-2xl p-5"
-        >
-          <p className="text-xs uppercase tracking-widest text-white/40 font-bold mb-4">Precio de pre-venta por mes</p>
-          <div className="grid grid-cols-5 gap-2">
-            {[
-              { mes: 'Julio',      precio: '60',  active: true  },
-              { mes: 'Agosto',     precio: '70',  active: false },
-              { mes: 'Septiembre', precio: '80',  active: false },
-              { mes: 'Octubre',    precio: '90',  active: false },
-              { mes: 'Noviembre',  precio: '100', active: false },
-            ].map(({ mes, precio, active }) => (
-              <div
-                key={mes}
-                className={`flex flex-col items-center gap-1 rounded-xl py-3 px-1 text-center transition-all ${
-                  active
-                    ? 'bg-primary/20 border border-primary/50 ring-1 ring-primary/30'
-                    : 'bg-white/4 border border-white/8'
-                }`}
-              >
-                <p className={`text-[11px] font-bold uppercase tracking-wide ${active ? 'text-primary' : 'text-white/40'}`}>{mes}</p>
-                <p className={`font-black text-lg leading-none ${active ? 'text-primary' : 'text-white/50'}`}>{precio}</p>
-                <p className={`text-[10px] ${active ? 'text-primary/70' : 'text-white/25'}`}>Bs</p>
-                {active && <span className="text-[9px] bg-primary text-black font-black px-1.5 py-0.5 rounded-full uppercase tracking-wide">Ahora</span>}
-              </div>
-            ))}
+          {/* Extra note */}
+          <div className="mt-4 flex flex-col gap-1 text-xs text-white/30 border-t border-white/8 pt-4">
+            <p>Inscripción día del pesaje: <span className="text-white/50">Bs 600</span></p>
+            <p>Categoría adicional: <span className="text-white/50">Bs 200</span></p>
+            <p className="mt-1">Compra en cualquier sucursal AESGYM · Telf: <span className="text-white/50">77651025</span></p>
           </div>
         </motion.div>
       </div>
 
-      {/* ── Prizes ── */}
-      <div className="max-w-4xl mx-auto px-4 pb-10">
-        <motion.div
-          initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35 }}
-        >
-          <p className="text-xs uppercase tracking-widest text-white/40 font-bold mb-3">Premiación</p>
+      {/* ── Awards ── */}
+      <div className="px-4 pb-10">
+        <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5 }}>
+          <h2 className="font-heading font-black text-xl uppercase tracking-widest text-white mb-4">Premiación</h2>
           <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
             {CATEGORIES.map(cat => (
               <div key={cat.value} className="bg-white/4 border border-white/8 rounded-xl px-4 py-3 flex justify-between items-center">
@@ -209,15 +213,17 @@ export default function SuperShowPage() {
       </div>
 
       {/* ── Pre-registration form ── */}
-      <div className="max-w-lg mx-auto px-4 pb-16">
+      <div className="px-4 pb-16">
         <motion.div
-          initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }}
-          className="border border-white/10 rounded-2xl p-6 bg-white/3"
+          initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6 }}
+          className="border border-white/10 rounded-2xl p-6 bg-white/3 max-w-lg mx-auto"
         >
           <div className="mb-6 text-center">
             <p className="text-xs uppercase tracking-widest text-primary font-bold mb-1">Participar</p>
             <h2 className="font-heading font-black text-2xl text-white">Pre-inscripción</h2>
-            <p className="text-white/40 text-sm mt-1">Completa el formulario — te contactaremos por WhatsApp para confirmar</p>
+            <p className="text-white/40 text-sm mt-1">
+              Completa el formulario — te contactaremos por WhatsApp para confirmar
+            </p>
           </div>
 
           <AnimatePresence mode="wait">
@@ -298,7 +304,7 @@ export default function SuperShowPage() {
                       <div className="bg-primary/10 border border-primary/30 rounded-xl px-4 py-3 flex items-center gap-3">
                         <Trophy size={18} className="text-primary shrink-0" />
                         <p className="text-sm text-white/70">
-                          Premio al ganador en <span className="text-white font-bold">{selectedCat.label}</span>:{' '}
+                          Premio en <span className="text-white font-bold">{selectedCat.label}</span>:{' '}
                           <span className="text-primary font-black">{selectedCat.prize}</span>
                         </p>
                       </div>
@@ -330,7 +336,7 @@ export default function SuperShowPage() {
                 {/* Coach */}
                 <div className="flex flex-col gap-1.5">
                   <label className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-white/50">
-                    <MapPin size={13} /> Nombre de tu coach{' '}
+                    Nombre de tu coach{' '}
                     <span className="text-white/25 normal-case font-normal">(opcional)</span>
                   </label>
                   <input
