@@ -115,9 +115,9 @@ export default defineConfig({
     fs: {
       strict: true,
     },
-    // Aggressive cache headers for static assets in dev
+    // No aggressive caching in dev — let HMR updates reach the browser
     headers: {
-      'Cache-Control': 'public, max-age=31536000, immutable',
+      'Cache-Control': 'no-store',
     },
   },
   preview: {
