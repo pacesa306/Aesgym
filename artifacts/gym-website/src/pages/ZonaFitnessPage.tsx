@@ -24,9 +24,9 @@ const TODAS_SUCURSALES = ['Banzer', 'Centro', 'Radial 17', 'Piraí', 'Satélite'
 const productosQuemaGrasa: Producto[] = [
   { img: '/quema-grasa/thermo-cuts-nutrex.webp',    nombre: 'Thermo Cuts Nutrex',    precio: '360BS', detalle: '120 Caps',   badge: 'Más vendido', sucursales: TODAS_SUCURSALES },
   { img: '/quema-grasa/athomx-lipo-smash.webp',     nombre: 'Athomx Lipo Smash',     precio: '280BS', detalle: '60 Serv.',  sucursales: ['Banzer','Centro','Radial 17','Satélite'] },
-  { img: '/quema-grasa/carnitina-dragon.webp',      nombre: 'Carnitina Dragon',       precio: '350BS', detalle: '500ML',    sucursales: ['Banzer','Centro','Radial 17','Piraí','Melchor Pinto'] },
-  { img: '/quema-grasa/l-carnitina-nutrex.webp',   nombre: 'L-Carnitina Nutrex',    precio: '330BS', detalle: '500ML',    badge: 'Nuevo', sucursales: TODAS_SUCURSALES },
-  { img: '/quema-grasa/lipo6-black-ultra.webp',    nombre: 'Lipo6 Black Ultra',     precio: '290BS', detalle: '60 Cps',   badge: 'Más vendido', sucursales: TODAS_SUCURSALES },
+  { img: '/quema-grasa/carnitina-dragon-new.jpg',      nombre: 'Carnitina Dragon',       precio: '350BS', detalle: '500ML',    sucursales: ['Banzer','Centro','Radial 17','Piraí','Melchor Pinto'] },
+  { img: '/quema-grasa/l-carnitina-nutrex-new.jpg',   nombre: 'L-Carnitina Nutrex',    precio: '330BS', detalle: '500ML',    badge: 'Nuevo', sucursales: TODAS_SUCURSALES },
+  { img: '/quema-grasa/lipo6-black-ultra-new.jpg',    nombre: 'Lipo6 Black Ultra',     precio: '290BS', detalle: '60 Cps',   badge: 'Más vendido', sucursales: TODAS_SUCURSALES },
   { img: '/quema-grasa/lipo6-stim-free.webp',      nombre: 'Lipo6 Stim Free',       precio: '300BS', detalle: '60 Cps',   sucursales: ['Banzer','Centro','Radial 17'] },
   { img: '/quema-grasa/lipo6-diuretic-nutrex.webp',nombre: 'Lipo6 Diuretic Nutrex', precio: '280BS', detalle: '80 Cps',   sucursales: ['Banzer','Centro','Radial 17','Satélite'] },
   { img: '/quema-grasa/bpi-cla-carnitina.webp',    nombre: 'BPI CLA+Carnitina',     precio: '350BS', detalle: '50 Serv.', sucursales: ['Banzer','Centro','Radial 17','Piraí'] },
