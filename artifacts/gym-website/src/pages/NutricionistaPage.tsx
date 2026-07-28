@@ -278,7 +278,7 @@ export default function NutricionistaPage() {
             className="mb-8 md:mb-12 cursor-zoom-in group"
             onClick={() => setImgLightbox('/nutricionista/asesoramiento-personalizado.jpg')}
           >
-            <div className="relative overflow-hidden rounded-xl shadow-[0_0_32px_rgba(220,38,38,0.25)] -mx-6 md:-mx-16">
+            <div className="relative overflow-hidden rounded-xl -mx-6 md:-mx-16">
               <img
                 src="/nutricionista/asesoramiento-personalizado.jpg"
                 alt="Asesoramiento Nutricional Personalizado — Paquete 3 meses"
