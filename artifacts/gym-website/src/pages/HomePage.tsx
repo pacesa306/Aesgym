@@ -789,39 +789,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Promociones mes de julio */}
-      <section id="promociones" className="pt-2 pb-24 md:pt-16 md:pb-40">
-        <div className="container mx-auto px-6 md:px-16">
-          <div className="text-center mb-12 md:mb-20">
-            <motion.h2
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="text-4xl md:text-5xl font-heading font-bold mb-4"
-            >
-              PROMOCIONES <span className="text-primary">MES DE JULIO</span>
-            </motion.h2>
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.1 }}
-              className="text-gray-400 max-w-2xl mx-auto text-lg"
-            >
-              Promociones especiales por el mes patrio. ¡Inscríbete ahora!
-            </motion.p>
-          </div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="w-full"
-          >
-            <PromoGrid />
-          </motion.div>
-        </div>
-      </section>
 
       {/* ── PROMOCIÓN CUMPLEAÑERO ─────────────────────────── */}
       <section id="cumpleanero" className="pt-4 pb-20 md:pt-16 md:pb-36">
