@@ -15,21 +15,6 @@ const resultados = [
   '/nutricionista/resultado9.webp',
   '/nutricionista/resultado10.webp',
   '/nutricionista/resultado11.webp',
-  '/nutricionista/resultado13.webp',
-  '/nutricionista/resultado14.webp',
-  '/nutricionista/resultado15.webp',
-  '/nutricionista/resultado16.webp',
-  '/nutricionista/resultado17.webp',
-  '/nutricionista/resultado18.webp',
-  '/nutricionista/resultado19.webp',
-  '/nutricionista/resultado20.webp',
-  '/nutricionista/resultado21.webp',
-  '/nutricionista/resultado22.webp',
-  '/nutricionista/resultado23.webp',
-  '/nutricionista/resultado24.webp',
-  '/nutricionista/resultado25.webp',
-  '/nutricionista/resultado26.webp',
-  '/nutricionista/resultado27.webp',
 ];
 
 const paquetes = [
