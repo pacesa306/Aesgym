@@ -48,8 +48,7 @@ export default function SucursalesPage() {
             transition={{ duration: 0.5, delay: 0.2 }}
             className="text-white/55 text-base md:text-lg max-w-xl mx-auto leading-relaxed"
           >
-            {totalTiendas} puntos de venta en 7 ciudades de Bolivia.
-            Encuentra tu tienda más cercana.
+            MAS DE 16 SUCURSALES EN TODA BOLIVIA 🇧🇴
           </motion.p>
 
           {/* City count pills */}
