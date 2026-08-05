@@ -39,6 +39,15 @@ export const ciudades: Ciudad[] = [
         ],
       },
       {
+        id: "sc-fidalga",
+        nombre: "Shopping Fidalga Piso 2",
+        direccion: "Shopping Fidalga Piso 2, Santa Cruz de la Sierra",
+        horario: "Lunes a viernes · 10:00–22:00",
+        mapsUrl: "https://maps.app.goo.gl/P5jePoTwdEaEy5vM7",
+        mapsQuery: "Shopping Fidalga, Santa Cruz de la Sierra, Bolivia",
+        whatsapp: "59175666702",
+      },
+      {
         id: "sc-cinecenter",
         nombre: "Cine Center Planta Baja",
         direccion: "Cine Center Planta Baja, Santa Cruz de la Sierra",
