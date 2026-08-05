@@ -11,17 +11,10 @@ const quienesSomosImages = [
   { src: "/quienes-somos/vision.webp", label: "Visión" },
 ];
 
-const heroVideos = [
-  "/hero-video-2.mp4",
-  "/hero-video-1.mp4",
-  "/hero-video-3.mp4",
-];
-
 export default function HomePage() {
   const [qsLightbox, setQsLightbox] = useState<number | null>(null);
   const qsTouchStartX = useRef<number>(0);
   const [imgLightbox, setImgLightbox] = useState<string | null>(null);
-  const [heroVideo, setHeroVideo] = useState(0);
 
   // Cerrar imgLightbox con Escape
   useEffect(() => {
@@ -48,22 +41,9 @@ export default function HomePage() {
 
       {/* ── HERO PRINCIPAL ─────────────────────────────── */}
       <section className="relative isolate min-h-[calc(100svh-5.5rem)] overflow-hidden border-b border-white/10 bg-black">
-        <video
-          key={heroVideos[heroVideo]}
-          className="absolute inset-0 h-full w-full object-cover object-center opacity-75 mix-blend-screen md:opacity-95 md:mix-blend-normal md:object-[center_38%]"
-          autoPlay
-          muted
-          playsInline
-          preload="metadata"
-          poster="/hero-video-poster.webp"
-          src={heroVideos[heroVideo]}
-          onEnded={() => setHeroVideo((current) => (current + 1) % heroVideos.length)}
-          aria-hidden="true"
-        />
-
-        {/* Keep the footage dramatic without losing legibility. */}
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0.72)_0%,rgba(0,0,0,0.18)_38%,rgba(0,0,0,0.82)_100%)]" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_72%_38%,rgba(220,38,38,0.18),transparent_36%)]" />
+        {/* Static dark background with red accent */}
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_60%_40%,rgba(220,38,38,0.22),transparent_55%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_20%_70%,rgba(220,38,38,0.08),transparent_45%)]" />
         <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black via-black/55 to-transparent" />
 
         <div className="relative z-10 flex min-h-[calc(100svh-5.5rem)] flex-col justify-between px-6 pb-9 pt-10 md:px-16 md:pb-14 md:pt-16">
