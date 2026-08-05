@@ -248,12 +248,19 @@ export const ciudades: Ciudad[] = [
     nombre: "El Alto",
     sucursales: [
       {
-        id: "alto-1",
-        nombre: "Sucursal Ciudad Satélite",
-        direccion: "Av. 6 de Marzo, Ciudad Satélite, El Alto",
-        horario: "Lun–Sáb 7:00–20:00 · Dom 8:00–13:00",
-        mapsUrl: "https://maps.google.com/?q=Ciudad+Satélite+El+Alto+Bolivia",
+        id: "alto-cinebol",
+        nombre: "Ciudad Satélite · Cinebol Piso 3",
+        direccion: "Cinebol Piso 3, Ciudad Satélite, El Alto",
+        horario: "Lunes a sábado · 10:00–14:00 · Domingos · 14:00–20:00",
+        mapsUrl: "https://maps.app.goo.gl/8HpBCwSDnd52UsdHA?g_st=ac",
+        mapsQuery: "Cinebol Ciudad Satélite El Alto Bolivia",
         whatsapp: "59175666702",
+        imagen: "/sucursales/alto-cinebol/foto1.jpg",
+        imagenes: [
+          "/sucursales/alto-cinebol/foto1.jpg",
+          "/sucursales/alto-cinebol/foto2.jpg",
+          "/sucursales/alto-cinebol/foto3.jpg",
+        ],
       },
       {
         id: "alto-2",
