@@ -160,7 +160,7 @@ function GiftModal({ productoPedido, onClose }: { productoPedido: Omit<CartItem,
   const handleReclamar = () => {
     if (selected === null) return;
     const regalo = REGALOS[selected].nombre;
-    const msg = `Hola! Quiero reclamar mi regalo por compra 🎁\n\n📦  Producto:  ${productoPedido.nombre}\n🎁  Regalo elegido:  ${regalo}`;
+    const msg = `🛒 *Tienda Virtual Bolivia Fitness*\n\nHola! Quiero reclamar mi regalo por compra 🎁\n\n📦  Producto:  ${productoPedido.nombre}\n🎁  Regalo elegido:  ${regalo}`;
     window.open(`https://wa.me/59175666702?text=${encodeURIComponent(msg)}`, '_blank');
     onClose();
   };
@@ -249,7 +249,7 @@ function OrderForm({ cart, onClose, onSent }: OrderFormProps) {
     const lines = cart.map(c => `• ${c.nombre}${c.variante ? ` (${c.variante})` : ''} — ${c.precio} ×${c.qty}`).join('\n');
     const metodo = entrega === 'sucursal' ? `Recoger en sucursal: *${sucursal}*` : `Consultar envío (sucursal ref: *${sucursal}*)`;
     const msg = [
-      `Hola! Quiero hacer un pedido 🛒`, ``, `*Datos:*`, `👤 ${nombre}`, `📞 ${telefono}`, `📦 ${metodo}`, ``, `*Productos:*`,
+      `🛒 *Tienda Virtual Bolivia Fitness*`, ``, `Hola! Quiero hacer un pedido 🛒`, ``, `*Datos:*`, `👤 ${nombre}`, `📞 ${telefono}`, `📦 ${metodo}`, ``, `*Productos:*`,
       lines, comentarios.trim() ? `\n*Comentarios:* ${comentarios.trim()}` : '', ``, `Por favor confirmar. 💪`
     ].filter(l => l !== undefined).join('\n');
     window.location.href = `https://wa.me/59175666702?text=${encodeURIComponent(msg)}`;
@@ -380,7 +380,7 @@ function ProductModal({ items, index, categoria, onClose, onPrev, onNext, addToC
   };
 
   const handleWhatsApp = () => {
-    const msg = `Hola, vengo de la tienda online de Bolivia Fitness. Quiero consultar/comprar: ${prod.nombre}.`;
+    const msg = `🛒 *Tienda Virtual Bolivia Fitness*\n\nHola, vengo de la tienda online de Bolivia Fitness. Quiero consultar/comprar: ${prod.nombre}.`;
     window.location.href = `https://wa.me/59175666702?text=${encodeURIComponent(msg)}`;
   };
 
