@@ -46,6 +46,13 @@ export const ciudades: Ciudad[] = [
         mapsUrl: "https://maps.app.goo.gl/P5jePoTwdEaEy5vM7",
         mapsQuery: "Shopping Fidalga, Santa Cruz de la Sierra, Bolivia",
         whatsapp: "59175666702",
+        imagen: "/sucursales/sc-fidalga/foto1.jpg",
+        imagenes: [
+          "/sucursales/sc-fidalga/foto1.jpg",
+          "/sucursales/sc-fidalga/foto2.jpg",
+          "/sucursales/sc-fidalga/foto3.jpg",
+          "/sucursales/sc-fidalga/foto4.jpg",
+        ],
       },
       {
         id: "sc-cinecenter",
