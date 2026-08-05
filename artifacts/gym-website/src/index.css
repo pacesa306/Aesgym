@@ -157,20 +157,20 @@
 }
 
 @keyframes mobile-nav-vibrate {
-  0%, 84%, 100% { transform: translate3d(0, 0, 0) rotate(0); }
-  86% { transform: translate3d(-1px, 0, 0) rotate(-1deg); }
-  88% { transform: translate3d(1.5px, 0, 0) rotate(1deg); }
-  90% { transform: translate3d(-1px, 0, 0) rotate(-0.7deg); }
-  92% { transform: translate3d(0.5px, 0, 0) rotate(0.4deg); }
-  94% { transform: translate3d(0, 0, 0) rotate(0); }
+  0%, 84%, 100% { transform: translate3d(0, 0, 0) rotate(0) scale(1.03); }
+  86% { transform: translate3d(-1px, 0, 0) rotate(-1deg) scale(1.03); }
+  88% { transform: translate3d(1.5px, 0, 0) rotate(1deg) scale(1.03); }
+  90% { transform: translate3d(-1px, 0, 0) rotate(-0.7deg) scale(1.03); }
+  92% { transform: translate3d(0.5px, 0, 0) rotate(0.4deg) scale(1.03); }
+  94% { transform: translate3d(0, 0, 0) rotate(0) scale(1.03); }
 }
 
 @keyframes mobile-nav-glow {
   0%, 100% {
-    box-shadow: 0 0 8px rgba(220, 38, 38, 0.32), inset 0 1px 0 rgba(255, 50, 50, 0.12);
+    box-shadow: 0 0 12px rgba(220, 38, 38, 0.46), 0 -2px 16px rgba(255, 24, 24, 0.16), inset 0 1px 0 rgba(255, 75, 75, 0.2);
   }
   50% {
-    box-shadow: 0 0 22px rgba(255, 20, 20, 0.66), inset 0 1px 0 rgba(255, 70, 70, 0.3);
+    box-shadow: 0 0 30px rgba(255, 20, 20, 0.82), 0 -4px 24px rgba(255, 35, 35, 0.36), inset 0 1px 0 rgba(255, 110, 110, 0.48);
   }
 }
 
@@ -184,6 +184,7 @@
     animation: mobile-nav-vibrate 3.8s ease-in-out infinite;
     will-change: transform;
     transition: background-color 180ms ease, filter 180ms ease;
+    filter: brightness(1.08) saturate(1.16);
   }
 
   .mobile-bottom-item:nth-child(2) { animation-delay: 0.35s; }
@@ -193,8 +194,9 @@
 
   .mobile-bottom-item:active,
   .mobile-bottom-item-active {
-    background: radial-gradient(circle at center, rgba(220, 38, 38, 0.24), transparent 72%);
-    filter: brightness(1.22);
+    background: radial-gradient(circle at center, rgba(255, 32, 32, 0.34), transparent 72%);
+    filter: brightness(1.3) saturate(1.28);
+    transform: scale(1.05);
   }
 
   .mobile-bottom-item:hover .mobile-bottom-icon,

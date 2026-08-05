@@ -34,7 +34,7 @@ export default function MobileBottomBar() {
                 className="absolute top-0 left-2 right-2 h-[2px] bg-primary rounded-full shadow-[0_0_8px_rgba(220,38,38,0.95),0_0_18px_rgba(255,30,30,0.85)]"
               />
               <Icon
-                size={20}
+                size={21}
                 className="mobile-bottom-icon text-primary"
                 style={{ filter: iconGlow }}
               />
@@ -54,7 +54,7 @@ export default function MobileBottomBar() {
           rel="noopener noreferrer"
           className="mobile-bottom-item mobile-bottom-item-4 flex-1 flex flex-col items-center justify-center py-2.5 gap-1"
         >
-          <FaWhatsapp size={20} className="mobile-bottom-icon text-primary" style={{ filter: iconGlow }} />
+          <FaWhatsapp size={21} className="mobile-bottom-icon text-primary" style={{ filter: iconGlow }} />
           <span className="mobile-bottom-label text-[10px] font-bold uppercase tracking-wider text-primary" style={{ textShadow: '0 0 7px rgba(220,38,38,0.8)' }}>
             WhatsApp
           </span>
