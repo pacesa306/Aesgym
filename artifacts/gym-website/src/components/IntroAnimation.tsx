@@ -152,20 +152,6 @@ export default function IntroAnimation() {
 
           {/* Logo */}
           <div className="flex flex-col items-center gap-5">
-            {/* AE Monogram */}
-            <motion.img
-              src="/logo-bf.png"
-              alt="Bolivia Fitness"
-              width={120}
-              height={120}
-              fetchPriority="high"
-              decoding="sync"
-              className="w-24 h-24 md:w-32 md:h-32 object-contain drop-shadow-[0_0_32px_rgba(255,255,255,0.25)]"
-              initial={{ opacity: 0, scale: 0.7 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.7, ease: 'easeOut' }}
-            />
-
             <motion.div
               className="flex items-center gap-3 font-heading font-black text-3xl md:text-5xl uppercase"
               initial={{ opacity: 0, scale: 0.85 }}
@@ -194,14 +180,6 @@ export default function IntroAnimation() {
               transition={{ duration: 0.5, delay: 0.9 }}
             >
               MISIÓN · VISIÓN · DISCIPLINA
-            </motion.p>
-
-            <motion.p
-              className="text-white/60 text-xl tracking-[0.2em] uppercase text-center mt-1"
-              initial={{ opacity: 0 }} animate={{ opacity: 1 }}
-              transition={{ duration: 0.5, delay: 1.1 }}
-            >
-              Saul Camacho
             </motion.p>
           </div>
         </motion.div>
