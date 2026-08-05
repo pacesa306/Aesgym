@@ -201,6 +201,23 @@ export const ciudades: Ciudad[] = [
         ],
       },
       {
+        id: "lpz-4",
+        nombre: "Sucursal La Paz",
+        direccion: "La Paz",
+        horario: "Lunes a domingo · 10:00–22:00",
+        mapsUrl: "https://maps.app.goo.gl/MJfcYqukPVDNzFes7?g_st=ac",
+        mapsQuery: "Bolivia Fitness La Paz Bolivia",
+        whatsapp: "59175666702",
+        imagen: "/sucursales/lpz-4/foto1.jpg",
+        imagenes: [
+          "/sucursales/lpz-4/foto1.jpg",
+          "/sucursales/lpz-4/foto2.jpg",
+          "/sucursales/lpz-4/foto3.jpg",
+          "/sucursales/lpz-4/foto4.jpg",
+          "/sucursales/lpz-4/foto5.jpg",
+        ],
+      },
+      {
         id: "lpz-2",
         nombre: "Sucursal Miraflores",
         direccion: "Av. Busch 1492, Miraflores, La Paz",
