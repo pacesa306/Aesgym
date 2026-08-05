@@ -20,7 +20,7 @@ export default function BuzonPage() {
     const tipoLabel = tipo === 'queja' ? 'QUEJA' : 'RECOMENDACIÓN';
     const sucursalLabel = sucursal || 'General / Todas las sucursales';
     const lines = [
-      `📋 *${tipoLabel} — AESGYM Bolivia*`,
+      `📋 *${tipoLabel} — Bolivia Fitness*`,
       ``,
       `📍 Sucursal: ${sucursalLabel}`,
       nombre ? `👤 Nombre: ${nombre}` : null,
@@ -47,10 +47,10 @@ export default function BuzonPage() {
             animate={{ opacity: 1, y: 0 }}
             className="mb-8 md:mb-14 text-center"
           >
-            <p className="text-white/50 text-xs uppercase tracking-[0.25em] font-bold mb-2">AESGYM Bolivia</p>
+            <p className="text-white/50 text-xs uppercase tracking-[0.25em] font-bold mb-2">Bolivia Fitness</p>
             <h2 className="text-2xl md:text-3xl font-heading font-black text-white leading-snug">
               Déjanos tu sugerencia para seguir<br />
-              <span className="text-primary">mejorando como gimnasio</span>
+              <span className="text-primary">mejorando cada día</span>
             </h2>
             <p className="text-white/40 text-sm mt-3 leading-relaxed max-w-sm mx-auto">
               Tu opinión es el motor de nuestro crecimiento. Cada mensaje que recibimos es leído y tomado en cuenta por nuestro equipo.
@@ -70,7 +70,7 @@ export default function BuzonPage() {
               </h1>
               <p className="text-gray-400 text-sm leading-relaxed">
                 Cuéntanos qué sucedió o qué te gustaría ver en{' '}
-                <span className="text-primary font-semibold">AESGYM Bolivia</span>.
+                <span className="text-primary font-semibold">Bolivia Fitness</span>.
               </p>
             </div>
 

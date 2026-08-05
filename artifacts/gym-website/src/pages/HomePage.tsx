@@ -447,7 +447,7 @@ export default function HomePage() {
             <div className="absolute -top-10 -right-10 w-48 h-48 rounded-full bg-primary/15 blur-3xl pointer-events-none" />
             <div className="relative flex flex-col gap-4">
               <div>
-                <p className="text-primary text-[10px] font-black tracking-[0.35em] uppercase mb-2 drop-shadow-[0_0_6px_var(--color-primary)]">Zona Fitness Bolivia · SUPLEMENTOS 🇺🇸</p>
+                <p className="text-primary text-[10px] font-black tracking-[0.35em] uppercase mb-2 drop-shadow-[0_0_6px_var(--color-primary)]">Bolivia Fitness · SUPLEMENTOS 🇺🇸</p>
                 <h3 className="text-white font-heading font-black text-2xl leading-tight">
                   Tu suplemento ideal,<br />
                   <span className="text-primary drop-shadow-[0_0_12px_var(--color-primary)]">a un paso del gym.</span>

@@ -77,29 +77,29 @@ const productosGanadorPeso: Producto[] = [
 const productosGorrasMedias: Producto[] = [
   { img: '/accesorios/gorra-dragon-pharma.jpg',     nombre: 'Gorra Dragon Pharma',  precio: '50BS', detalle: 'Camel / Negro',  badge: 'Más vendido', sucursales: TODAS_SUCURSALES },
   { img: '/accesorios/gorra-daddy-aioli-aesgym.jpg',nombre: 'Gorra Daddy Aioli',    precio: '50BS', detalle: 'Negro',          badge: 'Nuevo',       sucursales: TODAS_SUCURSALES },
-  { img: '/accesorios/gorra-daddy-aioli-aesgym.jpg',nombre: 'Gorra AESGYM',         precio: '60BS', detalle: 'Negro',                                sucursales: TODAS_SUCURSALES },
-  { img: '/accesorios/medias-aesgym.jpg',           nombre: 'Medias AESGYM',        precio: '40BS', detalle: 'Blanco / Negro',                       sucursales: TODAS_SUCURSALES },
+  { img: '/accesorios/gorra-daddy-aioli-aesgym.jpg',nombre: 'Gorra Bolivia Fitness', precio: '60BS', detalle: 'Negro',                                sucursales: TODAS_SUCURSALES },
+  { img: '/accesorios/medias-aesgym.jpg',           nombre: 'Medias Bolivia Fitness',precio: '40BS', detalle: 'Blanco / Negro',                       sucursales: TODAS_SUCURSALES },
 ];
 
 const productosShorts: Producto[] = [
-  { img: '/shorts/short-hombre-oliva-gris.jpg',    nombre: 'Short Hombre AESGYM', precio: '150BS', detalle: 'Oliva / Gris',          badge: 'Más vendido', sucursales: TODAS_SUCURSALES },
-  { img: '/shorts/short-hombre-azul-negro.jpg',    nombre: 'Short Hombre AESGYM', precio: '150BS', detalle: 'Azul / Negro',           badge: 'Nuevo',       sucursales: TODAS_SUCURSALES },
-  { img: '/shorts/short-damas-azul-naranja.jpg',   nombre: 'Short Damas AESGYM',  precio: '140BS', detalle: 'Azul / Naranja',                               sucursales: TODAS_SUCURSALES },
-  { img: '/shorts/short-damas-negro-blanco.jpg',   nombre: 'Short Damas AESGYM',  precio: '140BS', detalle: 'Negro / Blanco',                               sucursales: TODAS_SUCURSALES },
+  { img: '/shorts/short-hombre-oliva-gris.jpg',    nombre: 'Short Hombre Bolivia Fitness', precio: '150BS', detalle: 'Oliva / Gris',          badge: 'Más vendido', sucursales: TODAS_SUCURSALES },
+  { img: '/shorts/short-hombre-azul-negro.jpg',    nombre: 'Short Hombre Bolivia Fitness', precio: '150BS', detalle: 'Azul / Negro',           badge: 'Nuevo',       sucursales: TODAS_SUCURSALES },
+  { img: '/shorts/short-damas-azul-naranja.jpg',   nombre: 'Short Damas Bolivia Fitness',  precio: '140BS', detalle: 'Azul / Naranja',                               sucursales: TODAS_SUCURSALES },
+  { img: '/shorts/short-damas-negro-blanco.jpg',   nombre: 'Short Damas Bolivia Fitness',  precio: '140BS', detalle: 'Negro / Blanco',                               sucursales: TODAS_SUCURSALES },
 ];
 
 const productosPoleras: Producto[] = [
-  { img: '/poleras/oversize-aesgym-azul-negro.jpg',    nombre: 'Polera Oversize AESGYM Bodybuilding', precio: '200BS', detalle: 'Azul / Negro',   badge: 'Más vendido', sucursales: TODAS_SUCURSALES },
-  { img: '/poleras/oversize-aesgym-marino.jpg',         nombre: 'Polera Oversize AESGYM Conquer',      precio: '200BS', detalle: 'Azul Marino',                         sucursales: TODAS_SUCURSALES },
-  { img: '/poleras/oversize-aesgym-dragon-negro.jpg',   nombre: 'Polera Oversize AESGYM Dragon Negro', precio: '230BS', detalle: 'Negro',          badge: 'Nuevo',       sucursales: TODAS_SUCURSALES },
+  { img: '/poleras/oversize-aesgym-azul-negro.jpg',    nombre: 'Polera Oversize Bolivia Fitness Bodybuilding', precio: '200BS', detalle: 'Azul / Negro',   badge: 'Más vendido', sucursales: TODAS_SUCURSALES },
+  { img: '/poleras/oversize-aesgym-marino.jpg',         nombre: 'Polera Oversize Bolivia Fitness Conquer',      precio: '200BS', detalle: 'Azul Marino',                         sucursales: TODAS_SUCURSALES },
+  { img: '/poleras/oversize-aesgym-dragon-negro.jpg',   nombre: 'Polera Oversize Bolivia Fitness Dragon Negro', precio: '230BS', detalle: 'Negro',          badge: 'Nuevo',       sucursales: TODAS_SUCURSALES },
   { img: '/poleras/oversize-daddy-aioli.jpg',           nombre: 'Polera Oversize Daddy Aioli',         precio: '90BS',  detalle: 'Gris Oscuro',                         sucursales: TODAS_SUCURSALES },
   { img: '/poleras/oversize-dragon-pharma-blanco.jpg',  nombre: 'Polera Oversize Dragon Pharma',       precio: '230BS', detalle: 'Blanco',                              sucursales: TODAS_SUCURSALES },
 ];
 
 const productosSoleras: Producto[] = [
-  { img: '/soleras/solera-aesgym-black.jpg',              nombre: 'Solera AESGYM Modo Beast On', precio: '180BS', detalle: 'Negro',  badge: 'Más vendido', sucursales: TODAS_SUCURSALES },
-  { img: '/soleras/solera-aesgym-bodybuilding-blue.jpg',  nombre: 'Solera AESGYM Bodybuilding',  precio: '150BS', detalle: 'Azul',   badge: 'Nuevo',       sucursales: TODAS_SUCURSALES },
-  { img: '/soleras/solera-aesgym-bodybuilding-black.jpg', nombre: 'Solera AESGYM Bodybuilding',  precio: '150BS', detalle: 'Negro',                        sucursales: TODAS_SUCURSALES },
+  { img: '/soleras/solera-aesgym-black.jpg',              nombre: 'Solera Bolivia Fitness Modo Beast On', precio: '180BS', detalle: 'Negro',  badge: 'Más vendido', sucursales: TODAS_SUCURSALES },
+  { img: '/soleras/solera-aesgym-bodybuilding-blue.jpg',  nombre: 'Solera Bolivia Fitness Bodybuilding',  precio: '150BS', detalle: 'Azul',   badge: 'Nuevo',       sucursales: TODAS_SUCURSALES },
+  { img: '/soleras/solera-aesgym-bodybuilding-black.jpg', nombre: 'Solera Bolivia Fitness Bodybuilding',  precio: '150BS', detalle: 'Negro',                        sucursales: TODAS_SUCURSALES },
   { img: '/soleras/solera-dragon-pharma.jpg',             nombre: 'Solera Dragon Pharma',        precio: '230BS', detalle: 'Azul Marino',                  sucursales: TODAS_SUCURSALES },
 ];
 
@@ -488,7 +488,7 @@ function ProductModal({ items, index, categoria, onClose, onPrev, onNext, addToC
   };
 
   const handleWhatsApp = () => {
-    const msg = `Hola, vengo de la tienda online de AESGYM Bolivia. Quiero consultar/comprar: ${prod.nombre}.`;
+    const msg = `Hola, vengo de la tienda online de Bolivia Fitness. Quiero consultar/comprar: ${prod.nombre}.`;
     window.location.href = `https://wa.me/59175666702?text=${encodeURIComponent(msg)}`;
   };
 
@@ -683,7 +683,7 @@ function SeccionProductos({ id, titulo, subtitulo, desc, items, categoria, addTo
       </AnimatePresence>
       <div className="container mx-auto px-6 md:px-16">
         <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="mb-5 md:mb-10">
-          <p className="text-primary font-heading font-bold text-sm tracking-widest uppercase mb-3 drop-shadow-[0_0_8px_var(--color-primary)]">Zona Fitness · Catálogo</p>
+          <p className="text-primary font-heading font-bold text-sm tracking-widest uppercase mb-3 drop-shadow-[0_0_8px_var(--color-primary)]">Bolivia Fitness · Catálogo</p>
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
             <h2 className="text-3xl md:text-6xl font-heading font-black text-white leading-none">
               {titulo}<br /><span className="text-primary drop-shadow-[0_0_24px_rgba(220,38,38,0.7)]">{subtitulo}</span>
@@ -725,7 +725,7 @@ export default function ZonaFitnessPage() {
   // Carrito — persistido en localStorage
   const [cart, setCart] = useState<CartItem[]>(() => {
     try {
-      const saved = localStorage.getItem('aesgym_cart');
+      const saved = localStorage.getItem('bf_cart');
       return saved ? JSON.parse(saved) : [];
     } catch { return []; }
   });
@@ -745,7 +745,7 @@ export default function ZonaFitnessPage() {
   const [showBackTop, setShowBackTop] = useState(false);
 
   useEffect(() => {
-    try { localStorage.setItem('aesgym_cart', JSON.stringify(cart)); } catch {}
+    try { localStorage.setItem('bf_cart', JSON.stringify(cart)); } catch {}
   }, [cart]);
 
   useEffect(() => {
@@ -952,12 +952,12 @@ export default function ZonaFitnessPage() {
             <span className="inline-flex items-center gap-1.5 bg-white/5 border border-white/20 rounded-full px-4 py-1.5 text-xs font-black tracking-widest uppercase text-white/70"><MapPin size={12} /> Dentro del gym</span>
           </motion.div>
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.05 }} className="mb-6">
-            <p className="text-primary font-heading font-bold text-sm tracking-widest uppercase mb-3 drop-shadow-[0_0_8px_var(--color-primary)]">AESGYM · Partner Oficial de Suplementación</p>
+            <p className="text-primary font-heading font-bold text-sm tracking-widest uppercase mb-3 drop-shadow-[0_0_8px_var(--color-primary)]">Bolivia Fitness · Suplementación Deportiva</p>
             <h1 className="text-5xl md:text-7xl font-heading font-black text-white leading-[0.9] drop-shadow-[0_2px_16px_rgba(255,255,255,0.15)] mb-2">ZONA</h1>
             <h1 className="text-5xl md:text-7xl font-heading font-black leading-[0.9] mb-5">
               <span className="text-primary drop-shadow-[0_0_24px_rgba(220,38,38,0.8)]">FITNESS</span><span className="text-white"> BOLIVIA</span>
             </h1>
-            <p className="text-white/65 text-base leading-relaxed max-w-xl">La tienda de suplementación deportiva dentro de AESGYM. Las mejores marcas internacionales y nacionales con asesoría experta.</p>
+            <p className="text-white/65 text-base leading-relaxed max-w-xl">La tienda de suplementación deportiva de Bolivia Fitness. Las mejores marcas internacionales y nacionales con asesoría experta.</p>
           </motion.div>
           <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.12 }} className="grid grid-cols-3 gap-3 mb-8 max-w-lg">
             {[{ valor: '7', label: 'Sucursales' },{ valor: '+50', label: 'Marcas' },{ valor: '100%', label: 'Originales' }].map(s => (
@@ -1111,7 +1111,7 @@ export default function ZonaFitnessPage() {
       <section id="proteinas" className="pt-16 pb-16 md:pb-28 bg-[#050505] scroll-mt-24">
         <div className="container mx-auto px-6 md:px-16">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="mb-5 md:mb-10">
-            <p className="text-primary font-heading font-bold text-sm tracking-widest uppercase mb-3 drop-shadow-[0_0_8px_var(--color-primary)]">Zona Fitness · Catálogo</p>
+            <p className="text-primary font-heading font-bold text-sm tracking-widest uppercase mb-3 drop-shadow-[0_0_8px_var(--color-primary)]">Bolivia Fitness · Catálogo</p>
             <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
               <h2 className="text-3xl md:text-6xl font-heading font-black text-white leading-none">
                 SUPLEMENTACIÓN<br /><span className="text-primary drop-shadow-[0_0_24px_rgba(220,38,38,0.7)]">PROFESIONAL</span>
@@ -1163,25 +1163,25 @@ export default function ZonaFitnessPage() {
 
       {/* ── SOLERAS ──────────────────────────────────────── */}
       <SeccionProductos id="soleras" titulo="SOLE" subtitulo="RAS"
-        desc="Soleras AESGYM y Dragon Pharma. Entrena con estilo y representa tu gym."
+        desc="Soleras Bolivia Fitness y Dragon Pharma. Entrena con estilo y representa tu marca."
         items={productosSoleras} categoria="Soleras"
         addToCart={addToCart} onOpenCart={() => setCartOpen(true)} onOpenGift={openGiftModal} />
 
       {/* ── POLERAS ──────────────────────────────────────── */}
       <SeccionProductos id="poleras" titulo="POLE" subtitulo="RAS"
-        desc="Poleras Oversize AESGYM y Dragon Pharma. Comodidad y estilo para dentro y fuera del gym."
+        desc="Poleras Oversize Bolivia Fitness y Dragon Pharma. Comodidad y estilo para dentro y fuera del gym."
         items={productosPoleras} categoria="Poleras"
         addToCart={addToCart} onOpenCart={() => setCartOpen(true)} onOpenGift={openGiftModal} />
 
       {/* ── SHORTS ───────────────────────────────────────── */}
       <SeccionProductos id="shorts" titulo="SHOR" subtitulo="TS"
-        desc="Shorts AESGYM para hombre y damas. Ligereza y estilo para cada entrenamiento."
+        desc="Shorts Bolivia Fitness para hombre y damas. Ligereza y estilo para cada entrenamiento."
         items={productosShorts} categoria="Shorts"
         addToCart={addToCart} onOpenCart={() => setCartOpen(true)} onOpenGift={openGiftModal} />
 
       {/* ── GORRAS & MEDIAS ──────────────────────────────── */}
       <SeccionProductos id="gorras-medias" titulo="GORRAS" subtitulo="& MEDIAS"
-        desc="Gorras y medias AESGYM, Dragon Pharma y Daddy Aioli. El detalle que completa tu look."
+        desc="Gorras y medias Bolivia Fitness, Dragon Pharma y Daddy Aioli. El detalle que completa tu look."
         items={productosGorrasMedias} categoria="Gorras & Medias"
         addToCart={addToCart} onOpenCart={() => setCartOpen(true)} onOpenGift={openGiftModal} />
 
@@ -1190,7 +1190,7 @@ export default function ZonaFitnessPage() {
         <div className="container mx-auto px-6 md:px-16">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-10">
             {[
-              { icon: <MapPin size={22} className="text-primary" />, titulo: 'Dentro del Gym', desc: 'Disponible en las 7 sucursales AESGYM. Compra antes o después de entrenar sin salir.' },
+              { icon: <MapPin size={22} className="text-primary" />, titulo: 'En las sucursales', desc: 'Disponible en las 7 sucursales Bolivia Fitness. Compra antes o después de entrenar sin salir.' },
               { icon: <Clock size={22} className="text-primary" />, titulo: 'Mismo Horario que el Gym', desc: 'Atención durante todo el horario de apertura de cada sucursal. Sin citas previas.' },
               { icon: <Star size={22} className="text-primary" />, titulo: 'Asesoría Experta Gratis', desc: 'Nuestros asesores te ayudan a elegir el suplemento ideal según tu objetivo.' },
             ].map((item, i) => (
@@ -1210,7 +1210,7 @@ export default function ZonaFitnessPage() {
       <section className="py-16 md:py-28">
         <div className="container mx-auto px-6 md:px-16">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="mb-10 md:mb-16">
-            <p className="text-primary font-heading font-bold text-sm tracking-widest uppercase mb-3 drop-shadow-[0_0_8px_var(--color-primary)]">Zona Fitness · Catálogo Completo</p>
+            <p className="text-primary font-heading font-bold text-sm tracking-widest uppercase mb-3 drop-shadow-[0_0_8px_var(--color-primary)]">Bolivia Fitness · Catálogo Completo</p>
             <h2 className="text-4xl md:text-5xl font-heading font-bold text-white">NUESTRAS <span className="text-primary drop-shadow-[0_0_18px_var(--color-primary)]">CATEGORÍAS</span></h2>
             <p className="text-white/50 text-sm mt-3 max-w-lg">Toca cualquier categoría para ver los productos disponibles.</p>
           </motion.div>
@@ -1269,9 +1269,9 @@ export default function ZonaFitnessPage() {
       <section className="py-16 md:py-28">
         <div className="container mx-auto px-6 md:px-16">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="mb-8 md:mb-14">
-            <p className="text-primary font-heading font-bold text-sm tracking-widest uppercase mb-3 drop-shadow-[0_0_8px_var(--color-primary)]">Zona Fitness · Ubicaciones</p>
+            <p className="text-primary font-heading font-bold text-sm tracking-widest uppercase mb-3 drop-shadow-[0_0_8px_var(--color-primary)]">Bolivia Fitness · Ubicaciones</p>
             <h2 className="text-4xl font-heading font-bold text-white">ENCUÉNTRANOS EN <span className="text-primary drop-shadow-[0_0_18px_var(--color-primary)]">TU SUCURSAL</span></h2>
-            <p className="text-white/50 text-sm mt-3 max-w-lg">La tienda está disponible dentro de todas las sucursales AESGYM.</p>
+            <p className="text-white/50 text-sm mt-3 max-w-lg">La tienda está disponible dentro de todas las sucursales Bolivia Fitness.</p>
           </motion.div>
           <div className="flex flex-col gap-2 md:gap-4 mb-10 md:mb-16">
             {[
@@ -1300,7 +1300,7 @@ export default function ZonaFitnessPage() {
             <div className="absolute -top-16 -right-16 w-56 h-56 rounded-full bg-primary/12 blur-3xl pointer-events-none" />
             <div className="absolute -bottom-16 -left-16 w-44 h-44 rounded-full bg-primary/8 blur-2xl pointer-events-none" />
             <div className="relative">
-              <p className="text-primary text-[10px] font-black tracking-[0.4em] uppercase mb-3 drop-shadow-[0_0_6px_var(--color-primary)]">Zona Fitness Bolivia · Partner Oficial AESGYM</p>
+              <p className="text-primary text-[10px] font-black tracking-[0.4em] uppercase mb-3 drop-shadow-[0_0_6px_var(--color-primary)]">Bolivia Fitness · Tienda Oficial</p>
               <h3 className="text-white font-heading font-black text-2xl md:text-3xl leading-tight mb-3">Tu suplemento ideal,<br /><span className="text-primary drop-shadow-[0_0_14px_var(--color-primary)]">a un paso del gym.</span></h3>
               <p className="text-white/55 text-sm leading-relaxed mb-6 max-w-md">Síguenos en Instagram para ver productos, precios y promociones exclusivas.</p>
               <div className="flex flex-col gap-3 max-w-sm">

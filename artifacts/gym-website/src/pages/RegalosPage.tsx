@@ -100,7 +100,7 @@ export default function RegalosPage() {
 
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.06 }}>
             <p className="text-primary font-heading font-bold text-sm tracking-widest uppercase mb-3 drop-shadow-[0_0_8px_var(--color-primary)]">
-              AESGYM · Zona Fitness Bolivia
+              Bolivia Fitness
             </p>
             <h1 className="text-5xl md:text-7xl font-heading font-black text-white leading-[0.9] mb-2">
               REGALO
@@ -109,7 +109,7 @@ export default function RegalosPage() {
               <span className="text-primary drop-shadow-[0_0_24px_rgba(220,38,38,0.8)]">GRATIS</span>
             </h1>
             <p className="text-white/65 text-base leading-relaxed max-w-xl mb-6">
-              Lleva cualquier producto de la tienda Zona Fitness AESGYM y escoge uno de estos regalos gratis.
+              Lleva cualquier producto de la tienda Bolivia Fitness y escoge uno de estos regalos gratis.
               Válido en las <span className="text-white font-bold">7 sucursales</span>.
             </p>
           </motion.div>
@@ -141,7 +141,7 @@ export default function RegalosPage() {
             </h3>
             <ol className="flex flex-col gap-4">
               {[
-                { n: '1', titulo: 'Compra un producto en Zona Fitness', desc: 'Cualquier suplemento, ropa o accesorio en cualquier sucursal AESGYM.' },
+                { n: '1', titulo: 'Compra un producto en Bolivia Fitness', desc: 'Cualquier suplemento, ropa o accesorio en cualquier sucursal Bolivia Fitness.' },
                 { n: '2', titulo: 'Elige tu regalo gratis', desc: 'Selecciona uno de los 5 regalos disponibles de esta página.' },
                 { n: '3', titulo: 'Recíbelo en recepción', desc: 'Muestra tu compra y menciona el plan "Regalo Gratis" al momento del pago.' },
               ].map(step => (
@@ -164,7 +164,7 @@ export default function RegalosPage() {
 
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="mb-8 md:mb-12">
             <p className="text-primary font-heading font-bold text-sm tracking-widest uppercase mb-3 drop-shadow-[0_0_8px_var(--color-primary)]">
-              Zona Fitness · Regalos Disponibles
+              Bolivia Fitness · Regalos Disponibles
             </p>
             <h2 className="text-4xl md:text-5xl font-heading font-black text-white leading-none">
               ELIGE TU <span className="text-primary drop-shadow-[0_0_18px_var(--color-primary)]">REGALO</span>
@@ -242,7 +242,7 @@ export default function RegalosPage() {
 
                 {/* Botón Reclamar debajo de cada regalo */}
                 <a
-                  href={`https://wa.me/59175666702?text=${encodeURIComponent(`¡Hola! Quiero reclamar mi regalo gratis 🎁 con mi compra en Zona Fitness AESGYM\n\n🎁 Regalo elegido: ${r.nombre}`)}`}
+                  href={`https://wa.me/59175666702?text=${encodeURIComponent(`¡Hola! Quiero reclamar mi regalo gratis 🎁 con mi compra en Bolivia Fitness\n\n🎁 Regalo elegido: ${r.nombre}`)}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="mt-2 flex items-center justify-center gap-2 bg-[#22c55e] hover:bg-[#16a34a] text-white font-black py-2.5 px-3 rounded-xl tracking-wide text-xs transition-all active:scale-[0.97] shadow-[0_0_16px_rgba(34,197,94,0.4)] hover:shadow-[0_0_28px_rgba(34,197,94,0.7)]"
@@ -301,7 +301,7 @@ export default function RegalosPage() {
             </button>
 
             <p className="text-white/25 text-[10px] text-center leading-relaxed">
-              Sujeto a disponibilidad. Válido con compra de cualquier producto en Zona Fitness AESGYM.
+              Sujeto a disponibilidad. Válido con compra de cualquier producto en Bolivia Fitness.
             </p>
           </motion.div>
         </div>
@@ -320,7 +320,7 @@ export default function RegalosPage() {
             <div className="relative flex flex-col md:flex-row md:items-center md:justify-between gap-6">
               <div>
                 <p className="text-primary text-[10px] font-black tracking-[0.35em] uppercase mb-2 drop-shadow-[0_0_6px_var(--color-primary)]">
-                  Zona Fitness Bolivia · Tienda Oficial
+                  Bolivia Fitness · Tienda Oficial
                 </p>
                 <h3 className="text-white font-heading font-black text-2xl md:text-3xl leading-tight mb-2">
                   ¿Todavía no has visto<br />

@@ -168,7 +168,7 @@ function buildBreadcrumb(location: string) {
     const labels: Record<string, string> = {
       '/sucursales': 'Sucursales', '/precios': 'Precios y Planes',
       '/inscripcion': 'Inscríbete',
-      '/suplementos': 'Zona Fitness', '/redes': 'Redes Sociales', '/buzon': 'Buzón',
+      '/suplementos': 'Bolivia Fitness', '/redes': 'Redes Sociales', '/buzon': 'Buzón',
     };
     if (labels[location]) crumbs.push({ name: labels[location], href: location });
   }
