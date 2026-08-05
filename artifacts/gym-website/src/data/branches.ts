@@ -186,6 +186,21 @@ export const ciudades: Ciudad[] = [
         ],
       },
       {
+        id: "lpz-safer",
+        nombre: "Torres Safer",
+        direccion: "Torres Safer, La Paz",
+        horario: "Lunes a domingo · 10:00–22:00",
+        mapsUrl: "https://maps.app.goo.gl/FqCkWHKU3qzp2GWy5?g_st=ac",
+        mapsQuery: "Torres Safer La Paz Bolivia",
+        whatsapp: "59175666702",
+        imagen: "/sucursales/lpz-safer/foto1.jpg",
+        imagenes: [
+          "/sucursales/lpz-safer/foto1.jpg",
+          "/sucursales/lpz-safer/foto2.jpg",
+          "/sucursales/lpz-safer/foto3.jpg",
+        ],
+      },
+      {
         id: "lpz-2",
         nombre: "Sucursal Miraflores",
         direccion: "Av. Busch 1492, Miraflores, La Paz",
