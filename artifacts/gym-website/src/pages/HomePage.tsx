@@ -39,7 +39,7 @@ export default function HomePage() {
         <div className="relative z-10 flex min-h-[calc(100svh-5.5rem)] flex-col justify-between px-6 pb-9 pt-10 md:px-16 md:pb-14 md:pt-16">
           <div className="flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.3em] text-white/75 md:text-xs">
             <span className="h-px w-10 bg-primary shadow-[0_0_10px_rgba(220,38,38,0.9)]" />
-            <span>Santa Cruz de la Sierra · Bolivia</span>
+            <span>Santa Cruz de la Sierra · Bolivia🇧🇴</span>
           </div>
 
           <div className="max-w-4xl">
@@ -66,8 +66,7 @@ export default function HomePage() {
               transition={{ delay: 0.42, duration: 0.6 }}
               className="mt-6 max-w-xl text-sm leading-relaxed text-white/75 md:text-lg"
             >
-              Suplementos y productos deportivos americanos importados directamente de EE.UU.
-              Bolivia Fitness — las mejores marcas al mejor precio.
+              REPRESENTANTES OFICIALES DE SUPLEMENTOS AMERICANOS 🇺🇸
             </motion.p>
 
             <motion.div
@@ -189,7 +188,7 @@ export default function HomePage() {
             {/* Quiénes somos */}
             <div className="mb-6">
               <p className="text-white text-base md:text-lg leading-relaxed font-medium drop-shadow-[0_1px_4px_rgba(255,255,255,0.2)]">
-                Somos una empresa boliviana especializada en la importación y venta de suplementos y productos deportivos americanos.
+                Somos una empresa boliviana especializada en la importación y venta de suplementos y productos americanos.
               </p>
             </div>
 
