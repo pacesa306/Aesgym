@@ -33,6 +33,41 @@ const REGALOS = [
     valor: 'Bs 50',
     badge: 'Exclusiva',
   },
+  {
+    img: '/promos/crew-polera.jpg',
+    nombre: 'Polera Crew',
+    detalle: 'Bolivia Fitness CREW — Edición limitada',
+    valor: 'Bs 80',
+    badge: 'Edición Limitada',
+  },
+  {
+    img: '/promos/crew-shaker.jpg',
+    nombre: 'Shaker Crew',
+    detalle: 'Bolivia Fitness CREW — Rojo o Negro',
+    valor: 'Bs 45',
+    badge: 'Nuevo',
+  },
+  {
+    img: '/promos/crew-gorra.jpg',
+    nombre: 'Gorra Crew',
+    detalle: 'Bolivia Fitness CREW — Snapback negra',
+    valor: 'Bs 55',
+    badge: 'Nuevo',
+  },
+  {
+    img: '/promos/crew-croptop.jpg',
+    nombre: 'Crop Top Crew',
+    detalle: 'Bolivia Fitness CREW — Edición femenina',
+    valor: 'Bs 70',
+    badge: 'Nuevo',
+  },
+  {
+    img: '/promos/crew-medias.jpg',
+    nombre: 'Medias Crew',
+    detalle: 'Bolivia Fitness CREW — Par negro',
+    valor: 'Bs 25',
+    badge: 'Nuevo',
+  },
 ];
 
 export default function RegalosPage() {
@@ -111,7 +146,7 @@ export default function RegalosPage() {
           <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.12 }}
             className="grid grid-cols-3 gap-3 mb-8 max-w-sm">
             {[
-              { valor: '4', label: 'Regalos disponibles' },
+              { valor: '9', label: 'Regalos disponibles' },
               { valor: '7', label: 'Sucursales' },
               { valor: '100%', label: 'Gratis' },
             ].map(s => (
@@ -135,7 +170,7 @@ export default function RegalosPage() {
             <ol className="flex flex-col gap-4">
               {[
                 { n: '1', titulo: 'Compra un producto en Zona Fitness', desc: 'Cualquier suplemento, ropa o accesorio en cualquier sucursal AESGYM.' },
-                { n: '2', titulo: 'Elige tu regalo gratis', desc: 'Selecciona uno de los 4 regalos disponibles de esta página.' },
+                { n: '2', titulo: 'Elige tu regalo gratis', desc: 'Selecciona uno de los 9 regalos disponibles de esta página.' },
                 { n: '3', titulo: 'Recíbelo en recepción', desc: 'Muestra tu compra y menciona el plan "Regalo Gratis" al momento del pago.' },
               ].map(step => (
                 <li key={step.n} className="flex items-start gap-4">
@@ -168,7 +203,7 @@ export default function RegalosPage() {
           </motion.div>
 
           {/* Grid regalos */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 mb-8 md:mb-12">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 md:gap-6 mb-8 md:mb-12">
             {REGALOS.map((r, i) => (
               <motion.div
                 key={r.nombre}
