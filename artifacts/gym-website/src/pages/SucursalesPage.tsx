@@ -174,7 +174,12 @@ export default function SucursalesPage() {
                             initial={{ opacity: 0, y: 16 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ delay: si * 0.07, ease: [0.4, 0, 0.2, 1] }}
+                            className="relative pt-3"
                           >
+                            {/* Badge TIENDAS */}
+                            <span className="absolute top-0 left-3 z-10 bg-primary text-black text-[9px] font-black uppercase tracking-[0.2em] px-2.5 py-[3px] rounded-full shadow-[0_0_10px_rgba(220,38,38,0.9),0_0_22px_rgba(220,38,38,0.5)] border border-red-400/40 select-none">
+                              TIENDAS
+                            </span>
                             <Link
                               href={`/sucursales/${s.id}`}
                               className="block rounded-xl border border-primary/30 bg-zinc-900/70 overflow-hidden group shadow-[0_0_16px_rgba(220,38,38,0.1)] hover:border-primary/75 hover:shadow-[0_0_28px_rgba(220,38,38,0.25),0_0_48px_rgba(220,38,38,0.08)] transition-all duration-300 cursor-pointer"
