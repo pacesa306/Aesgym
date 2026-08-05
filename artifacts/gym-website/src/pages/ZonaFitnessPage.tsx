@@ -41,6 +41,10 @@ const productosQuemaGrasa: Producto[] = [
   { img: '/quema-grasa/lipo6-diuretic-nutrex.webp',nombre: 'Lipo6 Diuretic Nutrex', precio: '280BS', detalle: '80 Cps',   sucursales: ['Banzer','Centro','Radial 17','Satélite'] },
   { img: '/quema-grasa/bpi-cla-carnitina.webp',    nombre: 'BPI CLA+Carnitina',     precio: '350BS', detalle: '50 Serv.', sucursales: ['Banzer','Centro','Radial 17','Piraí'] },
   { img: '/quema-grasa/lipo6-hers-nutrex.webp',    nombre: 'Lipo6 Hers Nutrex',     precio: '250BS', detalle: '60 Cps',   sucursales: ['Banzer','Centro','Satélite'] },
+  { img: '/quema-grasa/black-viper-dragon.jpg',    nombre: 'Black Viper Dragon Pharma', precio: 'Consultar', detalle: '80 cápsulas · Energía y quema', badge: 'Nuevo', sucursales: TODAS_SUCURSALES },
+  { img: '/quema-grasa/l-carnitine-liquid-shots.jpg', nombre: 'L-Carnitine Liquid Shots ProSupps', precio: 'Consultar', detalle: '31 Serv. · Berry · Sin cafeína', sucursales: TODAS_SUCURSALES },
+  { img: '/quema-grasa/dryup-dragon.jpg',          nombre: 'DryUp Dragon Pharma',    precio: 'Consultar', detalle: '80 cápsulas · Diurético', sucursales: TODAS_SUCURSALES },
+  { img: '/quema-grasa/cla-3000-prosupps.jpg',     nombre: 'CLA 3000 ProSupps',      precio: 'Consultar', detalle: '90 cápsulas · Control de peso', badge: 'Nuevo', sucursales: TODAS_SUCURSALES },
 ];
 
 const productosAminoacidos: Producto[] = [
@@ -57,14 +61,20 @@ const productosAminoacidos: Producto[] = [
     sucursales: ['Banzer','Centro','Radial 17','Piraí'] },
   { img: '/aminoacidos/amino-charge-scitec-new.jpg',    nombre: 'Amino Charge Scitec',    precio: '410BS', detalle: '570gr · 30 Serv.',
     sucursales: ['Banzer','Centro','Radial 17','Satélite','Melchor Pinto'] },
-  { img: '/aminoacidos/creatina-insane-labz.webp',   nombre: 'Creatina Insane Labz',   precio: '350BS', detalle: '60 Serv.',
-    sucursales: ['Banzer','Centro','Radial 17'] },
-  { img: '/aminoacidos/creatina-nutrex.webp',        nombre: 'Creatina Nutrex',        precio: '350BS', detalle: '300gr',
+];
+
+const productosCreatina: Producto[] = [
+  { img: '/creatina/creatina-dragon-grape.jpg', nombre: 'Creatina Monohidratada Dragon Pharma', precio: 'Consultar', detalle: '300gr · Uva · 45 Serv.',
     badge: 'Más vendido', sucursales: TODAS_SUCURSALES,
-    variantes: [{ precio: '350BS', detalle: '300gr' }, { precio: '750BS', detalle: '1000gr · 200 Serv.' }] },
-  { img: '/aminoacidos/creatina-dragon-pharma.webp', nombre: 'Creatina Dragon Pharma', precio: '400BS', detalle: '300gr',
+    variantes: [{ precio: 'Consultar', detalle: '300gr · Uva · 45 Serv.' }] },
+  { img: '/creatina/creatina-dragon-monohydrate.jpg', nombre: 'Creatina Monohidratada Dragon Pharma', precio: 'Consultar', detalle: '300gr · Sin sabor · 45 Serv.',
     sucursales: TODAS_SUCURSALES,
-    variantes: [{ precio: '400BS', detalle: '300gr' }, { precio: '850BS', detalle: '1000gr · 200 Serv.' }] },
+    variantes: [{ precio: 'Consultar', detalle: '300gr · Sin sabor · 45 Serv.' }] },
+  { img: '/creatina/creatina-prosupps-monohydrate.jpg', nombre: 'Creatina Monohidratada ProSupps', precio: 'Consultar', detalle: '1000gr · 200 Serv.',
+    badge: 'Nuevo', sucursales: TODAS_SUCURSALES,
+    variantes: [{ precio: 'Consultar', detalle: '1000gr · 200 Serv.' }] },
+  { img: '/creatina/atp-force-dragon.jpg', nombre: 'ATP Force Dragon Pharma', precio: 'Consultar', detalle: '30 Serv. · Fuerza y recuperación',
+    badge: 'Nuevo', sucursales: TODAS_SUCURSALES },
 ];
 
 const productosGanadorPeso: Producto[] = [
@@ -133,6 +143,7 @@ const catalogoCompleto = [
   ...productos.map(p           => ({ ...p, categoria: 'Proteína',       seccion: 'proteinas' })),
   ...productosPreentrenos.map(p=> ({ ...p, categoria: 'Pre-Entrenos',   seccion: 'pre-entrenos' })),
   ...productosGanadorPeso.map(p=> ({ ...p, categoria: 'Ganador de Peso',seccion: 'ganador-de-peso' })),
+  ...productosCreatina.map(p   => ({ ...p, categoria: 'Creatina',       seccion: 'creatina' })),
   ...productosAminoacidos.map(p=> ({ ...p, categoria: 'Aminoácidos',    seccion: 'aminoacidos' })),
   ...productosQuemaGrasa.map(p => ({ ...p, categoria: 'Quema Grasa',    seccion: 'quema-grasa' })),
   ...productosSoleras.map(p    => ({ ...p, categoria: 'Soleras',        seccion: 'soleras' })),
@@ -158,7 +169,7 @@ const FILTROS_RAPIDOS = [
   { label: 'Proteínas',         id: 'proteinas' },
   { label: 'Pre-Entrenos',      id: 'pre-entrenos' },
   { label: 'Aminoácidos',       id: 'aminoacidos' },
-  { label: 'Creatina',          id: 'aminoacidos' },
+  { label: 'Creatina',          id: 'creatina' },
   { label: 'Quemadores',        id: 'quema-grasa' },
   { label: 'Ganadores',         id: 'ganador-de-peso' },
   { label: 'Soleras',           id: 'soleras' },
@@ -988,7 +999,8 @@ export default function ZonaFitnessPage() {
 
       <SeccionProductos id="pre-entrenos" titulo="PRE" subtitulo="ENTRENOS" desc="Energía explosiva, foco mental y pump extremo. Las mejores marcas americanas." items={productosPreentrenos} categoria="Pre-Entrenos" addToCart={addToCart} onOpenCart={() => setCartOpen(true)} onOpenGift={openGiftModal} />
       <SeccionProductos id="ganador-de-peso" titulo="GANADOR" subtitulo="DE PESO" desc="Hipercalóricos y mass gainers para maximizar tu volumen." items={productosGanadorPeso} categoria="Ganador de Peso" addToCart={addToCart} onOpenCart={() => setCartOpen(true)} onOpenGift={openGiftModal} />
-      <SeccionProductos id="aminoacidos" titulo="AMINO" subtitulo="ÁCIDOS" desc="BCAA, EAA, glutamina y creatina. Recuperación óptima." items={productosAminoacidos} categoria="Aminoácidos" addToCart={addToCart} onOpenCart={() => setCartOpen(true)} onOpenGift={openGiftModal} />
+      <SeccionProductos id="creatina" titulo="CREA" subtitulo="TINA" desc="Creatina monohidratada y fórmulas avanzadas para potenciar fuerza, rendimiento y recuperación." items={productosCreatina} categoria="Creatina" addToCart={addToCart} onOpenCart={() => setCartOpen(true)} onOpenGift={openGiftModal} />
+      <SeccionProductos id="aminoacidos" titulo="AMINO" subtitulo="ÁCIDOS" desc="BCAA, EAA y glutamina para una recuperación óptima." items={productosAminoacidos} categoria="Aminoácidos" addToCart={addToCart} onOpenCart={() => setCartOpen(true)} onOpenGift={openGiftModal} />
       <SeccionProductos id="quema-grasa" titulo="QUEMA" subtitulo="GRASA" desc="Termogénicos, fat burners y L-Carnitina para definición." items={productosQuemaGrasa} categoria="Quema Grasa" addToCart={addToCart} onOpenCart={() => setCartOpen(true)} onOpenGift={openGiftModal} />
       <SeccionProductos id="soleras" titulo="SOLE" subtitulo="RAS" desc="Entrena con estilo y representa tu marca." items={productosSoleras} categoria="Soleras" addToCart={addToCart} onOpenCart={() => setCartOpen(true)} onOpenGift={openGiftModal} />
       <SeccionProductos id="poleras" titulo="POLE" subtitulo="RAS" desc="Comodidad y estilo para dentro y fuera del gym." items={productosPoleras} categoria="Poleras" addToCart={addToCart} onOpenCart={() => setCartOpen(true)} onOpenGift={openGiftModal} />
