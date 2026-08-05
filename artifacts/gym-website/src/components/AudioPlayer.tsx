@@ -15,7 +15,9 @@ const AUDIO_SRC = `${BASE}/music/background.mp3`;
 
 // ─── Singleton creado al parsear el módulo ────────────────────────────────
 const audio = new Audio(AUDIO_SRC);
-audio.preload = 'auto';
+// Do not compete with the first paint; play() still loads it when autoplay is
+// allowed or when the user makes the first interaction.
+audio.preload = 'none';
 audio.volume = 0.18;
 audio.loop   = true;
 

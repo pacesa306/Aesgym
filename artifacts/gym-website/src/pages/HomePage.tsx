@@ -19,7 +19,7 @@ export default function HomePage() {
           muted
           loop
           playsInline
-          preload="auto"
+          preload="metadata"
           poster="/hero-promocion-poster.webp"
           aria-hidden="true"
           src="/hero-promocion.mp4"
