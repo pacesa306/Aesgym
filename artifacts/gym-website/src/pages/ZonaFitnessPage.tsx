@@ -400,9 +400,9 @@ function ProductModal({ items, index, categoria, onClose, onPrev, onNext, addToC
 
   return (
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }}
-      className="fixed inset-0 z-[100] bg-[#030303]/95 backdrop-blur-md flex items-center justify-center p-4 md:p-8" onClick={onClose}>
+      className="fixed inset-0 z-[100] bg-[#030303]/95 backdrop-blur-md flex items-center justify-center p-2 sm:p-4 md:p-8" onClick={onClose}>
       <motion.div initial={{ scale: 0.95, opacity: 0, y: 20 }} animate={{ scale: 1, opacity: 1, y: 0 }} exit={{ scale: 0.95, opacity: 0, y: 20 }} transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-        className="relative w-full max-w-5xl bg-[#080808] border border-white/10 rounded-3xl overflow-hidden shadow-[0_0_100px_rgba(0,0,0,1)] flex flex-col md:flex-row max-h-[95vh]"
+        className="relative w-full max-w-5xl bg-[#080808] border border-white/10 rounded-2xl md:rounded-3xl overflow-hidden shadow-[0_0_100px_rgba(0,0,0,1)] flex flex-col md:flex-row max-h-[calc(100dvh-1rem)] md:max-h-[95vh]"
         onClick={e => e.stopPropagation()}>
         
         <button onClick={onClose} className="absolute top-4 right-4 z-50 w-10 h-10 rounded-full bg-black/50 border border-white/10 flex items-center justify-center text-white/50 hover:text-white hover:bg-white/10 transition-all backdrop-blur-md" aria-label="Cerrar">
@@ -410,7 +410,7 @@ function ProductModal({ items, index, categoria, onClose, onPrev, onNext, addToC
         </button>
 
         {/* Imagen */}
-        <div className="relative w-full md:w-[55%] bg-gradient-to-b from-[#0a0a0a] to-[#030303] shrink-0 flex items-center justify-center min-h-[300px] border-b md:border-b-0 md:border-r border-white/5 p-8">
+        <div className="relative w-full h-[22vh] min-h-[190px] max-h-[240px] md:h-auto md:min-h-[300px] md:max-h-none md:w-[55%] bg-gradient-to-b from-[#0a0a0a] to-[#030303] shrink-0 flex items-center justify-center border-b md:border-b-0 md:border-r border-white/5 p-4 md:p-8">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.03)_0%,transparent_70%)] pointer-events-none" />
           
           {prod.badge && (
@@ -421,7 +421,7 @@ function ProductModal({ items, index, categoria, onClose, onPrev, onNext, addToC
           
           <AnimatePresence mode="wait">
             <motion.img key={prod.img} initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }} transition={{ duration: 0.3 }}
-              src={prod.img} alt={prod.nombre} className="w-full h-full object-contain max-h-[40vh] md:max-h-[600px] drop-shadow-[0_20px_40px_rgba(0,0,0,0.8)] relative z-10" />
+              src={prod.img} alt={prod.nombre} className="w-full h-full object-contain max-h-[20vh] md:max-h-[600px] drop-shadow-[0_20px_40px_rgba(0,0,0,0.8)] relative z-10" />
           </AnimatePresence>
 
           <div className="absolute top-1/2 -translate-y-1/2 left-0 right-0 flex justify-between px-4 pointer-events-none z-20">
@@ -432,59 +432,59 @@ function ProductModal({ items, index, categoria, onClose, onPrev, onNext, addToC
         </div>
 
         {/* Info */}
-        <div className="flex-1 flex flex-col justify-between p-6 md:p-10 overflow-y-auto bg-[#050505]">
+        <div className="flex-1 min-h-0 flex flex-col justify-between p-4 sm:p-5 md:p-10 overflow-y-auto bg-[#050505]">
           <div>
-            <p className="text-primary font-heading text-[10px] font-black tracking-[0.3em] uppercase mb-3 flex items-center gap-2">
+            <p className="text-primary font-heading text-[9px] md:text-[10px] font-black tracking-[0.3em] uppercase mb-1.5 md:mb-3 flex items-center gap-2">
               <span className="w-4 h-px bg-primary"></span> {categoria}
             </p>
             <AnimatePresence mode="wait">
               <motion.h2 key={prod.nombre} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }}
-                className="text-white font-heading font-black text-3xl md:text-4xl leading-tight mb-4">{prod.nombre}</motion.h2>
+                className="text-white font-heading font-black text-2xl sm:text-3xl md:text-4xl leading-[1.05] mb-2 md:mb-4">{prod.nombre}</motion.h2>
             </AnimatePresence>
-            <p className="text-white/50 text-sm md:text-base leading-relaxed mb-6 font-sans">{detalleMostrar}</p>
+            <p className="text-white/50 text-xs sm:text-sm md:text-base leading-snug md:leading-relaxed mb-3 md:mb-6 font-sans">{detalleMostrar}</p>
 
             {/* Precio */}
-            <div className="mb-8">
-              <p className="text-4xl md:text-5xl font-heading font-black text-white drop-shadow-[0_0_24px_rgba(220,38,38,0.4)]">
+            <div className="mb-3 md:mb-8">
+              <p className="text-3xl sm:text-4xl md:text-5xl font-heading font-black text-white drop-shadow-[0_0_24px_rgba(220,38,38,0.4)]">
                 {precioMostrar}
               </p>
             </div>
 
             {/* Selector de variante */}
             {prod.variantes && prod.variantes.length > 1 && (
-              <div className="mb-8">
-                <p className="text-white/40 text-[10px] font-heading font-black tracking-[0.2em] uppercase mb-3">Elige tu presentación</p>
+              <div className="mb-3 md:mb-8">
+                <p className="text-white/40 text-[9px] md:text-[10px] font-heading font-black tracking-[0.2em] uppercase mb-2 md:mb-3">Elige tu presentación</p>
                 <div className="grid grid-cols-2 gap-3">
                   {prod.variantes.map((v, i) => (
                     <button key={i} onClick={() => setVarIdx(i)}
-                      className={`flex flex-col items-start px-4 py-3 rounded-xl border text-left transition-all duration-200 ${varIdx === i ? 'bg-primary/10 border-primary/50 text-primary shadow-[0_0_15px_rgba(220,38,38,0.15)]' : 'bg-white/[0.02] border-white/10 text-white/60 hover:bg-white/[0.05] hover:border-white/20'}`}>
-                      <span className="font-heading font-black text-sm mb-0.5">{v.precio}</span>
-                      <span className="font-sans text-[11px] opacity-80">{v.detalle}</span>
+                      className={`flex flex-col items-start px-3 py-2 md:px-4 md:py-3 rounded-xl border text-left transition-all duration-200 ${varIdx === i ? 'bg-primary/10 border-primary/50 text-primary shadow-[0_0_15px_rgba(220,38,38,0.15)]' : 'bg-white/[0.02] border-white/10 text-white/60 hover:bg-white/[0.05] hover:border-white/20'}`}>
+                      <span className="font-heading font-black text-xs md:text-sm mb-0.5">{v.precio}</span>
+                      <span className="font-sans text-[10px] md:text-[11px] opacity-80">{v.detalle}</span>
                     </button>
                   ))}
                 </div>
               </div>
             )}
 
-            <div className="h-px bg-white/5 mb-6" />
+            <div className="h-px bg-white/5 mb-3 md:mb-6" />
 
             {/* Cantidad y Sucursales */}
-            <div className="flex flex-wrap gap-6 mb-8">
+            <div className="flex items-start gap-3 md:gap-6 mb-3 md:mb-8">
               <div>
-                <p className="text-white/40 text-[10px] font-heading font-black tracking-[0.2em] uppercase mb-3">Cantidad</p>
+                <p className="text-white/40 text-[9px] md:text-[10px] font-heading font-black tracking-[0.2em] uppercase mb-2 md:mb-3">Cantidad</p>
                 <div className="flex items-center gap-1 bg-white/[0.03] border border-white/10 rounded-xl p-1 w-fit">
-                  <button onClick={() => setQty(q => Math.max(1, q - 1))} className="w-10 h-10 rounded-lg flex items-center justify-center text-white/50 hover:text-white hover:bg-white/10 transition-all"><Minus size={16} /></button>
-                  <span className="text-white font-heading font-black text-xl w-12 text-center tabular-nums">{qty}</span>
-                  <button onClick={() => setQty(q => q + 1)} className="w-10 h-10 rounded-lg flex items-center justify-center text-white/50 hover:text-white hover:bg-white/10 transition-all"><Plus size={16} /></button>
+                  <button onClick={() => setQty(q => Math.max(1, q - 1))} className="w-8 h-8 md:w-10 md:h-10 rounded-lg flex items-center justify-center text-white/50 hover:text-white hover:bg-white/10 transition-all"><Minus size={14} /></button>
+                  <span className="text-white font-heading font-black text-lg md:text-xl w-8 md:w-12 text-center tabular-nums">{qty}</span>
+                  <button onClick={() => setQty(q => q + 1)} className="w-8 h-8 md:w-10 md:h-10 rounded-lg flex items-center justify-center text-white/50 hover:text-white hover:bg-white/10 transition-all"><Plus size={14} /></button>
                 </div>
               </div>
               
               {prod.sucursales && prod.sucursales.length > 0 && (
-                <div className="flex-1 min-w-[200px]">
-                  <p className="text-white/40 text-[10px] font-heading font-black tracking-[0.2em] uppercase mb-3">Disponibilidad</p>
-                  <div className="flex flex-wrap gap-2">
+                <div className="flex-1 min-w-0">
+                  <p className="text-white/40 text-[9px] md:text-[10px] font-heading font-black tracking-[0.2em] uppercase mb-2 md:mb-3">Disponibilidad</p>
+                  <div className="flex flex-nowrap md:flex-wrap gap-2 overflow-x-auto md:overflow-visible pb-1 scrollbar-hide">
                     {prod.sucursales.map(s => (
-                      <span key={s} className="flex items-center gap-1.5 bg-white/[0.03] border border-white/10 rounded px-2.5 py-1.5 text-[10px] font-heading font-bold text-white/60">
+                      <span key={s} className="flex shrink-0 items-center gap-1.5 bg-white/[0.03] border border-white/10 rounded px-2 py-1.5 text-[9px] md:text-[10px] font-heading font-bold text-white/60">
                         <div className="w-1.5 h-1.5 rounded-full bg-[#25D366] shadow-[0_0_6px_rgba(37,211,102,0.8)] shrink-0" /> {s}
                       </span>
                     ))}
@@ -495,13 +495,13 @@ function ProductModal({ items, index, categoria, onClose, onPrev, onNext, addToC
           </div>
 
           {/* Botones */}
-          <div className="flex flex-col sm:flex-row gap-3 mt-4">
+          <div className="sticky bottom-0 flex flex-col sm:flex-row gap-2 md:gap-3 mt-2 md:mt-4 pt-2 md:pt-0 pb-1 md:pb-0 bg-gradient-to-t from-[#050505] via-[#050505] to-transparent">
             <button onClick={handleAddToCart}
-              className={`flex-1 flex items-center justify-center gap-2 font-heading font-black text-[11px] tracking-[0.15em] uppercase py-4 rounded-xl transition-all duration-300 active:scale-[0.98] ${added ? 'bg-[#25D366] text-black shadow-[0_0_30px_rgba(37,211,102,0.5)]' : 'bg-primary hover:bg-red-600 text-white shadow-[0_4px_20px_rgba(220,38,38,0.4)]'}`}>
+              className={`flex-1 flex items-center justify-center gap-2 font-heading font-black text-[10px] md:text-[11px] tracking-[0.12em] md:tracking-[0.15em] uppercase py-3 md:py-4 rounded-xl transition-all duration-300 active:scale-[0.98] ${added ? 'bg-[#25D366] text-black shadow-[0_0_30px_rgba(37,211,102,0.5)]' : 'bg-primary hover:bg-red-600 text-white shadow-[0_4px_20px_rgba(220,38,38,0.4)]'}`}>
               {added ? <><Check size={18} /> Añadido</> : <><ShoppingCart size={18} /> Añadir al carrito</>}
             </button>
             <button onClick={handleWhatsApp}
-              className="flex-1 flex items-center justify-center gap-2 font-heading font-black text-[11px] tracking-[0.15em] uppercase py-4 rounded-xl border border-[#25D366]/30 text-[#25D366] hover:bg-[#25D366]/10 transition-all duration-300 active:scale-[0.98]">
+              className="flex-1 flex items-center justify-center gap-2 font-heading font-black text-[10px] md:text-[11px] tracking-[0.12em] md:tracking-[0.15em] uppercase py-3 md:py-4 rounded-xl border border-[#25D366]/30 text-[#25D366] hover:bg-[#25D366]/10 transition-all duration-300 active:scale-[0.98]">
               <FaWhatsapp size={18} /> Consultar
             </button>
           </div>
@@ -537,9 +537,9 @@ function ProductCard({ img, nombre, precio, detalle, badge, onView, onAddToCart 
       <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none shadow-[0_0_24px_rgba(220,38,38,0.3)] z-0" />
 
       {/* Image Container */}
-      <div className="relative aspect-[4/5] bg-gradient-to-b from-[#0a0a0a] to-[#030303] overflow-hidden z-10 border-b border-white/5">
-        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent z-10 opacity-60 group-hover:opacity-80 transition-opacity duration-300" />
-        <img src={img} alt={nombre} loading="lazy" decoding="async" className="w-full h-full object-contain p-6 scale-95 group-hover:scale-105 transition-transform duration-700 relative z-0" />
+      <div className="relative aspect-[3/4] bg-gradient-to-b from-[#0a0a0a] to-[#030303] overflow-hidden z-10 border-b border-white/5">
+        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent z-10 opacity-50 group-hover:opacity-70 transition-opacity duration-300" />
+        <img src={img} alt={nombre} loading="lazy" decoding="async" className="w-full h-full object-contain p-1 group-hover:scale-105 transition-transform duration-700 relative z-0" />
         
         {/* Badge "Ver Detalle" */}
         <div className="absolute inset-0 z-20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 bg-black/20 backdrop-blur-[2px]">
