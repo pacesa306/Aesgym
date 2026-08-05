@@ -5,13 +5,13 @@ import { FaWhatsapp } from 'react-icons/fa';
 import { ciudades } from '@/data/branches';
 
 const CIUDAD_EMOJIS: Record<string, string> = {
-  'santa-cruz': '🌴',
-  'cochabamba': '🌸',
-  'la-paz': '⛰️',
-  'el-alto': '🏔️',
-  'oruro': '🎭',
-  'sucre': '🏛️',
-  'tarija': '🍇',
+  'santa-cruz': '',
+  'cochabamba': '',
+  'la-paz': '',
+  'el-alto': '',
+  'oruro': '',
+  'sucre': '',
+  'tarija': '',
 };
 
 export default function SucursalesPage() {
