@@ -48,13 +48,6 @@ export default function Footer() {
             </div>
             <div className="flex flex-col gap-2">
               <Link
-                href="/super-show"
-                className="text-xs text-white/80 hover:text-primary transition-colors uppercase tracking-widest font-bold"
-                onMouseEnter={() => prefetch('/super-show')}
-              >
-                🏆 Super Show Clausura 2026 →
-              </Link>
-              <Link
                 href="/redes"
                 className="text-xs text-gray-500 hover:text-primary transition-colors uppercase tracking-widest"
                 onMouseEnter={() => prefetch('/redes')}

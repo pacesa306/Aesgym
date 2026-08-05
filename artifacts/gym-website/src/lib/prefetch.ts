@@ -13,7 +13,6 @@ const routeLoaders: Record<string, () => Promise<unknown>> = {
   '/sucursales':   () => import('@/pages/SucursalesPage'),
   '/precios':      () => import('@/pages/PreciosPage'),
   '/inscripcion':  () => import('@/pages/InscripcionPage'),
-  '/nutricionista':() => import('@/pages/NutricionistaPage'),
   '/suplementos':  () => import('@/pages/ZonaFitnessPage'),
   '/redes':        () => import('@/pages/RedesPage'),
   '/buzon':        () => import('@/pages/BuzonPage'),

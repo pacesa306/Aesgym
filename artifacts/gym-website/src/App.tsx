@@ -20,11 +20,9 @@ const SucursalDetailPage = lazy(() => import('@/pages/SucursalDetailPage'));
 const PreciosPage        = lazy(() => import('@/pages/PreciosPage'));
 const BuzonPage          = lazy(() => import('@/pages/BuzonPage'));
 const RedesPage          = lazy(() => import('@/pages/RedesPage'));
-const NutricionistaPage  = lazy(() => import('@/pages/NutricionistaPage'));
 const ZonaFitnessPage    = lazy(() => import('@/pages/ZonaFitnessPage'));
 const RegalosPage        = lazy(() => import('@/pages/RegalosPage'));
 const InscripcionPage    = lazy(() => import('@/pages/InscripcionPage'));
-const SuperShowPage      = lazy(() => import('@/pages/SuperShowPage'));
 const NotFound           = lazy(() => import('@/pages/not-found'));
 
 // Canonical origin — update to your production domain when deploying
@@ -42,7 +40,7 @@ function ScrollToTop() {
 const pageMeta: Record<string, { title: string; description: string; keywords?: string }> = {
   '/': {
     title: 'AESGYM Bolivia | Gimnasios en Santa Cruz de la Sierra',
-    description: 'Entrena en AESGYM Bolivia: 7 sucursales, planes desde 200 Bs, atletas y comunidad fitness en Santa Cruz de la Sierra.',
+    description: 'Entrena en AESGYM Bolivia: 7 sucursales, planes desde 200 Bs y comunidad fitness en Santa Cruz de la Sierra.',
     keywords: 'gimnasio Santa Cruz, gym Bolivia, AESGYM, bodybuilding Bolivia, entrenamiento Santa Cruz',
   },
   '/sucursales': {
@@ -60,11 +58,6 @@ const pageMeta: Record<string, { title: string; description: string; keywords?: 
     description: 'Elige tu sucursal y plan AESGYM. Inscripción rápida por WhatsApp. Más de 7 sucursales en Santa Cruz de la Sierra, Bolivia.',
     keywords: 'inscripcion gym Bolivia, unirse AESGYM, membresía AESGYM',
   },
-  '/nutricionista': {
-    title: 'Nutricionista Deportivo | AESGYM Bolivia',
-    description: 'Servicio de nutrición deportiva en AESGYM Bolivia. Planes personalizados para alcanzar tus objetivos de fitness y rendimiento.',
-    keywords: 'nutricionista Santa Cruz, nutrición deportiva Bolivia, nutricionista gym',
-  },
   '/suplementos': {
     title: 'Suplementos Deportivos | Zona Fitness AESGYM',
     description: 'Proteínas, creatina, aminoácidos y suplementos deportivos disponibles en Zona Fitness AESGYM Bolivia. Las mejores marcas al mejor precio.',
@@ -77,7 +70,7 @@ const pageMeta: Record<string, { title: string; description: string; keywords?: 
   },
   '/redes': {
     title: 'Redes Sociales AESGYM Bolivia | Instagram y TikTok',
-    description: 'Sigue a AESGYM Bolivia en Instagram, TikTok y Facebook. Entrenamientos, atletas, promociones y novedades del mejor gym de Santa Cruz.',
+    description: 'Sigue a AESGYM Bolivia en Instagram, TikTok y Facebook. Entrenamientos, promociones y novedades del mejor gym de Santa Cruz.',
     keywords: 'AESGYM instagram, AESGYM tiktok, redes sociales gym Bolivia',
   },
   '/buzon': {
@@ -174,7 +167,7 @@ function buildBreadcrumb(location: string) {
   } else {
     const labels: Record<string, string> = {
       '/sucursales': 'Sucursales', '/precios': 'Precios y Planes',
-      '/inscripcion': 'Inscríbete', '/nutricionista': 'Nutricionista',
+      '/inscripcion': 'Inscríbete',
       '/suplementos': 'Zona Fitness', '/redes': 'Redes Sociales', '/buzon': 'Buzón',
     };
     if (labels[location]) crumbs.push({ name: labels[location], href: location });
@@ -221,11 +214,9 @@ function Router() {
           <Route path="/precios" component={PreciosPage} />
           <Route path="/buzon" component={BuzonPage} />
           <Route path="/redes" component={RedesPage} />
-          <Route path="/nutricionista" component={NutricionistaPage} />
           <Route path="/suplementos" component={ZonaFitnessPage} />
           <Route path="/regalos" component={RegalosPage} />
           <Route path="/inscripcion" component={InscripcionPage} />
-          <Route path="/super-show" component={SuperShowPage} />
           <Route component={NotFound} />
         </Switch>
       </Suspense>
