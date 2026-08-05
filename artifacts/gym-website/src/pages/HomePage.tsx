@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { FaWhatsapp, FaInstagram } from 'react-icons/fa';
@@ -9,8 +9,10 @@ export default function HomePage() {
   const [loadHeroVideo, setLoadHeroVideo] = useState(() => {
     const noIntro = new URLSearchParams(window.location.search).has('no-intro');
     const introAlreadyComplete = sessionStorage.getItem('gym-intro-complete');
-    return noIntro || Boolean(introAlreadyComplete);
+    const introAlreadyShown = sessionStorage.getItem('gym-intro-shown');
+    return noIntro || Boolean(introAlreadyComplete) || Boolean(introAlreadyShown);
   });
+  const heroVideoRef = useRef<HTMLVideoElement>(null);
   const totalTiendas = ciudades.reduce((total, ciudad) => total + ciudad.sucursales.length, 0);
 
   useEffect(() => {
@@ -38,7 +40,8 @@ export default function HomePage() {
     };
     const noIntro = new URLSearchParams(window.location.search).has('no-intro');
     const introWasAlreadyCompleted = Boolean(sessionStorage.getItem('gym-intro-complete'));
-    const waitForIntro = !noIntro && !introWasAlreadyCompleted;
+    const introWasAlreadyShown = Boolean(sessionStorage.getItem('gym-intro-shown'));
+    const waitForIntro = !noIntro && !introWasAlreadyCompleted && !introWasAlreadyShown;
 
     if (waitForIntro) {
       window.addEventListener('gym:intro-complete', scheduleVideo, { once: true });
@@ -56,23 +59,36 @@ export default function HomePage() {
     };
   }, []);
 
+  useEffect(() => {
+    if (!loadHeroVideo || !heroVideoRef.current) return;
+
+    // A source added after the first render is not reloaded consistently by
+    // every browser. Explicitly reinitialize it so the hero never stays on
+    // the poster after the intro finishes.
+    const video = heroVideoRef.current;
+    video.load();
+    void video.play().catch(() => {
+      // Autoplay can still be blocked by the browser; the poster remains visible.
+    });
+  }, [loadHeroVideo]);
+
   return (
     <div className="min-h-screen bg-[#050505]">
       {/* ── HERO PRINCIPAL ─────────────────────────────── */}
       <section className="relative isolate min-h-[calc(100svh-5.5rem)] overflow-hidden border-b border-white/10 bg-black">
         {/* Video promocional como fondo de portada */}
         <video
+          ref={heroVideoRef}
           className="absolute inset-0 h-full w-full object-cover object-center"
           autoPlay
           muted
           loop
           playsInline
-          preload="none"
+          preload={loadHeroVideo ? 'auto' : 'none'}
           poster="/hero-promocion-poster.webp"
           aria-hidden="true"
-        >
-          {loadHeroVideo && <source src="/hero-promocion.mp4" type="video/mp4" />}
-        </video>
+          src={loadHeroVideo ? '/hero-promocion.mp4' : undefined}
+        />
         {/* Transparencia para que el contenido siga siendo legible */}
         <div className="absolute inset-0 bg-black/55" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_60%_40%,rgba(220,38,38,0.22),transparent_55%)]" />

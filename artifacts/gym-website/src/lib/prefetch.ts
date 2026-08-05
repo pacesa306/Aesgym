@@ -9,7 +9,6 @@
 const prefetched = new Set<string>();
 
 const routeLoaders: Record<string, () => Promise<unknown>> = {
-  '/':             () => import('@/pages/HomePage'),
   '/sucursales':   () => import('@/pages/SucursalesPage'),
   '/precios':      () => import('@/pages/PreciosPage'),
   '/inscripcion':  () => import('@/pages/InscripcionPage'),
@@ -23,7 +22,7 @@ export function prefetch(href: string): void {
   // Strip query/hash and handle /sucursales/:id
   const base = href.split('?')[0].split('#')[0];
   const key = Object.keys(routeLoaders).find(
-    (k) => base === k || (k !== '/' && base.startsWith(k + '/')),
+    (k) => base === k || base.startsWith(k + '/'),
   );
   if (!key || prefetched.has(key)) return;
   prefetched.add(key);

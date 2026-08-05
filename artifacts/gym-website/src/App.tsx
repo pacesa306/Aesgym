@@ -3,19 +3,15 @@ import { Route, Switch, Router as WouterRouter, useLocation } from 'wouter';
 
 import IntroAnimation from '@/components/IntroAnimation';
 import AudioPlayer from '@/components/AudioPlayer';
-
-// These shell pieces are not needed while the intro is covering the screen.
-// Keeping them in deferred chunks makes the intro's first render compete with
-// fewer modules without changing the shell once it becomes visible.
-const MarqueeBanner = lazy(() => import('@/components/MarqueeBanner'));
-const Navbar = lazy(() => import('@/components/layout/Navbar'));
-const Footer = lazy(() => import('@/components/layout/Footer'));
-const MobileBottomBar = lazy(() => import('@/components/MobileBottomBar'));
+import MarqueeBanner from '@/components/MarqueeBanner';
+import Navbar from '@/components/layout/Navbar';
+import Footer from '@/components/layout/Footer';
+import MobileBottomBar from '@/components/MobileBottomBar';
+import HomePage from '@/pages/HomePage';
 
 // ── Lazy-loaded pages (code-split per route) ──────────────────────────────
-// Each page is loaded only when the user navigates to it, shrinking the
-// initial JS bundle from ~all pages to just the home page + shell.
-const HomePage           = lazy(() => import('@/pages/HomePage'));
+// Inner pages are loaded only when the user navigates to them. The home page
+// stays eager so the first route is already mounted behind the intro.
 const SucursalesPage     = lazy(() => import('@/pages/SucursalesPage'));
 const SucursalDetailPage = lazy(() => import('@/pages/SucursalDetailPage'));
 const BuzonPage          = lazy(() => import('@/pages/BuzonPage'));
@@ -192,60 +188,6 @@ function PageFallback() {
   return <div className="min-h-screen bg-[#050505]" aria-hidden="true" />;
 }
 
-function DeferredShell() {
-  const [wasFirstVisit] = useState(() => !sessionStorage.getItem('gym-intro-shown'));
-  const [ready, setReady] = useState(false);
-
-  useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const introIsSkipped = params.has('no-intro');
-
-    // Returning visitors and preview/debug sessions should never wait for the
-    // optimization timer. On a first visit, load the shell while the intro is
-    // still covering the page, after the browser has a free frame.
-    if (introIsSkipped || !wasFirstVisit) {
-      setReady(true);
-      return;
-    }
-
-    const idleWindow = window as Window & {
-      requestIdleCallback?: (callback: () => void, options?: { timeout: number }) => number;
-      cancelIdleCallback?: (handle: number) => void;
-    };
-    const usesIdleCallback = typeof idleWindow.requestIdleCallback === 'function';
-    const start = () => setReady(true);
-    const idleId = usesIdleCallback
-      ? idleWindow.requestIdleCallback(start, { timeout: 800 })
-      : window.setTimeout(start, 350);
-
-    return () => {
-      if (usesIdleCallback && idleWindow.cancelIdleCallback) {
-        idleWindow.cancelIdleCallback(idleId);
-      } else {
-        window.clearTimeout(idleId);
-      }
-    };
-  }, [wasFirstVisit]);
-
-  if (!ready) return null;
-
-  return (
-    <Suspense fallback={null}>
-      <MarqueeBanner />
-      <Navbar />
-      <MobileBottomBar />
-    </Suspense>
-  );
-}
-
-function DeferredFooter() {
-  return (
-    <Suspense fallback={null}>
-      <Footer />
-    </Suspense>
-  );
-}
-
 function Router() {
   return (
     <>
@@ -273,12 +215,14 @@ function App() {
     <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, '')}>
       <div className="bg-background min-h-[100dvh] text-foreground overflow-x-hidden selection:bg-primary selection:text-black">
         <IntroAnimation />
-        <DeferredShell />
+        <MarqueeBanner />
+        <Navbar />
         {/* pt = MarqueeBanner(2rem) + Navbar(3.5rem) = 5.5rem; pb-16 mobile = bottom bar */}
         <main className="pt-[5.5rem] pb-16 md:pb-0">
           <Router />
         </main>
-        <DeferredFooter />
+        <Footer />
+        <MobileBottomBar />
         <AudioPlayer />
       </div>
     </WouterRouter>

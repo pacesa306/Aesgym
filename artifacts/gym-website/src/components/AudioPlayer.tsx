@@ -1,12 +1,10 @@
 /**
  * AudioPlayer — singleton de audio para todo el sitio.
  *
- * Cadena de optimización para latencia cero:
- *  1. El audio no compite con el hero durante la carga inicial.
- *  2. La primera interacción del usuario (click / touch / teclado) dispara
- *     play() sobre un buffer ya completo → latencia prácticamente nula.
- *  3. Si el navegador rechaza play(), los listeners se re-registran para el
- *     siguiente intento (retry automático indefinido).
+ * El audio intenta arrancar al montar la aplicación para que los navegadores
+ * que permiten autoplay comiencen inmediatamente. Cuando el navegador aplica
+ * su política de autoplay, el primer click/touch/tecla dispara el mismo
+ * intento sin dejar el audio bloqueado.
  */
 
 import { useEffect } from 'react';
@@ -17,6 +15,7 @@ const AUDIO_SRC = `${BASE}/music/background.mp3`;
 
 // ─── Singleton creado al parsear el módulo ────────────────────────────────
 const audio = new Audio(AUDIO_SRC);
+audio.preload = 'auto';
 audio.volume = 0.18;
 audio.loop   = true;
 
@@ -77,7 +76,10 @@ function detachListeners(): void {
 // ─── Componente React (sin DOM) ───────────────────────────────────────────
 export default function AudioPlayer(): null {
   useEffect(() => {
-    if (!isPlaying) attachListeners();
+    if (!isPlaying) {
+      tryPlay();
+      attachListeners();
+    }
   }, []);
   return null;
 }
