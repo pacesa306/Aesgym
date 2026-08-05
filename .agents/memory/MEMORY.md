@@ -1,1 +1,2 @@
 - [PWA cache behavior](pwa-cache-behavior.md) — stale installed-app caches can keep removed UI visible; invalidate service workers when shipping shell changes.
+- [Store image validation](store-image-validation.md) — catalog image paths must be checked against public assets before shipping product changes.

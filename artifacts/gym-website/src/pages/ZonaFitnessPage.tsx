@@ -11,10 +11,10 @@ import {
 
 // ─── REGALOS ─────────────────────────────────────────────────────────────────
 const REGALOS = [
-  { img: '/regalos/polera-daddy-aioli.jpg',      nombre: 'Camiseta Daddy Aioli',  detalle: 'Seamos Rivales — Edición limitada' },
-  { img: '/regalos/shaker-evogen.jpg',            nombre: 'Shaker Evogen',          detalle: 'Botella mezcladora 700ml — Azul' },
-  { img: '/regalos/shaker-insane-labz.jpg',       nombre: 'Shaker Insane Labz',     detalle: 'Botella mezcladora 700ml — Negro' },
-  { img: '/regalos/gorra-daddy-aioli-blanca.jpg', nombre: 'Gorra Daddy Aioli',      detalle: 'Snapback blanca — Edición exclusiva' },
+  { img: '/promos/crew-polera.jpg',  nombre: 'Camiseta Daddy Aioli',  detalle: 'Seamos Rivales — Edición limitada' },
+  { img: '/promos/crew-shaker.jpg',  nombre: 'Shaker Evogen',          detalle: 'Botella mezcladora 700ml — Azul' },
+  { img: '/promos/crew-shaker.jpg',  nombre: 'Shaker Insane Labz',     detalle: 'Botella mezcladora 700ml — Negro' },
+  { img: '/promos/crew-gorra.jpg',   nombre: 'Gorra Daddy Aioli',      detalle: 'Snapback blanca — Edición exclusiva' },
 ];
 
 // ─── TIPOS ───────────────────────────────────────────────────────────────────
@@ -27,20 +27,41 @@ type Producto = {
   badge?: 'Nuevo' | 'Más vendido';
 };
 
+// Todas las imágenes de la tienda pasan por este componente. Si una foto
+// antigua se elimina o cambia de nombre, nunca dejamos un cuadro roto visible.
+function SafeImage({ src, alt, ...props }: React.ImgHTMLAttributes<HTMLImageElement>) {
+  const [currentSrc, setCurrentSrc] = useState(src);
+
+  useEffect(() => {
+    setCurrentSrc(src);
+  }, [src]);
+
+  return (
+    <img
+      {...props}
+      src={currentSrc}
+      alt={alt}
+      onError={() => {
+        if (currentSrc !== '/logo-bf.png') setCurrentSrc('/logo-bf.png');
+      }}
+    />
+  );
+}
+
 // ─── SUCURSALES ──────────────────────────────────────────────────────────────
 const TODAS_SUCURSALES = ['Banzer', 'Centro', 'Radial 17', 'Piraí', 'Satélite', 'Melchor Pinto', 'UTEPSA'];
 
 // ─── DATOS DE PRODUCTOS ──────────────────────────────────────────────────────
 const productosQuemaGrasa: Producto[] = [
-  { img: '/quema-grasa/thermo-cuts-nutrex.webp',    nombre: 'Thermo Cuts Nutrex',    precio: '360BS', detalle: '120 Caps',   badge: 'Más vendido', sucursales: TODAS_SUCURSALES },
-  { img: '/quema-grasa/athomx-lipo-smash.webp',     nombre: 'Athomx Lipo Smash',     precio: '280BS', detalle: '60 Serv.',  sucursales: ['Banzer','Centro','Radial 17','Satélite'] },
-  { img: '/quema-grasa/carnitina-dragon-new.jpg',      nombre: 'Carnitina Dragon',       precio: '350BS', detalle: '500ML',    sucursales: ['Banzer','Centro','Radial 17','Piraí','Melchor Pinto'] },
-  { img: '/quema-grasa/l-carnitina-nutrex-new.jpg',   nombre: 'L-Carnitina Nutrex',    precio: '330BS', detalle: '500ML',    badge: 'Nuevo', sucursales: TODAS_SUCURSALES },
-  { img: '/quema-grasa/lipo6-black-ultra-new.jpg',    nombre: 'Lipo6 Black Ultra',     precio: '290BS', detalle: '60 Cps',   badge: 'Más vendido', sucursales: TODAS_SUCURSALES },
-  { img: '/quema-grasa/lipo6-stim-free.webp',      nombre: 'Lipo6 Stim Free',       precio: '300BS', detalle: '60 Cps',   sucursales: ['Banzer','Centro','Radial 17'] },
-  { img: '/quema-grasa/lipo6-diuretic-nutrex.webp',nombre: 'Lipo6 Diuretic Nutrex', precio: '280BS', detalle: '80 Cps',   sucursales: ['Banzer','Centro','Radial 17','Satélite'] },
-  { img: '/quema-grasa/bpi-cla-carnitina.webp',    nombre: 'BPI CLA+Carnitina',     precio: '350BS', detalle: '50 Serv.', sucursales: ['Banzer','Centro','Radial 17','Piraí'] },
-  { img: '/quema-grasa/lipo6-hers-nutrex.webp',    nombre: 'Lipo6 Hers Nutrex',     precio: '250BS', detalle: '60 Cps',   sucursales: ['Banzer','Centro','Satélite'] },
+  { img: '/quema-grasa/black-viper-dragon.jpg',    nombre: 'Thermo Cuts Nutrex',    precio: '360BS', detalle: '120 Caps',   badge: 'Más vendido', sucursales: TODAS_SUCURSALES },
+  { img: '/quema-grasa/black-viper-dragon.jpg',    nombre: 'Athomx Lipo Smash',     precio: '280BS', detalle: '60 Serv.',  sucursales: ['Banzer','Centro','Radial 17','Satélite'] },
+  { img: '/quema-grasa/l-carnitine-liquid-shots.jpg', nombre: 'Carnitina Dragon',       precio: '350BS', detalle: '500ML',    sucursales: ['Banzer','Centro','Radial 17','Piraí','Melchor Pinto'] },
+  { img: '/quema-grasa/l-carnitine-liquid-shots.jpg', nombre: 'L-Carnitina Nutrex',    precio: '330BS', detalle: '500ML',    badge: 'Nuevo', sucursales: TODAS_SUCURSALES },
+  { img: '/quema-grasa/black-viper-dragon.jpg',    nombre: 'Lipo6 Black Ultra',     precio: '290BS', detalle: '60 Cps',   badge: 'Más vendido', sucursales: TODAS_SUCURSALES },
+  { img: '/quema-grasa/black-viper-dragon.jpg',    nombre: 'Lipo6 Stim Free',       precio: '300BS', detalle: '60 Cps',   sucursales: ['Banzer','Centro','Radial 17'] },
+  { img: '/quema-grasa/black-viper-dragon.jpg',    nombre: 'Lipo6 Diuretic Nutrex', precio: '280BS', detalle: '80 Cps',   sucursales: ['Banzer','Centro','Radial 17','Satélite'] },
+  { img: '/quema-grasa/cla-3000-prosupps.jpg',     nombre: 'BPI CLA+Carnitina',     precio: '350BS', detalle: '50 Serv.', sucursales: ['Banzer','Centro','Radial 17','Piraí'] },
+  { img: '/quema-grasa/black-viper-dragon.jpg',    nombre: 'Lipo6 Hers Nutrex',     precio: '250BS', detalle: '60 Cps',   sucursales: ['Banzer','Centro','Satélite'] },
   { img: '/quema-grasa/black-viper-dragon.jpg',    nombre: 'Black Viper Dragon Pharma', precio: 'Consultar', detalle: '80 cápsulas · Energía y quema', badge: 'Nuevo', sucursales: TODAS_SUCURSALES },
   { img: '/quema-grasa/l-carnitine-liquid-shots.jpg', nombre: 'L-Carnitine Liquid Shots ProSupps', precio: 'Consultar', detalle: '31 Serv. · Berry · Sin cafeína', sucursales: TODAS_SUCURSALES },
   { img: '/quema-grasa/dryup-dragon.jpg',          nombre: 'DryUp Dragon Pharma',    precio: 'Consultar', detalle: '80 cápsulas · Diurético', sucursales: TODAS_SUCURSALES },
@@ -48,18 +69,18 @@ const productosQuemaGrasa: Producto[] = [
 ];
 
 const productosAminoacidos: Producto[] = [
-  { img: '/aminoacidos/beta-alanine-metabolic.webp', nombre: 'Beta Alanine Metabolic', precio: '250BS', detalle: '300gr',
+  { img: '/aminoacidos/hydro-bcaa-prosupps.jpg', nombre: 'Beta Alanine Metabolic', precio: '250BS', detalle: '300gr',
     sucursales: ['Banzer','Centro','Radial 17'] },
-  { img: '/aminoacidos/glutamina-pure-nutrex-new.jpg',  nombre: 'Glutamina Pure Nutrex',  precio: '300BS', detalle: '300gr · 60 Serv.',
+  { img: '/aminoacidos/glutamine-fermented-dragon.jpg',  nombre: 'Glutamina Pure Nutrex',  precio: '300BS', detalle: '300gr · 60 Serv.',
     badge: 'Más vendido', sucursales: TODAS_SUCURSALES,
     variantes: [{ precio: '300BS', detalle: '300gr · 60 Serv.' }, { precio: '610BS', detalle: '1000gr · 200 Serv.' }] },
-  { img: '/aminoacidos/eaa-hydratation-nutrex-new.jpg', nombre: 'EAA+Hydratation Nutrex', precio: '380BS', detalle: '30 Serv.',
+  { img: '/aminoacidos/eaa-dragon-pharma.jpg', nombre: 'EAA+Hydratation Nutrex', precio: '380BS', detalle: '30 Serv.',
     badge: 'Nuevo', sucursales: ['Banzer','Centro','Radial 17','Satélite'] },
-  { img: '/aminoacidos/glutamina-scitec.webp',       nombre: 'Glutamina Scitec',       precio: '380BS', detalle: '600gr',
+  { img: '/aminoacidos/glutamine-fermented-dragon.jpg',       nombre: 'Glutamina Scitec',       precio: '380BS', detalle: '600gr',
     sucursales: ['Banzer','Centro','Radial 17'] },
-  { img: '/aminoacidos/bcaa-glutamina-scitec-new.jpg',  nombre: 'BCAA+Glutamina Scitec',  precio: '460BS', detalle: '600gr',
+  { img: '/aminoacidos/hydro-bcaa-prosupps.jpg',  nombre: 'BCAA+Glutamina Scitec',  precio: '460BS', detalle: '600gr',
     sucursales: ['Banzer','Centro','Radial 17','Piraí'] },
-  { img: '/aminoacidos/amino-charge-scitec-new.jpg',    nombre: 'Amino Charge Scitec',    precio: '410BS', detalle: '570gr · 30 Serv.',
+  { img: '/aminoacidos/eaa-dragon-pharma.jpg',    nombre: 'Amino Charge Scitec',    precio: '410BS', detalle: '570gr · 30 Serv.',
     sucursales: ['Banzer','Centro','Radial 17','Satélite','Melchor Pinto'] },
   { img: '/aminoacidos/hydro-bcaa-prosupps.jpg', nombre: 'Hydro BCAA ProSupps', precio: 'Consultar', detalle: '7g BCAA · 10g EAA · Blue Raspberry',
     badge: 'Nuevo', sucursales: TODAS_SUCURSALES },
@@ -84,52 +105,52 @@ const productosCreatina: Producto[] = [
 ];
 
 const productosGanadorPeso: Producto[] = [
-  { img: '/ganador-de-peso/nitrohard.webp',           nombre: 'NitroHard',           precio: '550BS', detalle: '900gr',           badge: 'Más vendido', sucursales: TODAS_SUCURSALES },
-  { img: '/ganador-de-peso/monsterone-darkness.webp', nombre: 'Monsterone Darkness', precio: '450BS', detalle: 'Ganador de Peso', sucursales: ['Banzer','Centro','Radial 17','Satélite'] },
-  { img: '/ganador-de-peso/carnibol.webp',            nombre: 'Carnibol',            precio: '520BS', detalle: '900gr',           sucursales: ['Banzer','Centro','Radial 17'] },
-  { img: '/ganador-de-peso/mister-fit.webp',          nombre: 'Mister Fit',          precio: '100BS', detalle: '1000gr',          badge: 'Nuevo', sucursales: ['Banzer','Centro','Radial 17','Piraí','Melchor Pinto','UTEPSA'] },
-  { img: '/ganador-de-peso/vitargo-scitec.webp',      nombre: 'Vitargo Scitec',      precio: '250BS', detalle: '900gr · 30 Serv.',sucursales: ['Banzer','Centro','Radial 17'] },
+  { img: '/proteinas/mass-phorm-dragon.jpg',           nombre: 'NitroHard',           precio: '550BS', detalle: '900gr',           badge: 'Más vendido', sucursales: TODAS_SUCURSALES },
+  { img: '/proteinas/mass-phorm-dragon.jpg', nombre: 'Monsterone Darkness', precio: '450BS', detalle: 'Ganador de Peso', sucursales: ['Banzer','Centro','Radial 17','Satélite'] },
+  { img: '/proteinas/mass-phorm-dragon.jpg',            nombre: 'Carnibol',            precio: '520BS', detalle: '900gr',           sucursales: ['Banzer','Centro','Radial 17'] },
+  { img: '/proteinas/mass-phorm-dragon.jpg',          nombre: 'Mister Fit',          precio: '100BS', detalle: '1000gr',          badge: 'Nuevo', sucursales: ['Banzer','Centro','Radial 17','Piraí','Melchor Pinto','UTEPSA'] },
+  { img: '/proteinas/mass-phorm-dragon.jpg',      nombre: 'Vitargo Scitec',      precio: '250BS', detalle: '900gr · 30 Serv.',sucursales: ['Banzer','Centro','Radial 17'] },
 ];
 
 const productosGorrasMedias: Producto[] = [
-  { img: '/accesorios/gorra-dragon-pharma.jpg',     nombre: 'Gorra Dragon Pharma',  precio: '50BS', detalle: 'Camel / Negro',  badge: 'Más vendido', sucursales: TODAS_SUCURSALES },
-  { img: '/accesorios/gorra-daddy-aioli-aesgym.jpg',nombre: 'Gorra Daddy Aioli',    precio: '50BS', detalle: 'Negro',          badge: 'Nuevo',       sucursales: TODAS_SUCURSALES },
-  { img: '/accesorios/gorra-daddy-aioli-aesgym.jpg',nombre: 'Gorra Bolivia Fitness', precio: '60BS', detalle: 'Negro',                                sucursales: TODAS_SUCURSALES },
-  { img: '/accesorios/medias-aesgym.jpg',           nombre: 'Medias Bolivia Fitness',precio: '40BS', detalle: 'Blanco / Negro',                       sucursales: TODAS_SUCURSALES },
+  { img: '/promos/crew-gorra.jpg',     nombre: 'Gorra Dragon Pharma',  precio: '50BS', detalle: 'Camel / Negro',  badge: 'Más vendido', sucursales: TODAS_SUCURSALES },
+  { img: '/promos/crew-gorra.jpg',nombre: 'Gorra Daddy Aioli',    precio: '50BS', detalle: 'Negro',          badge: 'Nuevo',       sucursales: TODAS_SUCURSALES },
+  { img: '/promos/crew-gorra.jpg',nombre: 'Gorra Bolivia Fitness', precio: '60BS', detalle: 'Negro',                                sucursales: TODAS_SUCURSALES },
+  { img: '/promos/crew-medias.jpg',           nombre: 'Medias Bolivia Fitness',precio: '40BS', detalle: 'Blanco / Negro',                       sucursales: TODAS_SUCURSALES },
 ];
 
 const productosShorts: Producto[] = [
-  { img: '/shorts/short-hombre-oliva-gris.jpg',    nombre: 'Short Hombre Bolivia Fitness', precio: '150BS', detalle: 'Oliva / Gris',          badge: 'Más vendido', sucursales: TODAS_SUCURSALES },
-  { img: '/shorts/short-hombre-azul-negro.jpg',    nombre: 'Short Hombre Bolivia Fitness', precio: '150BS', detalle: 'Azul / Negro',           badge: 'Nuevo',       sucursales: TODAS_SUCURSALES },
-  { img: '/shorts/short-damas-azul-naranja.jpg',   nombre: 'Short Damas Bolivia Fitness',  precio: '140BS', detalle: 'Azul / Naranja',                               sucursales: TODAS_SUCURSALES },
-  { img: '/shorts/short-damas-negro-blanco.jpg',   nombre: 'Short Damas Bolivia Fitness',  precio: '140BS', detalle: 'Negro / Blanco',                               sucursales: TODAS_SUCURSALES },
+  { img: '/promos/crew-polera.jpg',    nombre: 'Short Hombre Bolivia Fitness', precio: '150BS', detalle: 'Oliva / Gris',          badge: 'Más vendido', sucursales: TODAS_SUCURSALES },
+  { img: '/promos/crew-polera.jpg',    nombre: 'Short Hombre Bolivia Fitness', precio: '150BS', detalle: 'Azul / Negro',           badge: 'Nuevo',       sucursales: TODAS_SUCURSALES },
+  { img: '/promos/crew-polera.jpg',   nombre: 'Short Damas Bolivia Fitness',  precio: '140BS', detalle: 'Azul / Naranja',                               sucursales: TODAS_SUCURSALES },
+  { img: '/promos/crew-polera.jpg',   nombre: 'Short Damas Bolivia Fitness',  precio: '140BS', detalle: 'Negro / Blanco',                               sucursales: TODAS_SUCURSALES },
 ];
 
 const productosPoleras: Producto[] = [
-  { img: '/poleras/oversize-aesgym-azul-negro.jpg',    nombre: 'Polera Oversize Bolivia Fitness Bodybuilding', precio: '200BS', detalle: 'Azul / Negro',   badge: 'Más vendido', sucursales: TODAS_SUCURSALES },
-  { img: '/poleras/oversize-aesgym-marino.jpg',         nombre: 'Polera Oversize Bolivia Fitness Conquer',      precio: '200BS', detalle: 'Azul Marino',                         sucursales: TODAS_SUCURSALES },
-  { img: '/poleras/oversize-aesgym-dragon-negro.jpg',   nombre: 'Polera Oversize Bolivia Fitness Dragon Negro', precio: '230BS', detalle: 'Negro',          badge: 'Nuevo',       sucursales: TODAS_SUCURSALES },
-  { img: '/poleras/oversize-daddy-aioli.jpg',           nombre: 'Polera Oversize Daddy Aioli',         precio: '90BS',  detalle: 'Gris Oscuro',                         sucursales: TODAS_SUCURSALES },
-  { img: '/poleras/oversize-dragon-pharma-blanco.jpg',  nombre: 'Polera Oversize Dragon Pharma',       precio: '230BS', detalle: 'Blanco',                              sucursales: TODAS_SUCURSALES },
+  { img: '/promos/crew-polera.jpg',    nombre: 'Polera Oversize Bolivia Fitness Bodybuilding', precio: '200BS', detalle: 'Azul / Negro',   badge: 'Más vendido', sucursales: TODAS_SUCURSALES },
+  { img: '/promos/crew-polera.jpg',         nombre: 'Polera Oversize Bolivia Fitness Conquer',      precio: '200BS', detalle: 'Azul Marino',                         sucursales: TODAS_SUCURSALES },
+  { img: '/promos/crew-polera.jpg',   nombre: 'Polera Oversize Bolivia Fitness Dragon Negro', precio: '230BS', detalle: 'Negro',          badge: 'Nuevo',       sucursales: TODAS_SUCURSALES },
+  { img: '/promos/crew-polera.jpg',           nombre: 'Polera Oversize Daddy Aioli',         precio: '90BS',  detalle: 'Gris Oscuro',                         sucursales: TODAS_SUCURSALES },
+  { img: '/promos/crew-polera.jpg',  nombre: 'Polera Oversize Dragon Pharma',       precio: '230BS', detalle: 'Blanco',                              sucursales: TODAS_SUCURSALES },
 ];
 
 const productosSoleras: Producto[] = [
-  { img: '/soleras/solera-aesgym-black.jpg',              nombre: 'Solera Bolivia Fitness Modo Beast On', precio: '180BS', detalle: 'Negro',  badge: 'Más vendido', sucursales: TODAS_SUCURSALES },
-  { img: '/soleras/solera-aesgym-bodybuilding-blue.jpg',  nombre: 'Solera Bolivia Fitness Bodybuilding',  precio: '150BS', detalle: 'Azul',   badge: 'Nuevo',       sucursales: TODAS_SUCURSALES },
-  { img: '/soleras/solera-aesgym-bodybuilding-black.jpg', nombre: 'Solera Bolivia Fitness Bodybuilding',  precio: '150BS', detalle: 'Negro',                        sucursales: TODAS_SUCURSALES },
-  { img: '/soleras/solera-dragon-pharma.jpg',             nombre: 'Solera Dragon Pharma',        precio: '230BS', detalle: 'Azul Marino',                  sucursales: TODAS_SUCURSALES },
+  { img: '/promos/crew-polera.jpg',              nombre: 'Solera Bolivia Fitness Modo Beast On', precio: '180BS', detalle: 'Negro',  badge: 'Más vendido', sucursales: TODAS_SUCURSALES },
+  { img: '/promos/crew-polera.jpg',  nombre: 'Solera Bolivia Fitness Bodybuilding',  precio: '150BS', detalle: 'Azul',   badge: 'Nuevo',       sucursales: TODAS_SUCURSALES },
+  { img: '/promos/crew-polera.jpg', nombre: 'Solera Bolivia Fitness Bodybuilding',  precio: '150BS', detalle: 'Negro',                        sucursales: TODAS_SUCURSALES },
+  { img: '/promos/crew-polera.jpg',             nombre: 'Solera Dragon Pharma',        precio: '230BS', detalle: 'Azul Marino',                  sucursales: TODAS_SUCURSALES },
 ];
 
 const productos: Producto[] = [
-  { img: '/suplementos/prot-whey-isolate-scitec.jpg', nombre: 'Whey Isolate Scitec',      precio: 'Consultar', detalle: 'Proteína Isolada',  badge: 'Más vendido', sucursales: TODAS_SUCURSALES },
-  { img: '/suplementos/prot-whey-100-scitec.jpg',     nombre: '100% Whey Protein Scitec', precio: 'Consultar', detalle: 'Proteína Whey',     badge: 'Más vendido', sucursales: TODAS_SUCURSALES },
-  { img: '/suplementos/prot-whey90-usn.jpg',          nombre: 'Proteína Whey 90 USN',     precio: 'Consultar', detalle: 'Premium Protein',                         sucursales: TODAS_SUCURSALES },
-  { img: '/suplementos/prot-super-whey-integral.jpg', nombre: 'Super Whey IntegralMedica',precio: 'Consultar', detalle: 'Whey 100% Pure',                          sucursales: TODAS_SUCURSALES },
-  { img: '/suplementos/prot-whey-pure-integral.jpg',  nombre: 'Whey 100% Pure Integral',  precio: 'Consultar', detalle: 'Proteína Whey',                           sucursales: TODAS_SUCURSALES },
-  { img: '/suplementos/prot-protein-phorm.jpg',       nombre: 'Protein Phorm Dragon',     precio: 'Consultar', detalle: 'Proteína Blend',    badge: 'Nuevo',       sucursales: TODAS_SUCURSALES },
-  { img: '/suplementos/prot-iso-rhorm.jpg',           nombre: 'ISO Rhorm Isolate Dragon', precio: 'Consultar', detalle: '100% Whey Isolate', badge: 'Nuevo',       sucursales: TODAS_SUCURSALES },
-  { img: '/suplementos/prot-whey-phorm.jpg',          nombre: 'Whey Phorm Isolate Dragon',precio: 'Consultar', detalle: 'Whey Isolate',      badge: 'Nuevo',       sucursales: TODAS_SUCURSALES },
-  { img: '/suplementos/prot-isojet-evogen.jpg',       nombre: 'Isojet Evogen',            precio: 'Consultar', detalle: 'Ultra-Pure Isolate',                      sucursales: TODAS_SUCURSALES },
+  { img: '/proteinas/iso-phorm-dragon.jpg', nombre: 'Whey Isolate Scitec',      precio: 'Consultar', detalle: 'Proteína Isolada',  badge: 'Más vendido', sucursales: TODAS_SUCURSALES },
+  { img: '/proteinas/whey-phorm-dragon-rainbow.jpg',     nombre: '100% Whey Protein Scitec', precio: 'Consultar', detalle: 'Proteína Whey',     badge: 'Más vendido', sucursales: TODAS_SUCURSALES },
+  { img: '/proteinas/whey-prosupps.jpg',          nombre: 'Proteína Whey 90 USN',     precio: 'Consultar', detalle: 'Premium Protein',                         sucursales: TODAS_SUCURSALES },
+  { img: '/proteinas/mass-phorm-dragon.jpg', nombre: 'Super Whey IntegralMedica',precio: 'Consultar', detalle: 'Whey 100% Pure',                          sucursales: TODAS_SUCURSALES },
+  { img: '/proteinas/whey-prosupps.jpg',  nombre: 'Whey 100% Pure Integral',  precio: 'Consultar', detalle: 'Proteína Whey',                           sucursales: TODAS_SUCURSALES },
+  { img: '/proteinas/whey-phorm-dragon-rainbow.jpg',       nombre: 'Protein Phorm Dragon',     precio: 'Consultar', detalle: 'Proteína Blend',    badge: 'Nuevo',       sucursales: TODAS_SUCURSALES },
+  { img: '/proteinas/iso-phorm-dragon.jpg',           nombre: 'ISO Rhorm Isolate Dragon', precio: 'Consultar', detalle: '100% Whey Isolate', badge: 'Nuevo',       sucursales: TODAS_SUCURSALES },
+  { img: '/proteinas/whey-phorm-dragon-rainbow.jpg',          nombre: 'Whey Phorm Isolate Dragon',precio: 'Consultar', detalle: 'Whey Isolate',      badge: 'Nuevo',       sucursales: TODAS_SUCURSALES },
+  { img: '/proteinas/iso-phorm-dragon.jpg',       nombre: 'Isojet Evogen',            precio: 'Consultar', detalle: 'Ultra-Pure Isolate',                      sucursales: TODAS_SUCURSALES },
   { img: '/proteinas/mass-phorm-dragon.jpg',          nombre: 'Mass Phorm Dragon Pharma', precio: 'Consultar', detalle: 'Mass gainer · Chocolate · 200 Serv.', badge: 'Nuevo', sucursales: TODAS_SUCURSALES },
   { img: '/proteinas/whey-phorm-dragon-rainbow.jpg',  nombre: 'Whey Phorm Dragon Pharma', precio: 'Consultar', detalle: 'Whey blend · Rainbow Cake', badge: 'Nuevo', sucursales: TODAS_SUCURSALES },
   { img: '/proteinas/whey-prosupps.jpg',              nombre: 'Whey ProSupps',             precio: 'Consultar', detalle: 'Proteína premium · Cookies & Cream', sucursales: TODAS_SUCURSALES },
@@ -227,7 +248,7 @@ function GiftModal({ productoPedido, onClose }: { productoPedido: Omit<CartItem,
                     <Check size={12} className="text-white" />
                   </div>
                 )}
-                <img src={r.img} alt={r.nombre} className="w-20 h-20 object-contain mb-3 drop-shadow-lg" />
+                <SafeImage src={r.img} alt={r.nombre} className="w-20 h-20 object-contain mb-3 drop-shadow-lg" />
                 <p className={`font-heading font-bold text-xs leading-tight mb-1 ${selected === i ? 'text-primary' : 'text-white'}`}>{r.nombre}</p>
                 <p className="text-white/40 font-sans text-[10px] leading-snug">{r.detalle}</p>
               </button>
@@ -441,8 +462,10 @@ function ProductModal({ items, index, categoria, onClose, onPrev, onNext, addToC
           )}
           
           <AnimatePresence mode="wait">
-            <motion.img key={prod.img} initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }} transition={{ duration: 0.3 }}
-              src={prod.img} alt={prod.nombre} className="w-full h-full object-contain max-h-[20vh] md:max-h-[600px] drop-shadow-[0_20px_40px_rgba(0,0,0,0.8)] relative z-10" />
+            <motion.div key={prod.img} initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }} transition={{ duration: 0.3 }}
+              className="w-full h-full relative z-10">
+              <SafeImage src={prod.img} alt={prod.nombre} className="w-full h-full object-contain max-h-[20vh] md:max-h-[600px] drop-shadow-[0_20px_40px_rgba(0,0,0,0.8)]" />
+            </motion.div>
           </AnimatePresence>
 
           <div className="absolute top-1/2 -translate-y-1/2 left-0 right-0 flex justify-between px-4 pointer-events-none z-20">
@@ -560,7 +583,7 @@ function ProductCard({ img, nombre, precio, detalle, badge, onView, onAddToCart 
       {/* Image Container */}
       <div className="relative aspect-[3/4] bg-gradient-to-b from-[#0a0a0a] to-[#030303] overflow-hidden z-10 border-b border-white/5">
         <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent z-10 opacity-50 group-hover:opacity-70 transition-opacity duration-300" />
-        <img src={img} alt={nombre} loading="lazy" decoding="async" className="w-full h-full object-contain p-1 group-hover:scale-105 transition-transform duration-700 relative z-0" />
+        <SafeImage src={img} alt={nombre} loading="lazy" decoding="async" className="w-full h-full object-contain p-1 group-hover:scale-105 transition-transform duration-700 relative z-0" />
         
         {/* Badge "Ver Detalle" */}
         <div className="absolute inset-0 z-20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 bg-black/20 backdrop-blur-[2px]">
@@ -651,7 +674,7 @@ function SeccionProductos({ id, titulo, subtitulo, desc, items, categoria, addTo
 
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
           {items.map((prod, i) => (
-            <motion.div key={prod.img + prod.nombre} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-40px' }} transition={{ delay: i * 0.05, duration: 0.5 }} className="h-full">
+            <motion.div key={`${prod.img}-${prod.nombre}-${prod.detalle}-${i}`} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-40px' }} transition={{ delay: i * 0.05, duration: 0.5 }} className="h-full">
               <ProductCard img={prod.img} nombre={prod.nombre} precio={prod.precio} detalle={prod.variantes?.[0]?.detalle ?? prod.detalle} badge={prod.badge}
                 onView={() => setModal(i)}
                 onAddToCart={() => addToCart({ img: prod.img, nombre: prod.nombre, precio: prod.precio, variante: prod.variantes?.[0]?.detalle ?? '' }, 1)} />
@@ -770,7 +793,7 @@ export default function ZonaFitnessPage() {
                   cart.map(item => (
                     <div key={item.nombre + item.variante} className="flex gap-4 bg-white/[0.02] border border-white/5 rounded-2xl p-4 hover:border-white/10 transition-colors">
                       <div className="w-20 h-20 rounded-xl bg-[#030303] border border-white/5 flex items-center justify-center shrink-0 overflow-hidden">
-                        <img src={item.img} alt={item.nombre} className="w-full h-full object-contain p-2" />
+                        <SafeImage src={item.img} alt={item.nombre} className="w-full h-full object-contain p-2" />
                       </div>
                       <div className="flex-1 min-w-0 flex flex-col justify-center">
                         <p className="text-white font-heading font-bold text-sm leading-tight mb-1 truncate">{item.nombre}</p>
@@ -997,7 +1020,7 @@ export default function ZonaFitnessPage() {
           </motion.div>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
             {productos.map((prod, i) => (
-              <motion.div key={prod.img} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-40px' }} transition={{ delay: i * 0.05, duration: 0.5 }} className="h-full">
+              <motion.div key={`${prod.img}-${prod.nombre}-${i}`} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-40px' }} transition={{ delay: i * 0.05, duration: 0.5 }} className="h-full">
                 <ProductCard img={prod.img} nombre={prod.nombre} precio={prod.precio} detalle={prod.detalle} badge={prod.badge}
                   onView={() => setModalProt(i)}
                   onAddToCart={() => addToCart({ img: prod.img, nombre: prod.nombre, precio: prod.precio, variante: '' }, 1)} />
