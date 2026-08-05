@@ -123,7 +123,7 @@ export default function PreciosPage() {
             initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            href="https://wa.me/59162239239"
+            href="https://wa.me/59175666702"
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center justify-center gap-3 w-full bg-primary text-black font-heading font-black py-4 px-6 rounded-xl hover:bg-white transition-colors tracking-widest text-sm shadow-[0_0_24px_rgba(220,38,38,0.45)] uppercase mb-20"

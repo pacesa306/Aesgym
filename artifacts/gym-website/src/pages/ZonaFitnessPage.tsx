@@ -161,7 +161,7 @@ function GiftModal({ productoPedido, onClose }: { productoPedido: Omit<CartItem,
     if (selected === null) return;
     const regalo = REGALOS[selected].nombre;
     const msg = `Hola! Quiero reclamar mi regalo por compra 🎁\n\n📦  Producto:  ${productoPedido.nombre}\n🎁  Regalo elegido:  ${regalo}`;
-    window.open(`https://wa.me/59176321802?text=${encodeURIComponent(msg)}`, '_blank');
+    window.open(`https://wa.me/59175666702?text=${encodeURIComponent(msg)}`, '_blank');
     onClose();
   };
 
@@ -274,7 +274,7 @@ function OrderForm({ cart, onClose, onSent }: OrderFormProps) {
       ``,
       `Por favor confirmar disponibilidad y precios. ¡Gracias! 💪`,
     ].filter(l => l !== undefined).join('\n');
-    window.location.href = `https://wa.me/59176321802?text=${encodeURIComponent(msg)}`;
+    window.location.href = `https://wa.me/59175666702?text=${encodeURIComponent(msg)}`;
     onSent();
   };
 
@@ -489,7 +489,7 @@ function ProductModal({ items, index, categoria, onClose, onPrev, onNext, addToC
 
   const handleWhatsApp = () => {
     const msg = `Hola, vengo de la tienda online de AESGYM Bolivia. Quiero consultar/comprar: ${prod.nombre}.`;
-    window.location.href = `https://wa.me/59176321802?text=${encodeURIComponent(msg)}`;
+    window.location.href = `https://wa.me/59175666702?text=${encodeURIComponent(msg)}`;
   };
 
   return (
@@ -703,7 +703,7 @@ function SeccionProductos({ id, titulo, subtitulo, desc, items, categoria, addTo
         </div>
         <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.2 }}
           className="mt-14 md:mt-20 flex flex-col sm:flex-row items-center justify-center gap-4">
-          <a href="https://wa.me/59176321802" target="_blank" rel="noopener noreferrer"
+          <a href="https://wa.me/59175666702" target="_blank" rel="noopener noreferrer"
             className="inline-flex items-center gap-3 bg-primary text-black font-black py-4 px-8 rounded-xl hover:bg-white transition-colors tracking-wider text-sm shadow-[0_4px_30px_rgba(220,38,38,0.4)]">
             <FaWhatsapp size={20} /> Consultar precios y disponibilidad
           </a>
@@ -972,7 +972,7 @@ export default function ZonaFitnessPage() {
               className="flex-1 inline-flex items-center justify-center gap-3 bg-gradient-to-r from-[#E1306C] to-[#833AB4] text-white font-black py-4 px-6 rounded-xl hover:brightness-110 active:scale-95 transition-all duration-200 tracking-wider text-sm shadow-[0_4px_24px_rgba(225,48,108,0.4)]">
               <FaInstagram size={20} /> @zonafitness_bolivia
             </a>
-            <a href="https://wa.me/59176321802" target="_blank" rel="noopener noreferrer"
+            <a href="https://wa.me/59175666702" target="_blank" rel="noopener noreferrer"
               className="flex-1 inline-flex items-center justify-center gap-3 bg-primary text-black font-black py-4 px-6 rounded-xl hover:bg-white transition-colors tracking-wider text-sm shadow-[0_4px_24px_rgba(220,38,38,0.4)]">
               <FaWhatsapp size={20} /> Consultar
             </a>
@@ -1075,7 +1075,7 @@ export default function ZonaFitnessPage() {
               <div className="text-center py-12">
                 <p className="text-white/30 font-bold text-sm">No encontramos ese producto.</p>
                 <p className="text-white/20 text-xs mt-1">Prueba con otro nombre o contáctanos.</p>
-                <a href={`https://wa.me/59176321802?text=${encodeURIComponent(`Hola! Busco: ${searchQuery}. ¿Tienen disponible?`)}`}
+                <a href={`https://wa.me/59175666702?text=${encodeURIComponent(`Hola! Busco: ${searchQuery}. ¿Tienen disponible?`)}`}
                   target="_blank" rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 mt-4 bg-[#25D366]/10 border border-[#25D366]/30 text-[#25D366] font-black text-xs px-5 py-2.5 rounded-xl hover:bg-[#25D366] hover:text-black transition-all">
                   <FaWhatsapp size={14} /> Consultar disponibilidad
@@ -1131,7 +1131,7 @@ export default function ZonaFitnessPage() {
           </div>
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.2 }}
             className="mt-14 md:mt-20 flex flex-col sm:flex-row items-center justify-center gap-4">
-            <a href="https://wa.me/59176321802" target="_blank" rel="noopener noreferrer"
+            <a href="https://wa.me/59175666702" target="_blank" rel="noopener noreferrer"
               className="inline-flex items-center gap-3 bg-primary text-black font-black py-4 px-8 rounded-xl hover:bg-white transition-colors tracking-wider text-sm shadow-[0_4px_30px_rgba(220,38,38,0.4)]">
               <FaWhatsapp size={20} /> Consultar precios y disponibilidad
             </a>
@@ -1308,7 +1308,7 @@ export default function ZonaFitnessPage() {
                   className="inline-flex items-center justify-center gap-3 w-full bg-gradient-to-r from-[#E1306C] to-[#833AB4] text-white font-black py-4 px-6 rounded-xl hover:brightness-110 active:scale-95 transition-all duration-200 tracking-wider text-sm">
                   <FaInstagram size={20} /> Seguir @zonafitness_bolivia
                 </a>
-                <a href="https://wa.me/59176321802" target="_blank" rel="noopener noreferrer"
+                <a href="https://wa.me/59175666702" target="_blank" rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-3 w-full border border-white/20 text-white font-bold py-4 px-6 rounded-xl hover:border-white/50 hover:bg-white/5 transition-all tracking-wider text-sm">
                   <FaWhatsapp size={20} className="text-green-400" /> Consultar disponibilidad
                 </a>

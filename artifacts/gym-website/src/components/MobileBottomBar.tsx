@@ -49,7 +49,7 @@ export default function MobileBottomBar() {
 
         {/* WhatsApp CTA */}
         <a
-          href="https://wa.me/59161533893"
+          href="https://wa.me/59175666702"
           target="_blank"
           rel="noopener noreferrer"
           className="flex-1 flex flex-col items-center justify-center py-2.5 gap-1"

@@ -50,7 +50,7 @@ export default function RegalosPage() {
     if (selected === null) return;
     const regalo = REGALOS[selected].nombre;
     const msg = `Hola! Quiero reclamar mi regalo por compra 🎁\n\n📦  Producto:  (compra en tienda)\n🎁  Regalo elegido:  ${regalo}`;
-    window.open(`https://wa.me/59176321802?text=${encodeURIComponent(msg)}`, '_blank');
+    window.open(`https://wa.me/59175666702?text=${encodeURIComponent(msg)}`, '_blank');
   };
 
   return (
@@ -242,6 +242,24 @@ export default function RegalosPage() {
             ))}
           </div>
 
+          {/* Botón verde reclamar regalo */}
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.15 }}
+            className="flex justify-center mb-8 md:mb-10"
+          >
+            <a
+              href="https://wa.me/59175666702?text=¡Hola!%20Quiero%20reclamar%20mi%20regalo%20gratis%20🎁%20con%20mi%20compra%20en%20Zona%20Fitness%20AESGYM"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-3 bg-[#22c55e] hover:bg-[#16a34a] text-white font-black py-4 px-10 rounded-2xl tracking-widest text-base transition-all active:scale-[0.97] shadow-[0_0_32px_rgba(34,197,94,0.55)] hover:shadow-[0_0_48px_rgba(34,197,94,0.8)]"
+            >
+              <Gift size={22} /> Reclamar mi Regalo 🎁
+            </a>
+          </motion.div>
+
           {/* Panel de selección + CTA */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -327,7 +345,7 @@ export default function RegalosPage() {
                   <ShoppingBag size={18} /> Ver tienda completa
                 </Link>
                 <a
-                  href="https://wa.me/59176321802"
+                  href="https://wa.me/59175666702"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-3 w-full border border-white/25 text-white font-bold py-4 px-6 rounded-xl hover:border-white/50 hover:bg-white/5 transition-all tracking-wider text-sm"

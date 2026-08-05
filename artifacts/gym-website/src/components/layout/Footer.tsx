@@ -42,7 +42,7 @@ export default function Footer() {
           <div>
             <h4 className="text-white font-heading font-bold uppercase tracking-wider mb-4">Contacto</h4>
             <div className="flex flex-col gap-2 text-sm text-gray-400 mb-6">
-              <p>WhatsApp: <a href="https://wa.me/59177651025" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">+591 77651025</a></p>
+              <p>WhatsApp: <a href="https://wa.me/59175666702" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">+591 75666702</a></p>
               <p>Santa Cruz de la Sierra, Bolivia</p>
             </div>
             <div className="flex flex-col gap-2">
@@ -70,7 +70,7 @@ export default function Footer() {
             <Link href="/redes" aria-label="Redes sociales" className="text-gray-600 hover:text-primary transition-colors">
               <FaTiktok size={20} />
             </Link>
-            <a href="https://wa.me/59162239239" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" className="text-gray-600 hover:text-primary transition-colors">
+            <a href="https://wa.me/59175666702" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" className="text-gray-600 hover:text-primary transition-colors">
               <FaWhatsapp size={20} />
             </a>
           </div>

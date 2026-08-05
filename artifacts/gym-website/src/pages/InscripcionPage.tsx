@@ -46,7 +46,7 @@ export default function InscripcionPage() {
     e.preventDefault();
     if (!validate()) return;
 
-    const whatsapp = selectedBranch?.whatsapp ?? '59162239239';
+    const whatsapp = selectedBranch?.whatsapp ?? '59175666702';
 
     const lines = [
       `¡Hola! Quiero inscribirme en Bolivia Fitness 💪`,

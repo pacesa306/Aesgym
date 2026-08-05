@@ -381,7 +381,7 @@ export default function HomePage() {
             className="mt-8 flex flex-col sm:flex-row gap-3"
           >
             <a
-              href="https://wa.me/59162239239?text=¡Hola!%20Quiero%20aprovechar%20la%20promo%20de%20lanzamiento%20🎉%20Suplemento%20%2B%20accesorio%20gratis"
+              href="https://wa.me/59175666702?text=¡Hola!%20Quiero%20aprovechar%20la%20promo%20de%20lanzamiento%20🎉%20Suplemento%20%2B%20accesorio%20gratis"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-3 bg-primary px-8 py-4 font-heading text-xs font-black uppercase tracking-[0.16em] text-white shadow-[0_0_24px_rgba(220,38,38,0.45)] transition-all hover:bg-red-500 hover:shadow-[0_0_36px_rgba(220,38,38,0.65)] rounded-xl"

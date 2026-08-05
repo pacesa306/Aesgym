@@ -30,7 +30,7 @@ export default function BuzonPage() {
       mensaje,
     ].filter(Boolean).join('\n');
 
-    const url = `https://wa.me/59162239239?text=${encodeURIComponent(lines)}`;
+    const url = `https://wa.me/59175666702?text=${encodeURIComponent(lines)}`;
     window.location.href = url;
     setEnviado(true);
     setTimeout(() => setEnviado(false), 4000);
