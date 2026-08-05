@@ -380,14 +380,14 @@ export default function HomePage() {
           {/* Categorías — mini preview */}
           <div className="grid grid-cols-4 md:grid-cols-8 gap-2 md:gap-4 mb-6 md:mb-10">
             {[
-              { emoji: "🥛", nombre: "Proteínas" },
-              { emoji: "⚡", nombre: "Pre-Entrenos" },
-              { emoji: "💪", nombre: "Creatina" },
-              { emoji: "🔋", nombre: "Aminoácidos" },
-              { emoji: "🔥", nombre: "Quemadores" },
-              { emoji: "🌿", nombre: "Vitaminas" },
-              { emoji: "📈", nombre: "Mass Gainers" },
-              { emoji: "🎽", nombre: "Accesorios" },
+              { emoji: "🇧🇴", nombre: "Proteínas" },
+              { emoji: "🇧🇴", nombre: "Pre-Entrenos" },
+              { emoji: "🇧🇴", nombre: "Creatina" },
+              { emoji: "🇧🇴", nombre: "Aminoácidos" },
+              { emoji: "🇧🇴", nombre: "Quemadores" },
+              { emoji: "🇧🇴", nombre: "Vitaminas" },
+              { emoji: "🇧🇴", nombre: "Mass Gainers" },
+              { emoji: "🇧🇴", nombre: "Accesorios" },
             ].map((cat, i) => (
               <motion.div
                 key={cat.nombre}
