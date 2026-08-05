@@ -35,7 +35,7 @@ export default function MobileBottomBar() {
               />
               <motion.div
                 animate={{ scale: [1, 1.28, 1, 1.18, 1] }}
-                transition={{ duration: 0.75, repeat: Infinity, repeatDelay: 1.1, ease: 'easeInOut' }}
+                transition={{ duration: 0.75, repeat: Infinity, repeatDelay: 0, ease: 'easeInOut' }}
               >
                 <Icon size={21} className="mobile-bottom-icon text-primary" style={{ filter: iconGlow }} />
               </motion.div>
@@ -57,7 +57,7 @@ export default function MobileBottomBar() {
         >
           <motion.div
             animate={{ scale: [1, 1.28, 1, 1.18, 1] }}
-            transition={{ duration: 0.75, repeat: Infinity, repeatDelay: 1.1, ease: 'easeInOut' }}
+            transition={{ duration: 0.75, repeat: Infinity, repeatDelay: 0, ease: 'easeInOut' }}
           >
             <FaWhatsapp size={21} className="mobile-bottom-icon text-primary" style={{ filter: iconGlow }} />
           </motion.div>
