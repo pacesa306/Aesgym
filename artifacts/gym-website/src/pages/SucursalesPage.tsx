@@ -6,13 +6,13 @@ import { Link } from 'wouter';
 import { ciudades } from '@/data/branches';
 
 const CIUDAD_META: Record<string, { emoji: string; color: string; glow: string }> = {
-  'santa-cruz':  { emoji: '🌴', color: 'from-emerald-900/40 to-black',   glow: 'rgba(16,185,129,0.15)' },
-  'cochabamba':  { emoji: '🌸', color: 'from-pink-900/40 to-black',      glow: 'rgba(236,72,153,0.15)' },
-  'la-paz':      { emoji: '⛰️',  color: 'from-blue-900/40 to-black',      glow: 'rgba(59,130,246,0.15)' },
-  'el-alto':     { emoji: '🏔️',  color: 'from-sky-900/40 to-black',       glow: 'rgba(14,165,233,0.15)' },
-  'oruro':       { emoji: '🎭', color: 'from-purple-900/40 to-black',    glow: 'rgba(168,85,247,0.15)' },
-  'sucre':       { emoji: '🏛️',  color: 'from-amber-900/40 to-black',     glow: 'rgba(245,158,11,0.15)' },
-  'tarija':      { emoji: '🍇', color: 'from-violet-900/40 to-black',    glow: 'rgba(139,92,246,0.15)' },
+  'santa-cruz':  { emoji: '🇧🇴', color: 'from-emerald-900/40 to-black',   glow: 'rgba(16,185,129,0.15)' },
+  'cochabamba':  { emoji: '🇧🇴', color: 'from-pink-900/40 to-black',      glow: 'rgba(236,72,153,0.15)' },
+  'la-paz':      { emoji: '🇧🇴', color: 'from-blue-900/40 to-black',      glow: 'rgba(59,130,246,0.15)' },
+  'el-alto':     { emoji: '🇧🇴', color: 'from-sky-900/40 to-black',       glow: 'rgba(14,165,233,0.15)' },
+  'oruro':       { emoji: '🇧🇴', color: 'from-purple-900/40 to-black',    glow: 'rgba(168,85,247,0.15)' },
+  'sucre':       { emoji: '🇧🇴', color: 'from-amber-900/40 to-black',     glow: 'rgba(245,158,11,0.15)' },
+  'tarija':      { emoji: '🇧🇴', color: 'from-violet-900/40 to-black',    glow: 'rgba(139,92,246,0.15)' },
 };
 
 export default function SucursalesPage() {
@@ -119,7 +119,7 @@ export default function SucursalesPage() {
                       <div className={`w-12 h-12 md:w-14 md:h-14 rounded-xl flex items-center justify-center text-2xl md:text-3xl shrink-0 border transition-colors duration-300 ${
                         isOpen ? 'bg-white/10 border-white/20' : 'bg-white/5 border-white/10'
                       }`}>
-                        {meta?.emoji ?? '📍'}
+                        {meta?.emoji ?? '🇧🇴'}
                       </div>
 
                       <div className="text-left">

@@ -19,10 +19,10 @@ function mapsEmbedUrl(url: string): string {
 }
 
 const CIUDAD_META: Record<string, { emoji: string }> = {
-  'santa-cruz': { emoji: '🌴' }, 'cochabamba': { emoji: '🌸' },
-  'la-paz':     { emoji: '⛰️' },  'el-alto':    { emoji: '🏔️' },
-  'oruro':      { emoji: '🎭' },  'sucre':      { emoji: '🏛️' },
-  'tarija':     { emoji: '🍇' },
+  'santa-cruz': { emoji: '🇧🇴' }, 'cochabamba': { emoji: '🇧🇴' },
+  'la-paz':     { emoji: '🇧🇴' },  'el-alto':    { emoji: '🇧🇴' },
+  'oruro':      { emoji: '🇧🇴' },  'sucre':      { emoji: '🇧🇴' },
+  'tarija':     { emoji: '🇧🇴' },
 };
 
 const CATS = ['Todos', 'Proteína', 'Creatina', 'Aminoácidos', 'Quema Grasa', 'Ganador de Masa', 'Ropa', 'Accesorio'];
