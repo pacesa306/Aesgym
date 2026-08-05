@@ -819,7 +819,7 @@ export default function ZonaFitnessPage() {
               <Award size={14} /> Premium Supplements
             </span>
             <span className="inline-flex items-center gap-2 bg-white/[0.03] border border-white/10 rounded-full px-4 py-2 text-[10px] font-heading font-black tracking-[0.2em] uppercase text-white/70">
-              <MapPin size={14} /> 7 Sucursales
+              <MapPin size={14} /> 16 Sucursales
             </span>
           </motion.div>
 
@@ -838,8 +838,8 @@ export default function ZonaFitnessPage() {
 
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mb-12">
             {[
-              { valor: '7', label: 'Sucursales' },
-              { valor: '+50', label: 'Marcas top' },
+              { valor: '16', label: 'Sucursales' },
+              { valor: '30+', label: 'Marcas top' },
               { valor: '100%', label: 'Originales' }
             ].map(s => (
               <div key={s.label} className="bg-white/[0.02] backdrop-blur-md border border-white/5 rounded-2xl p-6 text-center group hover:bg-white/[0.04] hover:border-white/10 transition-all duration-300">

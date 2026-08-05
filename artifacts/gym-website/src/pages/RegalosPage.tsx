@@ -110,7 +110,7 @@ export default function RegalosPage() {
             </h1>
             <p className="text-white/65 text-base leading-relaxed max-w-xl mb-6">
               Lleva cualquier producto de la tienda Bolivia Fitness y escoge uno de estos regalos gratis.
-              Válido en las <span className="text-white font-bold">7 sucursales</span>.
+              Válido en las <span className="text-white font-bold">16 sucursales</span>.
             </p>
           </motion.div>
 
@@ -119,7 +119,7 @@ export default function RegalosPage() {
             className="grid grid-cols-3 gap-3 mb-8 max-w-sm">
             {[
               { valor: '5', label: 'Regalos disponibles' },
-              { valor: '7', label: 'Sucursales' },
+              { valor: '16', label: 'Sucursales' },
               { valor: '100%', label: 'Gratis' },
             ].map(s => (
               <div key={s.label} className="bg-white/[0.04] border border-white/10 rounded-xl p-3 text-center">
