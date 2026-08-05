@@ -116,9 +116,22 @@ const productos: Producto[] = [
   { img: '/suplementos/prot-isojet-evogen.jpg',       nombre: 'Isojet Evogen',            precio: 'Consultar', detalle: 'Ultra-Pure Isolate',                      sucursales: TODAS_SUCURSALES },
 ];
 
+// ─── PRE-ENTRENOS ─────────────────────────────────────────────────────────────
+const productosPreentrenos: Producto[] = [
+  { img: '/pre-entrenos/venom-inferno-dragon.png', nombre: 'Venom Inferno Dragon Pharma', precio: 'Consultar', detalle: '300gr · Lychee', badge: 'Más vendido', sucursales: TODAS_SUCURSALES },
+  { img: '/pre-entrenos/mr-veinz-dragon.jpg',      nombre: 'Mr. Veinz Dragon Pharma',     precio: 'Consultar', detalle: '40/20 Serv. · Pineapple', badge: 'Nuevo',        sucursales: TODAS_SUCURSALES },
+  { img: '/pre-entrenos/neuro-morph-dragon.jpg',   nombre: 'Neuro Morph Dragon Pharma',   precio: 'Consultar', detalle: '40 Serv. · Orange Mango',                         sucursales: TODAS_SUCURSALES },
+  { img: '/pre-entrenos/hyde-signature.jpg',       nombre: 'Mr. Hyde Signature',          precio: 'Consultar', detalle: '1 Serving · Blue Razz',                           sucursales: TODAS_SUCURSALES },
+  { img: '/pre-entrenos/l-citrulline-dragon.jpg',  nombre: 'L-Citrulline Dragon Pharma',  precio: 'Consultar', detalle: '180gr · 60 Serv. · Unflavored',                   sucursales: TODAS_SUCURSALES },
+  { img: '/pre-entrenos/pre-extra-1.jpg',          nombre: 'Pre-Entreno Dragon Pharma',   precio: 'Consultar', detalle: 'Pre-Workout',                                     sucursales: TODAS_SUCURSALES },
+  { img: '/pre-entrenos/pre-extra-2.jpg',          nombre: 'Pre-Workout Premium',         precio: 'Consultar', detalle: 'Fuerza · Energía · Foco',                         sucursales: TODAS_SUCURSALES },
+  { img: '/pre-entrenos/pre-extra-3.jpg',          nombre: 'Pre-Workout Dragon',          precio: 'Consultar', detalle: 'Energía Explosiva',                               sucursales: TODAS_SUCURSALES },
+];
+
 // Catálogo unificado para buscador
 const catalogoCompleto = [
   ...productos.map(p           => ({ ...p, categoria: 'Proteína',       seccion: 'proteinas' })),
+  ...productosPreentrenos.map(p=> ({ ...p, categoria: 'Pre-Entrenos',   seccion: 'pre-entrenos' })),
   ...productosGanadorPeso.map(p=> ({ ...p, categoria: 'Ganador de Peso',seccion: 'ganador-de-peso' })),
   ...productosAminoacidos.map(p=> ({ ...p, categoria: 'Aminoácidos',    seccion: 'aminoacidos' })),
   ...productosQuemaGrasa.map(p => ({ ...p, categoria: 'Quema Grasa',    seccion: 'quema-grasa' })),
@@ -143,6 +156,7 @@ const marcas = ['Optimum Nutrition','MuscleTech','BSN','Dymatize','Cellucor','Gh
 
 const FILTROS_RAPIDOS = [
   { label: 'Proteínas',         id: 'proteinas' },
+  { label: 'Pre-Entrenos',      id: 'pre-entrenos' },
   { label: 'Aminoácidos',       id: 'aminoacidos' },
   { label: 'Creatina',          id: 'aminoacidos' },
   { label: 'Quemadores',        id: 'quema-grasa' },
@@ -946,21 +960,18 @@ export default function ZonaFitnessPage() {
       )}
 
       {/* ── SUPLEMENTACIÓN PROFESIONAL ───────────────────── */}
-      <section id="proteinas" className="pt-20 pb-20 md:pb-28 bg-[#030303] scroll-mt-24 border-t border-white/5">
+      <section id="proteinas" className="pt-6 pb-20 md:pb-28 bg-[#030303] scroll-mt-24 border-t border-white/5">
         <div className="container mx-auto px-6 md:px-16">
-          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="mb-12 md:mb-16">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="mb-8 md:mb-12">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
               <div>
-                <p className="flex items-center gap-2 text-primary font-heading font-black text-[10px] tracking-[0.3em] uppercase mb-4 drop-shadow-[0_0_8px_var(--color-primary)]">
+                <p className="flex items-center gap-2 text-primary font-heading font-black text-[10px] tracking-[0.3em] uppercase mb-3 drop-shadow-[0_0_8px_var(--color-primary)]">
                   <span className="w-8 h-px bg-primary"></span> Suplementación Profesional
                 </p>
                 <h2 className="text-4xl md:text-6xl font-heading font-black text-white leading-none tracking-tight">
                   PROTEÍNAS <span className="text-primary drop-shadow-[0_0_24px_rgba(220,38,38,0.4)]">& MÁS</span>
                 </h2>
               </div>
-              <p className="text-white/50 text-sm md:text-base max-w-sm leading-relaxed font-sans">
-                La base de tu recuperación y crecimiento muscular. Isoladas, hidrolizadas y blends de la más alta pureza.
-              </p>
             </div>
           </motion.div>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
@@ -975,6 +986,7 @@ export default function ZonaFitnessPage() {
         </div>
       </section>
 
+      <SeccionProductos id="pre-entrenos" titulo="PRE" subtitulo="ENTRENOS" desc="Energía explosiva, foco mental y pump extremo. Las mejores marcas americanas." items={productosPreentrenos} categoria="Pre-Entrenos" addToCart={addToCart} onOpenCart={() => setCartOpen(true)} onOpenGift={openGiftModal} />
       <SeccionProductos id="ganador-de-peso" titulo="GANADOR" subtitulo="DE PESO" desc="Hipercalóricos y mass gainers para maximizar tu volumen." items={productosGanadorPeso} categoria="Ganador de Peso" addToCart={addToCart} onOpenCart={() => setCartOpen(true)} onOpenGift={openGiftModal} />
       <SeccionProductos id="aminoacidos" titulo="AMINO" subtitulo="ÁCIDOS" desc="BCAA, EAA, glutamina y creatina. Recuperación óptima." items={productosAminoacidos} categoria="Aminoácidos" addToCart={addToCart} onOpenCart={() => setCartOpen(true)} onOpenGift={openGiftModal} />
       <SeccionProductos id="quema-grasa" titulo="QUEMA" subtitulo="GRASA" desc="Termogénicos, fat burners y L-Carnitina para definición." items={productosQuemaGrasa} categoria="Quema Grasa" addToCart={addToCart} onOpenCart={() => setCartOpen(true)} onOpenGift={openGiftModal} />
