@@ -336,14 +336,16 @@ export default function HomePage() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.06 }}
-                  className="group relative w-[72vw] max-w-[260px] shrink-0 snap-start overflow-hidden rounded-xl border border-white/10 bg-zinc-900 md:w-auto md:max-w-none"
+                  className="group relative w-[58vw] max-w-[220px] shrink-0 snap-center overflow-hidden rounded-xl border border-white/10 bg-zinc-950 md:w-auto md:max-w-none"
                 >
-                  <img
-                    src={item.src}
-                    alt={item.title}
-                    loading="lazy"
-                    className="aspect-[5/4] w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
+                  <div className="flex aspect-[3/4] w-full items-center justify-center overflow-hidden bg-zinc-950">
+                    <img
+                      src={item.src}
+                      alt={item.title}
+                      loading="lazy"
+                      className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-105"
+                    />
+                  </div>
                   <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/35 to-transparent px-3 pb-3 pt-10">
                     <figcaption className="font-heading text-xs font-black uppercase tracking-wider text-white">
                       {item.title}
