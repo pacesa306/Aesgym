@@ -33,20 +33,12 @@ export default function MobileBottomBar() {
                 layoutId={active ? "bottombar-active" : undefined}
                 className="absolute top-0 left-2 right-2 h-[2px] bg-primary rounded-full shadow-[0_0_8px_rgba(220,38,38,0.95),0_0_18px_rgba(255,30,30,0.85)]"
               />
-              {label === '🛍️ Tienda' ? (
-                <motion.div
-                  animate={{ scale: [1, 1.28, 1, 1.18, 1] }}
-                  transition={{ duration: 0.75, repeat: Infinity, repeatDelay: 1.1, ease: 'easeInOut' }}
-                >
-                  <Icon size={21} className="mobile-bottom-icon text-primary" style={{ filter: iconGlow }} />
-                </motion.div>
-              ) : (
-                <Icon
-                  size={21}
-                  className="mobile-bottom-icon text-primary"
-                  style={{ filter: iconGlow }}
-                />
-              )}
+              <motion.div
+                animate={{ scale: [1, 1.28, 1, 1.18, 1] }}
+                transition={{ duration: 0.75, repeat: Infinity, repeatDelay: 1.1, ease: 'easeInOut' }}
+              >
+                <Icon size={21} className="mobile-bottom-icon text-primary" style={{ filter: iconGlow }} />
+              </motion.div>
               <span className="mobile-bottom-label text-[10px] font-bold uppercase tracking-wider text-primary"
                 style={{ textShadow: active ? '0 0 8px rgba(255,30,30,1), 0 0 18px rgba(220,38,38,0.85)' : '0 0 7px rgba(220,38,38,0.8)' }}
               >
@@ -63,7 +55,12 @@ export default function MobileBottomBar() {
           rel="noopener noreferrer"
           className="mobile-bottom-item mobile-bottom-item-4 flex-1 flex flex-col items-center justify-center py-2.5 gap-1"
         >
-          <FaWhatsapp size={21} className="mobile-bottom-icon text-primary" style={{ filter: iconGlow }} />
+          <motion.div
+            animate={{ scale: [1, 1.28, 1, 1.18, 1] }}
+            transition={{ duration: 0.75, repeat: Infinity, repeatDelay: 1.1, ease: 'easeInOut' }}
+          >
+            <FaWhatsapp size={21} className="mobile-bottom-icon text-primary" style={{ filter: iconGlow }} />
+          </motion.div>
           <span className="mobile-bottom-label text-[10px] font-bold uppercase tracking-wider text-primary" style={{ textShadow: '0 0 7px rgba(220,38,38,0.8)' }}>
             WhatsApp
           </span>
