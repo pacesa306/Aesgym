@@ -300,6 +300,60 @@ export default function HomePage() {
             </p>
           </motion.div>
 
+          {/* Colección Crew — galería final de la promoción */}
+          <motion.div
+            initial={{ opacity: 0, y: 22 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.15, duration: 0.6 }}
+            className="mt-16 border-t border-white/10 pt-10 md:mt-24 md:pt-14"
+          >
+            <div className="mb-6 flex flex-col gap-2 md:mb-8 md:flex-row md:items-end md:justify-between">
+              <div>
+                <p className="text-primary font-heading text-xs font-black uppercase tracking-[0.3em] drop-shadow-[0_0_8px_var(--color-primary)]">
+                  Colección Bolivia Fitness
+                </p>
+                <h3 className="mt-2 font-heading text-3xl font-black uppercase leading-none text-white md:text-5xl">
+                  CREW <span className="text-primary">2025</span>
+                </h3>
+              </div>
+              <p className="max-w-xs text-xs leading-relaxed text-white/45 md:text-right">
+                Conoce los accesorios que puedes elegir con tu compra.
+              </p>
+            </div>
+
+            <div className="-mx-6 flex snap-x snap-mandatory gap-3 overflow-x-auto px-6 pb-4 scrollbar-none md:mx-0 md:grid md:grid-cols-5 md:gap-4 md:overflow-visible md:px-0 md:pb-0">
+              {[
+                { src: '/promos/crew/shaker-crew.jpg', title: 'Shaker Crew' },
+                { src: '/promos/crew/shaker-modelo-crew.jpg', title: 'Shakers Crew' },
+                { src: '/promos/crew/look-crew.jpg', title: 'Look Crew' },
+                { src: '/promos/crew/polera-crew.jpg', title: 'Polera Crew' },
+                { src: '/promos/crew/top-crop-crew.jpg', title: 'Top Crop Crew' },
+              ].map((item, i) => (
+                <motion.figure
+                  key={item.src}
+                  initial={{ opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: i * 0.06 }}
+                  className="group relative w-[72vw] max-w-[260px] shrink-0 snap-start overflow-hidden rounded-xl border border-white/10 bg-zinc-900 md:w-auto md:max-w-none"
+                >
+                  <img
+                    src={item.src}
+                    alt={item.title}
+                    loading="lazy"
+                    className="aspect-[5/4] w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/35 to-transparent px-3 pb-3 pt-10">
+                    <figcaption className="font-heading text-xs font-black uppercase tracking-wider text-white">
+                      {item.title}
+                    </figcaption>
+                  </div>
+                </motion.figure>
+              ))}
+            </div>
+          </motion.div>
+
         </div>
       </section>
       {/* ── SUPLEMENTOS — teaser ─────────────────────────── */}

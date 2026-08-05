@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { FaWhatsapp, FaInstagram, FaFacebook, FaTiktok, FaYoutube } from 'react-icons/fa';
+import { FaWhatsapp, FaInstagram, FaFacebook, FaTiktok } from 'react-icons/fa';
 import { ciudades } from '@/data/branches';
 
 const REDES_BF = [
@@ -27,14 +27,6 @@ const REDES_BF = [
     color: 'from-blue-700 to-blue-900',
     icon: FaFacebook,
     desc: 'Comunidad y eventos',
-  },
-  {
-    plataforma: 'YouTube',
-    handle: 'Bolivia Fitness',
-    url: 'https://www.youtube.com/@boliviafitness',
-    color: 'from-red-700 to-red-900',
-    icon: FaYoutube,
-    desc: 'Reviews y contenido fitness',
   },
   {
     plataforma: 'WhatsApp',
