@@ -645,7 +645,7 @@ function SeccionProductos({ id, titulo, subtitulo, desc, items, categoria, addTo
   }, [modal, items.length]);
 
   return (
-    <section id={id} className="pt-20 pb-20 md:pb-28 bg-[#030303] scroll-mt-24 relative border-t border-white/5">
+    <section id={id} className="pt-10 pb-10 bg-[#030303] scroll-mt-24 relative border-t border-white/5">
       <AnimatePresence>
         {modal !== null && (
           <ProductModal items={items} index={modal} categoria={categoria}
@@ -656,7 +656,7 @@ function SeccionProductos({ id, titulo, subtitulo, desc, items, categoria, addTo
         )}
       </AnimatePresence>
       <div className="container mx-auto px-6 md:px-16">
-        <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="mb-12 md:mb-16">
+        <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="mb-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div>
               <p className="flex items-center gap-2 text-primary font-heading font-black text-[10px] tracking-[0.3em] uppercase mb-4 drop-shadow-[0_0_8px_var(--color-primary)]">
