@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link, useLocation } from 'wouter';
 import { motion } from 'framer-motion';
-import { Home, MapPin, DollarSign, UserPlus } from 'lucide-react';
+import { Home, MapPin, ShoppingBag, UserPlus } from 'lucide-react';
 import { FaWhatsapp } from 'react-icons/fa';
 
 const iconGlow = 'drop-shadow(0 0 8px rgba(255,255,255,1)) drop-shadow(0 0 16px rgba(255,255,255,0.7))';
@@ -9,7 +9,7 @@ const iconGlow = 'drop-shadow(0 0 8px rgba(255,255,255,1)) drop-shadow(0 0 16px 
 const items = [
   { href: '/',            icon: Home,       label: 'Inicio'      },
   { href: '/sucursales',  icon: MapPin,     label: 'Sucursales'  },
-  { href: '/precios',     icon: DollarSign, label: 'Precios'     },
+  { href: '/suplementos', icon: ShoppingBag, label: '🛍️ Tienda'   },
   { href: '/inscripcion', icon: UserPlus,   label: 'Inscríbete'  },
 ];
 
