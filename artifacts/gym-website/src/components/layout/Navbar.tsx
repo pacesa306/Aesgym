@@ -11,7 +11,6 @@ type NavItem =
 const navLinks: NavItem[] = [
   { label: "Inicio",               kind: 'page',    href: '/'              },
   { label: "Sucursales",           kind: 'page',    href: '/sucursales'    },
-  { label: "Precios",              kind: 'page',    href: '/precios'       },
   { label: "Tienda",               kind: 'page',    href: '/suplementos'   },
   { label: "🎁 Regalos",           kind: 'page',    href: '/regalos'       },
   { label: "Promociones",          kind: 'section', sectionId: 'promociones'   },
@@ -21,7 +20,7 @@ const navLinks: NavItem[] = [
 ];
 
 const desktopPrimaryLinks: NavItem[] = navLinks.filter((item) =>
-  ['Inicio', 'Sucursales', 'Precios', 'Tienda', '🎁 Regalos', 'Promociones'].includes(item.label),
+  ['Inicio', 'Sucursales', 'Tienda', '🎁 Regalos', 'Promociones'].includes(item.label),
 );
 
 const desktopMoreLinks = navLinks.filter((item) =>

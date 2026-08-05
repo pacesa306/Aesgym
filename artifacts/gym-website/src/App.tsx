@@ -17,7 +17,6 @@ import MobileBottomBar from '@/components/MobileBottomBar';
 const HomePage           = lazy(() => import('@/pages/HomePage'));
 const SucursalesPage     = lazy(() => import('@/pages/SucursalesPage'));
 const SucursalDetailPage = lazy(() => import('@/pages/SucursalDetailPage'));
-const PreciosPage        = lazy(() => import('@/pages/PreciosPage'));
 const BuzonPage          = lazy(() => import('@/pages/BuzonPage'));
 const RedesPage          = lazy(() => import('@/pages/RedesPage'));
 const ZonaFitnessPage    = lazy(() => import('@/pages/ZonaFitnessPage'));
@@ -211,7 +210,6 @@ function Router() {
           <Route path="/" component={HomePage} />
           <Route path="/sucursales" component={SucursalesPage} />
           <Route path="/sucursales/:id" component={SucursalDetailPage} />
-          <Route path="/precios" component={PreciosPage} />
           <Route path="/buzon" component={BuzonPage} />
           <Route path="/redes" component={RedesPage} />
           <Route path="/suplementos" component={ZonaFitnessPage} />
