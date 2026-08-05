@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { FaWhatsapp, FaInstagram } from 'react-icons/fa';
@@ -6,7 +6,37 @@ import { Link } from 'wouter';
 import { ciudades } from '@/data/branches';
 
 export default function HomePage() {
+  const [loadHeroVideo, setLoadHeroVideo] = useState(false);
   const totalTiendas = ciudades.reduce((total, ciudad) => total + ciudad.sucursales.length, 0);
+
+  useEffect(() => {
+    const connection = (navigator as Navigator & {
+      connection?: { saveData?: boolean };
+    }).connection;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Keep the poster as the instant first paint. Start the decorative video
+    // after the page has become interactive, or skip it on data-saving devices.
+    if (connection?.saveData || reduceMotion) return;
+
+    const start = () => setLoadHeroVideo(true);
+    const idleWindow = window as Window & {
+      requestIdleCallback?: (callback: () => void, options?: { timeout: number }) => number;
+      cancelIdleCallback?: (handle: number) => void;
+    };
+    const usesIdleCallback = typeof idleWindow.requestIdleCallback === 'function';
+    const idleId = usesIdleCallback
+      ? idleWindow.requestIdleCallback(start, { timeout: 1200 })
+      : window.setTimeout(start, 900);
+
+    return () => {
+      if (usesIdleCallback && idleWindow.cancelIdleCallback) {
+        idleWindow.cancelIdleCallback(idleId);
+      } else {
+        window.clearTimeout(idleId);
+      }
+    };
+  }, []);
 
   return (
     <div className="min-h-screen bg-[#050505]">
@@ -19,11 +49,11 @@ export default function HomePage() {
           muted
           loop
           playsInline
-          preload="metadata"
-          poster="/hero-promocion-poster.jpg"
+          preload="none"
+          poster="/hero-promocion-poster.webp"
           aria-hidden="true"
         >
-          <source src="/hero-promocion.mp4" type="video/mp4" />
+          {loadHeroVideo && <source src="/hero-promocion.mp4" type="video/mp4" />}
         </video>
         {/* Transparencia para que el contenido siga siendo legible */}
         <div className="absolute inset-0 bg-black/55" />
@@ -110,7 +140,7 @@ export default function HomePage() {
         </div>
       </section>
       {/* ¿Quiénes somos? */}
-      <section id="quienes-somos" className="pt-10 md:pt-28">
+      <section id="quienes-somos" className="below-fold-section pt-10 md:pt-28">
         <div className="container mx-auto px-6 md:px-16 pb-4 md:pb-16">
           {/* Text block */}
           <motion.div
@@ -146,7 +176,7 @@ export default function HomePage() {
           >
             <div className="relative mx-auto max-w-4xl overflow-hidden rounded-2xl border border-white/15 bg-zinc-900 shadow-[0_0_32px_rgba(220,38,38,0.18)]">
               <img
-                src="/tarija-tienda.jpg"
+                src="/tarija-tienda.webp"
                 alt="Bolivia Fitness Tarija durante su inauguración"
                 loading="lazy"
                 className="block h-auto max-h-[680px] w-full object-cover object-center"
@@ -179,7 +209,7 @@ export default function HomePage() {
             >
               <div className="w-10 h-10 rounded-full overflow-hidden border border-white/20 shrink-0 shadow-[0_0_12px_rgba(255,255,255,0.1)]">
                 <img
-                  src="/logo-bf.png"
+                  src="/logo-bf.webp"
                   alt="Bolivia Fitness"
                   loading="lazy"
                   className="w-full h-full object-contain p-1"
@@ -203,7 +233,7 @@ export default function HomePage() {
         </div>
       </section>
       {/* ── PROMO DE LANZAMIENTO ─────────────────────────── */}
-      <section id="promociones" className="pt-10 pb-20 md:pt-20 md:pb-36 overflow-hidden">
+      <section id="promociones" className="below-fold-section pt-10 pb-20 md:pt-20 md:pb-36 overflow-hidden">
         <div className="container mx-auto px-6 md:px-16">
 
           {/* Badge alerta */}
@@ -244,11 +274,11 @@ export default function HomePage() {
           {/* Accesorios — carrusel horizontal en mobile, grid en desktop */}
           <div className="flex gap-3 md:grid md:grid-cols-5 overflow-x-auto pb-4 md:pb-0 md:overflow-visible snap-x snap-mandatory md:snap-none scrollbar-none -mx-6 px-6 md:mx-0 md:px-0">
             {[
-              { src: '/promos/crew-polera.jpg', nombre: 'Polera Crew' },
-              { src: '/promos/crew-shaker.jpg', nombre: 'Shaker Crew' },
-              { src: '/promos/crew-gorra.jpg', nombre: 'Gorra Crew' },
-              { src: '/promos/crew-croptop.jpg', nombre: 'Crop Top Crew' },
-              { src: '/promos/crew-medias.jpg', nombre: 'Medias Crew' },
+              { src: '/promos/crew-polera.webp', nombre: 'Polera Crew' },
+              { src: '/promos/crew-shaker.webp', nombre: 'Shaker Crew' },
+              { src: '/promos/crew-gorra.webp', nombre: 'Gorra Crew' },
+              { src: '/promos/crew-croptop.webp', nombre: 'Crop Top Crew' },
+              { src: '/promos/crew-medias.webp', nombre: 'Medias Crew' },
             ].map((item, i) => (
               <motion.div
                 key={item.nombre}
@@ -301,7 +331,7 @@ export default function HomePage() {
         </div>
       </section>
       {/* ── SUPLEMENTOS — teaser ─────────────────────────── */}
-      <section id="suplementos" className="pt-4 pb-24 md:pt-16 md:pb-40">
+      <section id="suplementos" className="below-fold-section pt-4 pb-24 md:pt-16 md:pb-40">
         <div className="container mx-auto px-6 md:px-16">
 
           <motion.div

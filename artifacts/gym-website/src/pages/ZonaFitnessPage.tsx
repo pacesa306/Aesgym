@@ -11,10 +11,10 @@ import {
 
 // ─── REGALOS ─────────────────────────────────────────────────────────────────
 const REGALOS = [
-  { img: '/promos/crew-polera.jpg',  nombre: 'Camiseta Daddy Aioli',  detalle: 'Seamos Rivales — Edición limitada' },
-  { img: '/promos/crew-shaker.jpg',  nombre: 'Shaker Evogen',          detalle: 'Botella mezcladora 700ml — Azul' },
-  { img: '/promos/crew-shaker.jpg',  nombre: 'Shaker Insane Labz',     detalle: 'Botella mezcladora 700ml — Negro' },
-  { img: '/promos/crew-gorra.jpg',   nombre: 'Gorra Daddy Aioli',      detalle: 'Snapback blanca — Edición exclusiva' },
+  { img: '/promos/crew-polera.webp',  nombre: 'Camiseta Daddy Aioli',  detalle: 'Seamos Rivales — Edición limitada' },
+  { img: '/promos/crew-shaker.webp',  nombre: 'Shaker Evogen',          detalle: 'Botella mezcladora 700ml — Azul' },
+  { img: '/promos/crew-shaker.webp',  nombre: 'Shaker Insane Labz',     detalle: 'Botella mezcladora 700ml — Negro' },
+  { img: '/promos/crew-gorra.webp',   nombre: 'Gorra Daddy Aioli',      detalle: 'Snapback blanca — Edición exclusiva' },
 ];
 
 // ─── TIPOS ───────────────────────────────────────────────────────────────────
@@ -42,7 +42,7 @@ function SafeImage({ src, alt, ...props }: React.ImgHTMLAttributes<HTMLImageElem
       src={currentSrc}
       alt={alt}
       onError={() => {
-        if (currentSrc !== '/logo-bf.png') setCurrentSrc('/logo-bf.png');
+        if (currentSrc !== '/logo-bf.webp') setCurrentSrc('/logo-bf.webp');
       }}
     />
   );
@@ -53,120 +53,120 @@ const TODAS_SUCURSALES = ['Banzer', 'Centro', 'Radial 17', 'Piraí', 'Satélite'
 
 // ─── DATOS DE PRODUCTOS ──────────────────────────────────────────────────────
 const productosQuemaGrasa: Producto[] = [
-  { img: '/quema-grasa/black-viper-dragon.jpg',    nombre: 'Thermo Cuts Nutrex',    precio: '360BS', detalle: '120 Caps',   badge: 'Más vendido', sucursales: TODAS_SUCURSALES },
-  { img: '/quema-grasa/black-viper-dragon.jpg',    nombre: 'Athomx Lipo Smash',     precio: '280BS', detalle: '60 Serv.',  sucursales: ['Banzer','Centro','Radial 17','Satélite'] },
-  { img: '/quema-grasa/l-carnitine-liquid-shots.jpg', nombre: 'Carnitina Dragon',       precio: '350BS', detalle: '500ML',    sucursales: ['Banzer','Centro','Radial 17','Piraí','Melchor Pinto'] },
-  { img: '/quema-grasa/l-carnitine-liquid-shots.jpg', nombre: 'L-Carnitina Nutrex',    precio: '330BS', detalle: '500ML',    badge: 'Nuevo', sucursales: TODAS_SUCURSALES },
-  { img: '/quema-grasa/black-viper-dragon.jpg',    nombre: 'Lipo6 Black Ultra',     precio: '290BS', detalle: '60 Cps',   badge: 'Más vendido', sucursales: TODAS_SUCURSALES },
-  { img: '/quema-grasa/black-viper-dragon.jpg',    nombre: 'Lipo6 Stim Free',       precio: '300BS', detalle: '60 Cps',   sucursales: ['Banzer','Centro','Radial 17'] },
-  { img: '/quema-grasa/black-viper-dragon.jpg',    nombre: 'Lipo6 Diuretic Nutrex', precio: '280BS', detalle: '80 Cps',   sucursales: ['Banzer','Centro','Radial 17','Satélite'] },
-  { img: '/quema-grasa/cla-3000-prosupps.jpg',     nombre: 'BPI CLA+Carnitina',     precio: '350BS', detalle: '50 Serv.', sucursales: ['Banzer','Centro','Radial 17','Piraí'] },
-  { img: '/quema-grasa/black-viper-dragon.jpg',    nombre: 'Lipo6 Hers Nutrex',     precio: '250BS', detalle: '60 Cps',   sucursales: ['Banzer','Centro','Satélite'] },
-  { img: '/quema-grasa/black-viper-dragon.jpg',    nombre: 'Black Viper Dragon Pharma', precio: 'Consultar', detalle: '80 cápsulas · Energía y quema', badge: 'Nuevo', sucursales: TODAS_SUCURSALES },
-  { img: '/quema-grasa/l-carnitine-liquid-shots.jpg', nombre: 'L-Carnitine Liquid Shots ProSupps', precio: 'Consultar', detalle: '31 Serv. · Berry · Sin cafeína', sucursales: TODAS_SUCURSALES },
-  { img: '/quema-grasa/dryup-dragon.jpg',          nombre: 'DryUp Dragon Pharma',    precio: 'Consultar', detalle: '80 cápsulas · Diurético', sucursales: TODAS_SUCURSALES },
-  { img: '/quema-grasa/cla-3000-prosupps.jpg',     nombre: 'CLA 3000 ProSupps',      precio: 'Consultar', detalle: '90 cápsulas · Control de peso', badge: 'Nuevo', sucursales: TODAS_SUCURSALES },
+  { img: '/quema-grasa/black-viper-dragon.webp',    nombre: 'Thermo Cuts Nutrex',    precio: '360BS', detalle: '120 Caps',   badge: 'Más vendido', sucursales: TODAS_SUCURSALES },
+  { img: '/quema-grasa/black-viper-dragon.webp',    nombre: 'Athomx Lipo Smash',     precio: '280BS', detalle: '60 Serv.',  sucursales: ['Banzer','Centro','Radial 17','Satélite'] },
+  { img: '/quema-grasa/l-carnitine-liquid-shots.webp', nombre: 'Carnitina Dragon',       precio: '350BS', detalle: '500ML',    sucursales: ['Banzer','Centro','Radial 17','Piraí','Melchor Pinto'] },
+  { img: '/quema-grasa/l-carnitine-liquid-shots.webp', nombre: 'L-Carnitina Nutrex',    precio: '330BS', detalle: '500ML',    badge: 'Nuevo', sucursales: TODAS_SUCURSALES },
+  { img: '/quema-grasa/black-viper-dragon.webp',    nombre: 'Lipo6 Black Ultra',     precio: '290BS', detalle: '60 Cps',   badge: 'Más vendido', sucursales: TODAS_SUCURSALES },
+  { img: '/quema-grasa/black-viper-dragon.webp',    nombre: 'Lipo6 Stim Free',       precio: '300BS', detalle: '60 Cps',   sucursales: ['Banzer','Centro','Radial 17'] },
+  { img: '/quema-grasa/black-viper-dragon.webp',    nombre: 'Lipo6 Diuretic Nutrex', precio: '280BS', detalle: '80 Cps',   sucursales: ['Banzer','Centro','Radial 17','Satélite'] },
+  { img: '/quema-grasa/cla-3000-prosupps.webp',     nombre: 'BPI CLA+Carnitina',     precio: '350BS', detalle: '50 Serv.', sucursales: ['Banzer','Centro','Radial 17','Piraí'] },
+  { img: '/quema-grasa/black-viper-dragon.webp',    nombre: 'Lipo6 Hers Nutrex',     precio: '250BS', detalle: '60 Cps',   sucursales: ['Banzer','Centro','Satélite'] },
+  { img: '/quema-grasa/black-viper-dragon.webp',    nombre: 'Black Viper Dragon Pharma', precio: 'Consultar', detalle: '80 cápsulas · Energía y quema', badge: 'Nuevo', sucursales: TODAS_SUCURSALES },
+  { img: '/quema-grasa/l-carnitine-liquid-shots.webp', nombre: 'L-Carnitine Liquid Shots ProSupps', precio: 'Consultar', detalle: '31 Serv. · Berry · Sin cafeína', sucursales: TODAS_SUCURSALES },
+  { img: '/quema-grasa/dryup-dragon.webp',          nombre: 'DryUp Dragon Pharma',    precio: 'Consultar', detalle: '80 cápsulas · Diurético', sucursales: TODAS_SUCURSALES },
+  { img: '/quema-grasa/cla-3000-prosupps.webp',     nombre: 'CLA 3000 ProSupps',      precio: 'Consultar', detalle: '90 cápsulas · Control de peso', badge: 'Nuevo', sucursales: TODAS_SUCURSALES },
 ];
 
 const productosAminoacidos: Producto[] = [
-  { img: '/aminoacidos/hydro-bcaa-prosupps.jpg', nombre: 'Beta Alanine Metabolic', precio: '250BS', detalle: '300gr',
+  { img: '/aminoacidos/hydro-bcaa-prosupps.webp', nombre: 'Beta Alanine Metabolic', precio: '250BS', detalle: '300gr',
     sucursales: ['Banzer','Centro','Radial 17'] },
-  { img: '/aminoacidos/glutamine-fermented-dragon.jpg',  nombre: 'Glutamina Pure Nutrex',  precio: '300BS', detalle: '300gr · 60 Serv.',
+  { img: '/aminoacidos/glutamine-fermented-dragon.webp',  nombre: 'Glutamina Pure Nutrex',  precio: '300BS', detalle: '300gr · 60 Serv.',
     badge: 'Más vendido', sucursales: TODAS_SUCURSALES,
     variantes: [{ precio: '300BS', detalle: '300gr · 60 Serv.' }, { precio: '610BS', detalle: '1000gr · 200 Serv.' }] },
-  { img: '/aminoacidos/eaa-dragon-pharma.jpg', nombre: 'EAA+Hydratation Nutrex', precio: '380BS', detalle: '30 Serv.',
+  { img: '/aminoacidos/eaa-dragon-pharma.webp', nombre: 'EAA+Hydratation Nutrex', precio: '380BS', detalle: '30 Serv.',
     badge: 'Nuevo', sucursales: ['Banzer','Centro','Radial 17','Satélite'] },
-  { img: '/aminoacidos/glutamine-fermented-dragon.jpg',       nombre: 'Glutamina Scitec',       precio: '380BS', detalle: '600gr',
+  { img: '/aminoacidos/glutamine-fermented-dragon.webp',       nombre: 'Glutamina Scitec',       precio: '380BS', detalle: '600gr',
     sucursales: ['Banzer','Centro','Radial 17'] },
-  { img: '/aminoacidos/hydro-bcaa-prosupps.jpg',  nombre: 'BCAA+Glutamina Scitec',  precio: '460BS', detalle: '600gr',
+  { img: '/aminoacidos/hydro-bcaa-prosupps.webp',  nombre: 'BCAA+Glutamina Scitec',  precio: '460BS', detalle: '600gr',
     sucursales: ['Banzer','Centro','Radial 17','Piraí'] },
-  { img: '/aminoacidos/eaa-dragon-pharma.jpg',    nombre: 'Amino Charge Scitec',    precio: '410BS', detalle: '570gr · 30 Serv.',
+  { img: '/aminoacidos/eaa-dragon-pharma.webp',    nombre: 'Amino Charge Scitec',    precio: '410BS', detalle: '570gr · 30 Serv.',
     sucursales: ['Banzer','Centro','Radial 17','Satélite','Melchor Pinto'] },
-  { img: '/aminoacidos/hydro-bcaa-prosupps.jpg', nombre: 'Hydro BCAA ProSupps', precio: 'Consultar', detalle: '7g BCAA · 10g EAA · Blue Raspberry',
+  { img: '/aminoacidos/hydro-bcaa-prosupps.webp', nombre: 'Hydro BCAA ProSupps', precio: 'Consultar', detalle: '7g BCAA · 10g EAA · Blue Raspberry',
     badge: 'Nuevo', sucursales: TODAS_SUCURSALES },
-  { img: '/aminoacidos/eaa-dragon-pharma.jpg', nombre: 'EAA Dragon Pharma', precio: 'Consultar', detalle: 'EAA avanzado · Recuperación y rendimiento',
+  { img: '/aminoacidos/eaa-dragon-pharma.webp', nombre: 'EAA Dragon Pharma', precio: 'Consultar', detalle: 'EAA avanzado · Recuperación y rendimiento',
     badge: 'Nuevo', sucursales: TODAS_SUCURSALES },
-  { img: '/aminoacidos/glutamine-fermented-dragon.jpg', nombre: 'Glutamine Fermented Dragon Pharma', precio: 'Consultar', detalle: '300gr · Glutamina fermentada',
+  { img: '/aminoacidos/glutamine-fermented-dragon.webp', nombre: 'Glutamine Fermented Dragon Pharma', precio: 'Consultar', detalle: '300gr · Glutamina fermentada',
     sucursales: TODAS_SUCURSALES },
 ];
 
 const productosCreatina: Producto[] = [
-  { img: '/creatina/creatina-dragon-grape.jpg', nombre: 'Creatina Monohidratada Dragon Pharma', precio: 'Consultar', detalle: '300gr · Uva · 45 Serv.',
+  { img: '/creatina/creatina-dragon-grape.webp', nombre: 'Creatina Monohidratada Dragon Pharma', precio: 'Consultar', detalle: '300gr · Uva · 45 Serv.',
     badge: 'Más vendido', sucursales: TODAS_SUCURSALES,
     variantes: [{ precio: 'Consultar', detalle: '300gr · Uva · 45 Serv.' }] },
-  { img: '/creatina/creatina-dragon-monohydrate.jpg', nombre: 'Creatina Monohidratada Dragon Pharma', precio: 'Consultar', detalle: '300gr · Sin sabor · 45 Serv.',
+  { img: '/creatina/creatina-dragon-monohydrate.webp', nombre: 'Creatina Monohidratada Dragon Pharma', precio: 'Consultar', detalle: '300gr · Sin sabor · 45 Serv.',
     sucursales: TODAS_SUCURSALES,
     variantes: [{ precio: 'Consultar', detalle: '300gr · Sin sabor · 45 Serv.' }] },
-  { img: '/creatina/creatina-prosupps-monohydrate.jpg', nombre: 'Creatina Monohidratada ProSupps', precio: 'Consultar', detalle: '1000gr · 200 Serv.',
+  { img: '/creatina/creatina-prosupps-monohydrate.webp', nombre: 'Creatina Monohidratada ProSupps', precio: 'Consultar', detalle: '1000gr · 200 Serv.',
     badge: 'Nuevo', sucursales: TODAS_SUCURSALES,
     variantes: [{ precio: 'Consultar', detalle: '1000gr · 200 Serv.' }] },
-  { img: '/creatina/atp-force-dragon.jpg', nombre: 'ATP Force Dragon Pharma', precio: 'Consultar', detalle: '30 Serv. · Fuerza y recuperación',
+  { img: '/creatina/atp-force-dragon.webp', nombre: 'ATP Force Dragon Pharma', precio: 'Consultar', detalle: '30 Serv. · Fuerza y recuperación',
     badge: 'Nuevo', sucursales: TODAS_SUCURSALES },
 ];
 
 const productosGanadorPeso: Producto[] = [
-  { img: '/proteinas/mass-phorm-dragon.jpg',           nombre: 'NitroHard',           precio: '550BS', detalle: '900gr',           badge: 'Más vendido', sucursales: TODAS_SUCURSALES },
-  { img: '/proteinas/mass-phorm-dragon.jpg', nombre: 'Monsterone Darkness', precio: '450BS', detalle: 'Ganador de Peso', sucursales: ['Banzer','Centro','Radial 17','Satélite'] },
-  { img: '/proteinas/mass-phorm-dragon.jpg',            nombre: 'Carnibol',            precio: '520BS', detalle: '900gr',           sucursales: ['Banzer','Centro','Radial 17'] },
-  { img: '/proteinas/mass-phorm-dragon.jpg',          nombre: 'Mister Fit',          precio: '100BS', detalle: '1000gr',          badge: 'Nuevo', sucursales: ['Banzer','Centro','Radial 17','Piraí','Melchor Pinto','UTEPSA'] },
-  { img: '/proteinas/mass-phorm-dragon.jpg',      nombre: 'Vitargo Scitec',      precio: '250BS', detalle: '900gr · 30 Serv.',sucursales: ['Banzer','Centro','Radial 17'] },
+  { img: '/proteinas/mass-phorm-dragon.webp',           nombre: 'NitroHard',           precio: '550BS', detalle: '900gr',           badge: 'Más vendido', sucursales: TODAS_SUCURSALES },
+  { img: '/proteinas/mass-phorm-dragon.webp', nombre: 'Monsterone Darkness', precio: '450BS', detalle: 'Ganador de Peso', sucursales: ['Banzer','Centro','Radial 17','Satélite'] },
+  { img: '/proteinas/mass-phorm-dragon.webp',            nombre: 'Carnibol',            precio: '520BS', detalle: '900gr',           sucursales: ['Banzer','Centro','Radial 17'] },
+  { img: '/proteinas/mass-phorm-dragon.webp',          nombre: 'Mister Fit',          precio: '100BS', detalle: '1000gr',          badge: 'Nuevo', sucursales: ['Banzer','Centro','Radial 17','Piraí','Melchor Pinto','UTEPSA'] },
+  { img: '/proteinas/mass-phorm-dragon.webp',      nombre: 'Vitargo Scitec',      precio: '250BS', detalle: '900gr · 30 Serv.',sucursales: ['Banzer','Centro','Radial 17'] },
 ];
 
 const productosGorrasMedias: Producto[] = [
-  { img: '/promos/crew-gorra.jpg',     nombre: 'Gorra Dragon Pharma',  precio: '50BS', detalle: 'Camel / Negro',  badge: 'Más vendido', sucursales: TODAS_SUCURSALES },
-  { img: '/promos/crew-gorra.jpg',nombre: 'Gorra Daddy Aioli',    precio: '50BS', detalle: 'Negro',          badge: 'Nuevo',       sucursales: TODAS_SUCURSALES },
-  { img: '/promos/crew-gorra.jpg',nombre: 'Gorra Bolivia Fitness', precio: '60BS', detalle: 'Negro',                                sucursales: TODAS_SUCURSALES },
-  { img: '/promos/crew-medias.jpg',           nombre: 'Medias Bolivia Fitness',precio: '40BS', detalle: 'Blanco / Negro',                       sucursales: TODAS_SUCURSALES },
+  { img: '/promos/crew-gorra.webp',     nombre: 'Gorra Dragon Pharma',  precio: '50BS', detalle: 'Camel / Negro',  badge: 'Más vendido', sucursales: TODAS_SUCURSALES },
+  { img: '/promos/crew-gorra.webp',nombre: 'Gorra Daddy Aioli',    precio: '50BS', detalle: 'Negro',          badge: 'Nuevo',       sucursales: TODAS_SUCURSALES },
+  { img: '/promos/crew-gorra.webp',nombre: 'Gorra Bolivia Fitness', precio: '60BS', detalle: 'Negro',                                sucursales: TODAS_SUCURSALES },
+  { img: '/promos/crew-medias.webp',           nombre: 'Medias Bolivia Fitness',precio: '40BS', detalle: 'Blanco / Negro',                       sucursales: TODAS_SUCURSALES },
 ];
 
 const productosShorts: Producto[] = [
-  { img: '/promos/crew-polera.jpg',    nombre: 'Short Hombre Bolivia Fitness', precio: '150BS', detalle: 'Oliva / Gris',          badge: 'Más vendido', sucursales: TODAS_SUCURSALES },
-  { img: '/promos/crew-polera.jpg',    nombre: 'Short Hombre Bolivia Fitness', precio: '150BS', detalle: 'Azul / Negro',           badge: 'Nuevo',       sucursales: TODAS_SUCURSALES },
-  { img: '/promos/crew-polera.jpg',   nombre: 'Short Damas Bolivia Fitness',  precio: '140BS', detalle: 'Azul / Naranja',                               sucursales: TODAS_SUCURSALES },
-  { img: '/promos/crew-polera.jpg',   nombre: 'Short Damas Bolivia Fitness',  precio: '140BS', detalle: 'Negro / Blanco',                               sucursales: TODAS_SUCURSALES },
+  { img: '/promos/crew-polera.webp',    nombre: 'Short Hombre Bolivia Fitness', precio: '150BS', detalle: 'Oliva / Gris',          badge: 'Más vendido', sucursales: TODAS_SUCURSALES },
+  { img: '/promos/crew-polera.webp',    nombre: 'Short Hombre Bolivia Fitness', precio: '150BS', detalle: 'Azul / Negro',           badge: 'Nuevo',       sucursales: TODAS_SUCURSALES },
+  { img: '/promos/crew-polera.webp',   nombre: 'Short Damas Bolivia Fitness',  precio: '140BS', detalle: 'Azul / Naranja',                               sucursales: TODAS_SUCURSALES },
+  { img: '/promos/crew-polera.webp',   nombre: 'Short Damas Bolivia Fitness',  precio: '140BS', detalle: 'Negro / Blanco',                               sucursales: TODAS_SUCURSALES },
 ];
 
 const productosPoleras: Producto[] = [
-  { img: '/promos/crew-polera.jpg',    nombre: 'Polera Oversize Bolivia Fitness Bodybuilding', precio: '200BS', detalle: 'Azul / Negro',   badge: 'Más vendido', sucursales: TODAS_SUCURSALES },
-  { img: '/promos/crew-polera.jpg',         nombre: 'Polera Oversize Bolivia Fitness Conquer',      precio: '200BS', detalle: 'Azul Marino',                         sucursales: TODAS_SUCURSALES },
-  { img: '/promos/crew-polera.jpg',   nombre: 'Polera Oversize Bolivia Fitness Dragon Negro', precio: '230BS', detalle: 'Negro',          badge: 'Nuevo',       sucursales: TODAS_SUCURSALES },
-  { img: '/promos/crew-polera.jpg',           nombre: 'Polera Oversize Daddy Aioli',         precio: '90BS',  detalle: 'Gris Oscuro',                         sucursales: TODAS_SUCURSALES },
-  { img: '/promos/crew-polera.jpg',  nombre: 'Polera Oversize Dragon Pharma',       precio: '230BS', detalle: 'Blanco',                              sucursales: TODAS_SUCURSALES },
+  { img: '/promos/crew-polera.webp',    nombre: 'Polera Oversize Bolivia Fitness Bodybuilding', precio: '200BS', detalle: 'Azul / Negro',   badge: 'Más vendido', sucursales: TODAS_SUCURSALES },
+  { img: '/promos/crew-polera.webp',         nombre: 'Polera Oversize Bolivia Fitness Conquer',      precio: '200BS', detalle: 'Azul Marino',                         sucursales: TODAS_SUCURSALES },
+  { img: '/promos/crew-polera.webp',   nombre: 'Polera Oversize Bolivia Fitness Dragon Negro', precio: '230BS', detalle: 'Negro',          badge: 'Nuevo',       sucursales: TODAS_SUCURSALES },
+  { img: '/promos/crew-polera.webp',           nombre: 'Polera Oversize Daddy Aioli',         precio: '90BS',  detalle: 'Gris Oscuro',                         sucursales: TODAS_SUCURSALES },
+  { img: '/promos/crew-polera.webp',  nombre: 'Polera Oversize Dragon Pharma',       precio: '230BS', detalle: 'Blanco',                              sucursales: TODAS_SUCURSALES },
 ];
 
 const productosSoleras: Producto[] = [
-  { img: '/promos/crew-polera.jpg',              nombre: 'Solera Bolivia Fitness Modo Beast On', precio: '180BS', detalle: 'Negro',  badge: 'Más vendido', sucursales: TODAS_SUCURSALES },
-  { img: '/promos/crew-polera.jpg',  nombre: 'Solera Bolivia Fitness Bodybuilding',  precio: '150BS', detalle: 'Azul',   badge: 'Nuevo',       sucursales: TODAS_SUCURSALES },
-  { img: '/promos/crew-polera.jpg', nombre: 'Solera Bolivia Fitness Bodybuilding',  precio: '150BS', detalle: 'Negro',                        sucursales: TODAS_SUCURSALES },
-  { img: '/promos/crew-polera.jpg',             nombre: 'Solera Dragon Pharma',        precio: '230BS', detalle: 'Azul Marino',                  sucursales: TODAS_SUCURSALES },
+  { img: '/promos/crew-polera.webp',              nombre: 'Solera Bolivia Fitness Modo Beast On', precio: '180BS', detalle: 'Negro',  badge: 'Más vendido', sucursales: TODAS_SUCURSALES },
+  { img: '/promos/crew-polera.webp',  nombre: 'Solera Bolivia Fitness Bodybuilding',  precio: '150BS', detalle: 'Azul',   badge: 'Nuevo',       sucursales: TODAS_SUCURSALES },
+  { img: '/promos/crew-polera.webp', nombre: 'Solera Bolivia Fitness Bodybuilding',  precio: '150BS', detalle: 'Negro',                        sucursales: TODAS_SUCURSALES },
+  { img: '/promos/crew-polera.webp',             nombre: 'Solera Dragon Pharma',        precio: '230BS', detalle: 'Azul Marino',                  sucursales: TODAS_SUCURSALES },
 ];
 
 const productos: Producto[] = [
-  { img: '/proteinas/iso-phorm-dragon.jpg', nombre: 'Whey Isolate Scitec',      precio: 'Consultar', detalle: 'Proteína Isolada',  badge: 'Más vendido', sucursales: TODAS_SUCURSALES },
-  { img: '/proteinas/whey-phorm-dragon-rainbow.jpg',     nombre: '100% Whey Protein Scitec', precio: 'Consultar', detalle: 'Proteína Whey',     badge: 'Más vendido', sucursales: TODAS_SUCURSALES },
-  { img: '/proteinas/whey-prosupps.jpg',          nombre: 'Proteína Whey 90 USN',     precio: 'Consultar', detalle: 'Premium Protein',                         sucursales: TODAS_SUCURSALES },
-  { img: '/proteinas/mass-phorm-dragon.jpg', nombre: 'Super Whey IntegralMedica',precio: 'Consultar', detalle: 'Whey 100% Pure',                          sucursales: TODAS_SUCURSALES },
-  { img: '/proteinas/whey-prosupps.jpg',  nombre: 'Whey 100% Pure Integral',  precio: 'Consultar', detalle: 'Proteína Whey',                           sucursales: TODAS_SUCURSALES },
-  { img: '/proteinas/whey-phorm-dragon-rainbow.jpg',       nombre: 'Protein Phorm Dragon',     precio: 'Consultar', detalle: 'Proteína Blend',    badge: 'Nuevo',       sucursales: TODAS_SUCURSALES },
-  { img: '/proteinas/iso-phorm-dragon.jpg',           nombre: 'ISO Rhorm Isolate Dragon', precio: 'Consultar', detalle: '100% Whey Isolate', badge: 'Nuevo',       sucursales: TODAS_SUCURSALES },
-  { img: '/proteinas/whey-phorm-dragon-rainbow.jpg',          nombre: 'Whey Phorm Isolate Dragon',precio: 'Consultar', detalle: 'Whey Isolate',      badge: 'Nuevo',       sucursales: TODAS_SUCURSALES },
-  { img: '/proteinas/iso-phorm-dragon.jpg',       nombre: 'Isojet Evogen',            precio: 'Consultar', detalle: 'Ultra-Pure Isolate',                      sucursales: TODAS_SUCURSALES },
-  { img: '/proteinas/mass-phorm-dragon.jpg',          nombre: 'Mass Phorm Dragon Pharma', precio: 'Consultar', detalle: 'Mass gainer · Chocolate · 200 Serv.', badge: 'Nuevo', sucursales: TODAS_SUCURSALES },
-  { img: '/proteinas/whey-phorm-dragon-rainbow.jpg',  nombre: 'Whey Phorm Dragon Pharma', precio: 'Consultar', detalle: 'Whey blend · Rainbow Cake', badge: 'Nuevo', sucursales: TODAS_SUCURSALES },
-  { img: '/proteinas/whey-prosupps.jpg',              nombre: 'Whey ProSupps',             precio: 'Consultar', detalle: 'Proteína premium · Cookies & Cream', sucursales: TODAS_SUCURSALES },
-  { img: '/proteinas/iso-phorm-dragon.jpg',           nombre: 'ISO Phorm Dragon Pharma',   precio: 'Consultar', detalle: 'Whey isolate hidrolizada · Peanut Butter', badge: 'Nuevo', sucursales: TODAS_SUCURSALES },
+  { img: '/proteinas/iso-phorm-dragon.webp', nombre: 'Whey Isolate Scitec',      precio: 'Consultar', detalle: 'Proteína Isolada',  badge: 'Más vendido', sucursales: TODAS_SUCURSALES },
+  { img: '/proteinas/whey-phorm-dragon-rainbow.webp',     nombre: '100% Whey Protein Scitec', precio: 'Consultar', detalle: 'Proteína Whey',     badge: 'Más vendido', sucursales: TODAS_SUCURSALES },
+  { img: '/proteinas/whey-prosupps.webp',          nombre: 'Proteína Whey 90 USN',     precio: 'Consultar', detalle: 'Premium Protein',                         sucursales: TODAS_SUCURSALES },
+  { img: '/proteinas/mass-phorm-dragon.webp', nombre: 'Super Whey IntegralMedica',precio: 'Consultar', detalle: 'Whey 100% Pure',                          sucursales: TODAS_SUCURSALES },
+  { img: '/proteinas/whey-prosupps.webp',  nombre: 'Whey 100% Pure Integral',  precio: 'Consultar', detalle: 'Proteína Whey',                           sucursales: TODAS_SUCURSALES },
+  { img: '/proteinas/whey-phorm-dragon-rainbow.webp',       nombre: 'Protein Phorm Dragon',     precio: 'Consultar', detalle: 'Proteína Blend',    badge: 'Nuevo',       sucursales: TODAS_SUCURSALES },
+  { img: '/proteinas/iso-phorm-dragon.webp',           nombre: 'ISO Rhorm Isolate Dragon', precio: 'Consultar', detalle: '100% Whey Isolate', badge: 'Nuevo',       sucursales: TODAS_SUCURSALES },
+  { img: '/proteinas/whey-phorm-dragon-rainbow.webp',          nombre: 'Whey Phorm Isolate Dragon',precio: 'Consultar', detalle: 'Whey Isolate',      badge: 'Nuevo',       sucursales: TODAS_SUCURSALES },
+  { img: '/proteinas/iso-phorm-dragon.webp',       nombre: 'Isojet Evogen',            precio: 'Consultar', detalle: 'Ultra-Pure Isolate',                      sucursales: TODAS_SUCURSALES },
+  { img: '/proteinas/mass-phorm-dragon.webp',          nombre: 'Mass Phorm Dragon Pharma', precio: 'Consultar', detalle: 'Mass gainer · Chocolate · 200 Serv.', badge: 'Nuevo', sucursales: TODAS_SUCURSALES },
+  { img: '/proteinas/whey-phorm-dragon-rainbow.webp',  nombre: 'Whey Phorm Dragon Pharma', precio: 'Consultar', detalle: 'Whey blend · Rainbow Cake', badge: 'Nuevo', sucursales: TODAS_SUCURSALES },
+  { img: '/proteinas/whey-prosupps.webp',              nombre: 'Whey ProSupps',             precio: 'Consultar', detalle: 'Proteína premium · Cookies & Cream', sucursales: TODAS_SUCURSALES },
+  { img: '/proteinas/iso-phorm-dragon.webp',           nombre: 'ISO Phorm Dragon Pharma',   precio: 'Consultar', detalle: 'Whey isolate hidrolizada · Peanut Butter', badge: 'Nuevo', sucursales: TODAS_SUCURSALES },
 ];
 
 // ─── PRE-ENTRENOS ─────────────────────────────────────────────────────────────
 const productosPreentrenos: Producto[] = [
-  { img: '/pre-entrenos/venom-inferno-dragon.png', nombre: 'Venom Inferno Dragon Pharma', precio: 'Consultar', detalle: '300gr · Lychee', badge: 'Más vendido', sucursales: TODAS_SUCURSALES },
-  { img: '/pre-entrenos/mr-veinz-dragon.jpg',      nombre: 'Mr. Veinz Dragon Pharma',     precio: 'Consultar', detalle: '40/20 Serv. · Pineapple', badge: 'Nuevo',        sucursales: TODAS_SUCURSALES },
-  { img: '/pre-entrenos/neuro-morph-dragon.jpg',   nombre: 'Neuro Morph Dragon Pharma',   precio: 'Consultar', detalle: '40 Serv. · Orange Mango',                         sucursales: TODAS_SUCURSALES },
-  { img: '/pre-entrenos/hyde-signature.jpg',       nombre: 'Mr. Hyde Signature',          precio: 'Consultar', detalle: '1 Serving · Blue Razz',                           sucursales: TODAS_SUCURSALES },
-  { img: '/pre-entrenos/l-citrulline-dragon.jpg',  nombre: 'L-Citrulline Dragon Pharma',  precio: 'Consultar', detalle: '180gr · 60 Serv. · Unflavored',                   sucursales: TODAS_SUCURSALES },
-  { img: '/pre-entrenos/pre-extra-1.jpg',          nombre: 'Pre-Entreno Dragon Pharma',   precio: 'Consultar', detalle: 'Pre-Workout',                                     sucursales: TODAS_SUCURSALES },
-  { img: '/pre-entrenos/pre-extra-2.jpg',          nombre: 'Pre-Workout Premium',         precio: 'Consultar', detalle: 'Fuerza · Energía · Foco',                         sucursales: TODAS_SUCURSALES },
-  { img: '/pre-entrenos/pre-extra-3.jpg',          nombre: 'Pre-Workout Dragon',          precio: 'Consultar', detalle: 'Energía Explosiva',                               sucursales: TODAS_SUCURSALES },
+  { img: '/pre-entrenos/venom-inferno-dragon.webp', nombre: 'Venom Inferno Dragon Pharma', precio: 'Consultar', detalle: '300gr · Lychee', badge: 'Más vendido', sucursales: TODAS_SUCURSALES },
+  { img: '/pre-entrenos/mr-veinz-dragon.webp',      nombre: 'Mr. Veinz Dragon Pharma',     precio: 'Consultar', detalle: '40/20 Serv. · Pineapple', badge: 'Nuevo',        sucursales: TODAS_SUCURSALES },
+  { img: '/pre-entrenos/neuro-morph-dragon.webp',   nombre: 'Neuro Morph Dragon Pharma',   precio: 'Consultar', detalle: '40 Serv. · Orange Mango',                         sucursales: TODAS_SUCURSALES },
+  { img: '/pre-entrenos/hyde-signature.webp',       nombre: 'Mr. Hyde Signature',          precio: 'Consultar', detalle: '1 Serving · Blue Razz',                           sucursales: TODAS_SUCURSALES },
+  { img: '/pre-entrenos/l-citrulline-dragon.webp',  nombre: 'L-Citrulline Dragon Pharma',  precio: 'Consultar', detalle: '180gr · 60 Serv. · Unflavored',                   sucursales: TODAS_SUCURSALES },
+  { img: '/pre-entrenos/pre-extra-1.webp',          nombre: 'Pre-Entreno Dragon Pharma',   precio: 'Consultar', detalle: 'Pre-Workout',                                     sucursales: TODAS_SUCURSALES },
+  { img: '/pre-entrenos/pre-extra-2.webp',          nombre: 'Pre-Workout Premium',         precio: 'Consultar', detalle: 'Fuerza · Energía · Foco',                         sucursales: TODAS_SUCURSALES },
+  { img: '/pre-entrenos/pre-extra-3.webp',          nombre: 'Pre-Workout Dragon',          precio: 'Consultar', detalle: 'Energía Explosiva',                               sucursales: TODAS_SUCURSALES },
 ];
 
 // Catálogo unificado para buscador

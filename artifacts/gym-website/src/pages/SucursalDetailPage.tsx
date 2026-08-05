@@ -47,7 +47,7 @@ function ProductCard({ p, onAdd }: { p: ProductoDestacado; onAdd: (p: ProductoDe
           alt={p.nombre}
           loading="lazy"
           className="w-full h-full object-contain p-3 transition-transform duration-400 group-hover:scale-105"
-          onError={e => { (e.target as HTMLImageElement).src = '/logo-bf.png'; }}
+          onError={e => { (e.target as HTMLImageElement).src = '/logo-bf.webp'; }}
         />
         {p.badge && (
           <span className={`absolute top-2 left-2 text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full ${
@@ -184,12 +184,12 @@ export default function SucursalDetailPage() {
                   alt={`${branch.nombre}, foto ${index + 1}`}
                   className="block w-full h-full object-contain"
                   draggable={false}
-                  onError={event => { (event.currentTarget as HTMLImageElement).src = '/logo-bf.png'; }}
+                  onError={event => { (event.currentTarget as HTMLImageElement).src = '/logo-bf.webp'; }}
                 />
               </div>
             )) : (
               <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-zinc-900 via-zinc-800 to-zinc-900">
-                <img src="/logo-bf.png" alt="Bolivia Fitness" className="w-24 h-24 object-contain opacity-15" />
+                <img src="/logo-bf.webp" alt="Bolivia Fitness" className="w-24 h-24 object-contain opacity-15" />
               </div>
             )}
           </div>

@@ -141,6 +141,12 @@
   }
 }
 
+/* Do not spend layout/paint time on long sections until they approach the viewport. */
+.below-fold-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 800px;
+}
+
 @keyframes eq-bar {
   0%   { transform: scaleY(0.3); }
   100% { transform: scaleY(1); }

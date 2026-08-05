@@ -196,7 +196,7 @@ export default function SucursalesPage() {
                                 ) : (
                                   <div className="w-full h-full flex flex-col items-center justify-center gap-2 bg-gradient-to-br from-zinc-900 via-zinc-800 to-zinc-900">
                                     <img
-                                      src="/logo-bf.png"
+                                      src="/logo-bf.webp"
                                       alt="Bolivia Fitness"
                                       className="w-16 h-16 object-contain opacity-20 group-hover:opacity-30 transition-opacity"
                                     />

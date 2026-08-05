@@ -6,35 +6,35 @@ import { Link } from 'wouter';
 
 const REGALOS = [
   {
-    img: '/promos/crew-polera.jpg',
+    img: '/promos/crew-polera.webp',
     nombre: 'Polera Crew',
     detalle: 'Bolivia Fitness CREW — Edición limitada',
     valor: 'Bs 80',
     badge: 'Edición Limitada',
   },
   {
-    img: '/promos/crew-shaker.jpg',
+    img: '/promos/crew-shaker.webp',
     nombre: 'Shaker Crew',
     detalle: 'Bolivia Fitness CREW — Rojo o Negro',
     valor: 'Bs 45',
     badge: 'Nuevo',
   },
   {
-    img: '/promos/crew-gorra.jpg',
+    img: '/promos/crew-gorra.webp',
     nombre: 'Gorra Crew',
     detalle: 'Bolivia Fitness CREW — Snapback negra',
     valor: 'Bs 55',
     badge: 'Nuevo',
   },
   {
-    img: '/promos/crew-croptop.jpg',
+    img: '/promos/crew-croptop.webp',
     nombre: 'Crop Top Crew',
     detalle: 'Bolivia Fitness CREW — Edición femenina',
     valor: 'Bs 70',
     badge: 'Nuevo',
   },
   {
-    img: '/promos/crew-medias.jpg',
+    img: '/promos/crew-medias.webp',
     nombre: 'Medias Crew',
     detalle: 'Bolivia Fitness CREW — Par negro',
     valor: 'Bs 25',
