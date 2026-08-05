@@ -240,70 +240,67 @@ export default function RegalosPage() {
                   </div>
                 </button>
 
-                {/* Botón Reclamar debajo de cada regalo */}
-                <a
-                  href={`https://wa.me/59175666702?text=${encodeURIComponent(`¡Hola! Quiero reclamar mi regalo gratis 🎁 con mi compra en Bolivia Fitness\n\n🎁 Regalo elegido: ${r.nombre}`)}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-2 flex items-center justify-center gap-2 bg-[#22c55e] hover:bg-[#16a34a] text-white font-black py-2.5 px-3 rounded-xl tracking-wide text-xs transition-all active:scale-[0.97] shadow-[0_0_16px_rgba(34,197,94,0.4)] hover:shadow-[0_0_28px_rgba(34,197,94,0.7)]"
-                >
-                  <Gift size={14} /> Reclamar mi Regalo 🎁
-                </a>
               </motion.div>
             ))}
           </div>
 
           {/* Panel de selección + CTA */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2 }}
-            className="max-w-lg mx-auto"
-          >
-            {/* Tu selección */}
-            <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 mb-4">
-              <p className="text-white/35 text-[10px] font-black tracking-widest uppercase mb-3">Tu selección</p>
-              <div className="flex items-center gap-3">
+          <div className="sticky bottom-4 z-30 mt-6 md:mt-10 max-w-lg mx-auto">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.2 }}
+              className={`rounded-2xl border p-4 md:p-5 shadow-[0_8px_40px_rgba(0,0,0,0.8)] backdrop-blur-md transition-all duration-300 ${
+                selected !== null
+                  ? 'border-primary/50 bg-black/90'
+                  : 'border-white/10 bg-black/80'
+              }`}
+            >
+              {/* Tu selección */}
+              <div className="flex items-center gap-3 mb-3">
                 {selected !== null ? (
                   <>
-                    <img src={REGALOS[selected].img} alt={REGALOS[selected].nombre} className="w-12 h-12 object-contain rounded-xl bg-black shrink-0" />
-                    <div>
-                      <p className="text-primary font-black text-sm">{REGALOS[selected].nombre}</p>
-                      <p className="text-white/40 text-xs">{REGALOS[selected].detalle}</p>
+                    <img src={REGALOS[selected].img} alt={REGALOS[selected].nombre} className="w-11 h-11 object-contain rounded-xl bg-zinc-900 shrink-0" />
+                    <div className="flex-1 min-w-0">
+                      <p className="text-[10px] font-black tracking-widest uppercase text-white/40 mb-0.5">Tu regalo elegido</p>
+                      <p className="text-primary font-black text-sm leading-tight truncate">{REGALOS[selected].nombre}</p>
+                      <p className="text-white/40 text-[11px] leading-snug truncate">{REGALOS[selected].detalle}</p>
                     </div>
-                    <button onClick={() => setSelected(null)} className="ml-auto text-white/30 hover:text-white transition-colors">
+                    <button onClick={() => setSelected(null)} className="text-white/30 hover:text-white transition-colors shrink-0 p-1">
                       <X size={16} />
                     </button>
                   </>
                 ) : (
                   <div className="flex items-center gap-3 w-full">
-                    <div className="w-12 h-12 rounded-xl border border-white/10 bg-white/[0.03] flex items-center justify-center shrink-0">
-                      <Gift size={20} className="text-white/20" />
+                    <div className="w-11 h-11 rounded-xl border border-white/10 bg-white/[0.04] flex items-center justify-center shrink-0">
+                      <Gift size={18} className="text-white/20" />
                     </div>
-                    <p className="text-white/30 text-sm">Aún no elegiste un regalo</p>
+                    <p className="text-white/35 text-sm">Tocá un regalo para seleccionarlo</p>
                   </div>
                 )}
               </div>
-            </div>
 
-            {/* Botón reclamar */}
-            <button
-              onClick={handleReclamar}
-              disabled={selected === null}
-              className={`w-full flex items-center justify-center gap-3 font-black py-4 px-6 rounded-xl tracking-wider text-sm transition-all active:scale-[0.98] mb-3 ${
-                selected !== null
-                  ? 'bg-primary hover:bg-red-600 text-black shadow-[0_4px_24px_rgba(220,38,38,0.5)]'
-                  : 'bg-white/10 text-white/30 cursor-not-allowed'
-              }`}
-            >
-              <FaWhatsapp size={18} /> Reclamar mi regalo por WhatsApp
-            </button>
+              {/* Botón reclamar */}
+              <button
+                onClick={handleReclamar}
+                disabled={selected === null}
+                className={`w-full flex items-center justify-center gap-3 font-black py-3.5 px-6 rounded-xl tracking-wider text-sm transition-all active:scale-[0.98] ${
+                  selected !== null
+                    ? 'bg-primary hover:bg-red-600 text-black shadow-[0_4px_24px_rgba(220,38,38,0.5)]'
+                    : 'bg-white/8 text-white/25 cursor-not-allowed'
+                }`}
+              >
+                <FaWhatsapp size={18} /> Reclamar mi regalo por WhatsApp
+              </button>
 
-            <p className="text-white/25 text-[10px] text-center leading-relaxed">
-              Sujeto a disponibilidad. Válido con compra de cualquier producto en Bolivia Fitness.
-            </p>
-          </motion.div>
+              {selected === null && (
+                <p className="text-white/20 text-[10px] text-center mt-2 leading-relaxed">
+                  Sujeto a disponibilidad · Válido con compra en Bolivia Fitness
+                </p>
+              )}
+            </motion.div>
+          </div>
         </div>
       </section>
 

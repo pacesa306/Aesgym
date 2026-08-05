@@ -6,6 +6,7 @@ import {
   MapPin, Clock, ShoppingBag, Star, ChevronRight, X, ChevronLeft,
   ShoppingCart, Search, Plus, Minus, Trash2, Check, ArrowUp,
   ChevronDown, User, Phone, Package, MessageCircle, Send, Sparkles, Gift,
+  ShieldCheck, Zap, Award
 } from 'lucide-react';
 
 // ─── REGALOS ─────────────────────────────────────────────────────────────────
@@ -128,14 +129,14 @@ const catalogoCompleto = [
 ];
 
 const categorias = [
-  { nombre: 'Proteínas',        emoji: '🥛', desc: 'Whey, caseína, isolada, hidrolizada y vegana.',           productos: ['Whey Protein','Caseína','Proteína Isolada','Proteína Vegana','Egg Protein'],  color: 'from-blue-900/40 to-blue-950/20',    border: 'border-blue-500/30',   glow: 'shadow-[0_0_24px_rgba(59,130,246,0.15)]'  },
-  { nombre: 'Pre-Entrenos',     emoji: '⚡', desc: 'Energía explosiva, foco mental y pump extremo.',           productos: ['C4 Original','Ghost Legend','Nitraflex','Bulk Black','Mr. Hyde'],             color: 'from-yellow-900/40 to-yellow-950/20', border: 'border-yellow-500/30', glow: 'shadow-[0_0_24px_rgba(234,179,8,0.15)]'   },
-  { nombre: 'Creatina',         emoji: '💪', desc: 'Monohidratada, HCl y fórmulas avanzadas.',                productos: ['Creapure','Creatine HCl','Creatine Monohydrate','Kre-Alkalyn','Cell-Tech'],   color: 'from-red-900/40 to-red-950/20',      border: 'border-primary/30',    glow: 'shadow-[0_0_24px_rgba(220,38,38,0.15)]'   },
-  { nombre: 'Aminoácidos',      emoji: '🔋', desc: 'BCAA, EAA, glutamina y más. Recuperación óptima.',        productos: ['BCAA 2:1:1','EAA Complex','Glutamina','Arginina','Beta-Alanina'],              color: 'from-green-900/40 to-green-950/20',  border: 'border-green-500/30',  glow: 'shadow-[0_0_24px_rgba(34,197,94,0.15)]'   },
-  { nombre: 'Quemadores',       emoji: '🔥', desc: 'Termogénicos y fat burners para tu definición.',          productos: ['Hydroxycut','Lipo-6 Black','OxyShred','Burn-XT','Cellucor Super HD'],          color: 'from-orange-900/40 to-orange-950/20', border: 'border-orange-500/30', glow: 'shadow-[0_0_24px_rgba(249,115,22,0.15)]'  },
-  { nombre: 'Vitaminas & Salud',emoji: '🌿', desc: 'Multivitamínicos, omega-3, vitamina D3 y bienestar.',     productos: ['Multivitamínico','Omega-3','Vitamina D3','Zinc + Magnesio','Colágeno'],         color: 'from-purple-900/40 to-purple-950/20', border: 'border-purple-500/30', glow: 'shadow-[0_0_24px_rgba(168,85,247,0.15)]'  },
-  { nombre: 'Ganadores de Masa',emoji: '📈', desc: 'Mass gainers e hipercalóricos para maximizar tu volumen.',productos: ['Serious Mass','True-Mass','Mega Mass','Up Your Mass','Real Gains'],             color: 'from-indigo-900/40 to-indigo-950/20', border: 'border-indigo-500/30', glow: 'shadow-[0_0_24px_rgba(99,102,241,0.15)]'  },
-  { nombre: 'Accesorios',       emoji: '🎽', desc: 'Shakers, guantes, cinturones y todo lo que necesitas.',   productos: ['Shakers','Guantes','Cinturones','Rodilleras','Straps'],                        color: 'from-zinc-800/40 to-zinc-900/20',     border: 'border-white/15',      glow: 'shadow-[0_0_24px_rgba(255,255,255,0.05)]' },
+  { nombre: 'Proteínas',        emoji: '🥛', desc: 'Whey, caseína, isolada, hidrolizada y vegana.',           productos: ['Whey Protein','Caseína','Proteína Isolada','Proteína Vegana','Egg Protein'],  color: 'from-blue-900/20 to-blue-950/10',    border: 'border-blue-500/20',   glow: 'shadow-[0_0_24px_rgba(59,130,246,0.1)]'  },
+  { nombre: 'Pre-Entrenos',     emoji: '⚡', desc: 'Energía explosiva, foco mental y pump extremo.',           productos: ['C4 Original','Ghost Legend','Nitraflex','Bulk Black','Mr. Hyde'],             color: 'from-yellow-900/20 to-yellow-950/10', border: 'border-yellow-500/20', glow: 'shadow-[0_0_24px_rgba(234,179,8,0.1)]'   },
+  { nombre: 'Creatina',         emoji: '💪', desc: 'Monohidratada, HCl y fórmulas avanzadas.',                productos: ['Creapure','Creatine HCl','Creatine Monohydrate','Kre-Alkalyn','Cell-Tech'],   color: 'from-red-900/20 to-red-950/10',      border: 'border-primary/20',    glow: 'shadow-[0_0_24px_rgba(220,38,38,0.1)]'   },
+  { nombre: 'Aminoácidos',      emoji: '🔋', desc: 'BCAA, EAA, glutamina y más. Recuperación óptima.',        productos: ['BCAA 2:1:1','EAA Complex','Glutamina','Arginina','Beta-Alanina'],              color: 'from-green-900/20 to-green-950/10',  border: 'border-green-500/20',  glow: 'shadow-[0_0_24px_rgba(34,197,94,0.1)]'   },
+  { nombre: 'Quemadores',       emoji: '🔥', desc: 'Termogénicos y fat burners para tu definición.',          productos: ['Hydroxycut','Lipo-6 Black','OxyShred','Burn-XT','Cellucor Super HD'],          color: 'from-orange-900/20 to-orange-950/10', border: 'border-orange-500/20', glow: 'shadow-[0_0_24px_rgba(249,115,22,0.1)]'  },
+  { nombre: 'Vitaminas & Salud',emoji: '🌿', desc: 'Multivitamínicos, omega-3, vitamina D3 y bienestar.',     productos: ['Multivitamínico','Omega-3','Vitamina D3','Zinc + Magnesio','Colágeno'],         color: 'from-purple-900/20 to-purple-950/10', border: 'border-purple-500/20', glow: 'shadow-[0_0_24px_rgba(168,85,247,0.1)]'  },
+  { nombre: 'Ganadores de Masa',emoji: '📈', desc: 'Mass gainers e hipercalóricos para maximizar tu volumen.',productos: ['Serious Mass','True-Mass','Mega Mass','Up Your Mass','Real Gains'],             color: 'from-indigo-900/20 to-indigo-950/10', border: 'border-indigo-500/20', glow: 'shadow-[0_0_24px_rgba(99,102,241,0.1)]'  },
+  { nombre: 'Accesorios',       emoji: '🎽', desc: 'Shakers, guantes, cinturones y todo lo que necesitas.',   productos: ['Shakers','Guantes','Cinturones','Rodilleras','Straps'],                        color: 'from-zinc-800/20 to-zinc-900/10',     border: 'border-white/10',      glow: 'shadow-[0_0_24px_rgba(255,255,255,0.05)]' },
 ];
 
 const marcas = ['Optimum Nutrition','MuscleTech','BSN','Dymatize','Cellucor','Ghost','Redcon1','Allmax','Rule1','EVL Nutrition','NutriFit Bolivia','NutreExplosion','Señor Maca'];
@@ -152,7 +153,6 @@ const FILTROS_RAPIDOS = [
   { label: 'Gorras & Medias',   id: 'gorras-medias' },
 ];
 
-// ─── FORMULARIO DE PEDIDO POR WHATSAPP ───────────────────────────────────────
 // ─── MODAL REGALOS ───────────────────────────────────────────────────────────
 function GiftModal({ productoPedido, onClose }: { productoPedido: Omit<CartItem,'qty'>; onClose: () => void }) {
   const [selected, setSelected] = useState<number | null>(null);
@@ -167,77 +167,65 @@ function GiftModal({ productoPedido, onClose }: { productoPedido: Omit<CartItem,
 
   return (
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-      className="fixed inset-0 z-[100] bg-black/92 flex items-center justify-center p-4" onClick={onClose}>
-      <motion.div initial={{ scale: 0.94, opacity: 0, y: 20 }} animate={{ scale: 1, opacity: 1, y: 0 }} exit={{ scale: 0.94, opacity: 0 }}
-        transition={{ duration: 0.22 }}
-        className="relative w-full max-w-sm bg-[#0d0d0d] border border-white/12 rounded-2xl overflow-hidden shadow-[0_0_80px_rgba(0,0,0,0.8)] max-h-[92vh] flex flex-col"
+      className="fixed inset-0 z-[100] bg-[#030303]/90 backdrop-blur-md flex items-center justify-center p-4" onClick={onClose}>
+      <motion.div initial={{ scale: 0.95, opacity: 0, y: 20 }} animate={{ scale: 1, opacity: 1, y: 0 }} exit={{ scale: 0.95, opacity: 0 }}
+        transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+        className="relative w-full max-w-md bg-[#080808] border border-primary/20 rounded-2xl overflow-hidden shadow-[0_0_80px_rgba(220,38,38,0.15)] flex flex-col"
         onClick={e => e.stopPropagation()}>
-
-        {/* Header */}
-        <div className="flex items-center justify-between px-5 py-4 border-b border-white/8 shrink-0">
-          <div className="flex items-center gap-2">
-            <Gift size={18} className="text-primary" />
-            <span className="text-white font-heading font-black text-base tracking-wider">ELIGE TU REGALO</span>
+        <div className="flex items-center justify-between px-6 py-5 border-b border-white/5 bg-white/[0.02]">
+          <div className="flex items-center gap-3">
+            <div className="w-8 h-8 rounded-full bg-primary/20 border border-primary/40 flex items-center justify-center shadow-[0_0_12px_rgba(220,38,38,0.4)]">
+              <Gift size={16} className="text-primary" />
+            </div>
+            <span className="text-white font-heading font-black tracking-[0.2em] uppercase text-sm">Elige tu regalo</span>
           </div>
-          <button onClick={onClose} className="w-8 h-8 rounded-full border border-white/15 flex items-center justify-center text-white/60 hover:text-white transition-all"><X size={15} /></button>
+          <button onClick={onClose} className="w-8 h-8 rounded-full border border-white/10 flex items-center justify-center text-white/50 hover:text-white hover:bg-white/10 transition-all"><X size={16} /></button>
         </div>
-
-        {/* Grid regalos */}
-        <div className="flex-1 overflow-y-auto p-4">
-          <p className="text-white/40 text-[10px] font-black tracking-widest uppercase mb-3">Lleva un producto y escoge un regalo gratis</p>
-          <div className="grid grid-cols-2 gap-3">
+        <div className="p-6">
+          <p className="text-white/40 text-[10px] font-heading font-black tracking-[0.2em] uppercase mb-4">Lleva un producto, escoge un regalo</p>
+          <div className="grid grid-cols-2 gap-4">
             {REGALOS.map((r, i) => (
               <button key={i} onClick={() => setSelected(i)}
-                className={`relative flex flex-col items-start text-left rounded-xl border overflow-hidden transition-all duration-200 ${selected === i ? 'border-primary shadow-[0_0_18px_rgba(220,38,38,0.45)] bg-primary/10' : 'border-white/12 bg-white/[0.03] hover:border-white/25'}`}>
+                className={`relative flex flex-col items-center text-center rounded-xl border overflow-hidden transition-all duration-300 p-3 ${selected === i ? 'border-primary bg-primary/10 shadow-[0_0_24px_rgba(220,38,38,0.3)] scale-[1.02]' : 'border-white/10 bg-white/[0.02] hover:border-white/30 hover:bg-white/[0.05]'}`}>
                 {selected === i && (
                   <div className="absolute top-2 right-2 z-10 w-5 h-5 rounded-full bg-primary flex items-center justify-center shadow">
-                    <Check size={11} className="text-black" />
+                    <Check size={12} className="text-white" />
                   </div>
                 )}
-                <img src={r.img} alt={r.nombre} className="w-full aspect-square object-contain bg-black p-2" />
-                <div className="px-2.5 py-2">
-                  <p className={`font-black text-xs leading-tight ${selected === i ? 'text-primary' : 'text-white'}`}>{r.nombre}</p>
-                  <p className="text-white/40 text-[10px] mt-0.5 leading-snug">{r.detalle}</p>
-                </div>
+                <img src={r.img} alt={r.nombre} className="w-20 h-20 object-contain mb-3 drop-shadow-lg" />
+                <p className={`font-heading font-bold text-xs leading-tight mb-1 ${selected === i ? 'text-primary' : 'text-white'}`}>{r.nombre}</p>
+                <p className="text-white/40 font-sans text-[10px] leading-snug">{r.detalle}</p>
               </button>
             ))}
           </div>
         </div>
-
-        {/* Tu selección + botón */}
-        <div className="px-5 pb-4 pt-3 border-t border-white/8 shrink-0 space-y-3">
-          <div className="bg-white/[0.04] border border-white/8 rounded-xl px-4 py-3 space-y-1.5">
-            <p className="text-white/35 text-[10px] font-black tracking-widest uppercase mb-2">Tu selección</p>
-            <div className="flex items-center gap-2">
-              <span className="text-base">📦</span>
-              <span className="text-white text-xs font-bold truncate">{productoPedido.nombre}</span>
+        <div className="px-6 py-5 border-t border-white/5 bg-[#050505]">
+          <div className="bg-white/[0.02] border border-white/5 rounded-xl px-4 py-3 mb-4">
+            <p className="text-white/40 text-[9px] font-heading font-black tracking-[0.2em] uppercase mb-2">Tu selección</p>
+            <div className="flex items-center gap-2 mb-1.5">
+              <span className="text-sm">📦</span>
+              <span className="text-white font-sans text-xs truncate">{productoPedido.nombre}</span>
             </div>
             <div className="flex items-center gap-2">
-              <span className="text-base">🎁</span>
-              <span className={`text-xs font-bold truncate ${selected !== null ? 'text-primary' : 'text-white/30'}`}>
+              <span className="text-sm">🎁</span>
+              <span className={`font-sans text-xs truncate font-bold ${selected !== null ? 'text-primary drop-shadow-[0_0_8px_rgba(220,38,38,0.5)]' : 'text-white/30'}`}>
                 {selected !== null ? REGALOS[selected].nombre : 'Aún no elegiste un regalo'}
               </span>
             </div>
           </div>
           <button onClick={handleReclamar} disabled={selected === null}
-            className={`w-full flex items-center justify-center gap-2 font-black py-4 rounded-xl tracking-wider text-sm transition-all active:scale-[0.98] ${selected !== null ? 'bg-primary hover:bg-red-600 text-black shadow-[0_4px_24px_rgba(220,38,38,0.5)]' : 'bg-white/10 text-white/30 cursor-not-allowed'}`}>
-            <FaWhatsapp size={18} /> Reclamar mi regalo
+            className={`w-full flex items-center justify-center gap-2 font-heading font-black uppercase text-[11px] tracking-[0.15em] py-4 rounded-xl transition-all duration-300 ${selected !== null ? 'bg-[#25D366] text-black shadow-[0_4px_24px_rgba(37,211,102,0.4)] hover:bg-[#1ebe5d] active:scale-[0.98]' : 'bg-white/5 text-white/30 cursor-not-allowed border border-white/10'}`}>
+            <FaWhatsapp size={16} /> Reclamar regalo por WhatsApp
           </button>
-          <button onClick={onClose} className="w-full text-white/30 text-xs font-bold pb-1 hover:text-white/50 transition-colors">
-            Omitir y continuar comprando
-          </button>
+          <button onClick={onClose} className="w-full mt-3 text-white/30 hover:text-white/70 font-sans text-xs transition-colors">Omitir y continuar</button>
         </div>
       </motion.div>
     </motion.div>
   );
 }
 
-// ─── FORMULARIO DE PEDIDO POR WHATSAPP ───────────────────────────────────────
-interface OrderFormProps {
-  cart: CartItem[];
-  onClose: () => void;
-  onSent: () => void;
-}
+// ─── FORMULARIO DE PEDIDO ───────────────────────────────────────────────────
+interface OrderFormProps { cart: CartItem[]; onClose: () => void; onSent: () => void; }
 
 function OrderForm({ cart, onClose, onSent }: OrderFormProps) {
   const [nombre, setNombre]     = useState('');
@@ -259,147 +247,78 @@ function OrderForm({ cart, onClose, onSent }: OrderFormProps) {
   const handleSend = () => {
     if (!validate()) return;
     const lines = cart.map(c => `• ${c.nombre}${c.variante ? ` (${c.variante})` : ''} — ${c.precio} ×${c.qty}`).join('\n');
-    const metodo = entrega === 'sucursal' ? `Recoger en sucursal: *${sucursal}*` : `Consultar envío (sucursal de referencia: *${sucursal}*)`;
+    const metodo = entrega === 'sucursal' ? `Recoger en sucursal: *${sucursal}*` : `Consultar envío (sucursal ref: *${sucursal}*)`;
     const msg = [
-      `Hola! Quiero hacer un pedido 🛒`,
-      ``,
-      `*Datos del cliente:*`,
-      `👤 Nombre: ${nombre}`,
-      `📞 Teléfono: ${telefono}`,
-      `📦 Entrega: ${metodo}`,
-      ``,
-      `*Productos:*`,
-      lines,
-      comentarios.trim() ? `\n*Comentarios:* ${comentarios.trim()}` : '',
-      ``,
-      `Por favor confirmar disponibilidad y precios. ¡Gracias! 💪`,
+      `Hola! Quiero hacer un pedido 🛒`, ``, `*Datos:*`, `👤 ${nombre}`, `📞 ${telefono}`, `📦 ${metodo}`, ``, `*Productos:*`,
+      lines, comentarios.trim() ? `\n*Comentarios:* ${comentarios.trim()}` : '', ``, `Por favor confirmar. 💪`
     ].filter(l => l !== undefined).join('\n');
     window.location.href = `https://wa.me/59175666702?text=${encodeURIComponent(msg)}`;
     onSent();
   };
 
   return (
-    <motion.div
-      initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-      className="fixed inset-0 z-[100] bg-black/92 flex items-center justify-center p-4"
-      onClick={onClose}
-    >
-      <motion.div
-        initial={{ scale: 0.94, opacity: 0, y: 20 }} animate={{ scale: 1, opacity: 1, y: 0 }} exit={{ scale: 0.94, opacity: 0 }}
-        transition={{ duration: 0.22 }}
-        className="relative w-full max-w-md bg-[#0d0d0d] border border-white/12 rounded-2xl overflow-hidden shadow-[0_0_80px_rgba(0,0,0,0.8)] max-h-[92vh] flex flex-col"
-        onClick={e => e.stopPropagation()}
-      >
-        {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-white/8 shrink-0">
-          <div className="flex items-center gap-2">
-            <FaWhatsapp size={18} className="text-[#25D366]" />
-            <span className="text-white font-heading font-black text-base tracking-wider">DATOS DEL PEDIDO</span>
+    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+      className="fixed inset-0 z-[100] bg-[#030303]/90 backdrop-blur-md flex items-center justify-center p-4" onClick={onClose}>
+      <motion.div initial={{ scale: 0.95, opacity: 0, y: 20 }} animate={{ scale: 1, opacity: 1, y: 0 }} exit={{ scale: 0.95, opacity: 0 }}
+        transition={{ duration: 0.3 }}
+        className="relative w-full max-w-md bg-[#080808] border border-[#25D366]/30 rounded-2xl overflow-hidden shadow-[0_0_80px_rgba(37,211,102,0.15)] flex flex-col max-h-[90vh]"
+        onClick={e => e.stopPropagation()}>
+        <div className="flex items-center justify-between px-6 py-5 border-b border-white/5 bg-white/[0.02]">
+          <div className="flex items-center gap-3">
+            <FaWhatsapp size={20} className="text-[#25D366]" />
+            <span className="text-white font-heading font-black tracking-[0.2em] uppercase text-sm">Datos del pedido</span>
           </div>
-          <button onClick={onClose} className="w-8 h-8 rounded-full border border-white/15 flex items-center justify-center text-white/60 hover:text-white transition-all">
-            <X size={15} />
-          </button>
+          <button onClick={onClose} className="text-white/50 hover:text-white transition-all"><X size={18} /></button>
         </div>
-
-        {/* Resumen del carrito */}
-        <div className="px-6 pt-4 shrink-0">
-          <p className="text-white/40 text-[10px] font-black tracking-widest uppercase mb-2">Tu pedido ({cart.reduce((s,c)=>s+c.qty,0)} productos)</p>
-          <div className="bg-white/[0.04] border border-white/8 rounded-xl p-3 space-y-1 max-h-28 overflow-y-auto">
-            {cart.map((item, i) => (
-              <div key={i} className="flex items-center justify-between gap-2">
-                <span className="text-white/70 text-xs truncate">{item.nombre}{item.variante ? ` (${item.variante})` : ''}</span>
-                <span className="text-primary text-xs font-black shrink-0">×{item.qty}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Formulario */}
-        <div className="flex-1 overflow-y-auto px-6 py-4 space-y-4">
-          {/* Nombre */}
-          <div>
-            <label className="flex items-center gap-1.5 text-white/50 text-[10px] font-black tracking-widest uppercase mb-1.5">
-              <User size={10} /> Nombre completo *
-            </label>
-            <input
-              type="text" value={nombre} onChange={e => { setNombre(e.target.value); setErrors(prev=>({...prev,nombre:''})); }}
-              placeholder="Ej: Juan Pérez"
-              className={`w-full bg-white/[0.07] border rounded-xl px-4 py-2.5 text-white text-sm placeholder:text-white/25 focus:outline-none focus:bg-white/[0.10] transition-all ${errors.nombre ? 'border-red-500/60' : 'border-white/15 focus:border-primary/60'}`}
-            />
-            {errors.nombre && <p className="text-red-400 text-[10px] mt-1">{errors.nombre}</p>}
-          </div>
-
-          {/* Teléfono */}
-          <div>
-            <label className="flex items-center gap-1.5 text-white/50 text-[10px] font-black tracking-widest uppercase mb-1.5">
-              <Phone size={10} /> Teléfono *
-            </label>
-            <input
-              type="tel" value={telefono} onChange={e => { setTelefono(e.target.value); setErrors(prev=>({...prev,telefono:''})); }}
-              placeholder="Ej: 70000000"
-              className={`w-full bg-white/[0.07] border rounded-xl px-4 py-2.5 text-white text-sm placeholder:text-white/25 focus:outline-none focus:bg-white/[0.10] transition-all ${errors.telefono ? 'border-red-500/60' : 'border-white/15 focus:border-primary/60'}`}
-            />
-            {errors.telefono && <p className="text-red-400 text-[10px] mt-1">{errors.telefono}</p>}
-          </div>
-
-          {/* Sucursal */}
-          <div>
-            <label className="flex items-center gap-1.5 text-white/50 text-[10px] font-black tracking-widest uppercase mb-1.5">
-              <MapPin size={10} /> Sucursal de recojo *
-            </label>
-            <div className="relative">
-              <select
-                value={sucursal} onChange={e => { setSucursal(e.target.value); setErrors(prev=>({...prev,sucursal:''})); }}
-                className={`w-full appearance-none bg-white/[0.07] border rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:bg-white/[0.10] transition-all pr-9 ${errors.sucursal ? 'border-red-500/60 text-white' : 'border-white/15 focus:border-primary/60'} ${!sucursal ? 'text-white/25' : 'text-white'}`}
-              >
-                <option value="" disabled>Seleccionar sucursal…</option>
-                {TODAS_SUCURSALES.map(s => <option key={s} value={s} className="bg-zinc-900 text-white">{s}</option>)}
-              </select>
-              <ChevronDown size={14} className="absolute right-3 top-1/2 -translate-y-1/2 text-white/40 pointer-events-none" />
-            </div>
-            {errors.sucursal && <p className="text-red-400 text-[10px] mt-1">{errors.sucursal}</p>}
-          </div>
-
-          {/* Método de entrega */}
-          <div>
-            <label className="flex items-center gap-1.5 text-white/50 text-[10px] font-black tracking-widest uppercase mb-2">
-              <Package size={10} /> Método de entrega
-            </label>
-            <div className="grid grid-cols-2 gap-2">
-              {([['sucursal','Recoger en sucursal'],['envio','Consultar envío']] as const).map(([val, label]) => (
-                <button
-                  key={val} onClick={() => setEntrega(val)}
-                  className={`py-2.5 px-3 rounded-xl border text-xs font-black tracking-wide transition-all ${entrega === val ? 'bg-primary/20 border-primary/60 text-primary' : 'bg-white/[0.04] border-white/12 text-white/50 hover:border-white/25'}`}
-                >
-                  {label}
-                </button>
+        <div className="flex-1 overflow-y-auto px-6 py-5 space-y-5">
+          <div className="bg-white/[0.02] border border-white/5 rounded-xl p-4">
+            <p className="text-white/40 text-[9px] font-heading font-black tracking-[0.2em] uppercase mb-3">Resumen ({cart.reduce((s,c)=>s+c.qty,0)})</p>
+            <div className="space-y-2 max-h-24 overflow-y-auto pr-2">
+              {cart.map((item, i) => (
+                <div key={i} className="flex justify-between text-xs font-sans">
+                  <span className="text-white/70 truncate mr-2">{item.nombre} {item.variante && `(${item.variante})`}</span>
+                  <span className="text-primary font-bold shrink-0">×{item.qty}</span>
+                </div>
               ))}
             </div>
           </div>
-
-          {/* Comentarios */}
-          <div>
-            <label className="flex items-center gap-1.5 text-white/50 text-[10px] font-black tracking-widest uppercase mb-1.5">
-              <MessageCircle size={10} /> Comentarios adicionales
-            </label>
-            <textarea
-              value={comentarios} onChange={e => setComentarios(e.target.value)}
-              placeholder="Sabor, presentación, consulta especial…"
-              rows={2}
-              className="w-full bg-white/[0.07] border border-white/15 rounded-xl px-4 py-2.5 text-white text-sm placeholder:text-white/25 focus:outline-none focus:border-primary/60 focus:bg-white/[0.10] transition-all resize-none"
-            />
+          <div className="space-y-4">
+            <div>
+              <label className="text-white/50 text-[10px] font-heading font-black tracking-[0.2em] uppercase mb-2 block">Nombre *</label>
+              <input type="text" value={nombre} onChange={e => {setNombre(e.target.value); setErrors(p=>({...p,nombre:''}))}}
+                className={`w-full bg-white/[0.03] border rounded-xl px-4 py-3 text-white text-sm focus:outline-none transition-all ${errors.nombre?'border-red-500':'border-white/10 focus:border-primary focus:bg-white/[0.05]'}`} />
+            </div>
+            <div>
+              <label className="text-white/50 text-[10px] font-heading font-black tracking-[0.2em] uppercase mb-2 block">Teléfono *</label>
+              <input type="tel" value={telefono} onChange={e => {setTelefono(e.target.value); setErrors(p=>({...p,telefono:''}))}}
+                className={`w-full bg-white/[0.03] border rounded-xl px-4 py-3 text-white text-sm focus:outline-none transition-all ${errors.telefono?'border-red-500':'border-white/10 focus:border-primary focus:bg-white/[0.05]'}`} />
+            </div>
+            <div>
+              <label className="text-white/50 text-[10px] font-heading font-black tracking-[0.2em] uppercase mb-2 block">Sucursal de recojo *</label>
+              <select value={sucursal} onChange={e => {setSucursal(e.target.value); setErrors(p=>({...p,sucursal:''}))}}
+                className={`w-full appearance-none bg-white/[0.03] border rounded-xl px-4 py-3 text-sm focus:outline-none transition-all ${errors.sucursal?'border-red-500 text-white':'border-white/10 focus:border-primary focus:bg-white/[0.05]'} ${!sucursal?'text-white/30':'text-white'}`}>
+                <option value="" disabled>Seleccionar...</option>
+                {TODAS_SUCURSALES.map(s => <option key={s} value={s} className="bg-[#111] text-white">{s}</option>)}
+              </select>
+            </div>
+            <div>
+              <label className="text-white/50 text-[10px] font-heading font-black tracking-[0.2em] uppercase mb-2 block">Entrega</label>
+              <div className="grid grid-cols-2 gap-3">
+                {(['sucursal','envio'] as const).map((val) => (
+                  <button key={val} onClick={() => setEntrega(val)}
+                    className={`py-3 rounded-xl border text-[11px] font-heading font-black tracking-[0.1em] uppercase transition-all ${entrega === val ? 'bg-[#25D366]/10 border-[#25D366] text-[#25D366]' : 'bg-white/[0.02] border-white/10 text-white/50 hover:border-white/30'}`}>
+                    {val === 'sucursal' ? 'Recoger' : 'Envío'}
+                  </button>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
-
-        {/* Acción */}
-        <div className="px-6 pb-5 pt-2 border-t border-white/8 shrink-0">
-          <button
-            onClick={handleSend}
-            className="w-full flex items-center justify-center gap-3 bg-[#25D366] hover:bg-[#1ebe5d] text-black font-black py-4 rounded-xl transition-colors tracking-wider text-sm shadow-[0_4px_24px_rgba(37,211,102,0.4)] active:scale-[0.98]"
-          >
-            <Send size={18} /> Enviar pedido por WhatsApp
+        <div className="px-6 py-5 border-t border-white/5 bg-[#050505]">
+          <button onClick={handleSend}
+            className="w-full flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1ebe5d] text-black font-heading font-black text-[11px] tracking-[0.15em] uppercase py-4 rounded-xl transition-all shadow-[0_4px_24px_rgba(37,211,102,0.3)] active:scale-[0.98]">
+            <Send size={16} /> Enviar pedido
           </button>
-          <p className="text-white/25 text-[10px] text-center mt-2">Te contactaremos para confirmar disponibilidad</p>
         </div>
       </motion.div>
     </motion.div>
@@ -410,45 +329,18 @@ function OrderForm({ cart, onClose, onSent }: OrderFormProps) {
 function OrderConfirmation({ cart, onClose, onNewOrder }: { cart: CartItem[]; onClose: () => void; onNewOrder: () => void }) {
   return (
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-      className="fixed inset-0 z-[100] bg-black/92 flex items-center justify-center p-4" onClick={onClose}>
-      <motion.div initial={{ scale: 0.94, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.94, opacity: 0 }}
-        transition={{ duration: 0.22 }}
-        className="relative w-full max-w-sm bg-[#0d0d0d] border border-[#25D366]/40 rounded-2xl overflow-hidden shadow-[0_0_60px_rgba(37,211,102,0.2)] p-6"
+      className="fixed inset-0 z-[100] bg-[#030303]/90 backdrop-blur-md flex items-center justify-center p-4" onClick={onClose}>
+      <motion.div initial={{ scale: 0.95, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.95, opacity: 0 }} transition={{ duration: 0.3 }}
+        className="relative w-full max-w-sm bg-[#080808] border border-[#25D366]/40 rounded-3xl overflow-hidden shadow-[0_0_80px_rgba(37,211,102,0.2)] p-8 text-center"
         onClick={e => e.stopPropagation()}>
-        <div className="text-center mb-5">
-          <div className="w-16 h-16 rounded-full bg-[#25D366]/15 border border-[#25D366]/40 flex items-center justify-center mx-auto mb-4 shadow-[0_0_30px_rgba(37,211,102,0.3)]">
-            <Check size={28} className="text-[#25D366]" />
-          </div>
-          <h3 className="text-white font-heading font-black text-xl mb-1">¡Pedido enviado!</h3>
-          <p className="text-white/50 text-sm">Tu pedido fue enviado por WhatsApp. Te contactaremos para confirmar.</p>
+        <div className="w-20 h-20 rounded-full bg-[#25D366]/10 border border-[#25D366]/30 flex items-center justify-center mx-auto mb-6 shadow-[0_0_30px_rgba(37,211,102,0.4)]">
+          <Check size={36} className="text-[#25D366]" />
         </div>
-        {/* Resumen */}
-        <div className="bg-white/[0.04] border border-white/8 rounded-xl p-4 mb-4">
-          <p className="text-white/40 text-[10px] font-black tracking-widest uppercase mb-2">Resumen del pedido</p>
-          <div className="space-y-1.5 max-h-40 overflow-y-auto">
-            {cart.map((item, i) => (
-              <div key={i} className="flex items-center justify-between gap-2">
-                <div>
-                  <p className="text-white text-xs font-bold leading-tight">{item.nombre}</p>
-                  {item.variante && <p className="text-white/40 text-[10px]">{item.variante}</p>}
-                </div>
-                <div className="text-right shrink-0">
-                  <p className="text-primary text-xs font-black">{item.precio}</p>
-                  <p className="text-white/40 text-[10px]">×{item.qty}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-        <div className="flex flex-col gap-2">
-          <button onClick={onNewOrder}
-            className="w-full py-3 rounded-xl bg-white/5 border border-white/15 text-white font-black text-xs tracking-wider hover:bg-white/10 transition-all">
-            Hacer otro pedido
-          </button>
-          <button onClick={onClose}
-            className="w-full py-3 rounded-xl text-white/40 font-bold text-xs hover:text-white/60 transition-colors">
-            Volver a la tienda
-          </button>
+        <h3 className="text-white font-heading font-black text-2xl mb-2 tracking-tight">¡Pedido enviado!</h3>
+        <p className="text-white/50 text-sm font-sans mb-8">Te contactaremos por WhatsApp en breve para confirmar tu compra.</p>
+        <div className="space-y-3">
+          <button onClick={onNewOrder} className="w-full py-4 rounded-xl border border-white/10 text-white font-heading font-black text-[11px] tracking-[0.15em] uppercase hover:bg-white/5 transition-all">Hacer otro pedido</button>
+          <button onClick={onClose} className="w-full py-3 text-white/30 hover:text-white/70 font-sans text-xs transition-colors">Volver a la tienda</button>
         </div>
       </motion.div>
     </motion.div>
@@ -493,96 +385,110 @@ function ProductModal({ items, index, categoria, onClose, onPrev, onNext, addToC
   };
 
   return (
-    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.18 }}
-      className="fixed inset-0 z-[80] bg-black/92 flex items-center justify-center p-4" onClick={onClose}>
-      <motion.div initial={{ scale: 0.94, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.94, opacity: 0 }} transition={{ duration: 0.2 }}
-        className="relative w-full max-w-2xl bg-[#0d0d0d] border border-white/12 rounded-2xl overflow-hidden shadow-[0_0_80px_rgba(0,0,0,0.8)] flex flex-col md:flex-row max-h-[90vh]"
+    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }}
+      className="fixed inset-0 z-[100] bg-[#030303]/95 backdrop-blur-md flex items-center justify-center p-4 md:p-8" onClick={onClose}>
+      <motion.div initial={{ scale: 0.95, opacity: 0, y: 20 }} animate={{ scale: 1, opacity: 1, y: 0 }} exit={{ scale: 0.95, opacity: 0, y: 20 }} transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+        className="relative w-full max-w-5xl bg-[#080808] border border-white/10 rounded-3xl overflow-hidden shadow-[0_0_100px_rgba(0,0,0,1)] flex flex-col md:flex-row max-h-[95vh]"
         onClick={e => e.stopPropagation()}>
-        <button onClick={onClose} className="absolute top-3 right-3 z-20 w-9 h-9 rounded-full bg-black/60 border border-white/15 flex items-center justify-center text-white/70 hover:text-white hover:border-white/40 transition-all" aria-label="Cerrar">
-          <X size={16} />
+        
+        <button onClick={onClose} className="absolute top-4 right-4 z-50 w-10 h-10 rounded-full bg-black/50 border border-white/10 flex items-center justify-center text-white/50 hover:text-white hover:bg-white/10 transition-all backdrop-blur-md" aria-label="Cerrar">
+          <X size={20} />
         </button>
+
         {/* Imagen */}
-        <div className="relative md:w-[52%] bg-black shrink-0 flex items-center justify-center min-h-[220px]">
-          {/* Badge */}
+        <div className="relative w-full md:w-[55%] bg-gradient-to-b from-[#0a0a0a] to-[#030303] shrink-0 flex items-center justify-center min-h-[300px] border-b md:border-b-0 md:border-r border-white/5 p-8">
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.03)_0%,transparent_70%)] pointer-events-none" />
+          
           {prod.badge && (
-            <div className={`absolute top-3 left-3 z-10 flex items-center gap-1 px-2.5 py-1 rounded-full text-[9px] font-black tracking-widest uppercase ${prod.badge === 'Nuevo' ? 'bg-blue-500 text-white' : 'bg-amber-400 text-black'}`}>
-              {prod.badge === 'Nuevo' ? <Sparkles size={8} /> : <Star size={8} />} {prod.badge}
+            <div className="absolute top-6 left-6 z-10 flex items-center gap-1.5 px-3 py-1.5 rounded text-[10px] font-heading font-black tracking-[0.2em] uppercase bg-gradient-to-r from-[#f59e0b] to-[#d97706] text-black shadow-[0_4px_16px_rgba(245,158,11,0.3)]">
+              {prod.badge === 'Nuevo' ? <Sparkles size={12} /> : <Star size={12} />} {prod.badge}
             </div>
           )}
+          
           <AnimatePresence mode="wait">
-            <motion.img key={prod.img} initial={{ opacity: 0, x: -8 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 8 }} transition={{ duration: 0.18 }}
-              src={prod.img} alt={prod.nombre} className="w-full h-full object-contain max-h-[60vw] md:max-h-[420px]" />
+            <motion.img key={prod.img} initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }} transition={{ duration: 0.3 }}
+              src={prod.img} alt={prod.nombre} className="w-full h-full object-contain max-h-[40vh] md:max-h-[600px] drop-shadow-[0_20px_40px_rgba(0,0,0,0.8)] relative z-10" />
           </AnimatePresence>
-          <button onClick={onPrev} className="absolute left-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/70 border border-white/15 flex items-center justify-center text-white/70 hover:text-primary hover:border-primary/50 transition-all" aria-label="Anterior"><ChevronLeft size={18} /></button>
-          <button onClick={onNext} className="absolute right-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/70 border border-white/15 flex items-center justify-center text-white/70 hover:text-primary hover:border-primary/50 transition-all" aria-label="Siguiente"><ChevronRight size={18} /></button>
-          <div className="absolute bottom-2 left-1/2 -translate-x-1/2 text-white/30 text-[10px] font-black tracking-widest">{index + 1} / {items.length}</div>
+
+          <div className="absolute top-1/2 -translate-y-1/2 left-0 right-0 flex justify-between px-4 pointer-events-none z-20">
+            <button onClick={(e) => { e.stopPropagation(); onPrev(); }} className="pointer-events-auto w-12 h-12 rounded-full bg-black/40 border border-white/10 flex items-center justify-center text-white/50 hover:text-white hover:bg-white/10 hover:border-white/20 transition-all backdrop-blur-md"><ChevronLeft size={24} /></button>
+            <button onClick={(e) => { e.stopPropagation(); onNext(); }} className="pointer-events-auto w-12 h-12 rounded-full bg-black/40 border border-white/10 flex items-center justify-center text-white/50 hover:text-white hover:bg-white/10 hover:border-white/20 transition-all backdrop-blur-md"><ChevronRight size={24} /></button>
+          </div>
+          <div className="absolute bottom-4 left-1/2 -translate-x-1/2 text-white/20 font-heading text-[10px] font-black tracking-[0.3em]">{index + 1} / {items.length}</div>
         </div>
+
         {/* Info */}
-        <div className="flex-1 flex flex-col justify-between p-5 md:p-6 overflow-y-auto">
+        <div className="flex-1 flex flex-col justify-between p-6 md:p-10 overflow-y-auto bg-[#050505]">
           <div>
-            <p className="text-primary text-[10px] font-black tracking-[0.3em] uppercase mb-2 drop-shadow-[0_0_6px_var(--color-primary)]">{categoria}</p>
+            <p className="text-primary font-heading text-[10px] font-black tracking-[0.3em] uppercase mb-3 flex items-center gap-2">
+              <span className="w-4 h-px bg-primary"></span> {categoria}
+            </p>
             <AnimatePresence mode="wait">
-              <motion.h2 key={prod.nombre} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.15 }}
-                className="text-white font-heading font-black text-xl md:text-2xl leading-tight mb-1">{prod.nombre}</motion.h2>
+              <motion.h2 key={prod.nombre} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }}
+                className="text-white font-heading font-black text-3xl md:text-4xl leading-tight mb-4">{prod.nombre}</motion.h2>
             </AnimatePresence>
-            <p className="text-white/45 text-sm mb-3">{detalleMostrar}</p>
+            <p className="text-white/50 text-sm md:text-base leading-relaxed mb-6 font-sans">{detalleMostrar}</p>
+
+            {/* Precio */}
+            <div className="mb-8">
+              <p className="text-4xl md:text-5xl font-heading font-black text-white drop-shadow-[0_0_24px_rgba(220,38,38,0.4)]">
+                {precioMostrar}
+              </p>
+            </div>
 
             {/* Selector de variante */}
             {prod.variantes && prod.variantes.length > 1 && (
-              <div className="mb-4">
-                <p className="text-white/50 text-[10px] font-black tracking-widest uppercase mb-2">Presentación</p>
-                <div className="flex flex-wrap gap-2">
+              <div className="mb-8">
+                <p className="text-white/40 text-[10px] font-heading font-black tracking-[0.2em] uppercase mb-3">Elige tu presentación</p>
+                <div className="grid grid-cols-2 gap-3">
                   {prod.variantes.map((v, i) => (
                     <button key={i} onClick={() => setVarIdx(i)}
-                      className={`flex flex-col items-start px-3 py-2 rounded-xl border text-left transition-all ${varIdx === i ? 'bg-primary/20 border-primary/60 text-primary' : 'bg-white/[0.04] border-white/15 text-white/60 hover:border-white/30'}`}>
-                      <span className="text-[11px] font-black">{v.precio}</span>
-                      <span className="text-[10px] opacity-75">{v.detalle}</span>
+                      className={`flex flex-col items-start px-4 py-3 rounded-xl border text-left transition-all duration-200 ${varIdx === i ? 'bg-primary/10 border-primary/50 text-primary shadow-[0_0_15px_rgba(220,38,38,0.15)]' : 'bg-white/[0.02] border-white/10 text-white/60 hover:bg-white/[0.05] hover:border-white/20'}`}>
+                      <span className="font-heading font-black text-sm mb-0.5">{v.precio}</span>
+                      <span className="font-sans text-[11px] opacity-80">{v.detalle}</span>
                     </button>
                   ))}
                 </div>
               </div>
             )}
 
-            {/* Precio */}
-            <div className="inline-block bg-primary/15 border border-primary/40 rounded-xl px-4 py-2 mb-4">
-              <p className="text-primary font-black text-lg drop-shadow-[0_0_8px_var(--color-primary)]">{precioMostrar}</p>
-            </div>
+            <div className="h-px bg-white/5 mb-6" />
 
-            {/* Disponibilidad por sucursal */}
-            {prod.sucursales && prod.sucursales.length > 0 && (
-              <div className="mb-4">
-                <p className="text-white/50 text-[10px] font-black tracking-widest uppercase mb-2">Disponible en</p>
-                <div className="flex flex-wrap gap-1.5">
-                  {prod.sucursales.map(s => (
-                    <span key={s} className="flex items-center gap-1 bg-white/[0.05] border border-white/10 rounded-full px-2.5 py-1 text-[10px] text-white/60 font-bold">
-                      <div className="w-1.5 h-1.5 rounded-full bg-[#25D366] shrink-0" />{s}
-                    </span>
-                  ))}
+            {/* Cantidad y Sucursales */}
+            <div className="flex flex-wrap gap-6 mb-8">
+              <div>
+                <p className="text-white/40 text-[10px] font-heading font-black tracking-[0.2em] uppercase mb-3">Cantidad</p>
+                <div className="flex items-center gap-1 bg-white/[0.03] border border-white/10 rounded-xl p-1 w-fit">
+                  <button onClick={() => setQty(q => Math.max(1, q - 1))} className="w-10 h-10 rounded-lg flex items-center justify-center text-white/50 hover:text-white hover:bg-white/10 transition-all"><Minus size={16} /></button>
+                  <span className="text-white font-heading font-black text-xl w-12 text-center tabular-nums">{qty}</span>
+                  <button onClick={() => setQty(q => q + 1)} className="w-10 h-10 rounded-lg flex items-center justify-center text-white/50 hover:text-white hover:bg-white/10 transition-all"><Plus size={16} /></button>
                 </div>
               </div>
-            )}
-
-            <div className="h-px bg-white/8 mb-4" />
-
-            {/* Cantidad */}
-            <div className="mb-4">
-              <p className="text-white/50 text-[10px] font-black tracking-widest uppercase mb-2">Cantidad</p>
-              <div className="flex items-center gap-3">
-                <button onClick={() => setQty(q => Math.max(1, q - 1))} className="w-9 h-9 rounded-xl border border-white/20 flex items-center justify-center text-white hover:border-primary/60 hover:text-primary transition-all active:scale-95"><Minus size={14} /></button>
-                <span className="text-white font-heading font-black text-2xl w-10 text-center tabular-nums">{qty}</span>
-                <button onClick={() => setQty(q => q + 1)} className="w-9 h-9 rounded-xl border border-white/20 flex items-center justify-center text-white hover:border-primary/60 hover:text-primary transition-all active:scale-95"><Plus size={14} /></button>
-              </div>
+              
+              {prod.sucursales && prod.sucursales.length > 0 && (
+                <div className="flex-1 min-w-[200px]">
+                  <p className="text-white/40 text-[10px] font-heading font-black tracking-[0.2em] uppercase mb-3">Disponibilidad</p>
+                  <div className="flex flex-wrap gap-2">
+                    {prod.sucursales.map(s => (
+                      <span key={s} className="flex items-center gap-1.5 bg-white/[0.03] border border-white/10 rounded px-2.5 py-1.5 text-[10px] font-heading font-bold text-white/60">
+                        <div className="w-1.5 h-1.5 rounded-full bg-[#25D366] shadow-[0_0_6px_rgba(37,211,102,0.8)] shrink-0" /> {s}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
           </div>
+
           {/* Botones */}
-          <div className="flex flex-col gap-2 mt-2">
+          <div className="flex flex-col sm:flex-row gap-3 mt-4">
             <button onClick={handleAddToCart}
-              className={`flex items-center justify-center gap-2 w-full font-black text-sm tracking-wider uppercase py-3.5 rounded-xl transition-all duration-200 active:scale-[0.98] ${added ? 'bg-[#25D366] text-black shadow-[0_0_24px_rgba(37,211,102,0.5)]' : 'bg-[#25D366]/10 hover:bg-[#25D366] border border-[#25D366]/40 hover:border-[#25D366] text-[#25D366] hover:text-black shadow-[0_0_12px_rgba(37,211,102,0.1)] hover:shadow-[0_0_24px_rgba(37,211,102,0.35)]'}`}>
-              {added ? <><Check size={18} /> ¡Añadido al carrito!</> : <><ShoppingCart size={18} /> Añadir al carrito {qty > 1 ? `(×${qty})` : ''}</>}
+              className={`flex-1 flex items-center justify-center gap-2 font-heading font-black text-[11px] tracking-[0.15em] uppercase py-4 rounded-xl transition-all duration-300 active:scale-[0.98] ${added ? 'bg-[#25D366] text-black shadow-[0_0_30px_rgba(37,211,102,0.5)]' : 'bg-primary hover:bg-red-600 text-white shadow-[0_4px_20px_rgba(220,38,38,0.4)]'}`}>
+              {added ? <><Check size={18} /> Añadido</> : <><ShoppingCart size={18} /> Añadir al carrito</>}
             </button>
             <button onClick={handleWhatsApp}
-              className="flex items-center justify-center gap-2 w-full font-black text-sm tracking-wider uppercase py-3.5 rounded-xl border border-white/15 text-white/70 hover:border-white/40 hover:text-white hover:bg-white/5 transition-all active:scale-[0.98]">
-              <FaWhatsapp size={18} className="text-[#25D366]" /> Consultar por WhatsApp
+              className="flex-1 flex items-center justify-center gap-2 font-heading font-black text-[11px] tracking-[0.15em] uppercase py-4 rounded-xl border border-[#25D366]/30 text-[#25D366] hover:bg-[#25D366]/10 transition-all duration-300 active:scale-[0.98]">
+              <FaWhatsapp size={18} /> Consultar
             </button>
           </div>
         </div>
@@ -604,48 +510,58 @@ function ProductCard({ img, nombre, precio, detalle, badge, onView, onAddToCart 
     setTimeout(() => setAdded(false), 1400);
   };
   return (
-    <div className="flex flex-col gap-2">
-      <div className="group relative overflow-hidden rounded-2xl bg-black cursor-pointer"
-        style={{ border: '1.5px solid rgba(255,255,255,0.18)', boxShadow: '0 0 0 1px rgba(255,255,255,0.06), 0 0 16px rgba(255,255,255,0.18), 0 0 28px rgba(220,38,38,0.12)' }}
-        onClick={onView}>
-        <div className="relative overflow-hidden bg-black">
-          <div className="absolute inset-0 z-10 pointer-events-none rounded-t-2xl" style={{ boxShadow: 'inset 0 0 0 1px rgba(255,255,255,0.12), inset 0 1px 0 rgba(255,255,255,0.28)' }} />
-          <img src={img} alt={nombre} loading="lazy" decoding="async" className="w-full h-auto block transition-transform duration-700 group-hover:scale-105" />
-          <div className="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition-colors duration-400" />
-          <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-400 bg-gradient-to-t from-primary/20 via-transparent to-transparent pointer-events-none" />
-          <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300">
-            <div className="bg-primary text-black font-black text-xs tracking-[0.2em] uppercase px-5 py-2.5 rounded-full shadow-[0_0_30px_rgba(220,38,38,0.7)] translate-y-3 group-hover:translate-y-0 transition-transform duration-300">VER DETALLE</div>
-          </div>
-          {/* Badge precio */}
-          <div className="absolute top-3 left-3">
-            <span className="bg-primary text-black font-black text-[9px] tracking-[0.25em] uppercase px-2.5 py-1 rounded-full shadow-[0_0_12px_rgba(220,38,38,0.5)]">{precio}</span>
-          </div>
-          {/* Badge especial */}
-          {badge && (
-            <div className="absolute top-3 right-3">
-              <span className={`flex items-center gap-1 font-black text-[9px] tracking-widest uppercase px-2 py-1 rounded-full ${badge === 'Nuevo' ? 'bg-blue-500 text-white' : 'bg-amber-400 text-black'}`}>
-                {badge === 'Nuevo' ? <Sparkles size={7} /> : <Star size={7} />} {badge}
-              </span>
-            </div>
-          )}
-        </div>
-        <div className="px-5 py-4 flex items-center justify-between bg-gradient-to-r from-zinc-950 to-zinc-900/80">
-          <div>
-            <p className="text-white/40 text-[9px] font-black tracking-[0.3em] uppercase mb-0.5">{detalle}</p>
-            <p className="text-white font-heading font-black text-sm leading-tight group-hover:text-primary transition-colors duration-300">{nombre}</p>
-          </div>
-          <div className="w-8 h-8 rounded-full border border-white/10 group-hover:border-primary/50 flex items-center justify-center shrink-0 transition-colors duration-300">
-            <ChevronRight size={14} className="text-white/30 group-hover:text-primary transition-colors duration-300" />
+    <motion.div
+      whileHover={{ y: -4 }}
+      className="group relative flex flex-col rounded-2xl bg-[#030303] overflow-hidden cursor-pointer transition-all duration-300 h-full"
+      style={{
+        border: '1px solid rgba(255,255,255,0.08)',
+        boxShadow: '0 0 0 1px rgba(255,255,255,0.02)'
+      }}
+      onClick={onView}
+    >
+      <div className="absolute inset-0 rounded-2xl ring-1 ring-inset ring-white/5 pointer-events-none z-20 group-hover:ring-primary/50 transition-colors duration-500" />
+      <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none shadow-[0_0_24px_rgba(220,38,38,0.3)] z-0" />
+
+      {/* Image Container */}
+      <div className="relative aspect-[4/5] bg-gradient-to-b from-[#0a0a0a] to-[#030303] overflow-hidden z-10 border-b border-white/5">
+        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent z-10 opacity-60 group-hover:opacity-80 transition-opacity duration-300" />
+        <img src={img} alt={nombre} loading="lazy" decoding="async" className="w-full h-full object-contain p-6 scale-95 group-hover:scale-105 transition-transform duration-700 relative z-0" />
+        
+        {/* Badge "Ver Detalle" */}
+        <div className="absolute inset-0 z-20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 bg-black/20 backdrop-blur-[2px]">
+          <div className="bg-primary text-white font-heading font-black text-[10px] tracking-[0.2em] uppercase px-6 py-2.5 rounded-full shadow-[0_0_30px_rgba(220,38,38,0.8)] scale-90 group-hover:scale-100 transition-transform duration-300">
+            VER DETALLE
           </div>
         </div>
-        <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-primary/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-400" />
+
+        {/* Precio */}
+        <div className="absolute top-3 left-3 z-30">
+          <span className="bg-[#dc2626] text-white font-heading font-black text-[11px] tracking-wider px-3 py-1.5 rounded shadow-[0_4px_12px_rgba(220,38,38,0.5)] flex items-center">
+            {precio}
+          </span>
+        </div>
+
+        {/* Badge Nuevo/Vendido */}
+        {badge && (
+          <div className="absolute top-3 right-3 z-30">
+            <span className="flex items-center gap-1.5 font-heading font-black text-[9px] tracking-widest uppercase px-2.5 py-1.5 rounded bg-gradient-to-r from-[#f59e0b] to-[#d97706] text-black shadow-[0_4px_12px_rgba(245,158,11,0.3)]">
+              {badge === 'Nuevo' ? <Sparkles size={10} /> : <Star size={10} />} {badge}
+            </span>
+          </div>
+        )}
       </div>
-      {/* Botón añadir */}
-      <button onClick={handleAdd}
-        className={`flex items-center justify-center gap-2 w-full font-black text-xs tracking-[0.15em] uppercase py-3 rounded-xl transition-all duration-250 active:scale-[0.97] ${added ? 'bg-[#25D366] border-[#25D366] text-black shadow-[0_0_24px_rgba(37,211,102,0.5)]' : 'bg-[#25D366]/10 hover:bg-[#25D366] border border-[#25D366]/40 hover:border-[#25D366] text-[#25D366] hover:text-black shadow-[0_0_16px_rgba(37,211,102,0.1)] hover:shadow-[0_0_24px_rgba(37,211,102,0.4)]'}`}>
-        {added ? <><Check size={14} /> ¡Agregado!</> : <><ShoppingCart size={14} /> Añadir al carrito</>}
-      </button>
-    </div>
+
+      {/* Content */}
+      <div className="flex flex-col flex-1 p-5 z-10 bg-[#030303]">
+        <p className="text-white/40 text-[9px] font-heading font-black tracking-[0.25em] uppercase mb-1.5">{detalle}</p>
+        <p className="text-white font-heading font-bold text-base leading-tight group-hover:text-primary transition-colors duration-300 mb-4">{nombre}</p>
+        
+        <button onClick={handleAdd}
+          className={`mt-auto w-full flex items-center justify-center gap-2 font-heading font-black text-[10px] tracking-[0.15em] uppercase py-3.5 rounded-xl transition-all duration-300 active:scale-[0.98] ${added ? 'bg-[#25D366] text-black shadow-[0_0_20px_rgba(37,211,102,0.4)] border border-[#25D366]' : 'bg-[#25D366]/10 hover:bg-[#25D366] text-[#25D366] hover:text-black border border-[#25D366]/30 hover:border-[#25D366]'}`}>
+          {added ? <><Check size={14} /> ¡Añadido!</> : <><ShoppingCart size={14} /> Añadir al carrito</>}
+        </button>
+      </div>
+    </motion.div>
   );
 }
 
@@ -671,7 +587,7 @@ function SeccionProductos({ id, titulo, subtitulo, desc, items, categoria, addTo
   }, [modal, items.length]);
 
   return (
-    <section id={id} className="pt-0 pb-16 md:pb-28 bg-[#050505] scroll-mt-24">
+    <section id={id} className="pt-20 pb-20 md:pb-28 bg-[#030303] scroll-mt-24 relative border-t border-white/5">
       <AnimatePresence>
         {modal !== null && (
           <ProductModal items={items} index={modal} categoria={categoria}
@@ -682,36 +598,31 @@ function SeccionProductos({ id, titulo, subtitulo, desc, items, categoria, addTo
         )}
       </AnimatePresence>
       <div className="container mx-auto px-6 md:px-16">
-        <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="mb-5 md:mb-10">
-          <p className="text-primary font-heading font-bold text-sm tracking-widest uppercase mb-3 drop-shadow-[0_0_8px_var(--color-primary)]">Bolivia Fitness · Catálogo</p>
-          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
-            <h2 className="text-3xl md:text-6xl font-heading font-black text-white leading-none">
-              {titulo}<br /><span className="text-primary drop-shadow-[0_0_24px_rgba(220,38,38,0.7)]">{subtitulo}</span>
-            </h2>
-            <p className="text-white/45 text-sm max-w-xs leading-relaxed">{desc}</p>
+        <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="mb-12 md:mb-16">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div>
+              <p className="flex items-center gap-2 text-primary font-heading font-black text-[10px] tracking-[0.3em] uppercase mb-4 drop-shadow-[0_0_8px_var(--color-primary)]">
+                <span className="w-8 h-px bg-primary"></span> {categoria}
+              </p>
+              <h2 className="text-4xl md:text-6xl font-heading font-black text-white leading-none tracking-tight">
+                {titulo} <span className="text-primary drop-shadow-[0_0_24px_rgba(220,38,38,0.4)]">{subtitulo}</span>
+              </h2>
+            </div>
+            <p className="text-white/50 text-sm md:text-base max-w-sm leading-relaxed font-sans">
+              {desc}
+            </p>
           </div>
-          <div className="mt-6 h-px bg-gradient-to-r from-primary/60 via-primary/20 to-transparent" />
         </motion.div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
           {items.map((prod, i) => (
-            <motion.div key={prod.img + prod.nombre} initial={{ opacity: 0, y: 32 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-40px' }} transition={{ delay: i * 0.07, duration: 0.5 }}>
+            <motion.div key={prod.img + prod.nombre} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-40px' }} transition={{ delay: i * 0.05, duration: 0.5 }} className="h-full">
               <ProductCard img={prod.img} nombre={prod.nombre} precio={prod.precio} detalle={prod.variantes?.[0]?.detalle ?? prod.detalle} badge={prod.badge}
                 onView={() => setModal(i)}
                 onAddToCart={() => addToCart({ img: prod.img, nombre: prod.nombre, precio: prod.precio, variante: prod.variantes?.[0]?.detalle ?? '' }, 1)} />
             </motion.div>
           ))}
         </div>
-        <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.2 }}
-          className="mt-14 md:mt-20 flex flex-col sm:flex-row items-center justify-center gap-4">
-          <a href="https://wa.me/59175666702" target="_blank" rel="noopener noreferrer"
-            className="inline-flex items-center gap-3 bg-primary text-black font-black py-4 px-8 rounded-xl hover:bg-white transition-colors tracking-wider text-sm shadow-[0_4px_30px_rgba(220,38,38,0.4)]">
-            <FaWhatsapp size={20} /> Consultar precios y disponibilidad
-          </a>
-          <a href="https://www.instagram.com/zonafitness_bolivia" target="_blank" rel="noopener noreferrer"
-            className="inline-flex items-center gap-3 bg-white/5 border border-white/20 text-white font-bold py-4 px-8 rounded-xl hover:border-white/40 hover:bg-white/10 transition-all tracking-wider text-sm">
-            <FaInstagram size={20} /> Ver más en Instagram
-          </a>
-        </motion.div>
       </div>
     </section>
   );
@@ -722,7 +633,6 @@ export default function ZonaFitnessPage() {
   const [categoriaActiva, setCategoriaActiva] = useState<number | null>(null);
   const [modalProt, setModalProt]             = useState<number | null>(null);
 
-  // Carrito — persistido en localStorage
   const [cart, setCart] = useState<CartItem[]>(() => {
     try {
       const saved = localStorage.getItem('bf_cart');
@@ -737,21 +647,14 @@ export default function ZonaFitnessPage() {
   const [giftTriggerItem, setGiftTriggerItem] = useState<Omit<CartItem,'qty'> | null>(null);
   const openGiftModal = useCallback((item: Omit<CartItem,'qty'>) => { setGiftTriggerItem(item); setGiftModalOpen(true); }, []);
 
-  // Buscador
   const [searchQuery, setSearchQuery] = useState('');
   const searchRef = useRef<HTMLInputElement>(null);
-
-  // Back to top
   const [showBackTop, setShowBackTop] = useState(false);
 
-  useEffect(() => {
-    try { localStorage.setItem('bf_cart', JSON.stringify(cart)); } catch {}
-  }, [cart]);
+  useEffect(() => { try { localStorage.setItem('bf_cart', JSON.stringify(cart)); } catch {} }, [cart]);
 
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') { setCartOpen(false); setModalProt(null); setOrderFormOpen(false); }
-    };
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') { setCartOpen(false); setModalProt(null); setOrderFormOpen(false); } };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, []);
@@ -773,7 +676,6 @@ export default function ZonaFitnessPage() {
     return () => window.removeEventListener('keydown', onKey);
   }, [modalProt]);
 
-  // Carrito
   const addToCart = useCallback((item: Omit<CartItem,'qty'>, qty = 1) => {
     setCart(prev => {
       const key = item.nombre + (item.variante ?? '');
@@ -783,121 +685,86 @@ export default function ZonaFitnessPage() {
     });
   }, []);
 
-  const removeFromCart = (nombre: string, variante: string) =>
-    setCart(prev => prev.filter(c => !(c.nombre === nombre && c.variante === variante)));
-  const updateQty = (nombre: string, variante: string, delta: number) =>
-    setCart(prev => prev.map(c => c.nombre === nombre && c.variante === variante ? { ...c, qty: Math.max(1, c.qty + delta) } : c));
+  const removeFromCart = (nombre: string, variante: string) => setCart(prev => prev.filter(c => !(c.nombre === nombre && c.variante === variante)));
+  const updateQty = (nombre: string, variante: string, delta: number) => setCart(prev => prev.map(c => c.nombre === nombre && c.variante === variante ? { ...c, qty: Math.max(1, c.qty + delta) } : c));
   const totalItems = cart.reduce((sum, c) => sum + c.qty, 0);
 
-  const handleSendOrder = () => {
-    if (!cart.length) return;
-    setOrderFormOpen(true);
-  };
+  const handleSendOrder = () => { if (!cart.length) return; setOrderFormOpen(true); };
+  const handleOrderSent = () => { setSentCart([...cart]); setOrderFormOpen(false); setCartOpen(false); setOrderSent(true); setCart([]); };
+  const scrollToSection = (id: string) => { const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); setSearchQuery(''); };
 
-  const handleOrderSent = () => {
-    setSentCart([...cart]);
-    setOrderFormOpen(false);
-    setCartOpen(false);
-    setOrderSent(true);
-    setCart([]);
-  };
-
-  const scrollToSection = (id: string) => {
-    const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    setSearchQuery('');
-  };
-
-  // Buscador
   const q = searchQuery.trim().toLowerCase();
   const isSearching = q.length >= 1;
-  const filteredProducts = isSearching
-    ? catalogoCompleto.filter(p =>
-        p.nombre.toLowerCase().includes(q) ||
-        p.detalle.toLowerCase().includes(q) ||
-        p.categoria.toLowerCase().includes(q)
-      )
-    : [];
-
-  // Sugerencias agrupadas para el dropdown
-  const sugerencias = isSearching && filteredProducts.length > 0 && q.length < 3
-    ? [...new Set(filteredProducts.map(p => p.categoria))].slice(0, 4)
-    : [];
+  const filteredProducts = isSearching ? catalogoCompleto.filter(p => p.nombre.toLowerCase().includes(q) || p.detalle.toLowerCase().includes(q) || p.categoria.toLowerCase().includes(q)) : [];
+  const sugerencias = isSearching && filteredProducts.length > 0 && q.length < 3 ? [...new Set(filteredProducts.map(p => p.categoria))].slice(0, 4) : [];
 
   return (
-    <div className="min-h-screen bg-[#050505]">
-
+    <div className="min-h-screen bg-[#030303] text-white selection:bg-primary selection:text-white">
       {/* ── MODALES ──────────────────────────────────────── */}
-      <AnimatePresence>
-        {orderFormOpen && <OrderForm cart={cart} onClose={() => setOrderFormOpen(false)} onSent={handleOrderSent} />}
-      </AnimatePresence>
-      <AnimatePresence>
-        {orderSent && <OrderConfirmation cart={sentCart} onClose={() => setOrderSent(false)} onNewOrder={() => { setOrderSent(false); setCartOpen(true); }} />}
-      </AnimatePresence>
-      <AnimatePresence>
-        {giftModalOpen && giftTriggerItem && (
-          <GiftModal productoPedido={giftTriggerItem} onClose={() => setGiftModalOpen(false)} />
-        )}
-      </AnimatePresence>
+      <AnimatePresence>{orderFormOpen && <OrderForm cart={cart} onClose={() => setOrderFormOpen(false)} onSent={handleOrderSent} />}</AnimatePresence>
+      <AnimatePresence>{orderSent && <OrderConfirmation cart={sentCart} onClose={() => setOrderSent(false)} onNewOrder={() => { setOrderSent(false); setCartOpen(true); }} />}</AnimatePresence>
+      <AnimatePresence>{giftModalOpen && giftTriggerItem && <GiftModal productoPedido={giftTriggerItem} onClose={() => setGiftModalOpen(false)} />}</AnimatePresence>
 
       {/* ── DRAWER CARRITO ───────────────────────────────── */}
       <AnimatePresence>
         {cartOpen && (
           <>
-            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-              className="fixed inset-0 z-[90] bg-black/60 backdrop-blur-sm" onClick={() => setCartOpen(false)} />
+            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-[90] bg-[#030303]/90 backdrop-blur-md" onClick={() => setCartOpen(false)} />
             <motion.div initial={{ x: '100%' }} animate={{ x: 0 }} exit={{ x: '100%' }} transition={{ type: 'spring', damping: 28, stiffness: 280 }}
-              className="fixed right-0 top-0 bottom-0 z-[91] w-full max-w-sm bg-[#0a0a0a] border-l border-white/10 flex flex-col shadow-[-8px_0_40px_rgba(0,0,0,0.6)]">
-              {/* Header */}
-              <div className="flex items-center justify-between px-5 py-4 border-b border-white/8">
-                <div className="flex items-center gap-2">
-                  <ShoppingCart size={18} className="text-primary" />
-                  <span className="text-white font-heading font-black text-base tracking-wider">MI PEDIDO</span>
-                  {totalItems > 0 && <span className="bg-primary text-black text-[10px] font-black px-2 py-0.5 rounded-full">{totalItems}</span>}
+              className="fixed right-0 top-0 bottom-0 z-[91] w-full max-w-md bg-[#080808] border-l border-white/5 flex flex-col shadow-[-20px_0_60px_rgba(0,0,0,0.8)]">
+              <div className="flex items-center justify-between px-6 py-5 border-b border-white/5 bg-white/[0.02]">
+                <div className="flex items-center gap-3">
+                  <div className="w-8 h-8 rounded-full bg-primary/20 border border-primary/40 flex items-center justify-center shadow-[0_0_12px_rgba(220,38,38,0.4)]">
+                    <ShoppingCart size={14} className="text-primary" />
+                  </div>
+                  <span className="text-white font-heading font-black tracking-[0.2em] uppercase text-sm">Mi Pedido</span>
+                  {totalItems > 0 && <span className="bg-primary text-white font-heading font-black text-[10px] px-2 py-0.5 rounded-full shadow-[0_0_8px_rgba(220,38,38,0.5)]">{totalItems}</span>}
                 </div>
-                <button onClick={() => setCartOpen(false)} className="w-8 h-8 rounded-full border border-white/15 flex items-center justify-center text-white/60 hover:text-white hover:border-white/40 transition-all">
-                  <X size={16} />
-                </button>
+                <button onClick={() => setCartOpen(false)} className="w-8 h-8 rounded-full border border-white/10 flex items-center justify-center text-white/50 hover:text-white hover:bg-white/10 transition-all"><X size={16} /></button>
               </div>
-              {/* Items */}
-              <div className="flex-1 overflow-y-auto px-5 py-4 space-y-3">
+              <div className="flex-1 overflow-y-auto px-6 py-5 space-y-4">
                 {cart.length === 0 ? (
-                  <div className="flex flex-col items-center justify-center h-full text-center py-16">
-                    <ShoppingCart size={40} className="text-white/15 mb-4" />
-                    <p className="text-white/40 font-bold text-sm">Tu pedido está vacío</p>
-                    <p className="text-white/25 text-xs mt-1">Toca un producto para añadirlo</p>
+                  <div className="flex flex-col items-center justify-center h-full text-center py-20">
+                    <div className="w-20 h-20 rounded-full bg-white/[0.02] border border-white/5 flex items-center justify-center mb-6">
+                      <ShoppingCart size={32} className="text-white/20" />
+                    </div>
+                    <p className="text-white/60 font-heading font-black text-lg mb-2">Tu pedido está vacío</p>
+                    <p className="text-white/40 font-sans text-sm max-w-[200px]">Explora el catálogo y añade los mejores suplementos.</p>
                   </div>
                 ) : (
                   cart.map(item => (
-                    <div key={item.nombre + item.variante} className="flex gap-3 bg-white/[0.04] border border-white/8 rounded-xl p-3">
-                      <img src={item.img} alt={item.nombre} className="w-14 h-14 object-cover rounded-lg shrink-0 bg-black" />
-                      <div className="flex-1 min-w-0">
-                        <p className="text-white font-bold text-xs leading-tight mb-0.5 truncate">{item.nombre}</p>
-                        {item.variante && <p className="text-white/40 text-[10px] mb-0.5">{item.variante}</p>}
-                        <p className="text-primary font-black text-xs">{item.precio}</p>
-                        <div className="flex items-center gap-2 mt-2">
-                          <button onClick={() => updateQty(item.nombre, item.variante, -1)} className="w-6 h-6 rounded-full border border-white/20 flex items-center justify-center text-white/60 hover:border-primary/50 hover:text-primary transition-all"><Minus size={10} /></button>
-                          <span className="text-white font-black text-xs w-4 text-center">{item.qty}</span>
-                          <button onClick={() => updateQty(item.nombre, item.variante, 1)} className="w-6 h-6 rounded-full border border-white/20 flex items-center justify-center text-white/60 hover:border-primary/50 hover:text-primary transition-all"><Plus size={10} /></button>
+                    <div key={item.nombre + item.variante} className="flex gap-4 bg-white/[0.02] border border-white/5 rounded-2xl p-4 hover:border-white/10 transition-colors">
+                      <div className="w-20 h-20 rounded-xl bg-[#030303] border border-white/5 flex items-center justify-center shrink-0 overflow-hidden">
+                        <img src={item.img} alt={item.nombre} className="w-full h-full object-contain p-2" />
+                      </div>
+                      <div className="flex-1 min-w-0 flex flex-col justify-center">
+                        <p className="text-white font-heading font-bold text-sm leading-tight mb-1 truncate">{item.nombre}</p>
+                        {item.variante && <p className="text-white/40 font-sans text-[10px] mb-2">{item.variante}</p>}
+                        <p className="text-primary font-heading font-black text-sm drop-shadow-[0_0_8px_rgba(220,38,38,0.4)]">{item.precio}</p>
+                        <div className="flex items-center gap-3 mt-3">
+                          <div className="flex items-center gap-1 bg-[#030303] border border-white/10 rounded-lg p-1">
+                            <button onClick={() => updateQty(item.nombre, item.variante, -1)} className="w-6 h-6 rounded flex items-center justify-center text-white/50 hover:text-white hover:bg-white/10"><Minus size={12} /></button>
+                            <span className="text-white font-heading font-black text-xs w-6 text-center">{item.qty}</span>
+                            <button onClick={() => updateQty(item.nombre, item.variante, 1)} className="w-6 h-6 rounded flex items-center justify-center text-white/50 hover:text-white hover:bg-white/10"><Plus size={12} /></button>
+                          </div>
+                          <button onClick={() => removeFromCart(item.nombre, item.variante)} className="text-white/30 hover:text-primary transition-colors ml-auto"><Trash2 size={16} /></button>
                         </div>
                       </div>
-                      <button onClick={() => removeFromCart(item.nombre, item.variante)} className="text-white/25 hover:text-primary transition-colors mt-0.5 shrink-0"><Trash2 size={14} /></button>
                     </div>
                   ))
                 )}
               </div>
-              {/* Footer */}
               {cart.length > 0 && (
-                <div className="px-5 py-4 border-t border-white/8 space-y-3">
-                  <div className="flex items-center justify-between">
-                    <span className="text-white/50 text-xs font-bold uppercase tracking-widest">{totalItems} producto{totalItems !== 1 ? 's' : ''}</span>
-                    <button onClick={() => setCart([])} className="text-white/30 hover:text-primary text-xs font-bold transition-colors">Vaciar</button>
+                <div className="px-6 py-6 border-t border-white/5 bg-[#050505]">
+                  <div className="flex items-center justify-between mb-4">
+                    <span className="text-white/50 text-[10px] font-heading font-black tracking-[0.2em] uppercase">{totalItems} productos</span>
+                    <button onClick={() => setCart([])} className="text-white/30 hover:text-primary text-[10px] font-heading font-black tracking-widest uppercase transition-colors">Vaciar</button>
                   </div>
                   <button onClick={handleSendOrder}
-                    className="w-full flex items-center justify-center gap-3 bg-[#25D366] hover:bg-[#1ebe5d] text-black font-black py-4 rounded-xl transition-colors tracking-wider text-sm shadow-[0_4px_24px_rgba(37,211,102,0.4)] active:scale-[0.98]">
-                    <FaWhatsapp size={20} /> Enviar pedido por WhatsApp
+                    className="w-full flex items-center justify-center gap-3 bg-[#25D366] hover:bg-[#1ebe5d] text-black font-heading font-black text-xs tracking-[0.15em] uppercase py-5 rounded-xl transition-all shadow-[0_4px_30px_rgba(37,211,102,0.4)] active:scale-[0.98]">
+                    <FaWhatsapp size={20} /> Enviar pedido
                   </button>
-                  <p className="text-white/25 text-[10px] text-center">Te contactaremos para confirmar disponibilidad</p>
+                  <p className="text-white/30 text-[10px] text-center mt-4 font-sans">Te contactaremos para confirmar disponibilidad y entrega.</p>
                 </div>
               )}
             </motion.div>
@@ -906,13 +773,13 @@ export default function ZonaFitnessPage() {
       </AnimatePresence>
 
       {/* ── BOTÓN FLOTANTE CARRITO ────────────────────────── */}
-      <motion.button onClick={() => setCartOpen(true)} whileHover={{ scale: 1.06 }} whileTap={{ scale: 0.95 }}
-        className="fixed bottom-6 right-6 z-[85] w-14 h-14 rounded-full bg-primary flex items-center justify-center shadow-[0_4px_30px_rgba(220,38,38,0.5)] hover:bg-red-500 transition-colors" aria-label="Abrir carrito">
-        <ShoppingCart size={22} className="text-black" />
+      <motion.button onClick={() => setCartOpen(true)} whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}
+        className="fixed bottom-6 right-6 z-[85] w-16 h-16 rounded-full bg-primary flex items-center justify-center shadow-[0_8px_40px_rgba(220,38,38,0.6)] hover:bg-red-500 transition-colors">
+        <ShoppingCart size={24} className="text-white" />
         <AnimatePresence>
           {totalItems > 0 && (
             <motion.span key={totalItems} initial={{ scale: 0 }} animate={{ scale: 1 }} exit={{ scale: 0 }}
-              className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-white text-black text-[10px] font-black flex items-center justify-center shadow">
+              className="absolute -top-1 -right-1 w-6 h-6 rounded-full bg-white text-black text-[11px] font-heading font-black flex items-center justify-center shadow-lg">
               {totalItems > 9 ? '9+' : totalItems}
             </motion.span>
           )}
@@ -924,8 +791,8 @@ export default function ZonaFitnessPage() {
         {showBackTop && (
           <motion.button initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 10 }}
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-            className="fixed bottom-6 left-6 z-[85] w-11 h-11 rounded-full bg-white/10 border border-white/20 flex items-center justify-center text-white/70 hover:bg-white/20 hover:text-white transition-all backdrop-blur-sm" aria-label="Volver arriba">
-            <ArrowUp size={18} />
+            className="fixed bottom-6 left-6 z-[85] w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white/50 hover:bg-white/10 hover:text-white transition-all backdrop-blur-md">
+            <ArrowUp size={20} />
           </motion.button>
         )}
       </AnimatePresence>
@@ -942,78 +809,91 @@ export default function ZonaFitnessPage() {
       </AnimatePresence>
 
       {/* ── HERO ─────────────────────────────────────── */}
-      <section className="relative overflow-hidden pt-10 pb-3 md:pt-24 md:pb-4">
-        <div className="absolute inset-0 bg-gradient-to-br from-black via-zinc-950 to-black" />
-        <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/60 to-transparent" />
-        <div className="absolute top-20 left-1/2 -translate-x-1/2 w-96 h-96 rounded-full bg-primary/8 blur-[100px] pointer-events-none" />
-        <div className="relative container mx-auto px-6 md:px-16">
-          <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} className="flex flex-wrap gap-2 mb-6">
-            <span className="inline-flex items-center gap-1.5 bg-primary/15 border border-primary/40 rounded-full px-4 py-1.5 text-xs font-black tracking-widest uppercase text-primary shadow-[0_0_12px_rgba(220,38,38,0.2)]"><ShoppingBag size={12} /> Tienda Oficial</span>
-            <span className="inline-flex items-center gap-1.5 bg-white/5 border border-white/20 rounded-full px-4 py-1.5 text-xs font-black tracking-widest uppercase text-white/70"><MapPin size={12} /> Dentro del gym</span>
+      <section className="relative min-h-[90vh] flex flex-col justify-center pt-24 pb-16 overflow-hidden bg-[#030303]">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(220,38,38,0.15)_0%,rgba(3,3,3,1)_70%)]" />
+        <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
+        
+        <div className="relative container mx-auto px-6 md:px-16 z-10">
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="flex flex-wrap gap-3 mb-8">
+            <span className="inline-flex items-center gap-2 bg-primary/10 border border-primary/30 rounded-full px-4 py-2 text-[10px] font-heading font-black tracking-[0.2em] uppercase text-primary shadow-[0_0_20px_rgba(220,38,38,0.2)]">
+              <Award size={14} /> Premium Supplements
+            </span>
+            <span className="inline-flex items-center gap-2 bg-white/[0.03] border border-white/10 rounded-full px-4 py-2 text-[10px] font-heading font-black tracking-[0.2em] uppercase text-white/70">
+              <MapPin size={14} /> 7 Sucursales
+            </span>
           </motion.div>
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.05 }} className="mb-6">
-            <p className="text-primary font-heading font-bold text-sm tracking-widest uppercase mb-3 drop-shadow-[0_0_8px_var(--color-primary)]">Bolivia Fitness · Suplementación Deportiva</p>
-            <h1 className="text-5xl md:text-7xl font-heading font-black text-white leading-[0.9] drop-shadow-[0_2px_16px_rgba(255,255,255,0.15)] mb-2">ZONA</h1>
-            <h1 className="text-5xl md:text-7xl font-heading font-black leading-[0.9] mb-5">
-              <span className="text-primary drop-shadow-[0_0_24px_rgba(220,38,38,0.8)]">FITNESS</span><span className="text-white"> BOLIVIA</span>
+
+          <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="max-w-5xl mb-12">
+            <h1 className="text-6xl md:text-8xl lg:text-[120px] font-heading font-black text-white leading-[0.85] tracking-tight mb-6">
+              TIENDA
+              <br />
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-red-500 to-primary drop-shadow-[0_0_40px_rgba(220,38,38,0.5)]">
+                BOLIVIA FITNESS
+              </span>
             </h1>
-            <p className="text-white/65 text-base leading-relaxed max-w-xl">La tienda de suplementación deportiva de Bolivia Fitness. Las mejores marcas internacionales y nacionales con asesoría experta.</p>
+            <p className="text-white/60 text-lg md:text-xl font-sans max-w-2xl leading-relaxed">
+              La selección más exclusiva de suplementación deportiva en Santa Cruz. Rendimiento, fuerza y recuperación con las mejores marcas del mundo.
+            </p>
           </motion.div>
-          <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.12 }} className="grid grid-cols-3 gap-3 mb-8 max-w-lg">
-            {[{ valor: '7', label: 'Sucursales' },{ valor: '+50', label: 'Marcas' },{ valor: '100%', label: 'Originales' }].map(s => (
-              <div key={s.label} className="bg-white/[0.04] border border-white/10 rounded-xl p-3 text-center">
-                <p className="text-primary font-heading font-black text-2xl drop-shadow-[0_0_10px_var(--color-primary)]">{s.valor}</p>
-                <p className="text-white/50 text-[10px] uppercase tracking-widest font-bold mt-0.5">{s.label}</p>
+
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mb-12">
+            {[
+              { valor: '7', label: 'Sucursales' },
+              { valor: '+50', label: 'Marcas top' },
+              { valor: '100%', label: 'Originales' },
+              { valor: '24/7', label: 'Asesoría' }
+            ].map(s => (
+              <div key={s.label} className="bg-white/[0.02] backdrop-blur-md border border-white/5 rounded-2xl p-6 text-center group hover:bg-white/[0.04] hover:border-white/10 transition-all duration-300">
+                <p className="text-primary font-heading font-black text-4xl drop-shadow-[0_0_15px_rgba(220,38,38,0.5)] group-hover:scale-110 transition-transform duration-300">{s.valor}</p>
+                <p className="text-white/40 text-[10px] uppercase tracking-[0.2em] font-heading font-bold mt-3">{s.label}</p>
               </div>
             ))}
           </motion.div>
-          <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.18 }} className="flex flex-col sm:flex-row gap-3 max-w-md">
-            <a href="https://www.instagram.com/zonafitness_bolivia" target="_blank" rel="noopener noreferrer"
-              className="flex-1 inline-flex items-center justify-center gap-3 bg-gradient-to-r from-[#E1306C] to-[#833AB4] text-white font-black py-4 px-6 rounded-xl hover:brightness-110 active:scale-95 transition-all duration-200 tracking-wider text-sm shadow-[0_4px_24px_rgba(225,48,108,0.4)]">
-              <FaInstagram size={20} /> @zonafitness_bolivia
-            </a>
-            <a href="https://wa.me/59175666702" target="_blank" rel="noopener noreferrer"
-              className="flex-1 inline-flex items-center justify-center gap-3 bg-primary text-black font-black py-4 px-6 rounded-xl hover:bg-white transition-colors tracking-wider text-sm shadow-[0_4px_24px_rgba(220,38,38,0.4)]">
-              <FaWhatsapp size={20} /> Consultar
+
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }} className="flex flex-col sm:flex-row gap-4 max-w-2xl">
+            <button onClick={() => scrollToSection('proteinas')} className="flex-1 inline-flex items-center justify-center gap-3 bg-primary text-white font-heading font-black py-5 px-8 rounded-xl hover:bg-red-500 hover:shadow-[0_0_40px_rgba(220,38,38,0.6)] active:scale-[0.98] transition-all duration-300 tracking-[0.15em] text-xs uppercase">
+              <ShoppingBag size={20} /> Ver Catálogo
+            </button>
+            <a href="https://wa.me/59175666702" target="_blank" rel="noopener noreferrer" className="flex-1 inline-flex items-center justify-center gap-3 bg-[#25D366] text-black font-heading font-black py-5 px-8 rounded-xl hover:bg-[#20bd5a] hover:shadow-[0_0_40px_rgba(37,211,102,0.4)] active:scale-[0.98] transition-all duration-300 tracking-[0.15em] text-xs uppercase">
+              <FaWhatsapp size={22} /> Asesoría Online
             </a>
           </motion.div>
         </div>
       </section>
 
       {/* ── BANNER REGALOS ────────────────────────────────── */}
-      <section className="px-4 md:px-16 pb-2 md:pb-0">
+      <section className="px-6 md:px-16 pb-4 pt-4 border-b border-white/5 bg-[#050505]">
         <div className="container mx-auto">
           <Link href="/regalos">
             <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.25 }}
-              className="relative overflow-hidden rounded-2xl border border-primary/40 bg-gradient-to-r from-primary/15 via-black to-zinc-900/60 px-5 py-4 flex items-center gap-4 cursor-pointer hover:border-primary/70 hover:bg-primary/10 transition-all duration-300 group shadow-[0_0_30px_rgba(220,38,38,0.15)]"
+              initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
+              className="relative overflow-hidden rounded-2xl border border-primary/30 bg-gradient-to-r from-primary/10 via-[#0a0a0a] to-[#050505] p-6 flex flex-col md:flex-row items-center md:justify-between gap-6 cursor-pointer hover:border-primary/60 hover:bg-primary/5 transition-all duration-500 group shadow-[0_0_40px_rgba(220,38,38,0.1)]"
             >
-              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-              {/* Gift icons */}
-              <div className="relative shrink-0 flex items-center justify-center w-11 h-11 rounded-xl bg-primary/20 border border-primary/40 shadow-[0_0_16px_rgba(220,38,38,0.3)]">
-                <Gift size={22} className="text-primary drop-shadow-[0_0_8px_rgba(220,38,38,0.8)]" />
+              <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_right,rgba(220,38,38,0.15)_0%,transparent_50%)] pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+              
+              <div className="flex items-center gap-5 relative z-10 w-full md:w-auto">
+                <div className="shrink-0 flex items-center justify-center w-14 h-14 rounded-full bg-primary/20 border border-primary/40 shadow-[0_0_20px_rgba(220,38,38,0.4)] group-hover:scale-110 transition-transform duration-500">
+                  <Gift size={26} className="text-primary drop-shadow-[0_0_10px_rgba(220,38,38,0.8)]" />
+                </div>
+                <div>
+                  <p className="text-primary font-heading font-black text-lg md:text-xl tracking-wider leading-tight drop-shadow-[0_0_8px_rgba(220,38,38,0.4)] mb-1">
+                    REGALO GRATIS CON TU COMPRA
+                  </p>
+                  <p className="text-white/50 font-sans text-sm">
+                    Polera · Shaker · Gorra — Elige el tuyo al comprar
+                  </p>
+                </div>
               </div>
-              {/* Text */}
-              <div className="flex-1 min-w-0">
-                <p className="text-primary font-black text-sm tracking-wider leading-tight drop-shadow-[0_0_6px_rgba(220,38,38,0.5)]">
-                  🎁 REGALO GRATIS CON TU COMPRA
-                </p>
-                <p className="text-white/50 text-xs mt-0.5 truncate">
-                  Polera · Shaker Evogen · Shaker Insane Labz · Gorra — Elige el tuyo
-                </p>
-              </div>
-              {/* Avatares de regalos */}
-              <div className="hidden sm:flex items-center gap-1.5 shrink-0">
-                {REGALOS.map((r, i) => (
-                  <img key={i} src={r.img} alt={r.nombre}
-                    className="w-9 h-9 rounded-lg object-contain bg-black border border-white/10" />
-                ))}
-              </div>
-              {/* Arrow */}
-              <div className="shrink-0 text-primary/60 group-hover:text-primary group-hover:translate-x-1 transition-all">
-                <ChevronRight size={18} />
+              
+              <div className="flex items-center gap-3 relative z-10 w-full md:w-auto justify-end">
+                <div className="flex items-center gap-2">
+                  {REGALOS.map((r, i) => (
+                    <img key={i} src={r.img} alt={r.nombre} className="w-12 h-12 rounded-lg object-contain bg-[#030303] border border-white/10 group-hover:border-primary/30 transition-colors duration-500" />
+                  ))}
+                </div>
+                <div className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-all duration-300 ml-2">
+                  <ChevronRight size={20} />
+                </div>
               </div>
             </motion.div>
           </Link>
@@ -1021,81 +901,82 @@ export default function ZonaFitnessPage() {
       </section>
 
       {/* ── BUSCADOR STICKY + FILTROS RÁPIDOS ────────────── */}
-      <div className="sticky top-0 z-50 bg-[#050505]/96 backdrop-blur-md border-b border-white/6 py-3 px-4 md:px-16">
-        <div className="container mx-auto space-y-2">
-          {/* Buscador */}
-          <div className="relative max-w-xl mx-auto">
-            <Search size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-white/35 pointer-events-none" />
-            <input
-              ref={searchRef}
-              type="text" value={searchQuery} onChange={e => setSearchQuery(e.target.value)}
-              placeholder="Buscar: Whey, Lipo6, Creatina, Carnitina…"
-              className="w-full bg-white/[0.07] border border-white/15 rounded-xl pl-10 pr-10 py-3 text-white text-sm placeholder:text-white/30 focus:outline-none focus:border-primary/60 focus:bg-white/[0.10] transition-all"
-            />
-            {searchQuery && (
-              <button onClick={() => setSearchQuery('')} className="absolute right-3 top-1/2 -translate-y-1/2 text-white/35 hover:text-white transition-colors"><X size={15} /></button>
-            )}
-            {/* Dropdown sugerencias de categoría */}
-            <AnimatePresence>
-              {sugerencias.length > 0 && (
-                <motion.div initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }}
-                  className="absolute top-full left-0 right-0 mt-1 bg-[#111] border border-white/12 rounded-xl overflow-hidden shadow-xl z-50">
-                  {sugerencias.map(cat => (
-                    <button key={cat} onClick={() => { const s = catalogoCompleto.find(p=>p.categoria===cat)?.seccion ?? ''; scrollToSection(s); }}
-                      className="w-full flex items-center gap-3 px-4 py-2.5 text-left text-sm text-white/70 hover:bg-white/5 hover:text-white transition-colors">
-                      <Search size={12} className="text-primary shrink-0" />
-                      <span>Ver <span className="text-white font-bold">{cat}</span></span>
-                    </button>
-                  ))}
-                </motion.div>
+      <div className="sticky top-0 z-50 bg-[#030303]/80 backdrop-blur-xl border-b border-white/10 py-4 px-6 md:px-16 shadow-[0_10px_30px_rgba(0,0,0,0.5)]">
+        <div className="container mx-auto">
+          <div className="flex flex-col md:flex-row items-center gap-4 justify-between max-w-6xl mx-auto">
+            <div className="relative w-full md:w-[400px]">
+              <Search size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-white/40 pointer-events-none group-focus-within:text-primary transition-colors" />
+              <input
+                ref={searchRef}
+                type="text" value={searchQuery} onChange={e => setSearchQuery(e.target.value)}
+                placeholder="Buscar suplementos..."
+                className="w-full bg-white/[0.03] border border-white/10 rounded-full pl-12 pr-10 py-3.5 text-white font-sans text-sm focus:outline-none focus:border-primary focus:shadow-[0_0_20px_rgba(220,38,38,0.2)] transition-all"
+              />
+              {searchQuery && (
+                <button onClick={() => setSearchQuery('')} className="absolute right-4 top-1/2 -translate-y-1/2 text-white/40 hover:text-white transition-colors"><X size={16} /></button>
               )}
-            </AnimatePresence>
-          </div>
-          {/* Filtros rápidos */}
-          <div className="flex items-center gap-2 overflow-x-auto pb-0.5 scrollbar-hide max-w-xl mx-auto">
-            {FILTROS_RAPIDOS.map(f => (
-              <button key={f.label} onClick={() => scrollToSection(f.id)}
-                className="shrink-0 px-3 py-1.5 rounded-full bg-white/[0.06] border border-white/12 text-white/60 text-[11px] font-black tracking-wide hover:border-primary/50 hover:text-primary hover:bg-primary/8 transition-all whitespace-nowrap active:scale-95">
-                {f.label}
-              </button>
-            ))}
+              {/* Sugerencias */}
+              <AnimatePresence>
+                {sugerencias.length > 0 && (
+                  <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }}
+                    className="absolute top-[calc(100%+8px)] left-0 right-0 bg-[#080808] border border-white/10 rounded-2xl overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.8)] z-50 p-2">
+                    {sugerencias.map(cat => (
+                      <button key={cat} onClick={() => { const s = catalogoCompleto.find(p=>p.categoria===cat)?.seccion ?? ''; scrollToSection(s); }}
+                        className="w-full flex items-center gap-3 px-4 py-3 text-left rounded-xl text-sm font-heading font-bold text-white/70 hover:bg-white/5 hover:text-white transition-colors">
+                        <Search size={14} className="text-primary" />
+                        <span>Ver <span className="text-white">{cat}</span></span>
+                      </button>
+                    ))}
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+            
+            {/* Filtros rápidos */}
+            <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-hide w-full md:w-auto">
+              {FILTROS_RAPIDOS.map(f => (
+                <button key={f.label} onClick={() => scrollToSection(f.id)}
+                  className="shrink-0 px-4 py-2 rounded-full bg-white/[0.03] border border-white/5 text-white/60 text-[10px] font-heading font-black tracking-[0.15em] uppercase hover:border-primary/50 hover:text-primary hover:bg-primary/5 hover:shadow-[0_0_15px_rgba(220,38,38,0.2)] transition-all whitespace-nowrap">
+                  {f.label}
+                </button>
+              ))}
+            </div>
           </div>
         </div>
       </div>
 
       {/* ── RESULTADOS DE BÚSQUEDA ────────────────────────── */}
       {isSearching && (
-        <div className="bg-[#050505] border-b border-white/6 py-10">
+        <div className="bg-[#050505] border-b border-white/5 py-16">
           <div className="container mx-auto px-6 md:px-16">
-            <p className="text-white/50 text-xs font-black tracking-widest uppercase mb-6">
+            <p className="text-white/50 text-[11px] font-heading font-black tracking-[0.2em] uppercase mb-8">
               {filteredProducts.length} resultado{filteredProducts.length !== 1 ? 's' : ''} para{' '}
               "<span className="text-primary">{searchQuery}</span>"
             </p>
             {filteredProducts.length === 0 ? (
-              <div className="text-center py-12">
-                <p className="text-white/30 font-bold text-sm">No encontramos ese producto.</p>
-                <p className="text-white/20 text-xs mt-1">Prueba con otro nombre o contáctanos.</p>
+              <div className="text-center py-20 bg-white/[0.02] border border-white/5 rounded-3xl">
+                <Search size={40} className="text-white/10 mx-auto mb-4" />
+                <p className="text-white/50 font-heading font-black text-xl mb-2">No encontramos ese producto</p>
+                <p className="text-white/30 font-sans text-sm mb-6">Prueba con otro término o consúltanos directamente.</p>
                 <a href={`https://wa.me/59175666702?text=${encodeURIComponent(`Hola! Busco: ${searchQuery}. ¿Tienen disponible?`)}`}
                   target="_blank" rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 mt-4 bg-[#25D366]/10 border border-[#25D366]/30 text-[#25D366] font-black text-xs px-5 py-2.5 rounded-xl hover:bg-[#25D366] hover:text-black transition-all">
-                  <FaWhatsapp size={14} /> Consultar disponibilidad
+                  className="inline-flex items-center gap-2 bg-[#25D366] text-black font-heading font-black text-[11px] tracking-[0.15em] uppercase px-6 py-4 rounded-xl hover:bg-[#1ebe5d] transition-colors shadow-[0_4px_24px_rgba(37,211,102,0.3)]">
+                  <FaWhatsapp size={16} /> Consultar disponibilidad
                 </a>
               </div>
             ) : (
-              // Resultados agrupados por categoría
               Object.entries(
                 filteredProducts.reduce<Record<string, typeof filteredProducts>>((acc, p) => {
-                  (acc[p.categoria] ??= []).push(p);
-                  return acc;
+                  (acc[p.categoria] ??= []).push(p); return acc;
                 }, {})
               ).map(([cat, prods]) => (
-                <div key={cat} className="mb-8">
-                  <div className="flex items-center gap-3 mb-4">
-                    <p className="text-primary text-[10px] font-black tracking-widest uppercase">{cat}</p>
-                    <div className="flex-1 h-px bg-white/8" />
-                    <span className="text-white/30 text-[10px]">{prods.length} resultado{prods.length !== 1 ? 's' : ''}</span>
+                <div key={cat} className="mb-12">
+                  <div className="flex items-center gap-4 mb-6">
+                    <p className="text-primary text-[11px] font-heading font-black tracking-[0.2em] uppercase drop-shadow-[0_0_8px_rgba(220,38,38,0.5)]">{cat}</p>
+                    <div className="flex-1 h-px bg-white/10" />
+                    <span className="text-white/30 text-[10px] font-sans">{prods.length} resultado{prods.length !== 1 ? 's' : ''}</span>
                   </div>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+                  <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
                     {prods.map((prod, i) => (
                       <SearchResultCard key={prod.img + i} prod={prod} addToCart={addToCart} onOpenCart={() => setCartOpen(true)} onOpenGift={openGiftModal} />
                     ))}
@@ -1108,209 +989,104 @@ export default function ZonaFitnessPage() {
       )}
 
       {/* ── SUPLEMENTACIÓN PROFESIONAL ───────────────────── */}
-      <section id="proteinas" className="pt-16 pb-16 md:pb-28 bg-[#050505] scroll-mt-24">
+      <section id="proteinas" className="pt-20 pb-20 md:pb-28 bg-[#030303] scroll-mt-24 border-t border-white/5">
         <div className="container mx-auto px-6 md:px-16">
-          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="mb-5 md:mb-10">
-            <p className="text-primary font-heading font-bold text-sm tracking-widest uppercase mb-3 drop-shadow-[0_0_8px_var(--color-primary)]">Bolivia Fitness · Catálogo</p>
-            <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
-              <h2 className="text-3xl md:text-6xl font-heading font-black text-white leading-none">
-                SUPLEMENTACIÓN<br /><span className="text-primary drop-shadow-[0_0_24px_rgba(220,38,38,0.7)]">PROFESIONAL</span>
-              </h2>
-              <p className="text-white/45 text-sm max-w-xs leading-relaxed">Toca cualquier producto para ver detalle, elegir presentación y añadir al carrito.</p>
+          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="mb-12 md:mb-16">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+              <div>
+                <p className="flex items-center gap-2 text-primary font-heading font-black text-[10px] tracking-[0.3em] uppercase mb-4 drop-shadow-[0_0_8px_var(--color-primary)]">
+                  <span className="w-8 h-px bg-primary"></span> Suplementación Profesional
+                </p>
+                <h2 className="text-4xl md:text-6xl font-heading font-black text-white leading-none tracking-tight">
+                  PROTEÍNAS <span className="text-primary drop-shadow-[0_0_24px_rgba(220,38,38,0.4)]">& MÁS</span>
+                </h2>
+              </div>
+              <p className="text-white/50 text-sm md:text-base max-w-sm leading-relaxed font-sans">
+                La base de tu recuperación y crecimiento muscular. Isoladas, hidrolizadas y blends de la más alta pureza.
+              </p>
             </div>
-            <div className="mt-6 h-px bg-gradient-to-r from-primary/60 via-primary/20 to-transparent" />
           </motion.div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
             {productos.map((prod, i) => (
-              <motion.div key={prod.img} initial={{ opacity: 0, y: 32 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-40px' }} transition={{ delay: i * 0.07, duration: 0.5 }}>
+              <motion.div key={prod.img} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-40px' }} transition={{ delay: i * 0.05, duration: 0.5 }} className="h-full">
                 <ProductCard img={prod.img} nombre={prod.nombre} precio={prod.precio} detalle={prod.detalle} badge={prod.badge}
                   onView={() => setModalProt(i)}
                   onAddToCart={() => addToCart({ img: prod.img, nombre: prod.nombre, precio: prod.precio, variante: '' }, 1)} />
               </motion.div>
             ))}
           </div>
-          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.2 }}
-            className="mt-14 md:mt-20 flex flex-col sm:flex-row items-center justify-center gap-4">
-            <a href="https://wa.me/59175666702" target="_blank" rel="noopener noreferrer"
-              className="inline-flex items-center gap-3 bg-primary text-black font-black py-4 px-8 rounded-xl hover:bg-white transition-colors tracking-wider text-sm shadow-[0_4px_30px_rgba(220,38,38,0.4)]">
-              <FaWhatsapp size={20} /> Consultar precios y disponibilidad
-            </a>
-            <a href="https://www.instagram.com/zonafitness_bolivia" target="_blank" rel="noopener noreferrer"
-              className="inline-flex items-center gap-3 bg-white/5 border border-white/20 text-white font-bold py-4 px-8 rounded-xl hover:border-white/40 hover:bg-white/10 transition-all tracking-wider text-sm">
-              <FaInstagram size={20} /> Ver más en Instagram
-            </a>
-          </motion.div>
         </div>
       </section>
 
-      {/* ── GANADOR DE PESO ──────────────────────────────── */}
-      <SeccionProductos id="ganador-de-peso" titulo="GANADOR" subtitulo="DE PESO"
-        desc="Hipercalóricos y mass gainers para maximizar tu volumen muscular."
-        items={productosGanadorPeso} categoria="Ganador de Peso"
-        addToCart={addToCart} onOpenCart={() => setCartOpen(true)} onOpenGift={openGiftModal} />
+      <SeccionProductos id="ganador-de-peso" titulo="GANADOR" subtitulo="DE PESO" desc="Hipercalóricos y mass gainers para maximizar tu volumen." items={productosGanadorPeso} categoria="Ganador de Peso" addToCart={addToCart} onOpenCart={() => setCartOpen(true)} onOpenGift={openGiftModal} />
+      <SeccionProductos id="aminoacidos" titulo="AMINO" subtitulo="ÁCIDOS" desc="BCAA, EAA, glutamina y creatina. Recuperación óptima." items={productosAminoacidos} categoria="Aminoácidos" addToCart={addToCart} onOpenCart={() => setCartOpen(true)} onOpenGift={openGiftModal} />
+      <SeccionProductos id="quema-grasa" titulo="QUEMA" subtitulo="GRASA" desc="Termogénicos, fat burners y L-Carnitina para definición." items={productosQuemaGrasa} categoria="Quema Grasa" addToCart={addToCart} onOpenCart={() => setCartOpen(true)} onOpenGift={openGiftModal} />
+      <SeccionProductos id="soleras" titulo="SOLE" subtitulo="RAS" desc="Entrena con estilo y representa tu marca." items={productosSoleras} categoria="Soleras" addToCart={addToCart} onOpenCart={() => setCartOpen(true)} onOpenGift={openGiftModal} />
+      <SeccionProductos id="poleras" titulo="POLE" subtitulo="RAS" desc="Comodidad y estilo para dentro y fuera del gym." items={productosPoleras} categoria="Poleras" addToCart={addToCart} onOpenCart={() => setCartOpen(true)} onOpenGift={openGiftModal} />
+      <SeccionProductos id="shorts" titulo="SHOR" subtitulo="TS" desc="Ligereza y estilo para cada entrenamiento." items={productosShorts} categoria="Shorts" addToCart={addToCart} onOpenCart={() => setCartOpen(true)} onOpenGift={openGiftModal} />
+      <SeccionProductos id="gorras-medias" titulo="GORRAS" subtitulo="& MEDIAS" desc="El detalle que completa tu look." items={productosGorrasMedias} categoria="Gorras & Medias" addToCart={addToCart} onOpenCart={() => setCartOpen(true)} onOpenGift={openGiftModal} />
 
-      {/* ── AMINOÁCIDOS ──────────────────────────────────── */}
-      <SeccionProductos id="aminoacidos" titulo="AMINO" subtitulo="ÁCIDOS"
-        desc="BCAA, EAA, glutamina y creatina. Recuperación y crecimiento muscular óptimos."
-        items={productosAminoacidos} categoria="Aminoácidos"
-        addToCart={addToCart} onOpenCart={() => setCartOpen(true)} onOpenGift={openGiftModal} />
-
-      {/* ── QUEMA GRASA ──────────────────────────────────── */}
-      <SeccionProductos id="quema-grasa" titulo="QUEMA" subtitulo="GRASA"
-        desc="Termogénicos, fat burners y L-Carnitina para acelerar tu metabolismo y definición."
-        items={productosQuemaGrasa} categoria="Quema Grasa"
-        addToCart={addToCart} onOpenCart={() => setCartOpen(true)} onOpenGift={openGiftModal} />
-
-      {/* ── SOLERAS ──────────────────────────────────────── */}
-      <SeccionProductos id="soleras" titulo="SOLE" subtitulo="RAS"
-        desc="Soleras Bolivia Fitness y Dragon Pharma. Entrena con estilo y representa tu marca."
-        items={productosSoleras} categoria="Soleras"
-        addToCart={addToCart} onOpenCart={() => setCartOpen(true)} onOpenGift={openGiftModal} />
-
-      {/* ── POLERAS ──────────────────────────────────────── */}
-      <SeccionProductos id="poleras" titulo="POLE" subtitulo="RAS"
-        desc="Poleras Oversize Bolivia Fitness y Dragon Pharma. Comodidad y estilo para dentro y fuera del gym."
-        items={productosPoleras} categoria="Poleras"
-        addToCart={addToCart} onOpenCart={() => setCartOpen(true)} onOpenGift={openGiftModal} />
-
-      {/* ── SHORTS ───────────────────────────────────────── */}
-      <SeccionProductos id="shorts" titulo="SHOR" subtitulo="TS"
-        desc="Shorts Bolivia Fitness para hombre y damas. Ligereza y estilo para cada entrenamiento."
-        items={productosShorts} categoria="Shorts"
-        addToCart={addToCart} onOpenCart={() => setCartOpen(true)} onOpenGift={openGiftModal} />
-
-      {/* ── GORRAS & MEDIAS ──────────────────────────────── */}
-      <SeccionProductos id="gorras-medias" titulo="GORRAS" subtitulo="& MEDIAS"
-        desc="Gorras y medias Bolivia Fitness, Dragon Pharma y Daddy Aioli. El detalle que completa tu look."
-        items={productosGorrasMedias} categoria="Gorras & Medias"
-        addToCart={addToCart} onOpenCart={() => setCartOpen(true)} onOpenGift={openGiftModal} />
-
-      {/* ── INFO RÁPIDA ──────────────────────────────────── */}
-      <section className="py-8 md:py-16 border-y border-white/8 bg-white/[0.02]">
+      {/* ── TRUST BADGES ──────────────────────────────────── */}
+      <section className="py-20 border-y border-white/5 bg-[#050505]">
         <div className="container mx-auto px-6 md:px-16">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-10">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-10">
             {[
-              { icon: <MapPin size={22} className="text-primary" />, titulo: 'En las sucursales', desc: 'Disponible en las 7 sucursales Bolivia Fitness. Compra antes o después de entrenar sin salir.' },
-              { icon: <Clock size={22} className="text-primary" />, titulo: 'Mismo Horario que el Gym', desc: 'Atención durante todo el horario de apertura de cada sucursal. Sin citas previas.' },
-              { icon: <Star size={22} className="text-primary" />, titulo: 'Asesoría Experta Gratis', desc: 'Nuestros asesores te ayudan a elegir el suplemento ideal según tu objetivo.' },
+              { icon: <MapPin />, titulo: 'En las sucursales', desc: 'Compra en las 7 sucursales Bolivia Fitness, antes o después de entrenar.' },
+              { icon: <ShieldCheck />, titulo: '100% Originales', desc: 'Productos sellados, con registro sanitario y garantía de autenticidad.' },
+              { icon: <Zap />, titulo: 'Asesoría Experta', desc: 'Te guiamos para elegir el suplemento exacto según tu objetivo y nivel.' },
             ].map((item, i) => (
-              <motion.div key={item.titulo} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.07 }} className="flex gap-4 items-start">
-                <div className="w-11 h-11 rounded-xl bg-primary/10 border border-primary/25 flex items-center justify-center shrink-0 shadow-[0_0_14px_rgba(220,38,38,0.15)]">{item.icon}</div>
-                <div>
-                  <p className="text-white font-heading font-black text-sm mb-1">{item.titulo}</p>
-                  <p className="text-white/50 text-xs leading-relaxed">{item.desc}</p>
+              <motion.div key={item.titulo} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }} 
+                className="bg-white/[0.02] border border-white/5 rounded-3xl p-8 flex flex-col items-center text-center hover:bg-white/[0.04] transition-colors group">
+                <div className="w-16 h-16 rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center mb-6 group-hover:scale-110 group-hover:shadow-[0_0_20px_rgba(220,38,38,0.3)] transition-all duration-300">
+                  {React.cloneElement(item.icon, { size: 32, className: "text-primary" })}
                 </div>
+                <h4 className="text-white font-heading font-black text-xl mb-3">{item.titulo}</h4>
+                <p className="text-white/50 font-sans text-sm leading-relaxed max-w-[260px]">{item.desc}</p>
               </motion.div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ── CATEGORÍAS ───────────────────────────────────── */}
-      <section className="py-16 md:py-28">
-        <div className="container mx-auto px-6 md:px-16">
-          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="mb-10 md:mb-16">
-            <p className="text-primary font-heading font-bold text-sm tracking-widest uppercase mb-3 drop-shadow-[0_0_8px_var(--color-primary)]">Bolivia Fitness · Catálogo Completo</p>
-            <h2 className="text-4xl md:text-5xl font-heading font-bold text-white">NUESTRAS <span className="text-primary drop-shadow-[0_0_18px_var(--color-primary)]">CATEGORÍAS</span></h2>
-            <p className="text-white/50 text-sm mt-3 max-w-lg">Toca cualquier categoría para ver los productos disponibles.</p>
-          </motion.div>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-5">
-            {categorias.map((cat, i) => (
-              <motion.div key={cat.nombre} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.05 }}
-                className={`relative overflow-hidden rounded-2xl border bg-gradient-to-br cursor-pointer transition-all duration-300 ${cat.color} ${cat.border} ${cat.glow} ${categoriaActiva === i ? 'ring-2 ring-white/30' : ''}`}
-                onClick={() => setCategoriaActiva(categoriaActiva === i ? null : i)}>
-                <div className="p-4">
-                  <div className="text-3xl mb-2">{cat.emoji}</div>
-                  <p className="text-white font-heading font-black text-sm leading-tight mb-1">{cat.nombre}</p>
-                  <p className="text-white/45 text-[11px] leading-snug mb-3">{cat.desc}</p>
-                  <div className={`flex items-center gap-1 text-white/50 text-[10px] font-bold tracking-widest uppercase transition-all duration-300 ${categoriaActiva === i ? 'opacity-0 h-0 mb-0' : 'opacity-100'}`}>
-                    <span>Ver productos</span><ChevronRight size={10} />
-                  </div>
-                  <AnimatePresence>
-                    {categoriaActiva === i && (
-                      <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} transition={{ duration: 0.25 }} className="overflow-hidden">
-                        <div className="flex flex-col gap-1.5 pt-1">
-                          {cat.productos.map(p => (
-                            <div key={p} className="flex items-center gap-2">
-                              <div className="w-1 h-1 rounded-full bg-primary shrink-0" />
-                              <span className="text-white/70 text-[11px]">{p}</span>
-                            </div>
-                          ))}
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </div>
-              </motion.div>
-            ))}
-          </div>
+      {/* ── MARCAS MARQUEE ───────────────────────────────────────── */}
+      <section className="py-16 overflow-hidden bg-[#030303] border-b border-white/5">
+        <div className="container mx-auto px-6 md:px-16 mb-8">
+          <p className="text-primary font-heading font-black text-[10px] tracking-[0.3em] uppercase text-center drop-shadow-[0_0_8px_var(--color-primary)]">Trabajamos con la élite</p>
         </div>
-      </section>
-
-      {/* ── MARCAS ───────────────────────────────────────── */}
-      <section className="py-12 md:py-20 border-y border-white/8 bg-white/[0.015]">
-        <div className="container mx-auto px-6 md:px-16">
-          <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="mb-8 text-center">
-            <p className="text-white/40 text-[10px] font-black tracking-[0.4em] uppercase mb-2">Marcas disponibles</p>
-            <h3 className="text-2xl font-heading font-black text-white">LAS MEJORES <span className="text-primary drop-shadow-[0_0_12px_var(--color-primary)]">MARCAS</span></h3>
-          </motion.div>
-          <div className="flex flex-wrap gap-2 justify-center">
-            {marcas.map((marca, i) => (
-              <motion.span key={marca} initial={{ opacity: 0, scale: 0.9 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ delay: i * 0.04 }}
-                className="bg-white/[0.05] border border-white/12 rounded-full px-4 py-2 text-white/70 text-xs font-bold tracking-widest uppercase hover:border-primary/40 hover:text-primary hover:bg-primary/5 transition-all duration-200 cursor-default">
+        <div className="relative flex overflow-x-hidden w-full group">
+          <div className="absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-[#030303] to-transparent z-10" />
+          <div className="absolute inset-y-0 right-0 w-32 bg-gradient-to-l from-[#030303] to-transparent z-10" />
+          
+          <div className="animate-marquee flex items-center gap-6 whitespace-nowrap min-w-max py-4 group-hover:[animation-play-state:paused]">
+            {[...marcas, ...marcas, ...marcas].map((marca, i) => (
+              <span key={i} className="inline-block bg-white/[0.03] border border-white/5 rounded-2xl px-8 py-4 text-white/50 font-heading font-black text-xl md:text-2xl uppercase tracking-wider hover:text-white hover:border-primary/50 hover:bg-primary/10 transition-all duration-300 cursor-default">
                 {marca}
-              </motion.span>
+              </span>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ── SUCURSALES ───────────────────────────────────── */}
-      <section className="py-16 md:py-28">
+      {/* ── FINAL CTA ───────────────────────────────────── */}
+      <section className="py-20 md:py-32 bg-[#050505]">
         <div className="container mx-auto px-6 md:px-16">
-          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="mb-8 md:mb-14">
-            <p className="text-primary font-heading font-bold text-sm tracking-widest uppercase mb-3 drop-shadow-[0_0_8px_var(--color-primary)]">Bolivia Fitness · Ubicaciones</p>
-            <h2 className="text-4xl font-heading font-bold text-white">ENCUÉNTRANOS EN <span className="text-primary drop-shadow-[0_0_18px_var(--color-primary)]">TU SUCURSAL</span></h2>
-            <p className="text-white/50 text-sm mt-3 max-w-lg">La tienda está disponible dentro de todas las sucursales Bolivia Fitness.</p>
-          </motion.div>
-          <div className="flex flex-col gap-2 md:gap-4 mb-10 md:mb-16">
-            {[
-              { nombre: 'Banzer', dir: 'Av. Banzer' },
-              { nombre: 'Centro', dir: 'Plaza 24 de Septiembre' },
-              { nombre: 'Radial 17', dir: '2do anillo' },
-              { nombre: 'Piraí', dir: 'Zona Piraí' },
-              { nombre: 'Satélite', dir: 'Satélite Norte' },
-              { nombre: 'Melchor Pinto', dir: 'Av. Melchor Pinto' },
-              { nombre: 'UTEPSA', dir: 'Campus UTEPSA' },
-            ].map((suc, i) => (
-              <motion.div key={suc.nombre} initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.06 }}
-                className="flex items-center gap-4 bg-white/[0.03] border border-white/8 rounded-xl px-5 py-4 hover:border-primary/30 hover:bg-primary/5 transition-all duration-200 group">
-                <div className="w-8 h-8 rounded-full bg-primary/15 border border-primary/30 flex items-center justify-center shrink-0"><MapPin size={14} className="text-primary" /></div>
-                <div>
-                  <span className="text-white font-semibold text-sm group-hover:text-primary transition-colors duration-200">{suc.nombre}</span>
-                  <p className="text-white/35 text-xs">{suc.dir}</p>
-                </div>
-                <div className="ml-auto"><span className="text-[10px] text-primary/70 font-black tracking-widest uppercase bg-primary/10 border border-primary/20 rounded-full px-2.5 py-1">Disponible</span></div>
-              </motion.div>
-            ))}
-          </div>
-          {/* CTA */}
-          <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
-            className="relative overflow-hidden rounded-2xl border border-primary/50 bg-gradient-to-br from-primary/12 via-black to-zinc-900 shadow-[0_0_50px_rgba(220,38,38,0.2)] p-8">
-            <div className="absolute -top-16 -right-16 w-56 h-56 rounded-full bg-primary/12 blur-3xl pointer-events-none" />
-            <div className="absolute -bottom-16 -left-16 w-44 h-44 rounded-full bg-primary/8 blur-2xl pointer-events-none" />
-            <div className="relative">
-              <p className="text-primary text-[10px] font-black tracking-[0.4em] uppercase mb-3 drop-shadow-[0_0_6px_var(--color-primary)]">Bolivia Fitness · Tienda Oficial</p>
-              <h3 className="text-white font-heading font-black text-2xl md:text-3xl leading-tight mb-3">Tu suplemento ideal,<br /><span className="text-primary drop-shadow-[0_0_14px_var(--color-primary)]">a un paso del gym.</span></h3>
-              <p className="text-white/55 text-sm leading-relaxed mb-6 max-w-md">Síguenos en Instagram para ver productos, precios y promociones exclusivas.</p>
-              <div className="flex flex-col gap-3 max-w-sm">
-                <a href="https://www.instagram.com/zonafitness_bolivia" target="_blank" rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-3 w-full bg-gradient-to-r from-[#E1306C] to-[#833AB4] text-white font-black py-4 px-6 rounded-xl hover:brightness-110 active:scale-95 transition-all duration-200 tracking-wider text-sm">
-                  <FaInstagram size={20} /> Seguir @zonafitness_bolivia
-                </a>
+          <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
+            className="relative overflow-hidden rounded-[2.5rem] border border-primary/30 bg-gradient-to-br from-black via-[#0a0a0a] to-[#1a0505] shadow-[0_0_80px_rgba(220,38,38,0.15)] p-10 md:p-20 text-center">
+            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full bg-[radial-gradient(ellipse_at_top,rgba(220,38,38,0.2)_0%,transparent_70%)] pointer-events-none" />
+            
+            <div className="relative z-10 max-w-2xl mx-auto">
+              <p className="text-primary text-[10px] font-heading font-black tracking-[0.4em] uppercase mb-4 drop-shadow-[0_0_8px_var(--color-primary)]">Sube de nivel</p>
+              <h2 className="text-5xl md:text-7xl font-heading font-black text-white leading-none mb-6">EL MEJOR EQUIPO <span className="text-primary drop-shadow-[0_0_20px_var(--color-primary)]">MERECE LO MEJOR</span></h2>
+              <p className="text-white/60 font-sans text-lg md:text-xl leading-relaxed mb-10">Síguenos en Instagram para novedades y escríbenos por WhatsApp para armar tu stack perfecto.</p>
+              
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
                 <a href="https://wa.me/59175666702" target="_blank" rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-3 w-full border border-white/20 text-white font-bold py-4 px-6 rounded-xl hover:border-white/50 hover:bg-white/5 transition-all tracking-wider text-sm">
-                  <FaWhatsapp size={20} className="text-green-400" /> Consultar disponibilidad
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-primary text-white font-heading font-black py-5 px-10 rounded-2xl hover:bg-red-500 hover:shadow-[0_0_40px_rgba(220,38,38,0.6)] active:scale-95 transition-all duration-300 tracking-[0.15em] text-xs uppercase">
+                  <FaWhatsapp size={22} /> Contáctanos
+                </a>
+                <a href="https://www.instagram.com/zonafitness_bolivia" target="_blank" rel="noopener noreferrer"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-3 border border-white/20 text-white font-heading font-black py-5 px-10 rounded-2xl hover:bg-white/10 hover:border-white/40 active:scale-95 transition-all duration-300 tracking-[0.15em] text-xs uppercase">
+                  <FaInstagram size={22} /> Ver Instagram
                 </a>
               </div>
             </div>
@@ -1322,7 +1098,6 @@ export default function ZonaFitnessPage() {
   );
 }
 
-// ─── TARJETA DE RESULTADO DE BÚSQUEDA ────────────────────────────────────────
 function SearchResultCard({ prod, addToCart, onOpenCart, onOpenGift }: {
   prod: Producto & { categoria: string };
   addToCart: (item: Omit<CartItem,'qty'>, qty: number) => void;
