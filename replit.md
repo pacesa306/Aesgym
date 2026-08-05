@@ -1,15 +1,16 @@
-# [Project name]
+# AES Gym Bolivia
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+Multi-branch gym chain website for AES Gym Bolivia — pages for locations, pricing, registration, nutrition, fitness zone, gifts, and social media.
 
 ## Run & Operate
 
-- `pnpm --filter @workspace/api-server run dev` — run the API server (port 5000)
+- **Frontend** — `artifacts/gym-website: web` workflow (Vite dev server, auto-started)
+- **API server** — `artifacts/api-server: API Server` workflow (Express 5, auto-started)
 - `pnpm run typecheck` — full typecheck across all packages
 - `pnpm run build` — typecheck + build all packages
 - `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from the OpenAPI spec
 - `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
-- Required env: `DATABASE_URL` — Postgres connection string
+- `DATABASE_URL` — runtime-managed by Replit (injected automatically, do not set manually)
 
 ## Stack
 
