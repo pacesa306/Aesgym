@@ -6,7 +6,11 @@ import { Link } from 'wouter';
 import { ciudades } from '@/data/branches';
 
 export default function HomePage() {
-  const [loadHeroVideo, setLoadHeroVideo] = useState(false);
+  const [loadHeroVideo, setLoadHeroVideo] = useState(() => {
+    const noIntro = new URLSearchParams(window.location.search).has('no-intro');
+    const introAlreadyComplete = sessionStorage.getItem('gym-intro-complete');
+    return noIntro || Boolean(introAlreadyComplete);
+  });
   const totalTiendas = ciudades.reduce((total, ciudad) => total + ciudad.sucursales.length, 0);
 
   useEffect(() => {
@@ -15,25 +19,39 @@ export default function HomePage() {
     }).connection;
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // Keep the poster as the instant first paint. Start the decorative video
-    // after the page has become interactive, or skip it on data-saving devices.
+    // Keep the poster as the instant first paint. On a first visit, wait until
+    // the intro has fully finished so the 8 MB decorative video never competes
+    // with the intro's first render.
     if (connection?.saveData || reduceMotion) return;
 
+    let idleId: number | undefined;
     const start = () => setLoadHeroVideo(true);
     const idleWindow = window as Window & {
       requestIdleCallback?: (callback: () => void, options?: { timeout: number }) => number;
       cancelIdleCallback?: (handle: number) => void;
     };
     const usesIdleCallback = typeof idleWindow.requestIdleCallback === 'function';
-    const idleId = usesIdleCallback
-      ? idleWindow.requestIdleCallback(start, { timeout: 1200 })
-      : window.setTimeout(start, 900);
+    const scheduleVideo = () => {
+      idleId = usesIdleCallback
+        ? idleWindow.requestIdleCallback(start, { timeout: 600 })
+        : window.setTimeout(start, 450);
+    };
+    const noIntro = new URLSearchParams(window.location.search).has('no-intro');
+    const introWasAlreadyCompleted = Boolean(sessionStorage.getItem('gym-intro-complete'));
+    const waitForIntro = !noIntro && !introWasAlreadyCompleted;
+
+    if (waitForIntro) {
+      window.addEventListener('gym:intro-complete', scheduleVideo, { once: true });
+    } else {
+      scheduleVideo();
+    }
 
     return () => {
+      window.removeEventListener('gym:intro-complete', scheduleVideo);
       if (usesIdleCallback && idleWindow.cancelIdleCallback) {
-        idleWindow.cancelIdleCallback(idleId);
+        if (idleId !== undefined) idleWindow.cancelIdleCallback(idleId);
       } else {
-        window.clearTimeout(idleId);
+        if (idleId !== undefined) window.clearTimeout(idleId);
       }
     };
   }, []);

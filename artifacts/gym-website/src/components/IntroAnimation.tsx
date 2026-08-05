@@ -112,6 +112,12 @@ export default function IntroAnimation() {
   const [show, setShow]   = useState(false);
   const [flash, setFlash] = useState(false);
 
+  const finishIntro = () => {
+    sessionStorage.setItem('gym-intro-complete', 'true');
+    window.dispatchEvent(new Event('gym:intro-complete'));
+    setShow(false);
+  };
+
   useEffect(() => {
     // Permite revisar páginas profundas sin esperar la intro en previews automatizados.
     if (new URLSearchParams(window.location.search).has('no-intro')) return;
@@ -148,7 +154,7 @@ export default function IntroAnimation() {
           <CollisionStar fromLeft={false} startDelay={2.1} />
 
           {/* Flash on collision */}
-          {flash && <ExplosionFlash onDone={() => setShow(false)} />}
+           {flash && <ExplosionFlash onDone={finishIntro} />}
 
           {/* Logo */}
           <div className="flex flex-col items-center gap-5">

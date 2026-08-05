@@ -1,7 +1,4 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { Toaster } from '@/components/ui/toaster';
-import { TooltipProvider } from '@/components/ui/tooltip';
 import { Route, Switch, Router as WouterRouter, useLocation } from 'wouter';
 
 import IntroAnimation from '@/components/IntroAnimation';
@@ -249,15 +246,6 @@ function DeferredFooter() {
   );
 }
 
-const queryClient = new QueryClient({
-  defaultOptions: {
-    queries: {
-      staleTime: 60_000,
-      retry: 1,
-    },
-  },
-});
-
 function Router() {
   return (
     <>
@@ -282,23 +270,18 @@ function Router() {
 
 function App() {
   return (
-    <QueryClientProvider client={queryClient}>
-      <TooltipProvider>
-        <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, '')}>
-          <div className="bg-background min-h-[100dvh] text-foreground overflow-x-hidden selection:bg-primary selection:text-black">
-            <IntroAnimation />
-            <DeferredShell />
-            {/* pt = MarqueeBanner(2rem) + Navbar(3.5rem) = 5.5rem; pb-16 mobile = bottom bar */}
-            <main className="pt-[5.5rem] pb-16 md:pb-0">
-              <Router />
-            </main>
-            <DeferredFooter />
-            <AudioPlayer />
-          </div>
-        </WouterRouter>
-        <Toaster />
-      </TooltipProvider>
-    </QueryClientProvider>
+    <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, '')}>
+      <div className="bg-background min-h-[100dvh] text-foreground overflow-x-hidden selection:bg-primary selection:text-black">
+        <IntroAnimation />
+        <DeferredShell />
+        {/* pt = MarqueeBanner(2rem) + Navbar(3.5rem) = 5.5rem; pb-16 mobile = bottom bar */}
+        <main className="pt-[5.5rem] pb-16 md:pb-0">
+          <Router />
+        </main>
+        <DeferredFooter />
+        <AudioPlayer />
+      </div>
+    </WouterRouter>
   );
 }
 
