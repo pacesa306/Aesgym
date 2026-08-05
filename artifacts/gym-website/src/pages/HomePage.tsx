@@ -28,7 +28,6 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen bg-[#050505]">
-
       {/* ── HERO PRINCIPAL ─────────────────────────────── */}
       <section className="relative isolate min-h-[calc(100svh-5.5rem)] overflow-hidden border-b border-white/10 bg-black">
         {/* Static dark background with red accent */}
@@ -110,7 +109,6 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-
       {/* Lightbox — ¿Quiénes somos? images */}
       <AnimatePresence>
         {qsLightbox !== null && (
@@ -166,7 +164,6 @@ export default function HomePage() {
           </motion.div>
         )}
       </AnimatePresence>
-
       {/* ¿Quiénes somos? */}
       <section id="quienes-somos" className="pt-10 md:pt-28">
         <div className="container mx-auto px-6 md:px-16 pb-4 md:pb-16">
@@ -294,10 +291,8 @@ export default function HomePage() {
 
         </div>
       </section>
-
       {/* ── STATS COUNTER ─────────────────────────── */}
       <StatsCounter />
-
       {/* ── PROMO DE LANZAMIENTO ─────────────────────────── */}
       <section id="promociones" className="pt-10 pb-20 md:pt-20 md:pb-36 overflow-hidden">
         <div className="container mx-auto px-6 md:px-16">
@@ -395,7 +390,6 @@ export default function HomePage() {
 
         </div>
       </section>
-
       {/* ── SUPLEMENTOS — teaser ─────────────────────────── */}
       <section id="suplementos" className="pt-4 pb-24 md:pt-16 md:pb-40">
         <div className="container mx-auto px-6 md:px-16">
@@ -453,9 +447,7 @@ export default function HomePage() {
             <div className="absolute -top-10 -right-10 w-48 h-48 rounded-full bg-primary/15 blur-3xl pointer-events-none" />
             <div className="relative flex flex-col gap-4">
               <div>
-                <p className="text-primary text-[10px] font-black tracking-[0.35em] uppercase mb-2 drop-shadow-[0_0_6px_var(--color-primary)]">
-                  Zona Fitness Bolivia · Partner Oficial
-                </p>
+                <p className="text-primary text-[10px] font-black tracking-[0.35em] uppercase mb-2 drop-shadow-[0_0_6px_var(--color-primary)]">Zona Fitness Bolivia · SUPLEMENTOS 🇺🇸</p>
                 <h3 className="text-white font-heading font-black text-2xl leading-tight">
                   Tu suplemento ideal,<br />
                   <span className="text-primary drop-shadow-[0_0_12px_var(--color-primary)]">a un paso del gym.</span>
@@ -483,7 +475,6 @@ export default function HomePage() {
 
         </div>
       </section>
-
     </div>
   );
 }
