@@ -1,19 +1,20 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { Link, useParams, useLocation } from 'wouter';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
-  ArrowLeft, MapPin, Clock, Phone, Navigation,
-  ChevronRight, ShoppingBag, Check, Gift, Star,
+  ArrowLeft, MapPin, Clock, Phone, Navigation, ChevronLeft, ChevronRight,
+  ShoppingBag, Check, Gift, Star,
 } from 'lucide-react';
 import { FaWhatsapp } from 'react-icons/fa';
 import { ciudades } from '@/data/branches';
 import { PRODUCTOS_DESTACADOS, type ProductoDestacado } from '@/data/productos-destacados';
 
 /* ── helpers ─────────────────────────────────────────────────── */
-function mapsEmbedUrl(url: string): string {
+function mapsEmbedUrl(url: string, query?: string): string {
   try {
     const u = new URL(url);
-    const q = u.searchParams.get('q') ?? '';
+    const q = query ?? u.searchParams.get('q') ?? '';
+    if (!q) return '';
     return `https://maps.google.com/maps?q=${encodeURIComponent(q)}&output=embed&hl=es&z=16`;
   } catch { return ''; }
 }
@@ -98,6 +99,8 @@ export default function SucursalDetailPage() {
   const { id } = useParams<{ id: string }>();
   const [, navigate] = useLocation();
   const [catActiva, setCatActiva] = useState('Todos');
+  const [fotoActiva, setFotoActiva] = useState(0);
+  const galeriaRef = useRef<HTMLDivElement>(null);
 
   // Find branch + parent city
   let branch = null;
@@ -126,8 +129,22 @@ export default function SucursalDetailPage() {
     );
   }
 
-  const embedUrl = mapsEmbedUrl(branch.mapsUrl);
+  const imagenes = branch.imagenes?.length
+    ? branch.imagenes
+    : branch.imagen
+      ? [branch.imagen]
+      : [];
+  const embedUrl = mapsEmbedUrl(branch.mapsUrl, branch.mapsQuery);
   const meta = CIUDAD_META[ciudad.id];
+
+  const cambiarFoto = (index: number) => {
+    const siguiente = (index + imagenes.length) % imagenes.length;
+    const carrusel = galeriaRef.current;
+    if (carrusel) {
+      carrusel.scrollTo({ left: siguiente * carrusel.clientWidth, behavior: 'smooth' });
+    }
+    setFotoActiva(siguiente);
+  };
 
   return (
     <div className="min-h-screen bg-[#050505]">
@@ -144,29 +161,82 @@ export default function SucursalDetailPage() {
         </div>
       </motion.div>
 
-      {/* ── HERO FOTO ──────────────────────────────── */}
+      {/* ── GALERÍA DE LA TIENDA ───────────────────── */}
       <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.4 }}
         className="relative mt-4 mx-auto max-w-2xl px-4 md:px-10">
-        <div className="relative rounded-2xl overflow-hidden bg-zinc-900 shadow-[0_8px_40px_rgba(0,0,0,0.7)]"
-          style={{ aspectRatio: '16/9' }}>
-          {branch.imagen ? (
-            <img src={branch.imagen} alt={branch.nombre} className="w-full h-full object-cover" />
-          ) : (
-            <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-zinc-900 via-zinc-800 to-zinc-900">
-              <img src="/logo-bf.png" alt="Bolivia Fitness" className="w-24 h-24 object-contain opacity-15" />
-            </div>
+        <div className="relative rounded-2xl overflow-hidden bg-zinc-950 border border-white/10 shadow-[0_8px_40px_rgba(0,0,0,0.7)]">
+          <div
+            ref={galeriaRef}
+            onScroll={event => {
+              const width = event.currentTarget.clientWidth;
+              if (width) setFotoActiva(Math.round(event.currentTarget.scrollLeft / width));
+            }}
+            className="flex h-[520px] snap-x snap-mandatory overflow-x-auto overscroll-x-contain scrollbar-hide"
+            aria-label={`Fotos de ${branch.nombre}`}
+          >
+            {imagenes.length > 0 ? imagenes.map((imagen, index) => (
+              <div key={imagen} className="relative min-w-full h-full snap-center shrink-0 flex items-center justify-center bg-zinc-950">
+                <img
+                  src={imagen}
+                  alt={`${branch.nombre}, foto ${index + 1}`}
+                  className="w-full h-full object-contain"
+                  draggable={false}
+                  onError={event => { (event.currentTarget as HTMLImageElement).src = '/logo-bf.png'; }}
+                />
+              </div>
+            )) : (
+              <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-zinc-900 via-zinc-800 to-zinc-900">
+                <img src="/logo-bf.png" alt="Bolivia Fitness" className="w-24 h-24 object-contain opacity-15" />
+              </div>
+            )}
+          </div>
+          {imagenes.length > 1 && (
+            <>
+              <button
+                onClick={() => cambiarFoto(fotoActiva - 1)}
+                aria-label="Foto anterior"
+                className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/65 border border-white/20 text-white flex items-center justify-center hover:bg-primary hover:border-primary transition-colors"
+              >
+                <ChevronLeft size={21} />
+              </button>
+              <button
+                onClick={() => cambiarFoto(fotoActiva + 1)}
+                aria-label="Foto siguiente"
+                className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/65 border border-white/20 text-white flex items-center justify-center hover:bg-primary hover:border-primary transition-colors"
+              >
+                <ChevronRight size={21} />
+              </button>
+              <div className="absolute top-3 right-3 rounded-full bg-black/65 border border-white/15 px-3 py-1 text-[10px] font-black tracking-widest text-white">
+                {fotoActiva + 1} / {imagenes.length}
+              </div>
+              <div className="absolute bottom-4 left-0 right-0 flex justify-center gap-1.5">
+                {imagenes.map((imagen, index) => (
+                  <button
+                    key={imagen}
+                    onClick={() => cambiarFoto(index)}
+                    aria-label={`Ver foto ${index + 1}`}
+                    className={`h-1.5 rounded-full transition-all ${index === fotoActiva ? 'w-7 bg-primary shadow-[0_0_8px_rgba(220,38,38,0.8)]' : 'w-1.5 bg-white/55 hover:bg-white'}`}
+                  />
+                ))}
+              </div>
+            </>
           )}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
-          <div className="absolute bottom-0 left-0 right-0 p-4 md:p-6">
+          <div className="absolute inset-x-0 bottom-0 h-28 pointer-events-none bg-gradient-to-t from-black/75 via-black/15 to-transparent" />
+          <div className="absolute bottom-0 left-0 right-0 p-4 md:p-6 pointer-events-none">
             <div className="flex items-center gap-2 mb-1">
               <span className="text-lg">{meta?.emoji}</span>
-              <span className="text-white/50 text-xs font-bold uppercase tracking-widest">{ciudad.nombre}</span>
+              <span className="text-white/60 text-xs font-bold uppercase tracking-widest">{ciudad.nombre}</span>
             </div>
             <h1 className="font-heading font-black text-xl md:text-3xl text-white leading-tight drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">
               {branch.nombre}
             </h1>
           </div>
         </div>
+        {imagenes.length > 1 && (
+          <p className="mt-2 text-center text-[10px] uppercase tracking-[0.22em] text-white/35">
+            Desliza para ver todas las fotos
+          </p>
+        )}
       </motion.div>
 
       {/* ── INFO + MAPA ────────────────────────────── */}

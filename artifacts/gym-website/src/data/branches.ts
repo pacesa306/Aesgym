@@ -4,8 +4,10 @@ export interface Branch {
   direccion: string;
   horario: string;
   mapsUrl: string;
+  mapsQuery?: string;
   whatsapp: string;
   imagen?: string;
+  imagenes?: string[];
 }
 
 export interface Ciudad {
@@ -21,11 +23,20 @@ export const ciudades: Ciudad[] = [
     sucursales: [
       {
         id: "sc-1",
-        nombre: "Sucursal Centro",
-        direccion: "Av. Cañoto entre 1er y 2do Anillo, Santa Cruz",
+        nombre: "Calle Ñuflo de Chávez",
+        direccion: "Calle Ñuflo de Chávez, Santa Cruz de la Sierra",
         horario: "Lun–Sáb 7:00–21:00 · Dom 8:00–14:00",
-        mapsUrl: "https://maps.google.com/?q=Av.+Cañoto+Santa+Cruz+Bolivia",
+        mapsUrl: "https://share.google/fiB5LXBd6gkzVKBnP",
+        mapsQuery: "Calle Ñuflo de Chávez, Santa Cruz de la Sierra, Bolivia",
         whatsapp: "59175666702",
+        imagen: "/sucursales/sc-1/entrada.jpg",
+        imagenes: [
+          "/sucursales/sc-1/entrada.jpg",
+          "/sucursales/sc-1/exhibicion.jpg",
+          "/sucursales/sc-1/interior.jpg",
+          "/sucursales/sc-1/ropa.jpg",
+          "/sucursales/sc-1/productos.jpg",
+        ],
       },
       {
         id: "sc-2",
