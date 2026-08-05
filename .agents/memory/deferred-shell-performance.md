@@ -16,3 +16,9 @@ The document shell must paint the app background before JavaScript loads; noness
 **Why:** On slower mobile connections, a white browser surface and competing audio/video downloads made the first impression appear stalled even though the app was still booting.
 
 **How to apply:** Keep an inline dark body background in the HTML shell, remove standalone audio preloads, use `preload="none"` for the background audio, and `preload="metadata"` for the hero video unless a product requirement explicitly prioritizes immediate video frames.
+
+Artifact previews can briefly return HTTP 502 while managed services restart; verify the frontend root and `/api/healthz` after startup before treating it as an application failure.
+
+**Why:** The mobile error screen appeared during workflow startup, but repeated requests returned normally once the frontend and API ports were ready.
+
+**How to apply:** Restart the exact managed workflow, wait for its port and API health check, then retry the preview instead of changing frontend code for a transient proxy error.
