@@ -164,22 +164,25 @@ export default function SucursalDetailPage() {
       {/* ── GALERÍA DE LA TIENDA ───────────────────── */}
       <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.4 }}
         className="relative mt-4 mx-auto max-w-2xl px-4 md:px-10">
-        <div className="relative rounded-2xl overflow-hidden bg-zinc-950 border border-white/10 shadow-[0_8px_40px_rgba(0,0,0,0.7)]">
+        <div
+          className="relative rounded-2xl overflow-hidden bg-zinc-950 border border-white/10 shadow-[0_8px_40px_rgba(0,0,0,0.7)]"
+          style={{ height: 'clamp(280px, 65vw, 520px)' }}
+        >
           <div
             ref={galeriaRef}
             onScroll={event => {
               const width = event.currentTarget.clientWidth;
               if (width) setFotoActiva(Math.round(event.currentTarget.scrollLeft / width));
             }}
-            className="flex h-[520px] snap-x snap-mandatory overflow-x-auto overscroll-x-contain scrollbar-hide"
+            className="flex h-full snap-x snap-mandatory overflow-x-auto overscroll-x-contain scrollbar-hide"
             aria-label={`Fotos de ${branch.nombre}`}
           >
             {imagenes.length > 0 ? imagenes.map((imagen, index) => (
-              <div key={imagen} className="relative min-w-full h-full snap-center shrink-0 flex items-center justify-center bg-zinc-950">
+              <div key={imagen} className="relative min-w-full h-full snap-center shrink-0 flex items-center justify-center bg-zinc-950 px-1">
                 <img
                   src={imagen}
                   alt={`${branch.nombre}, foto ${index + 1}`}
-                  className="w-full h-full object-contain"
+                  className="block w-full h-full object-contain"
                   draggable={false}
                   onError={event => { (event.currentTarget as HTMLImageElement).src = '/logo-bf.png'; }}
                 />
