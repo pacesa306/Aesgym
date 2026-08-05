@@ -8,16 +8,16 @@ export default function MarqueeBanner() {
       <div className="flex animate-marquee whitespace-nowrap">
         {ITEMS.map((_, i) => (
           <span key={i} className="flex items-center gap-3 px-8">
-            <img src="/logo.svg" alt="AESGYM" className="h-5 w-5 opacity-90" />
+            <img src="/logo-bf.png" alt="Bolivia Fitness" className="h-5 w-5 opacity-90 object-contain" />
             <span className="text-white font-heading font-black text-[11px] tracking-[0.25em] uppercase">
-              AESGYM Bolivia
+              Bolivia Fitness
             </span>
             <span className="relative font-heading font-black text-[11px] tracking-[0.22em] uppercase text-white animate-pulse"
               style={{ textShadow: '0 0 10px #fff, 0 0 22px #fff, 0 0 40px rgba(255,255,255,0.7)' }}>
               ONLINE
             </span>
             <span className="text-primary text-[10px] tracking-[0.2em] font-medium">
-              · Bodybuilding Training Center ·
+              · Suplementos Americanos ·
             </span>
           </span>
         ))}

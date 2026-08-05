@@ -154,8 +154,8 @@ export default function IntroAnimation() {
           <div className="flex flex-col items-center gap-5">
             {/* AE Monogram */}
             <motion.img
-              src="/logo-ae.webp"
-              alt="AESGYM"
+              src="/logo-bf.png"
+              alt="Bolivia Fitness"
               width={120}
               height={120}
               fetchPriority="high"
@@ -177,14 +177,14 @@ export default function IntroAnimation() {
                   initial={{ y: 60 }} animate={{ y: 0 }}
                   transition={{ duration: 0.5, delay: 0.15, ease: 'easeOut' }}
                   className="block text-white tracking-[0.18em]"
-                >AESGYM</motion.span>
+                >BOLIVIA</motion.span>
               </div>
               <div className="overflow-hidden pb-1">
                 <motion.span
                   initial={{ y: 60 }} animate={{ y: 0 }}
                   transition={{ duration: 0.5, delay: 0.35, ease: 'easeOut' }}
                   className="block gold-gradient-text"
-                >BOLIVIA</motion.span>
+                >FITNESS</motion.span>
               </div>
             </motion.div>
 

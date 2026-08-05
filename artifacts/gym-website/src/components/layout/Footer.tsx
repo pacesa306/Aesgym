@@ -12,12 +12,11 @@ export default function Footer() {
           {/* Col 1 */}
           <div>
             <div className="flex items-center gap-1 font-heading font-black tracking-[0.2em] uppercase text-2xl mb-4">
-              <span className="text-white">AESGYM</span>
-              <span className="gold-gradient-text">BOLIVIA</span>
+              <span className="text-white">BOLIVIA</span>
+              <span className="gold-gradient-text">FITNESS</span>
             </div>
             <p className="text-gray-400 text-sm max-w-sm leading-relaxed">
-              Cadena de gimnasios apasionada por el culturismo y el bienestar físico y mental.
-               7 sucursales en Santa Cruz de la Sierra, Bolivia.
+              Empresa boliviana especializada en la venta de suplementos y productos deportivos americanos. Las mejores marcas de EE.UU., disponibles en Bolivia.
             </p>
           </div>
 
@@ -60,7 +59,7 @@ export default function Footer() {
 
         {/* Bottom bar */}
         <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-gray-600 text-sm">© {new Date().getFullYear()} AESGYM Bolivia. Todos los derechos reservados.</p>
+          <p className="text-gray-600 text-sm">© {new Date().getFullYear()} Bolivia Fitness. Todos los derechos reservados.</p>
           <div className="flex gap-4">
             <Link href="/redes" aria-label="Redes sociales" className="text-gray-600 hover:text-primary transition-colors">
               <FaInstagram size={20} />

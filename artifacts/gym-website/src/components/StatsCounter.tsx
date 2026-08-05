@@ -2,10 +2,10 @@ import React, { useEffect, useRef, useState } from 'react';
 import { motion, useInView } from 'framer-motion';
 
 const stats = [
-  { value: 7,    suffix: '',  prefix: '',  label: 'Sucursales',          detail: 'en Santa Cruz de la Sierra' },
-  { value: 5000, suffix: '+', prefix: '',  label: 'Miembros activos',    detail: 'entrenan con nosotros' },
-  { value: 16,   suffix: '+', prefix: '',  label: 'Años de experiencia', detail: 'formando campeones' },
-  { value: 2,    suffix: '',  prefix: '',  label: 'Sedes 24 horas',      detail: 'Banzer y Melchor Pinto' },
+  { value: 30,   suffix: '+', prefix: '',  label: 'Marcas americanas',   detail: 'importadas directamente de EE.UU.' },
+  { value: 500,  suffix: '+', prefix: '',  label: 'Productos',           detail: 'disponibles en tienda' },
+  { value: 5,    suffix: '+', prefix: '',  label: 'Años de experiencia', detail: 'en el mercado boliviano' },
+  { value: 5000, suffix: '+', prefix: '',  label: 'Clientes satisfechos',detail: 'en toda Bolivia' },
 ];
 
 function CountUp({
@@ -60,7 +60,7 @@ export default function StatsCounter() {
           transition={{ duration: 0.5 }}
           className="text-center text-primary font-heading font-bold text-xs tracking-[0.2em] uppercase mb-10 drop-shadow-[0_0_8px_var(--color-primary)]"
         >
-          AESGYM Bolivia · En números
+          Bolivia Fitness · En números
         </motion.p>
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-4">

@@ -26,7 +26,7 @@ const InscripcionPage    = lazy(() => import('@/pages/InscripcionPage'));
 const NotFound           = lazy(() => import('@/pages/not-found'));
 
 // Canonical origin — update to your production domain when deploying
-const CANONICAL_ORIGIN = 'https://aesgymbolivia.com';
+const CANONICAL_ORIGIN = 'https://boliviafitness.com';
 
 function ScrollToTop() {
   const [location] = useLocation();
@@ -39,43 +39,43 @@ function ScrollToTop() {
 // ── Per-page SEO metadata ─────────────────────────────────────────────────
 const pageMeta: Record<string, { title: string; description: string; keywords?: string }> = {
   '/': {
-    title: 'AESGYM Bolivia | Gimnasios en Santa Cruz de la Sierra',
-    description: 'Entrena en AESGYM Bolivia: 7 sucursales, planes desde 200 Bs y comunidad fitness en Santa Cruz de la Sierra.',
-    keywords: 'gimnasio Santa Cruz, gym Bolivia, AESGYM, bodybuilding Bolivia, entrenamiento Santa Cruz',
+    title: 'Bolivia Fitness | Suplementos Americanos en Bolivia',
+    description: 'Bolivia Fitness — suplementos y productos deportivos americanos importados directamente de EE.UU. Las mejores marcas al mejor precio en Bolivia.',
+    keywords: 'suplementos Bolivia, proteína Santa Cruz, creatina Bolivia, suplementos americanos, Bolivia Fitness',
   },
   '/sucursales': {
-    title: 'Sucursales AESGYM | 7 Gimnasios en Santa Cruz',
-    description: 'Encuentra tu sucursal AESGYM en Santa Cruz: Banzer, Melchor Pinto, UTEPSA, Centro, Piraí, Radial 17 y Satélite Norte. Horarios, teléfonos y cómo llegar.',
-    keywords: 'sucursales AESGYM, gimnasios Santa Cruz, gym Santa Cruz dirección',
+    title: 'Tiendas Bolivia Fitness | Puntos de venta en Santa Cruz',
+    description: 'Encuentra tu punto de venta Bolivia Fitness en Santa Cruz. Suplementos americanos disponibles en múltiples ubicaciones. Horarios y contacto.',
+    keywords: 'tiendas Bolivia Fitness, suplementos Santa Cruz, dónde comprar suplementos Bolivia',
   },
   '/precios': {
-    title: 'Precios y Planes AESGYM Bolivia — Desde 200 Bs',
-    description: 'Planes mensuales, trimestrales, semestrales y anuales de AESGYM en Santa Cruz. Plan mensual desde 200 Bs. Compara y elige el mejor para ti.',
+    title: 'Precios Bolivia Fitness — Suplementos Americanos',
+    description: 'Precios de suplementos y productos deportivos americanos en Bolivia Fitness. Proteínas, creatinas, aminoácidos y más. Compara y elige el mejor.',
     keywords: 'precios gym Bolivia, membresía gimnasio Santa Cruz, planes gym Bolivia',
   },
   '/inscripcion': {
-    title: 'Inscríbete en AESGYM Bolivia — Empieza Hoy',
-    description: 'Elige tu sucursal y plan AESGYM. Inscripción rápida por WhatsApp. Más de 7 sucursales en Santa Cruz de la Sierra, Bolivia.',
-    keywords: 'inscripcion gym Bolivia, unirse AESGYM, membresía AESGYM',
+    title: 'Contacto Bolivia Fitness — Pide tus Suplementos',
+    description: 'Contáctanos por WhatsApp y pide tus suplementos americanos. Entrega rápida en Santa Cruz de la Sierra, Bolivia.',
+    keywords: 'pedir suplementos Bolivia, comprar proteína Santa Cruz, Bolivia Fitness contacto',
   },
   '/suplementos': {
-    title: 'Suplementos Deportivos | Zona Fitness AESGYM',
-    description: 'Proteínas, creatina, aminoácidos y suplementos deportivos disponibles en Zona Fitness AESGYM Bolivia. Las mejores marcas al mejor precio.',
-    keywords: 'suplementos deportivos Bolivia, proteína Santa Cruz, creatina Bolivia',
+    title: 'Suplementos Deportivos Americanos | Bolivia Fitness',
+    description: 'Proteínas, creatina, aminoácidos y suplementos deportivos americanos importados. Las mejores marcas de EE.UU. disponibles en Bolivia.',
+    keywords: 'suplementos deportivos Bolivia, proteína Santa Cruz, creatina Bolivia, suplementos americanos',
   },
   '/regalos': {
-    title: 'Regalos Gratis | Zona Fitness AESGYM Bolivia',
-    description: 'Con cada compra en Zona Fitness AESGYM Bolivia llevás un regalo gratis. Poleras, shakers, gorras y más. Válido en las 7 sucursales de Santa Cruz.',
-    keywords: 'regalo gratis gym Bolivia, promo AESGYM, shaker gratis Santa Cruz',
+    title: 'Regalos Gratis | Bolivia Fitness',
+    description: 'Con cada compra en Bolivia Fitness llevás un regalo gratis. Poleras, shakers, gorras y más. ¡Aprovecha nuestras promociones!',
+    keywords: 'regalo gratis suplementos Bolivia, promo Bolivia Fitness, shaker gratis Santa Cruz',
   },
   '/redes': {
-    title: 'Redes Sociales AESGYM Bolivia | Instagram y TikTok',
-    description: 'Sigue a AESGYM Bolivia en Instagram, TikTok y Facebook. Entrenamientos, promociones y novedades del mejor gym de Santa Cruz.',
-    keywords: 'AESGYM instagram, AESGYM tiktok, redes sociales gym Bolivia',
+    title: 'Redes Sociales Bolivia Fitness | Instagram y TikTok',
+    description: 'Sigue a Bolivia Fitness en Instagram, TikTok y Facebook. Nuevos productos, promociones y novedades de suplementos americanos.',
+    keywords: 'Bolivia Fitness instagram, Bolivia Fitness tiktok, redes sociales suplementos Bolivia',
   },
   '/buzon': {
-    title: 'Buzón de Sugerencias | AESGYM Bolivia',
-    description: 'Comparte tu opinión y ayúdanos a mejorar tu experiencia en AESGYM Bolivia. Tu feedback es importante para nosotros.',
+    title: 'Buzón de Sugerencias | Bolivia Fitness',
+    description: 'Comparte tu opinión y ayúdanos a mejorar tu experiencia en Bolivia Fitness. Tu feedback es importante para nosotros.',
   },
 };
 
@@ -85,8 +85,8 @@ function SeoManager() {
 
   useEffect(() => {
     const meta = pageMeta[location] ?? {
-      title: 'AESGYM Bolivia | Bodybuilding Training Center',
-      description: 'AESGYM Bolivia — Gimnasios y entrenamiento en Santa Cruz de la Sierra, Bolivia.',
+      title: 'Bolivia Fitness | Suplementos Americanos',
+      description: 'Bolivia Fitness — Suplementos y productos deportivos americanos en Santa Cruz de la Sierra, Bolivia.',
     };
 
     // Title
@@ -163,7 +163,7 @@ function buildBreadcrumb(location: string) {
       pirai: 'Piraí', radial17: 'Radial 17/2', satelite: 'Satélite Norte',
     };
     crumbs.push({ name: 'Sucursales', href: '/sucursales' });
-    if (names[id]) crumbs.push({ name: `AESGYM ${names[id]}`, href: location });
+    if (names[id]) crumbs.push({ name: `Bolivia Fitness — ${names[id]}`, href: location });
   } else {
     const labels: Record<string, string> = {
       '/sucursales': 'Sucursales', '/precios': 'Precios y Planes',

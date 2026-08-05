@@ -96,8 +96,8 @@ export default function HomePage() {
               transition={{ delay: 0.42, duration: 0.6 }}
               className="mt-6 max-w-xl text-sm leading-relaxed text-white/75 md:text-lg"
             >
-              Equipamiento, comunidad y disciplina para construir resultados que se notan.
-              Entrena en AESGYM, donde cada repetición cuenta.
+              Suplementos y productos deportivos americanos importados directamente de EE.UU.
+              Bolivia Fitness — las mejores marcas al mejor precio.
             </motion.p>
 
             <motion.div
@@ -107,18 +107,18 @@ export default function HomePage() {
               className="mt-7 flex flex-col gap-3 sm:flex-row"
             >
               <Link
-                href="/sucursales"
+                href="/suplementos"
                 className="group inline-flex items-center justify-center gap-3 bg-primary px-7 py-4 font-heading text-xs font-black uppercase tracking-[0.16em] text-white shadow-[0_0_22px_rgba(220,38,38,0.35)] transition-all hover:bg-red-500 hover:shadow-[0_0_32px_rgba(220,38,38,0.58)]"
               >
-                Inscríbete ahora
+                Ver productos
                 <ArrowRight size={17} className="transition-transform group-hover:translate-x-1" />
               </Link>
               <Link
                 href="/sucursales"
                 className="inline-flex items-center justify-center gap-3 border border-white/45 bg-black/35 px-7 py-4 font-heading text-xs font-black uppercase tracking-[0.16em] text-white backdrop-blur-sm transition-all hover:border-white hover:bg-white hover:text-black"
               >
-                Ver sucursales
-                <span className="text-primary">07</span>
+                Nuestras tiendas
+                <span className="text-primary">→</span>
               </Link>
             </motion.div>
           </div>
@@ -126,16 +126,16 @@ export default function HomePage() {
           <div className="mt-10 flex items-end justify-between gap-5 border-t border-white/20 pt-5">
             <div className="flex gap-6 md:gap-10">
               <div>
-                <p className="font-heading text-xl font-black text-white md:text-3xl">07</p>
-                <p className="mt-1 text-[9px] font-bold uppercase tracking-[0.18em] text-white/55 md:text-[10px]">Sucursales</p>
+                <p className="font-heading text-xl font-black text-white md:text-3xl">30+</p>
+                <p className="mt-1 text-[9px] font-bold uppercase tracking-[0.18em] text-white/55 md:text-[10px]">Marcas americanas</p>
               </div>
               <div>
-                <p className="font-heading text-xl font-black text-white md:text-3xl">24/7</p>
-                <p className="mt-1 text-[9px] font-bold uppercase tracking-[0.18em] text-white/55 md:text-[10px]">Entrena sin excusas</p>
+                <p className="font-heading text-xl font-black text-white md:text-3xl">500+</p>
+                <p className="mt-1 text-[9px] font-bold uppercase tracking-[0.18em] text-white/55 md:text-[10px]">Productos disponibles</p>
               </div>
             </div>
             <div className="hidden items-center gap-3 text-right text-[10px] font-bold uppercase tracking-[0.18em] text-white/60 sm:flex">
-              <span>Desliza para conocer AESGYM</span>
+              <span>Desliza para conocer Bolivia Fitness</span>
               <span className="h-8 w-px bg-primary" />
             </div>
           </div>
@@ -209,7 +209,7 @@ export default function HomePage() {
             className="max-w-3xl"
           >
             <p className="text-primary font-heading font-bold text-sm tracking-widest uppercase mb-4 drop-shadow-[0_0_8px_var(--color-primary)]">
-              AESGYM 🇧🇴 · Bodybuilding Training Center
+              Bolivia Fitness 🇧🇴 · Suplementos Americanos
             </p>
 
             <h2 className="text-4xl md:text-5xl font-heading font-bold mb-8 text-white drop-shadow-[0_2px_12px_rgba(255,255,255,0.25)]">
@@ -219,7 +219,7 @@ export default function HomePage() {
             {/* Quiénes somos */}
             <div className="mb-6">
               <p className="text-white text-base md:text-lg leading-relaxed font-medium drop-shadow-[0_1px_4px_rgba(255,255,255,0.2)]">
-                Somos una cadena de gimnasios apasionada por el fisicoculturismo y el bienestar físico y mental.
+                Somos una empresa boliviana especializada en la importación y venta de suplementos y productos deportivos americanos.
               </p>
             </div>
 
@@ -230,8 +230,7 @@ export default function HomePage() {
                   Misión
                 </h3>
                 <p className="text-white/90 text-sm leading-relaxed">
-                  Potenciar la transformación física y mental de nuestros clientes, ofreciendo un espacio inclusivo donde fisiculturistas y aficionados por igual encuentren apoyo, conocimiento y comodidad.
-                  Nos comprometemos a proporcionar instalaciones de calidad, asesoramiento experto y accesibilidad económica, fomentando un estilo de vida activo para todos.
+                  Acercar los mejores suplementos y productos deportivos de Estados Unidos al mercado boliviano, con precios justos, productos originales y asesoría experta para ayudarte a alcanzar tus objetivos.
                 </p>
               </div>
             </div>
@@ -243,9 +242,7 @@ export default function HomePage() {
                   Visión
                 </h3>
                 <p className="text-white/90 text-sm leading-relaxed">
-                  Ser la referencia líder mundial en fisiculturismo y fitness, reconocidos por nuestra pasión, disciplina y excelencia en formar atletas y amantes del fitness.
-                  Aspiramos a destacar en el Mr. Olympia y ser el punto de encuentro favorito de la comunidad del culturismo y la actividad física.
-                  Inspiramos a personas de todos los niveles a explorar su potencial físico y alcanzar sus metas.
+                  Ser la empresa líder en Bolivia en importación y distribución de suplementos americanos, reconocidos por la calidad y autenticidad de nuestros productos. Queremos ser el puente entre las mejores marcas de EE.UU. y los deportistas bolivianos.
                 </p>
               </div>
             </div>
@@ -305,16 +302,15 @@ export default function HomePage() {
             >
               <div className="w-10 h-10 rounded-full overflow-hidden border border-white/20 shrink-0 shadow-[0_0_12px_rgba(255,255,255,0.1)]">
                 <img
-                  src="/aesgym-logo-tiktok.webp"
-                  alt="AESGYM Bodybuilding"
+                  src="/logo-bf.png"
+                  alt="Bolivia Fitness"
                   loading="lazy"
-                  className="w-full scale-[1.6] object-cover"
-                  style={{ objectPosition: '50% 38%' }}
+                  className="w-full h-full object-contain p-1"
                 />
               </div>
 
               <span className="text-sm font-bold uppercase tracking-widest text-white group-hover:text-primary transition-colors duration-300 whitespace-nowrap">
-                Nuestras Sucursales
+                Nuestras Tiendas
               </span>
 
               <motion.div
@@ -327,26 +323,6 @@ export default function HomePage() {
             </motion.div>
           </motion.div>
 
-          {/* Collage sucursales */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-60px" }}
-            transition={{ delay: 0.15, duration: 0.6 }}
-            className="mt-10"
-          >
-            <Link href="/sucursales">
-              <div className="relative overflow-hidden rounded-xl border border-white/65 shadow-[0_0_24px_rgba(255,255,255,0.45)] cursor-pointer group">
-                <img
-                  src="/sucursales-collage.webp"
-                  alt="AESGYM Sucursales"
-                  loading="lazy"
-                  className="w-full object-cover transition-transform duration-700 group-hover:scale-[1.02]"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-              </div>
-            </Link>
-          </motion.div>
         </div>
       </section>
 
@@ -391,7 +367,7 @@ export default function HomePage() {
             className="mb-10 md:mb-16"
           >
             <p className="text-primary font-heading font-bold text-sm tracking-widest uppercase mb-3 drop-shadow-[0_0_8px_var(--color-primary)]">
-              AESGYM · Válido en las 7 sucursales
+              Bolivia Fitness · Promoción especial
             </p>
             <h2 className="text-4xl md:text-5xl font-heading font-bold text-white drop-shadow-[0_2px_12px_rgba(255,255,255,0.2)]">
               PLAN <span className="text-primary drop-shadow-[0_0_18px_var(--color-primary)]">CUMPLEAÑERO</span>
@@ -489,8 +465,8 @@ export default function HomePage() {
                   <li className="flex items-start gap-3">
                     <Gift size={18} className="text-primary shrink-0 mt-0.5 drop-shadow-[0_0_6px_var(--color-primary)]" />
                     <div>
-                      <p className="text-white text-sm font-semibold leading-snug">Válido las 7 sucursales</p>
-                      <p className="text-white/45 text-xs mt-0.5">Consulta términos y condiciones en recepción</p>
+                      <p className="text-white text-sm font-semibold leading-snug">Válido en todas nuestras tiendas</p>
+                      <p className="text-white/45 text-xs mt-0.5">Consulta términos y condiciones</p>
                     </div>
                   </li>
                 </ul>
@@ -521,13 +497,13 @@ export default function HomePage() {
             className="mb-8 md:mb-14"
           >
             <p className="text-primary font-heading font-bold text-sm tracking-widest uppercase mb-3 drop-shadow-[0_0_8px_var(--color-primary)]">
-              AESGYM · Tienda Oficial
+              Bolivia Fitness · Tienda Oficial
             </p>
             <h2 className="text-4xl md:text-5xl font-heading font-bold text-white drop-shadow-[0_2px_12px_rgba(255,255,255,0.2)]">
               SUPLE<span className="text-primary drop-shadow-[0_0_18px_var(--color-primary)]">MENTOS</span>
             </h2>
             <p className="text-white/60 text-sm mt-3 max-w-xl">
-              Tienda especializada <span className="text-white font-semibold">dentro del gym</span>. Las mejores marcas internacionales y nacionales, con asesoría experta incluida.
+              Suplementos americanos originales importados directamente de EE.UU. <span className="text-white font-semibold">Las mejores marcas</span>, con asesoría experta incluida.
             </p>
           </motion.div>
 
@@ -575,7 +551,7 @@ export default function HomePage() {
                   <span className="text-primary drop-shadow-[0_0_12px_var(--color-primary)]">a un paso del gym.</span>
                 </h3>
                 <p className="text-white/55 text-sm mt-2 leading-relaxed">
-                  Disponible en las 7 sucursales AESGYM. Compra antes o después de entrenar, sin salir.
+                  Disponible en todas nuestras tiendas Bolivia Fitness. Productos 100% originales importados de EE.UU.
                 </p>
               </div>
               <div className="flex flex-col gap-2.5">
