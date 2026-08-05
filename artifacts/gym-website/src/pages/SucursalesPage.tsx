@@ -49,7 +49,7 @@ export default function SucursalesPage() {
             transition={{ duration: 0.5, delay: 0.2 }}
             className="text-white/55 text-base md:text-lg max-w-xl mx-auto leading-relaxed"
           >
-            Más de {totalTiendas} sucursales en toda Bolivia 🇧🇴
+            Más de {totalTiendas} tiendas en toda Bolivia 🇧🇴
           </motion.p>
 
           {/* Dept pills */}
@@ -82,7 +82,7 @@ export default function SucursalesPage() {
 
       {/* ── ACORDEÓN POR DEPARTAMENTO ──────────────────────── */}
       <section className="pb-28 md:pb-40">
-        <div className="container mx-auto px-4 md:px-16 max-w-4xl flex flex-col gap-4">
+        <div className="container mx-auto px-4 md:px-16 max-w-[1120px] flex flex-col gap-5">
           {ciudades.map((ciudad, ci) => {
             const isOpen = openCiudad === ciudad.id;
             const meta = CIUDAD_META[ciudad.id];
@@ -94,10 +94,10 @@ export default function SucursalesPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: ci * 0.06 }}
-                className={`rounded-2xl border overflow-hidden transition-all duration-300 ${
+                className={`rounded-2xl border border-primary/35 overflow-hidden transition-all duration-300 shadow-[0_0_20px_rgba(220,38,38,0.12),inset_0_0_18px_rgba(220,38,38,0.035)] ${
                   isOpen
-                    ? 'border-primary/40 shadow-[0_0_32px_rgba(220,38,38,0.15)]'
-                    : 'border-white/10 hover:border-white/20'
+                    ? 'border-primary/75 shadow-[0_0_34px_rgba(220,38,38,0.28),0_0_72px_rgba(220,38,38,0.08),inset_0_0_24px_rgba(220,38,38,0.06)]'
+                    : 'hover:border-primary/65 hover:shadow-[0_0_28px_rgba(220,38,38,0.22),inset_0_0_22px_rgba(220,38,38,0.05)]'
                 }`}
               >
                 {/* ── CABECERA DEPARTAMENTO ── */}
@@ -113,11 +113,11 @@ export default function SucursalesPage() {
                     />
                   )}
 
-                  <div className="relative flex items-center justify-between gap-4 px-5 py-5 md:py-6">
+                  <div className="relative flex items-center justify-between gap-4 px-5 py-6 md:px-7 md:py-7">
                     <div className="flex items-center gap-4">
                       {/* Emoji badge */}
-                      <div className={`w-12 h-12 md:w-14 md:h-14 rounded-xl flex items-center justify-center text-2xl md:text-3xl shrink-0 border transition-colors duration-300 ${
-                        isOpen ? 'bg-white/10 border-white/20' : 'bg-white/5 border-white/10'
+                      <div className={`w-14 h-14 md:w-16 md:h-16 rounded-xl flex items-center justify-center text-2xl md:text-3xl shrink-0 border transition-all duration-300 ${
+                        isOpen ? 'bg-primary/15 border-primary/55 shadow-[0_0_18px_rgba(220,38,38,0.28)]' : 'bg-white/5 border-primary/25'
                       }`}>
                         {meta?.emoji ?? '🇧🇴'}
                       </div>
@@ -128,8 +128,8 @@ export default function SucursalesPage() {
                         </p>
                         <div className="flex items-center gap-2">
                           <Building2 size={11} className="text-white/40 shrink-0" />
-                          <p className="text-white/45 text-xs font-medium">
-                            {ciudad.sucursales.length} {ciudad.sucursales.length === 1 ? 'sucursal' : 'sucursales'}
+                          <p className="text-white/85 text-sm md:text-base font-semibold tracking-tight drop-shadow-[0_0_8px_rgba(255,255,255,0.18)]">
+                            {ciudad.sucursales.length} {ciudad.sucursales.length === 1 ? 'tienda' : 'tiendas'}
                           </p>
                         </div>
                       </div>
@@ -137,10 +137,10 @@ export default function SucursalesPage() {
 
                     <div className="flex items-center gap-3 shrink-0">
                       {/* Branch count badge */}
-                      <span className={`hidden sm:flex items-center justify-center w-9 h-9 rounded-full font-heading font-black text-sm transition-all duration-300 ${
+                        <span className={`hidden sm:flex items-center justify-center w-11 h-11 rounded-full font-heading font-black text-base transition-all duration-300 ${
                         isOpen
-                          ? 'bg-primary text-black shadow-[0_0_14px_rgba(220,38,38,0.5)]'
-                          : 'bg-white/8 text-white/50'
+                            ? 'bg-primary text-black shadow-[0_0_18px_rgba(255,30,30,0.78)]'
+                            : 'bg-primary/15 border border-primary/35 text-primary shadow-[0_0_12px_rgba(220,38,38,0.24)]'
                       }`}>
                         {ciudad.sucursales.length}
                       </span>
@@ -167,7 +167,7 @@ export default function SucursalesPage() {
                       transition={{ duration: 0.38, ease: [0.4, 0, 0.2, 1] }}
                       className="overflow-hidden bg-black/50"
                     >
-                      <div className="grid sm:grid-cols-2 gap-3 p-4">
+                      <div className="grid sm:grid-cols-2 gap-4 p-5 md:p-6">
                         {ciudad.sucursales.map((s, si) => (
                           <motion.div
                             key={s.id}
@@ -177,10 +177,10 @@ export default function SucursalesPage() {
                           >
                             <Link
                               href={`/sucursales/${s.id}`}
-                              className="block rounded-xl border border-white/8 bg-zinc-900/70 overflow-hidden group hover:border-primary/35 hover:shadow-[0_0_22px_rgba(220,38,38,0.13)] transition-all duration-300 cursor-pointer"
+                              className="block rounded-xl border border-primary/30 bg-zinc-900/70 overflow-hidden group shadow-[0_0_16px_rgba(220,38,38,0.1)] hover:border-primary/75 hover:shadow-[0_0_28px_rgba(220,38,38,0.25),0_0_48px_rgba(220,38,38,0.08)] transition-all duration-300 cursor-pointer"
                             >
                               {/* Imagen sucursal */}
-                              <div className="relative h-36 bg-zinc-900 overflow-hidden">
+                              <div className="relative h-44 md:h-48 bg-zinc-900 overflow-hidden">
                                 {s.imagen ? (
                                   <img
                                     src={s.imagen}
