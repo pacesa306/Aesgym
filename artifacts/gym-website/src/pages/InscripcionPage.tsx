@@ -1,12 +1,24 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { CheckCircle2, ChevronDown, Send, User, Phone, MapPin, Dumbbell } from 'lucide-react';
-import { branches } from '@/data/branches';
+import { ciudades } from '@/data/branches';
 
 type Step = 'form' | 'success';
 
 const fieldClass =
   'w-full bg-[#111] border border-white/15 rounded-xl px-4 py-3.5 text-white text-sm placeholder-white/30 focus:outline-none focus:border-primary/70 focus:ring-1 focus:ring-primary/40 transition-all duration-200 appearance-none';
+
+const PLANES = [
+  { nombre: 'Mensual', precio: '150' },
+  { nombre: 'Trimestral', precio: '390' },
+  { nombre: 'Semestral', precio: '720' },
+  { nombre: 'Anual', precio: '1.200' },
+];
+
+// Flat list of all branches for the select
+const todasLasSucursales = ciudades.flatMap(c =>
+  c.sucursales.map(s => ({ ...s, ciudad: c.nombre }))
+);
 
 export default function InscripcionPage() {
   const [step, setStep] = useState<Step>('form');
@@ -17,11 +29,8 @@ export default function InscripcionPage() {
   const [mensaje, setMensaje] = useState('');
   const [errors, setErrors] = useState<Record<string, string>>({});
 
-  const selectedBranch = branches.find(b => b.id === sucursalId);
-
-  useEffect(() => {
-    setPlanNombre('');
-  }, [sucursalId]);
+  const selectedBranch = todasLasSucursales.find(b => b.id === sucursalId);
+  const selectedPlan = PLANES.find(p => p.nombre === planNombre);
 
   const validate = () => {
     const e: Record<string, string> = {};
@@ -37,30 +46,45 @@ export default function InscripcionPage() {
     e.preventDefault();
     if (!validate()) return;
 
-    const branch = branches.find(b => b.id === sucursalId);
-    const whatsapp = branch?.whatsappUrl ?? 'https://wa.me/59161533893';
-    const plan = branch?.plans.find(p => p.name === planNombre);
+    const whatsapp = selectedBranch?.whatsapp ?? '59162239239';
 
     const lines = [
-      `¡Hola! Quiero inscribirme en AESGYM Bolivia 💪`,
+      `¡Hola! Quiero inscribirme en Bolivia Fitness 💪`,
       ``,
       `👤 Nombre: ${nombre}`,
       `📞 Teléfono: ${telefono}`,
-      `🏋️ Sucursal: ${branch?.name ?? sucursalId}`,
-      `📋 Plan: ${planNombre}${plan ? ` — ${plan.price} Bs.` : ''}`,
+      `🏋️ Sucursal: ${selectedBranch?.nombre ?? sucursalId} (${selectedBranch?.ciudad ?? ''})`,
+      `📋 Plan: ${planNombre}${selectedPlan ? ` — ${selectedPlan.precio} Bs.` : ''}`,
       mensaje.trim() ? `📝 Mensaje: ${mensaje.trim()}` : '',
       ``,
       `¿Pueden darme más información? ¡Gracias!`,
-    ].filter(l => l !== null).join('\n');
+    ].filter(Boolean).join('\n');
 
-    const url = `${whatsapp}?text=${encodeURIComponent(lines)}`;
-    window.location.href = url;
+    const url = `https://wa.me/${whatsapp}?text=${encodeURIComponent(lines)}`;
+    window.open(url, '_blank');
     setStep('success');
   };
 
   return (
     <div className="min-h-screen bg-[#050505] text-white flex items-start justify-center px-6 py-12">
       <div className="w-full max-w-lg">
+        {/* Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="mb-8 text-center"
+        >
+          <p className="text-primary font-heading font-bold text-xs tracking-[0.35em] uppercase mb-2 drop-shadow-[0_0_8px_var(--color-primary)]">
+            Bolivia Fitness · Únete
+          </p>
+          <h1 className="font-heading font-black text-3xl md:text-4xl uppercase text-white">
+            INSCRIPCIÓN
+          </h1>
+          <p className="text-white/40 text-sm mt-2">
+            Completa el formulario y te contactamos por WhatsApp
+          </p>
+        </motion.div>
+
         <AnimatePresence mode="wait">
           {step === 'form' ? (
             <motion.form
@@ -115,10 +139,14 @@ export default function InscripcionPage() {
                     className={fieldClass + ' pr-10 cursor-pointer'}
                   >
                     <option value="" disabled>Selecciona una sucursal</option>
-                    {branches.map(b => (
-                      <option key={b.id} value={b.id}>
-                        {b.name.replace('AESGYM BOLIVIA — ', '')}
-                      </option>
+                    {ciudades.map(ciudad => (
+                      <optgroup key={ciudad.id} label={`${ciudad.nombre}`}>
+                        {ciudad.sucursales.map(s => (
+                          <option key={s.id} value={s.id}>
+                            {s.nombre}
+                          </option>
+                        ))}
+                      </optgroup>
                     ))}
                   </select>
                   <ChevronDown size={16} className="absolute right-3 top-1/2 -translate-y-1/2 text-white/40 pointer-events-none" />
@@ -131,46 +159,25 @@ export default function InscripcionPage() {
                 <label className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-white/60">
                   <Dumbbell size={13} /> Plan
                 </label>
-                <div className="relative">
-                  <select
-                    value={planNombre}
-                    onChange={e => { setPlanNombre(e.target.value); setErrors(ev => ({ ...ev, plan: '' })); }}
-                    disabled={!sucursalId}
-                    className={fieldClass + ' pr-10 cursor-pointer disabled:opacity-40'}
-                  >
-                    <option value="" disabled>
-                      {sucursalId ? 'Selecciona un plan' : 'Primero elige una sucursal'}
-                    </option>
-                    {selectedBranch?.plans.map(p => (
-                      <option key={p.name} value={p.name}>
-                        {p.name} — {p.price} Bs.
-                      </option>
-                    ))}
-                  </select>
-                  <ChevronDown size={16} className="absolute right-3 top-1/2 -translate-y-1/2 text-white/40 pointer-events-none" />
+                <div className="grid grid-cols-2 gap-2">
+                  {PLANES.map(plan => (
+                    <button
+                      key={plan.nombre}
+                      type="button"
+                      onClick={() => { setPlanNombre(plan.nombre); setErrors(ev => ({ ...ev, plan: '' })); }}
+                      className={`flex flex-col items-start p-3 rounded-xl border transition-all duration-200 text-left ${
+                        planNombre === plan.nombre
+                          ? 'border-primary bg-primary/10 shadow-[0_0_14px_rgba(220,38,38,0.3)]'
+                          : 'border-white/10 bg-[#111] hover:border-white/30'
+                      }`}
+                    >
+                      <span className="text-xs font-black uppercase tracking-wider text-white">{plan.nombre}</span>
+                      <span className="text-white/50 text-xs mt-0.5">{plan.precio} Bs.</span>
+                    </button>
+                  ))}
                 </div>
                 {errors.plan && <p className="text-red-400 text-xs mt-0.5">{errors.plan}</p>}
               </div>
-
-              {/* Plan detail */}
-              <AnimatePresence>
-                {planNombre && selectedBranch && (() => {
-                  const plan = selectedBranch.plans.find(p => p.name === planNombre);
-                  return plan ? (
-                    <motion.div
-                      key={plan.name}
-                      initial={{ opacity: 0, height: 0 }}
-                      animate={{ opacity: 1, height: 'auto' }}
-                      exit={{ opacity: 0, height: 0 }}
-                      className="overflow-hidden"
-                    >
-                      <div className="bg-primary/10 border border-primary/30 rounded-xl px-4 py-3 text-sm text-white/70 leading-snug">
-                        <span className="text-primary font-bold">{plan.price} Bs.</span> — {plan.desc}
-                      </div>
-                    </motion.div>
-                  ) : null;
-                })()}
-              </AnimatePresence>
 
               {/* Mensaje opcional */}
               <div className="flex flex-col gap-1.5">
