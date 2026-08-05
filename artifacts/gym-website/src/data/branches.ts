@@ -117,6 +117,15 @@ export const ciudades: Ciudad[] = [
         ],
       },
       {
+        id: "cbba-safer",
+        nombre: "Torres Safer",
+        direccion: "Torres Safer, Cochabamba",
+        horario: "Lunes a viernes · 09:00–19:00",
+        mapsUrl: "https://share.google/v7tBa9uZ9RBM6JkbA",
+        mapsQuery: "Torres Safer, Cochabamba, Bolivia",
+        whatsapp: "59175666702",
+      },
+      {
         id: "cbba-2",
         nombre: "Sucursal El Prado",
         direccion: "Av. Pando esq. Jordán, El Prado, Cochabamba",
