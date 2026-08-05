@@ -298,6 +298,104 @@ export default function HomePage() {
       {/* ── STATS COUNTER ─────────────────────────── */}
       <StatsCounter />
 
+      {/* ── PROMO DE LANZAMIENTO ─────────────────────────── */}
+      <section id="promociones" className="pt-10 pb-20 md:pt-20 md:pb-36 overflow-hidden">
+        <div className="container mx-auto px-6 md:px-16">
+
+          {/* Badge alerta */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            className="flex items-center gap-2 mb-6"
+          >
+            <span className="inline-flex items-center gap-2 bg-primary/15 border border-primary/50 text-primary font-black text-xs tracking-[0.25em] uppercase px-4 py-2 rounded-full shadow-[0_0_18px_rgba(220,38,38,0.35)]">
+              🚨 Promo de lanzamiento
+            </span>
+          </motion.div>
+
+          {/* Header */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="mb-3"
+          >
+            <h2 className="font-heading font-black text-[clamp(2rem,7vw,4.5rem)] uppercase leading-[0.9] tracking-[-0.03em] text-white">
+              LLÉVATE TU SUPLE<br />
+              <span className="text-primary drop-shadow-[0_0_22px_rgba(220,38,38,0.5)]">Y ELIGE TU ACCESORIO</span>
+            </h2>
+          </motion.div>
+
+          <motion.p
+            initial={{ opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.1 }}
+            className="text-white/60 text-sm md:text-base mb-10 max-w-lg leading-relaxed"
+          >
+            Compra tu suplemento favorito y <span className="text-white font-bold">elige uno de estos accesorios totalmente GRATIS 🎉</span>
+          </motion.p>
+
+          {/* Accesorios — carrusel horizontal en mobile, grid en desktop */}
+          <div className="flex gap-3 md:grid md:grid-cols-5 overflow-x-auto pb-4 md:pb-0 md:overflow-visible snap-x snap-mandatory md:snap-none scrollbar-none -mx-6 px-6 md:mx-0 md:px-0">
+            {[
+              { src: '/promos/crew-polera.jpg', nombre: 'Polera Crew' },
+              { src: '/promos/crew-shaker.jpg', nombre: 'Shaker Crew' },
+              { src: '/promos/crew-gorra.jpg', nombre: 'Gorra Crew' },
+              { src: '/promos/crew-croptop.jpg', nombre: 'Crop Top Crew' },
+              { src: '/promos/crew-medias.jpg', nombre: 'Medias Crew' },
+            ].map((item, i) => (
+              <motion.div
+                key={item.nombre}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.07 }}
+                className="relative shrink-0 w-[70vw] max-w-[200px] md:w-auto md:max-w-none snap-start rounded-2xl overflow-hidden border border-white/10 bg-zinc-900 group hover:border-primary/50 hover:shadow-[0_0_24px_rgba(220,38,38,0.3)] transition-all duration-300"
+              >
+                <img
+                  src={item.src}
+                  alt={item.nombre}
+                  loading="lazy"
+                  className="w-full aspect-square object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent" />
+                {/* FREE badge */}
+                <div className="absolute top-2.5 right-2.5 bg-primary text-black text-[10px] font-black tracking-wider px-2 py-0.5 rounded-full shadow-[0_0_10px_rgba(220,38,38,0.6)]">
+                  GRATIS
+                </div>
+                <p className="absolute bottom-3 left-0 right-0 text-center font-heading font-black text-sm uppercase tracking-wider text-white drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)]">
+                  {item.nombre}
+                </p>
+              </motion.div>
+            ))}
+          </div>
+
+          {/* CTA */}
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.4 }}
+            className="mt-8 flex flex-col sm:flex-row gap-3"
+          >
+            <a
+              href="https://wa.me/59162239239?text=¡Hola!%20Quiero%20aprovechar%20la%20promo%20de%20lanzamiento%20🎉%20Suplemento%20%2B%20accesorio%20gratis"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-3 bg-primary px-8 py-4 font-heading text-xs font-black uppercase tracking-[0.16em] text-white shadow-[0_0_24px_rgba(220,38,38,0.45)] transition-all hover:bg-red-500 hover:shadow-[0_0_36px_rgba(220,38,38,0.65)] rounded-xl"
+            >
+              <FaWhatsapp size={18} /> Quiero mi accesorio gratis
+            </a>
+            <p className="flex items-center text-white/35 text-xs self-center">
+              * Válido hasta agotar stock · consulta condiciones
+            </p>
+          </motion.div>
+
+        </div>
+      </section>
+
       {/* ── SUPLEMENTOS — teaser ─────────────────────────── */}
       <section id="suplementos" className="pt-4 pb-24 md:pt-16 md:pb-40">
         <div className="container mx-auto px-6 md:px-16">
