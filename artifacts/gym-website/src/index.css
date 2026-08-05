@@ -192,6 +192,33 @@
   }
 }
 
+@keyframes mobile-icon-vibrate {
+  0%, 78%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0) scale(1.03);
+    filter: drop-shadow(0 0 5px rgba(255, 40, 40, 1)) drop-shadow(0 0 14px rgba(220, 38, 38, 0.95));
+  }
+  80% {
+    transform: translate3d(-1.5px, 0, 0) rotate(-4deg) scale(1.08);
+    filter: drop-shadow(0 0 8px rgba(255, 65, 65, 1)) drop-shadow(0 0 22px rgba(255, 25, 25, 1));
+  }
+  82% {
+    transform: translate3d(2px, 0, 0) rotate(4deg) scale(1.08);
+    filter: drop-shadow(0 0 8px rgba(255, 65, 65, 1)) drop-shadow(0 0 22px rgba(255, 25, 25, 1));
+  }
+  84% {
+    transform: translate3d(-1.5px, 0, 0) rotate(-3deg) scale(1.06);
+    filter: drop-shadow(0 0 7px rgba(255, 55, 55, 1)) drop-shadow(0 0 19px rgba(255, 25, 25, 0.95));
+  }
+  86% {
+    transform: translate3d(0.75px, 0, 0) rotate(2deg) scale(1.05);
+    filter: drop-shadow(0 0 6px rgba(255, 45, 45, 1)) drop-shadow(0 0 17px rgba(220, 38, 38, 1));
+  }
+  88% {
+    transform: translate3d(0, 0, 0) rotate(0) scale(1.03);
+    filter: drop-shadow(0 0 5px rgba(255, 40, 40, 1)) drop-shadow(0 0 14px rgba(220, 38, 38, 0.95));
+  }
+}
+
 .top-marquee-banner {
   animation: top-marquee-glow 2.4s ease-in-out infinite;
 }
@@ -217,10 +244,20 @@
     filter: brightness(1.08) saturate(1.16);
   }
 
+  .mobile-bottom-icon {
+    animation: mobile-icon-vibrate 2.4s ease-in-out infinite;
+    transform-origin: center;
+    will-change: transform, filter;
+  }
+
   .mobile-bottom-item:nth-child(2) { animation-delay: 0.35s; }
   .mobile-bottom-item:nth-child(3) { animation-delay: 0.7s; }
   .mobile-bottom-item:nth-child(4) { animation-delay: 1.05s; }
   .mobile-bottom-item:nth-child(5) { animation-delay: 1.4s; }
+  .mobile-bottom-item:nth-child(2) .mobile-bottom-icon { animation-delay: 0.3s; }
+  .mobile-bottom-item:nth-child(3) .mobile-bottom-icon { animation-delay: 0.6s; }
+  .mobile-bottom-item:nth-child(4) .mobile-bottom-icon { animation-delay: 0.9s; }
+  .mobile-bottom-item:nth-child(5) .mobile-bottom-icon { animation-delay: 1.2s; }
 
   .mobile-bottom-item:active,
   .mobile-bottom-item-active {
@@ -231,6 +268,8 @@
 
   .mobile-bottom-item:hover .mobile-bottom-icon,
   .mobile-bottom-item-active .mobile-bottom-icon {
+    animation-play-state: paused;
+    transform: scale(1.1);
     filter: drop-shadow(0 0 6px rgba(255, 30, 30, 1)) drop-shadow(0 0 19px rgba(220, 38, 38, 1));
   }
 }
@@ -242,7 +281,8 @@
   }
 
   .mobile-bottom-bar,
-  .mobile-bottom-item {
+  .mobile-bottom-item,
+  .mobile-bottom-icon {
     animation: none;
   }
 }
