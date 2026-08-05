@@ -188,14 +188,4 @@ export const ciudades: Ciudad[] = [
 ];
 
 // Flat list for backwards compat
-export interface Branch {
-  id: string;
-  nombre?: string;
-  direccion?: string;
-  horario?: string;
-  mapsUrl?: string;
-  whatsapp?: string;
-  imagen?: string;
-}
-
 export const branches: Branch[] = ciudades.flatMap(c => c.sucursales);

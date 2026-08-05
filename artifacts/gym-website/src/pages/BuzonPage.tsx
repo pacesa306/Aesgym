@@ -101,7 +101,7 @@ export default function BuzonPage() {
               >
                 <option value="">General / Todas las sucursales</option>
                 {branches.map(b => (
-                  <option key={b.id} value={b.name}>{b.name}</option>
+                  <option key={b.id} value={b.nombre}>{b.nombre}</option>
                 ))}
               </select>
             </div>

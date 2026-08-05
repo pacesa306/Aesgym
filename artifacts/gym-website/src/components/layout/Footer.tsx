@@ -31,7 +31,7 @@ export default function Footer() {
                     className="text-gray-400 hover:text-primary transition-colors text-sm"
                     onMouseEnter={() => prefetch('/sucursales')}
                   >
-                    {branch.name}
+                    {branch.nombre}
                   </Link>
                 </li>
               ))}

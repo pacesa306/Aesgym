@@ -1,30 +1,11 @@
-import React, { useState, useRef, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronLeft, ChevronRight, X, ArrowRight } from 'lucide-react';
+import React from 'react';
+import { motion } from 'framer-motion';
+import { ArrowRight } from 'lucide-react';
 import { FaWhatsapp, FaInstagram } from 'react-icons/fa';
 import { Link } from 'wouter';
 import StatsCounter from '@/components/StatsCounter';
 
-const quienesSomosImages = [
-  { src: "/quienes-somos/qs.webp", label: "¿Quiénes Somos?" },
-  { src: "/quienes-somos/mision.webp", label: "Misión" },
-  { src: "/quienes-somos/vision.webp", label: "Visión" },
-];
-
 export default function HomePage() {
-  const [qsLightbox, setQsLightbox] = useState<number | null>(null);
-  const qsTouchStartX = useRef<number>(0);
-  // Cerrar con Escape, navegar con flechas
-  useEffect(() => {
-    if (qsLightbox === null) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setQsLightbox(null);
-      if (e.key === 'ArrowLeft')  setQsLightbox(i => i !== null ? (i - 1 + quienesSomosImages.length) % quienesSomosImages.length : null);
-      if (e.key === 'ArrowRight') setQsLightbox(i => i !== null ? (i + 1) % quienesSomosImages.length : null);
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [qsLightbox]);
 
   return (
     <div className="min-h-screen bg-[#050505]">
@@ -109,61 +90,6 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-      {/* Lightbox — ¿Quiénes somos? images */}
-      <AnimatePresence>
-        {qsLightbox !== null && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 bg-black/95 flex items-center justify-center"
-            onClick={() => setQsLightbox(null)}
-            onTouchStart={(e) => { qsTouchStartX.current = e.touches[0].clientX; }}
-            onTouchEnd={(e) => {
-              const dx = e.changedTouches[0].clientX - qsTouchStartX.current;
-              if (Math.abs(dx) > 50)
-                setQsLightbox(i => i !== null
-                  ? (dx < 0 ? (i + 1) % quienesSomosImages.length : (i - 1 + quienesSomosImages.length) % quienesSomosImages.length)
-                  : null);
-            }}
-          >
-            <button
-              className="absolute top-5 right-5 text-white hover:text-primary transition-colors z-10"
-              onClick={() => setQsLightbox(null)}
-              aria-label="Cerrar"
-            >
-              <X size={32} />
-            </button>
-            <button
-              className="absolute left-4 top-1/2 -translate-y-1/2 text-white/70 hover:text-primary transition-colors z-10 p-2"
-              onClick={e => { e.stopPropagation(); setQsLightbox(i => i !== null ? (i - 1 + quienesSomosImages.length) % quienesSomosImages.length : null); }}
-              aria-label="Anterior"
-            >
-              <ChevronLeft size={40} />
-            </button>
-            <motion.img
-              key={qsLightbox}
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0 }}
-              src={quienesSomosImages[qsLightbox].src}
-              alt={quienesSomosImages[qsLightbox].label}
-              className="max-h-[90vh] max-w-[90vw] object-contain rounded-sm"
-              onClick={e => e.stopPropagation()}
-            />
-            <button
-              className="absolute right-4 top-1/2 -translate-y-1/2 text-white/70 hover:text-primary transition-colors z-10 p-2"
-              onClick={e => { e.stopPropagation(); setQsLightbox(i => i !== null ? (i + 1) % quienesSomosImages.length : null); }}
-              aria-label="Siguiente"
-            >
-              <ChevronRight size={40} />
-            </button>
-            <p className="absolute bottom-5 left-1/2 -translate-x-1/2 text-gray-400 text-sm tracking-wider">
-              {quienesSomosImages[qsLightbox].label}
-            </p>
-          </motion.div>
-        )}
-      </AnimatePresence>
       {/* ¿Quiénes somos? */}
       <section id="quienes-somos" className="pt-10 md:pt-28">
         <div className="container mx-auto px-6 md:px-16 pb-4 md:pb-16">
@@ -214,36 +140,6 @@ export default function HomePage() {
             </div>
           </motion.div>
         </div>
-
-        {/* Images — full width, edge to edge */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="grid grid-cols-3 w-full"
-        >
-          {quienesSomosImages.map((img, i) => (
-            <motion.div
-              key={img.label}
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.08 }}
-              className="relative overflow-hidden bg-zinc-900 group cursor-pointer"
-              onClick={() => setQsLightbox(i)}
-            >
-              <img
-                src={img.src}
-                alt={img.label}
-                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent group-hover:from-black/90 transition-colors duration-300" />
-              <span className="absolute bottom-3 left-2 right-2 text-sm font-bold text-white tracking-wider uppercase text-center leading-tight">
-                {img.label}
-              </span>
-            </motion.div>
-          ))}
-        </motion.div>
 
         <div className="container mx-auto px-6 md:px-16">
 
