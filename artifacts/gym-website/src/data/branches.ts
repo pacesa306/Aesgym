@@ -202,8 +202,8 @@ export const ciudades: Ciudad[] = [
       },
       {
         id: "lpz-4",
-        nombre: "Sucursal La Paz",
-        direccion: "La Paz",
+        nombre: "Zona Sur · Plaza 21 Mall",
+        direccion: "Plaza 21 Mall, Zona Sur, La Paz",
         horario: "Lunes a domingo · 10:00–22:00",
         mapsUrl: "https://maps.app.goo.gl/MJfcYqukPVDNzFes7?g_st=ac",
         mapsQuery: "Bolivia Fitness La Paz Bolivia",
