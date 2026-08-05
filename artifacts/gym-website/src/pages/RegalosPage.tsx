@@ -183,6 +183,7 @@ export default function RegalosPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.07 }}
+                className="flex flex-col"
               >
                 <button
                   onClick={() => setSelected(selected === i ? null : i)}
@@ -238,27 +239,19 @@ export default function RegalosPage() {
                     </div>
                   </div>
                 </button>
+
+                {/* Botón Reclamar debajo de cada regalo */}
+                <a
+                  href={`https://wa.me/59175666702?text=${encodeURIComponent(`¡Hola! Quiero reclamar mi regalo gratis 🎁 con mi compra en Zona Fitness AESGYM\n\n🎁 Regalo elegido: ${r.nombre}`)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-2 flex items-center justify-center gap-2 bg-[#22c55e] hover:bg-[#16a34a] text-white font-black py-2.5 px-3 rounded-xl tracking-wide text-xs transition-all active:scale-[0.97] shadow-[0_0_16px_rgba(34,197,94,0.4)] hover:shadow-[0_0_28px_rgba(34,197,94,0.7)]"
+                >
+                  <Gift size={14} /> Reclamar mi Regalo 🎁
+                </a>
               </motion.div>
             ))}
           </div>
-
-          {/* Botón verde reclamar regalo */}
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.15 }}
-            className="flex justify-center mb-8 md:mb-10"
-          >
-            <a
-              href="https://wa.me/59175666702?text=¡Hola!%20Quiero%20reclamar%20mi%20regalo%20gratis%20🎁%20con%20mi%20compra%20en%20Zona%20Fitness%20AESGYM"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-3 bg-[#22c55e] hover:bg-[#16a34a] text-white font-black py-4 px-10 rounded-2xl tracking-widest text-base transition-all active:scale-[0.97] shadow-[0_0_32px_rgba(34,197,94,0.55)] hover:shadow-[0_0_48px_rgba(34,197,94,0.8)]"
-            >
-              <Gift size={22} /> Reclamar mi Regalo 🎁
-            </a>
-          </motion.div>
 
           {/* Panel de selección + CTA */}
           <motion.div
