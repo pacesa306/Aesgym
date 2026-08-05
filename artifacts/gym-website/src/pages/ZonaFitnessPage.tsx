@@ -840,8 +840,7 @@ export default function ZonaFitnessPage() {
             {[
               { valor: '7', label: 'Sucursales' },
               { valor: '+50', label: 'Marcas top' },
-              { valor: '100%', label: 'Originales' },
-              { valor: '24/7', label: 'Asesoría' }
+              { valor: '100%', label: 'Originales' }
             ].map(s => (
               <div key={s.label} className="bg-white/[0.02] backdrop-blur-md border border-white/5 rounded-2xl p-6 text-center group hover:bg-white/[0.04] hover:border-white/10 transition-all duration-300">
                 <p className="text-primary font-heading font-black text-4xl drop-shadow-[0_0_15px_rgba(220,38,38,0.5)] group-hover:scale-110 transition-transform duration-300">{s.valor}</p>
@@ -850,53 +849,11 @@ export default function ZonaFitnessPage() {
             ))}
           </motion.div>
 
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }} className="flex flex-col sm:flex-row gap-4 max-w-2xl">
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }} className="flex max-w-2xl">
             <button onClick={() => scrollToSection('proteinas')} className="flex-1 inline-flex items-center justify-center gap-3 bg-primary text-white font-heading font-black py-5 px-8 rounded-xl hover:bg-red-500 hover:shadow-[0_0_40px_rgba(220,38,38,0.6)] active:scale-[0.98] transition-all duration-300 tracking-[0.15em] text-xs uppercase">
               <ShoppingBag size={20} /> Ver Catálogo
             </button>
-            <a href="https://wa.me/59175666702" target="_blank" rel="noopener noreferrer" className="flex-1 inline-flex items-center justify-center gap-3 bg-[#25D366] text-black font-heading font-black py-5 px-8 rounded-xl hover:bg-[#20bd5a] hover:shadow-[0_0_40px_rgba(37,211,102,0.4)] active:scale-[0.98] transition-all duration-300 tracking-[0.15em] text-xs uppercase">
-              <FaWhatsapp size={22} /> Asesoría Online
-            </a>
           </motion.div>
-        </div>
-      </section>
-
-      {/* ── BANNER REGALOS ────────────────────────────────── */}
-      <section className="px-6 md:px-16 pb-4 pt-4 border-b border-white/5 bg-[#050505]">
-        <div className="container mx-auto">
-          <Link href="/regalos">
-            <motion.div
-              initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
-              className="relative overflow-hidden rounded-2xl border border-primary/30 bg-gradient-to-r from-primary/10 via-[#0a0a0a] to-[#050505] p-6 flex flex-col md:flex-row items-center md:justify-between gap-6 cursor-pointer hover:border-primary/60 hover:bg-primary/5 transition-all duration-500 group shadow-[0_0_40px_rgba(220,38,38,0.1)]"
-            >
-              <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_right,rgba(220,38,38,0.15)_0%,transparent_50%)] pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-              
-              <div className="flex items-center gap-5 relative z-10 w-full md:w-auto">
-                <div className="shrink-0 flex items-center justify-center w-14 h-14 rounded-full bg-primary/20 border border-primary/40 shadow-[0_0_20px_rgba(220,38,38,0.4)] group-hover:scale-110 transition-transform duration-500">
-                  <Gift size={26} className="text-primary drop-shadow-[0_0_10px_rgba(220,38,38,0.8)]" />
-                </div>
-                <div>
-                  <p className="text-primary font-heading font-black text-lg md:text-xl tracking-wider leading-tight drop-shadow-[0_0_8px_rgba(220,38,38,0.4)] mb-1">
-                    REGALO GRATIS CON TU COMPRA
-                  </p>
-                  <p className="text-white/50 font-sans text-sm">
-                    Polera · Shaker · Gorra — Elige el tuyo al comprar
-                  </p>
-                </div>
-              </div>
-              
-              <div className="flex items-center gap-3 relative z-10 w-full md:w-auto justify-end">
-                <div className="flex items-center gap-2">
-                  {REGALOS.map((r, i) => (
-                    <img key={i} src={r.img} alt={r.nombre} className="w-12 h-12 rounded-lg object-contain bg-[#030303] border border-white/10 group-hover:border-primary/30 transition-colors duration-500" />
-                  ))}
-                </div>
-                <div className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-all duration-300 ml-2">
-                  <ChevronRight size={20} />
-                </div>
-              </div>
-            </motion.div>
-          </Link>
         </div>
       </section>
 
@@ -1033,7 +990,6 @@ export default function ZonaFitnessPage() {
             {[
               { icon: <MapPin />, titulo: 'En las sucursales', desc: 'Compra en las 7 sucursales Bolivia Fitness, antes o después de entrenar.' },
               { icon: <ShieldCheck />, titulo: '100% Originales', desc: 'Productos sellados, con registro sanitario y garantía de autenticidad.' },
-              { icon: <Zap />, titulo: 'Asesoría Experta', desc: 'Te guiamos para elegir el suplemento exacto según tu objetivo y nivel.' },
             ].map((item, i) => (
               <motion.div key={item.titulo} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }} 
                 className="bg-white/[0.02] border border-white/5 rounded-3xl p-8 flex flex-col items-center text-center hover:bg-white/[0.04] transition-colors group">
