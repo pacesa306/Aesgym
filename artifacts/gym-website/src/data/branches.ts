@@ -218,22 +218,6 @@ export const ciudades: Ciudad[] = [
         ],
       },
       {
-        id: "lpz-2",
-        nombre: "Sucursal Miraflores",
-        direccion: "Av. Busch 1492, Miraflores, La Paz",
-        horario: "Lun–Sáb 7:00–21:00 · Dom 8:00–13:00",
-        mapsUrl: "https://maps.google.com/?q=Miraflores+La+Paz+Bolivia",
-        whatsapp: "59175666702",
-      },
-      {
-        id: "lpz-3",
-        nombre: "Sucursal San Miguel",
-        direccion: "C. 21 de Calacoto 8008, San Miguel, La Paz",
-        horario: "Lun–Sáb 7:00–21:00 · Dom 8:00–13:00",
-        mapsUrl: "https://maps.google.com/?q=San+Miguel+La+Paz+Bolivia",
-        whatsapp: "59175666702",
-      },
-      {
         id: "lpz-4",
         nombre: "Sucursal El Alto (Sur)",
         direccion: "Av. Juan Pablo II, Villa Dolores, La Paz",
