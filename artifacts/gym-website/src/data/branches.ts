@@ -25,7 +25,7 @@ export const ciudades: Ciudad[] = [
         id: "sc-1",
         nombre: "Calle Ñuflo de Chávez",
         direccion: "Calle Ñuflo de Chávez, Santa Cruz de la Sierra",
-        horario: "Lun–Sáb 7:00–21:00 · Dom 8:00–14:00",
+        horario: "Lunes a viernes · 09:00–20:00 · Sábado · 09:00–16:00",
         mapsUrl: "https://maps.app.goo.gl/tMWfN9dWicJ97cfW6?g_st=ac",
         mapsQuery: "6R8G+3M8 Bolivia Fitness, Calle Ñuflo de Chávez #424, Santa Cruz de la Sierra, Bolivia",
         whatsapp: "59175666702",
