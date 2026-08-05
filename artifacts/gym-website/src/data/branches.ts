@@ -124,6 +124,12 @@ export const ciudades: Ciudad[] = [
         mapsUrl: "https://share.google/v7tBa9uZ9RBM6JkbA",
         mapsQuery: "Torres Safer, Cochabamba, Bolivia",
         whatsapp: "59175666702",
+        imagen: "/sucursales/cbba-safer/foto1.jpg",
+        imagenes: [
+          "/sucursales/cbba-safer/foto1.jpg",
+          "/sucursales/cbba-safer/foto2.jpg",
+          "/sucursales/cbba-safer/foto3.jpg",
+        ],
       },
       {
         id: "cbba-2",
