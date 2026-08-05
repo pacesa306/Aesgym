@@ -102,12 +102,19 @@ export const ciudades: Ciudad[] = [
     nombre: "Cochabamba",
     sucursales: [
       {
-        id: "cbba-1",
-        nombre: "Sucursal Blanco Galindo",
-        direccion: "Av. Blanco Galindo Km 3, Cochabamba",
-        horario: "Lun–Sáb 7:00–21:00 · Dom 8:00–14:00",
-        mapsUrl: "https://maps.google.com/?q=Av.+Blanco+Galindo+Cochabamba+Bolivia",
+        id: "cbba-paseo",
+        nombre: "Mall Paseo Aranjuez Piso 2",
+        direccion: "Mall Paseo Aranjuez Piso 2, Cochabamba",
+        horario: "Lunes a sábado · 10:00–22:00 · Domingo · 11:00–21:00",
+        mapsUrl: "https://maps.app.goo.gl/AsccqpxDipgcRprWA?g_st=ac",
+        mapsQuery: "Mall Paseo Aranjuez, Cochabamba, Bolivia",
         whatsapp: "59175666702",
+        imagen: "/sucursales/cbba-paseo/foto1.jpg",
+        imagenes: [
+          "/sucursales/cbba-paseo/foto1.jpg",
+          "/sucursales/cbba-paseo/foto2.jpg",
+          "/sucursales/cbba-paseo/foto3.jpg",
+        ],
       },
       {
         id: "cbba-2",
