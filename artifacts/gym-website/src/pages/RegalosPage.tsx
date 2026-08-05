@@ -6,34 +6,6 @@ import { Link } from 'wouter';
 
 const REGALOS = [
   {
-    img: '/regalos/polera-daddy-aioli.jpg',
-    nombre: 'Camiseta Daddy Aioli',
-    detalle: 'Seamos Rivales — Edición limitada',
-    valor: 'Bs 90',
-    badge: 'Edición Limitada',
-  },
-  {
-    img: '/regalos/shaker-evogen.jpg',
-    nombre: 'Shaker Evogen',
-    detalle: 'Botella mezcladora 700ml — Azul',
-    valor: 'Bs 35',
-    badge: 'Clásico',
-  },
-  {
-    img: '/regalos/shaker-insane-labz.jpg',
-    nombre: 'Shaker Insane Labz',
-    detalle: 'Botella mezcladora 700ml — Negro',
-    valor: 'Bs 35',
-    badge: 'Clásico',
-  },
-  {
-    img: '/regalos/gorra-daddy-aioli-blanca.jpg',
-    nombre: 'Gorra Daddy Aioli',
-    detalle: 'Snapback blanca — Edición exclusiva',
-    valor: 'Bs 50',
-    badge: 'Exclusiva',
-  },
-  {
     img: '/promos/crew-polera.jpg',
     nombre: 'Polera Crew',
     detalle: 'Bolivia Fitness CREW — Edición limitada',
@@ -146,7 +118,7 @@ export default function RegalosPage() {
           <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.12 }}
             className="grid grid-cols-3 gap-3 mb-8 max-w-sm">
             {[
-              { valor: '9', label: 'Regalos disponibles' },
+              { valor: '5', label: 'Regalos disponibles' },
               { valor: '7', label: 'Sucursales' },
               { valor: '100%', label: 'Gratis' },
             ].map(s => (
@@ -170,7 +142,7 @@ export default function RegalosPage() {
             <ol className="flex flex-col gap-4">
               {[
                 { n: '1', titulo: 'Compra un producto en Zona Fitness', desc: 'Cualquier suplemento, ropa o accesorio en cualquier sucursal AESGYM.' },
-                { n: '2', titulo: 'Elige tu regalo gratis', desc: 'Selecciona uno de los 9 regalos disponibles de esta página.' },
+                { n: '2', titulo: 'Elige tu regalo gratis', desc: 'Selecciona uno de los 5 regalos disponibles de esta página.' },
                 { n: '3', titulo: 'Recíbelo en recepción', desc: 'Muestra tu compra y menciona el plan "Regalo Gratis" al momento del pago.' },
               ].map(step => (
                 <li key={step.n} className="flex items-start gap-4">
