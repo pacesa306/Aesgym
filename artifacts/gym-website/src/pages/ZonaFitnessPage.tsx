@@ -920,15 +920,16 @@ export default function ZonaFitnessPage() {
         <div className="container mx-auto">
           <div className="flex flex-col md:flex-row items-center gap-4 justify-between max-w-6xl mx-auto">
             <div className="relative w-full md:w-[400px]">
-              <Search size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-white/40 pointer-events-none group-focus-within:text-primary transition-colors" />
+              <Search size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-black/70 pointer-events-none group-focus-within:text-primary transition-colors" />
               <input
                 ref={searchRef}
                 type="text" value={searchQuery} onChange={e => setSearchQuery(e.target.value)}
                 placeholder="Buscar suplementos..."
-                className="w-full bg-white/[0.03] border border-white/10 rounded-full pl-12 pr-10 py-3.5 text-white font-sans text-sm focus:outline-none focus:border-primary focus:shadow-[0_0_20px_rgba(220,38,38,0.2)] transition-all"
+                aria-label="Buscar suplementos"
+                className="w-full bg-white border-2 border-white rounded-full pl-12 pr-10 py-3.5 text-black font-sans text-sm font-semibold placeholder:text-black/55 shadow-[0_0_18px_rgba(255,255,255,0.55),inset_0_1px_2px_rgba(255,255,255,0.9)] focus:outline-none focus:border-primary focus:shadow-[0_0_24px_rgba(255,255,255,0.8),0_0_34px_rgba(220,38,38,0.28)] transition-all"
               />
               {searchQuery && (
-                <button onClick={() => setSearchQuery('')} className="absolute right-4 top-1/2 -translate-y-1/2 text-white/40 hover:text-white transition-colors"><X size={16} /></button>
+                <button onClick={() => setSearchQuery('')} aria-label="Limpiar búsqueda" className="absolute right-4 top-1/2 -translate-y-1/2 text-black/60 hover:text-primary transition-colors"><X size={16} /></button>
               )}
               {/* Sugerencias */}
               <AnimatePresence>
