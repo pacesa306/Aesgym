@@ -211,18 +211,45 @@ function Router() {
 }
 
 function App() {
+  const [navigationReady, setNavigationReady] = useState(() => {
+    const noIntro = new URLSearchParams(window.location.search).has('no-intro');
+    const introWasCompleted = sessionStorage.getItem('gym-intro-complete');
+    return noIntro || Boolean(introWasCompleted);
+  });
+
+  useEffect(() => {
+    const noIntro = new URLSearchParams(window.location.search).has('no-intro');
+    let navigationTimer: number | undefined;
+
+    const showNavigationAfterIntro = () => {
+      navigationTimer = window.setTimeout(() => {
+        setNavigationReady(true);
+      }, 300);
+    };
+
+    if (noIntro || sessionStorage.getItem('gym-intro-complete')) {
+      setNavigationReady(true);
+    }
+    window.addEventListener('gym:intro-complete', showNavigationAfterIntro);
+
+    return () => {
+      window.removeEventListener('gym:intro-complete', showNavigationAfterIntro);
+      if (navigationTimer !== undefined) window.clearTimeout(navigationTimer);
+    };
+  }, []);
+
   return (
     <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, '')}>
       <div className="bg-background min-h-[100dvh] text-foreground overflow-x-hidden selection:bg-primary selection:text-black">
         <IntroAnimation />
         <MarqueeBanner />
-        <Navbar />
+        {navigationReady && <Navbar />}
         {/* pt = MarqueeBanner(2rem) + Navbar(3.5rem) = 5.5rem; pb-16 mobile = bottom bar */}
         <main className="pt-[5.5rem] pb-16 md:pb-0">
           <Router />
         </main>
         <Footer />
-        <MobileBottomBar />
+        {navigationReady && <MobileBottomBar />}
         <AudioPlayer />
       </div>
     </WouterRouter>
