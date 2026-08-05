@@ -13,10 +13,24 @@ export default function HomePage() {
     <div className="min-h-screen bg-[#050505]">
       {/* ── HERO PRINCIPAL ─────────────────────────────── */}
       <section className="relative isolate min-h-[calc(100svh-5.5rem)] overflow-hidden border-b border-white/10 bg-black">
-        {/* Static dark background with red accent */}
+        {/* Video promocional como fondo de portada */}
+        <video
+          className="absolute inset-0 h-full w-full object-cover object-center"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          poster="/hero-promocion-poster.jpg"
+          aria-hidden="true"
+        >
+          <source src="/hero-promocion.mp4" type="video/mp4" />
+        </video>
+        {/* Transparencia para que el contenido siga siendo legible */}
+        <div className="absolute inset-0 bg-black/55" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_60%_40%,rgba(220,38,38,0.22),transparent_55%)]" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_20%_70%,rgba(220,38,38,0.08),transparent_45%)]" />
-        <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black via-black/55 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black via-black/65 to-transparent" />
 
         <div className="relative z-10 flex min-h-[calc(100svh-5.5rem)] flex-col justify-between px-6 pb-9 pt-10 md:px-16 md:pb-14 md:pt-16">
           <div className="flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.3em] text-white/75 md:text-xs">
@@ -121,28 +135,24 @@ export default function HomePage() {
               </p>
             </div>
 
-            {/* Misión */}
-            <div className="mb-5 relative pl-5 before:absolute before:left-0 before:top-0 before:bottom-0 before:w-[3px] before:rounded-full before:bg-gradient-to-b before:from-primary before:to-primary/30 before:shadow-[0_0_10px_var(--color-primary)]">
-              <div className="bg-white/[0.04] border border-white/10 rounded-xl p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_0_20px_rgba(255,255,255,0.04)]">
-                <h3 className="text-primary font-heading font-black text-xs tracking-[0.3em] uppercase mb-2 drop-shadow-[0_0_6px_var(--color-primary)]">
-                  Misión
-                </h3>
-                <p className="text-white/90 text-sm leading-relaxed">
-                  Acercar los mejores suplementos y productos deportivos de Estados Unidos al mercado boliviano, con precios justos, productos originales y asesoría experta para ayudarte a alcanzar tus objetivos.
-                </p>
-              </div>
-            </div>
+          </motion.div>
 
-            {/* Visión */}
-            <div className="relative pl-5 before:absolute before:left-0 before:top-0 before:bottom-0 before:w-[3px] before:rounded-full before:bg-gradient-to-b before:from-white before:to-white/20 before:shadow-[0_0_10px_rgba(255,255,255,0.5)]">
-              <div className="bg-white/[0.04] border border-white/10 rounded-xl p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.10),0_0_20px_rgba(255,255,255,0.05)]">
-                <h3 className="text-white font-heading font-black text-xs tracking-[0.3em] uppercase mb-2 drop-shadow-[0_0_8px_rgba(255,255,255,0.6)]">
-                  Visión
-                </h3>
-                <p className="text-white/90 text-sm leading-relaxed">
-                  Ser la empresa líder en Bolivia en importación y distribución de suplementos americanos, reconocidos por la calidad y autenticidad de nuestros productos. Queremos ser el puente entre las mejores marcas de EE.UU. y los deportistas bolivianos.
-                </p>
-              </div>
+          {/* Foto de una tienda Bolivia Fitness */}
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.12, duration: 0.6 }}
+            className="container mx-auto mt-8 px-6 md:mt-14 md:px-16"
+          >
+            <div className="relative mx-auto max-w-4xl overflow-hidden rounded-2xl border border-white/15 bg-zinc-900 shadow-[0_0_32px_rgba(220,38,38,0.18)]">
+              <img
+                src="/tarija-tienda.jpg"
+                alt="Bolivia Fitness Tarija durante su inauguración"
+                loading="lazy"
+                className="block h-auto max-h-[680px] w-full object-cover object-center"
+              />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent" />
             </div>
           </motion.div>
         </div>
