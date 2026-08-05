@@ -4,4 +4,5 @@ import App from './App';
 
 import './index.css';
 
+document.getElementById('critical-boot')?.remove();
 createRoot(document.getElementById('root')!).render(<App />);
