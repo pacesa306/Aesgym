@@ -217,14 +217,6 @@ export const ciudades: Ciudad[] = [
           "/sucursales/lpz-4/foto5.jpg",
         ],
       },
-      {
-        id: "lpz-4",
-        nombre: "Sucursal El Alto (Sur)",
-        direccion: "Av. Juan Pablo II, Villa Dolores, La Paz",
-        horario: "Lun–Sáb 7:00–20:00 · Dom 8:00–13:00",
-        mapsUrl: "https://maps.google.com/?q=Villa+Dolores+La+Paz+Bolivia",
-        whatsapp: "59175666702",
-      },
     ],
   },
   {
