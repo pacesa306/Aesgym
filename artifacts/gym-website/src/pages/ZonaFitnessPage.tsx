@@ -61,6 +61,12 @@ const productosAminoacidos: Producto[] = [
     sucursales: ['Banzer','Centro','Radial 17','Piraí'] },
   { img: '/aminoacidos/amino-charge-scitec-new.jpg',    nombre: 'Amino Charge Scitec',    precio: '410BS', detalle: '570gr · 30 Serv.',
     sucursales: ['Banzer','Centro','Radial 17','Satélite','Melchor Pinto'] },
+  { img: '/aminoacidos/hydro-bcaa-prosupps.jpg', nombre: 'Hydro BCAA ProSupps', precio: 'Consultar', detalle: '7g BCAA · 10g EAA · Blue Raspberry',
+    badge: 'Nuevo', sucursales: TODAS_SUCURSALES },
+  { img: '/aminoacidos/eaa-dragon-pharma.jpg', nombre: 'EAA Dragon Pharma', precio: 'Consultar', detalle: 'EAA avanzado · Recuperación y rendimiento',
+    badge: 'Nuevo', sucursales: TODAS_SUCURSALES },
+  { img: '/aminoacidos/glutamine-fermented-dragon.jpg', nombre: 'Glutamine Fermented Dragon Pharma', precio: 'Consultar', detalle: '300gr · Glutamina fermentada',
+    sucursales: TODAS_SUCURSALES },
 ];
 
 const productosCreatina: Producto[] = [
@@ -124,6 +130,10 @@ const productos: Producto[] = [
   { img: '/suplementos/prot-iso-rhorm.jpg',           nombre: 'ISO Rhorm Isolate Dragon', precio: 'Consultar', detalle: '100% Whey Isolate', badge: 'Nuevo',       sucursales: TODAS_SUCURSALES },
   { img: '/suplementos/prot-whey-phorm.jpg',          nombre: 'Whey Phorm Isolate Dragon',precio: 'Consultar', detalle: 'Whey Isolate',      badge: 'Nuevo',       sucursales: TODAS_SUCURSALES },
   { img: '/suplementos/prot-isojet-evogen.jpg',       nombre: 'Isojet Evogen',            precio: 'Consultar', detalle: 'Ultra-Pure Isolate',                      sucursales: TODAS_SUCURSALES },
+  { img: '/proteinas/mass-phorm-dragon.jpg',          nombre: 'Mass Phorm Dragon Pharma', precio: 'Consultar', detalle: 'Mass gainer · Chocolate · 200 Serv.', badge: 'Nuevo', sucursales: TODAS_SUCURSALES },
+  { img: '/proteinas/whey-phorm-dragon-rainbow.jpg',  nombre: 'Whey Phorm Dragon Pharma', precio: 'Consultar', detalle: 'Whey blend · Rainbow Cake', badge: 'Nuevo', sucursales: TODAS_SUCURSALES },
+  { img: '/proteinas/whey-prosupps.jpg',              nombre: 'Whey ProSupps',             precio: 'Consultar', detalle: 'Proteína premium · Cookies & Cream', sucursales: TODAS_SUCURSALES },
+  { img: '/proteinas/iso-phorm-dragon.jpg',           nombre: 'ISO Phorm Dragon Pharma',   precio: 'Consultar', detalle: 'Whey isolate hidrolizada · Peanut Butter', badge: 'Nuevo', sucursales: TODAS_SUCURSALES },
 ];
 
 // ─── PRE-ENTRENOS ─────────────────────────────────────────────────────────────

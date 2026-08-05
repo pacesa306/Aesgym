@@ -3,7 +3,6 @@ import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { FaWhatsapp, FaInstagram } from 'react-icons/fa';
 import { Link } from 'wouter';
-import StatsCounter from '@/components/StatsCounter';
 import { ciudades } from '@/data/branches';
 
 export default function HomePage() {
@@ -203,8 +202,6 @@ export default function HomePage() {
 
         </div>
       </section>
-      {/* ── STATS COUNTER ─────────────────────────── */}
-      <StatsCounter />
       {/* ── PROMO DE LANZAMIENTO ─────────────────────────── */}
       <section id="promociones" className="pt-10 pb-20 md:pt-20 md:pb-36 overflow-hidden">
         <div className="container mx-auto px-6 md:px-16">
