@@ -4,8 +4,10 @@ import { ArrowRight } from 'lucide-react';
 import { FaWhatsapp, FaInstagram } from 'react-icons/fa';
 import { Link } from 'wouter';
 import StatsCounter from '@/components/StatsCounter';
+import { ciudades } from '@/data/branches';
 
 export default function HomePage() {
+  const totalTiendas = ciudades.reduce((total, ciudad) => total + ciudad.sucursales.length, 0);
 
   return (
     <div className="min-h-screen bg-[#050505]">
@@ -73,14 +75,18 @@ export default function HomePage() {
           </div>
 
           <div className="mt-10 flex items-end justify-between gap-5 border-t border-white/20 pt-5">
-            <div className="flex gap-6 md:gap-10">
+            <div className="grid grid-cols-3 gap-4 md:flex md:gap-10">
               <div>
                 <p className="font-heading text-xl font-black text-white md:text-3xl">30+</p>
-                <p className="mt-1 text-[9px] font-bold uppercase tracking-[0.18em] text-white/55 md:text-[10px]">Marcas americanas</p>
+                <p className="mt-1 max-w-[92px] text-[8px] font-bold uppercase leading-tight tracking-[0.14em] text-white/55 md:max-w-none md:text-[10px] md:tracking-[0.18em]">Marcas americanas</p>
               </div>
               <div>
                 <p className="font-heading text-xl font-black text-white md:text-3xl">500+</p>
-                <p className="mt-1 text-[9px] font-bold uppercase tracking-[0.18em] text-white/55 md:text-[10px]">Productos disponibles</p>
+                <p className="mt-1 max-w-[92px] text-[8px] font-bold uppercase leading-tight tracking-[0.14em] text-white/55 md:max-w-none md:text-[10px] md:tracking-[0.18em]">Productos disponibles</p>
+              </div>
+              <div>
+                <p className="font-heading text-xl font-black text-white md:text-3xl">{totalTiendas}</p>
+                <p className="mt-1 max-w-[92px] text-[8px] font-bold uppercase leading-tight tracking-[0.14em] text-white/55 md:max-w-none md:text-[10px] md:tracking-[0.18em]">Tiendas en Bolivia</p>
               </div>
             </div>
             <div className="hidden items-center gap-3 text-right text-[10px] font-bold uppercase tracking-[0.18em] text-white/60 sm:flex">
