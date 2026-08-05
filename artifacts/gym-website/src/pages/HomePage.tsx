@@ -178,7 +178,10 @@ export default function HomePage() {
               <img
                 src="/tarija-tienda.webp"
                 alt="Bolivia Fitness Tarija durante su inauguración"
+                width={720}
+                height={952}
                 loading="lazy"
+                decoding="async"
                 className="block h-auto max-h-[680px] w-full object-cover object-center"
               />
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent" />
@@ -209,9 +212,12 @@ export default function HomePage() {
             >
               <div className="w-10 h-10 rounded-full overflow-hidden border border-white/20 shrink-0 shadow-[0_0_12px_rgba(255,255,255,0.1)]">
                 <img
-                  src="/logo-bf.webp"
+                  src="/logo-bf-small.webp"
                   alt="Bolivia Fitness"
+                  width={40}
+                  height={40}
                   loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-contain p-1"
                 />
               </div>
@@ -291,7 +297,10 @@ export default function HomePage() {
                 <img
                   src={item.src}
                   alt={item.nombre}
+                  width={400}
+                  height={400}
                   loading="lazy"
+                  decoding="async"
                   className="w-full aspect-square object-cover transition-transform duration-500 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent" />

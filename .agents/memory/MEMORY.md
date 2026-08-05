@@ -1,2 +1,3 @@
 - [PWA cache behavior](pwa-cache-behavior.md) — stale installed-app caches can keep removed UI visible; invalidate service workers when shipping shell changes.
 - [Store image validation](store-image-validation.md) — catalog image paths must be checked against public assets before shipping product changes.
+- [Deferred shell performance](deferred-shell-performance.md) — keep the intro path critical, defer non-critical shell/media, and preserve DOM order when mounting deferred pieces.

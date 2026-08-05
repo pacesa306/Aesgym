@@ -222,7 +222,10 @@ export default function RegalosPage() {
                     <img
                       src={r.img}
                       alt={r.nombre}
+                      width={400}
+                      height={400}
                       loading="lazy"
+                      decoding="async"
                       className="w-full aspect-square object-contain transition-transform duration-500 group-hover:scale-105 p-2"
                     />
                   </div>
@@ -261,7 +264,7 @@ export default function RegalosPage() {
               <div className="flex items-center gap-3 mb-3">
                 {selected !== null ? (
                   <>
-                    <img src={REGALOS[selected].img} alt={REGALOS[selected].nombre} className="w-11 h-11 object-contain rounded-xl bg-zinc-900 shrink-0" />
+                    <img src={REGALOS[selected].img} alt={REGALOS[selected].nombre} width={44} height={44} decoding="async" className="w-11 h-11 object-contain rounded-xl bg-zinc-900 shrink-0" />
                     <div className="flex-1 min-w-0">
                       <p className="text-[10px] font-black tracking-widest uppercase text-white/40 mb-0.5">Tu regalo elegido</p>
                       <p className="text-primary font-black text-sm leading-tight truncate">{REGALOS[selected].nombre}</p>

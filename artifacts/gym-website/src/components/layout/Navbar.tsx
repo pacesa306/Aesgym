@@ -228,7 +228,7 @@ export default function Navbar() {
           href="/"
           className="flex items-center gap-2 px-4 font-heading font-black tracking-[0.18em] uppercase shrink-0 border-r border-white/8"
         >
-          <img src="/logo-bf.webp" alt="Bolivia Fitness" width={32} height={32} className="w-8 h-8 object-contain" decoding="async" />
+          <img src="/logo-bf-small.webp" alt="Bolivia Fitness" width={32} height={32} loading="eager" fetchPriority="high" className="w-8 h-8 object-contain" decoding="async" />
           <span className="text-white text-base leading-tight">BOLIVIA</span>
           <span className="gold-gradient-text text-base leading-tight">FITNESS</span>
         </Link>
@@ -273,7 +273,7 @@ export default function Navbar() {
       {/* top-8 = debajo del MarqueeBanner (h-8) */}
       <div className="md:hidden fixed top-8 left-0 right-0 z-50 flex items-center justify-between px-5 h-14 bg-black/90 backdrop-blur-md border-b border-white/8">
         <Link href="/" className="flex items-center gap-2 font-heading font-black tracking-[0.2em] uppercase text-xl">
-          <img src="/logo-bf.webp" alt="Bolivia Fitness" width={30} height={30} className="w-[30px] h-[30px] object-contain" decoding="async" />
+          <img src="/logo-bf-small.webp" alt="Bolivia Fitness" width={30} height={30} loading="eager" fetchPriority="high" className="w-[30px] h-[30px] object-contain" decoding="async" />
           <span className="text-white">BOLIVIA</span>
           <span className="gold-gradient-text">FITNESS</span>
         </Link>

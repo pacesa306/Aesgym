@@ -190,14 +190,21 @@ export default function SucursalesPage() {
                                   <img
                                     src={s.imagen}
                                     alt={s.nombre}
+                                    width={720}
+                                    height={980}
                                     loading="lazy"
+                                    decoding="async"
                                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                                   />
                                 ) : (
                                   <div className="w-full h-full flex flex-col items-center justify-center gap-2 bg-gradient-to-br from-zinc-900 via-zinc-800 to-zinc-900">
                                     <img
-                                      src="/logo-bf.webp"
+                                      src="/logo-bf-small.webp"
                                       alt="Bolivia Fitness"
+                                      width={64}
+                                      height={64}
+                                      loading="lazy"
+                                      decoding="async"
                                       className="w-16 h-16 object-contain opacity-20 group-hover:opacity-30 transition-opacity"
                                     />
                                   </div>
