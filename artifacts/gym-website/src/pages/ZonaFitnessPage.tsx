@@ -866,55 +866,6 @@ export default function ZonaFitnessPage() {
         )}
       </AnimatePresence>
 
-      {/* ── HERO ─────────────────────────────────────── */}
-      <section className="relative min-h-[90vh] flex flex-col justify-center pt-24 pb-16 overflow-hidden bg-[#030303]">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(220,38,38,0.15)_0%,rgba(3,3,3,1)_70%)]" />
-        <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
-        
-        <div className="relative container mx-auto px-6 md:px-16 z-10">
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="flex flex-wrap gap-3 mb-8">
-            <span className="inline-flex items-center gap-2 bg-primary/10 border border-primary/30 rounded-full px-4 py-2 text-[10px] font-heading font-black tracking-[0.2em] uppercase text-primary shadow-[0_0_20px_rgba(220,38,38,0.2)]">
-              <Award size={14} /> Premium Supplements
-            </span>
-            <span className="inline-flex items-center gap-2 bg-white/[0.03] border border-white/10 rounded-full px-4 py-2 text-[10px] font-heading font-black tracking-[0.2em] uppercase text-white/70">
-              <MapPin size={14} /> 16 Sucursales
-            </span>
-          </motion.div>
-
-          <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="max-w-5xl mb-12">
-            <h1 className="text-6xl md:text-8xl lg:text-[120px] font-heading font-black text-white leading-[0.85] tracking-tight mb-6">
-              TIENDA
-              <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-red-500 to-primary drop-shadow-[0_0_40px_rgba(220,38,38,0.5)]">
-                BOLIVIA FITNESS
-              </span>
-            </h1>
-            <p className="text-white/60 text-lg md:text-xl font-sans max-w-2xl leading-relaxed">
-              La selección más exclusiva de suplementación deportiva en Santa Cruz. Rendimiento, fuerza y recuperación con las mejores marcas del mundo.
-            </p>
-          </motion.div>
-
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mb-12">
-            {[
-              { valor: '16', label: 'Sucursales' },
-              { valor: '30+', label: 'Marcas top' },
-              { valor: '100%', label: 'Originales' }
-            ].map(s => (
-              <div key={s.label} className="bg-white/[0.02] backdrop-blur-md border border-white/5 rounded-2xl p-6 text-center group hover:bg-white/[0.04] hover:border-white/10 transition-all duration-300">
-                <p className="text-primary font-heading font-black text-4xl drop-shadow-[0_0_15px_rgba(220,38,38,0.5)] group-hover:scale-110 transition-transform duration-300">{s.valor}</p>
-                <p className="text-white/40 text-[10px] uppercase tracking-[0.2em] font-heading font-bold mt-3">{s.label}</p>
-              </div>
-            ))}
-          </motion.div>
-
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }} className="flex max-w-2xl">
-            <button onClick={() => scrollToSection('proteinas')} className="flex-1 inline-flex items-center justify-center gap-3 bg-primary text-white font-heading font-black py-5 px-8 rounded-xl hover:bg-red-500 hover:shadow-[0_0_40px_rgba(220,38,38,0.6)] active:scale-[0.98] transition-all duration-300 tracking-[0.15em] text-xs uppercase">
-              <ShoppingBag size={20} /> Ver Catálogo
-            </button>
-          </motion.div>
-        </div>
-      </section>
-
       {/* ── BUSCADOR STICKY + FILTROS RÁPIDOS ────────────── */}
       <div className="sticky top-0 z-50 bg-[#030303]/80 backdrop-blur-xl border-b border-white/10 py-4 px-6 md:px-16 shadow-[0_10px_30px_rgba(0,0,0,0.5)]">
         <div className="container mx-auto">
