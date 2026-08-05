@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { MapPin, Clock, ChevronDown, Navigation, Building2 } from 'lucide-react';
+import { MapPin, Clock, ChevronDown, Navigation, Building2, ChevronRight } from 'lucide-react';
 import { FaWhatsapp } from 'react-icons/fa';
+import { Link } from 'wouter';
 import { ciudades } from '@/data/branches';
 
 const CIUDAD_META: Record<string, { emoji: string; color: string; glow: string }> = {
@@ -173,69 +174,58 @@ export default function SucursalesPage() {
                             initial={{ opacity: 0, y: 16 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ delay: si * 0.07, ease: [0.4, 0, 0.2, 1] }}
-                            className="rounded-xl border border-white/8 bg-zinc-900/70 overflow-hidden group hover:border-primary/30 hover:shadow-[0_0_20px_rgba(220,38,38,0.1)] transition-all duration-300"
                           >
-                            {/* Imagen sucursal */}
-                            <div className="relative h-36 bg-zinc-900 overflow-hidden">
-                              {s.imagen ? (
-                                <img
-                                  src={s.imagen}
-                                  alt={s.nombre}
-                                  loading="lazy"
-                                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                                />
-                              ) : (
-                                <div className="w-full h-full flex flex-col items-center justify-center gap-2 bg-gradient-to-br from-zinc-900 via-zinc-800 to-zinc-900">
+                            <Link
+                              href={`/sucursales/${s.id}`}
+                              className="block rounded-xl border border-white/8 bg-zinc-900/70 overflow-hidden group hover:border-primary/35 hover:shadow-[0_0_22px_rgba(220,38,38,0.13)] transition-all duration-300 cursor-pointer"
+                            >
+                              {/* Imagen sucursal */}
+                              <div className="relative h-36 bg-zinc-900 overflow-hidden">
+                                {s.imagen ? (
                                   <img
-                                    src="/logo-bf.png"
-                                    alt="Bolivia Fitness"
-                                    className="w-16 h-16 object-contain opacity-20"
+                                    src={s.imagen}
+                                    alt={s.nombre}
+                                    loading="lazy"
+                                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                                   />
+                                ) : (
+                                  <div className="w-full h-full flex flex-col items-center justify-center gap-2 bg-gradient-to-br from-zinc-900 via-zinc-800 to-zinc-900">
+                                    <img
+                                      src="/logo-bf.png"
+                                      alt="Bolivia Fitness"
+                                      className="w-16 h-16 object-contain opacity-20 group-hover:opacity-30 transition-opacity"
+                                    />
+                                  </div>
+                                )}
+                                {/* Gradiente inferior */}
+                                <div className="absolute inset-0 bg-gradient-to-t from-zinc-900 via-zinc-900/20 to-transparent" />
+                                {/* Nombre encima */}
+                                <div className="absolute bottom-0 left-0 right-0 px-3 pb-2.5 flex items-end justify-between">
+                                  <span className="font-heading font-black text-xs uppercase tracking-widest text-white drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)]">
+                                    {s.nombre}
+                                  </span>
+                                  <span className="text-white/40 group-hover:text-primary transition-colors">
+                                    <ChevronRight size={14} />
+                                  </span>
                                 </div>
-                              )}
-                              {/* Gradiente inferior */}
-                              <div className="absolute inset-0 bg-gradient-to-t from-zinc-900 via-zinc-900/20 to-transparent" />
-                              {/* Nombre encima */}
-                              <div className="absolute bottom-0 left-0 right-0 px-3 pb-2.5">
-                                <span className="font-heading font-black text-xs uppercase tracking-widest text-white drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)]">
-                                  {s.nombre}
-                                </span>
-                              </div>
-                            </div>
-
-                            {/* Info */}
-                            <div className="p-4 flex flex-col gap-2.5">
-                              <div className="flex items-start gap-2.5">
-                                <MapPin size={13} className="text-primary shrink-0 mt-0.5 drop-shadow-[0_0_4px_var(--color-primary)]" />
-                                <p className="text-white/70 text-xs leading-snug">{s.direccion}</p>
-                              </div>
-                              <div className="flex items-center gap-2.5">
-                                <Clock size={13} className="text-white/30 shrink-0" />
-                                <p className="text-white/40 text-xs leading-snug">{s.horario}</p>
                               </div>
 
-                              {/* Botones */}
-                              <div className="flex gap-2 pt-1">
-                                <a
-                                  href={s.mapsUrl}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  className="flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-lg border border-white/15 bg-white/5 hover:bg-white/10 hover:border-white/35 active:scale-[0.97] transition-all duration-200 text-white text-[11px] font-bold uppercase tracking-wider"
-                                >
-                                  <Navigation size={11} className="shrink-0" />
-                                  Maps
-                                </a>
-                                <a
-                                  href={`https://wa.me/${s.whatsapp}`}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  className="flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-lg bg-[#25D366]/12 border border-[#25D366]/30 hover:bg-[#25D366]/22 hover:border-[#25D366]/55 active:scale-[0.97] transition-all duration-200 text-[#25D366] text-[11px] font-bold uppercase tracking-wider"
-                                >
-                                  <FaWhatsapp size={12} className="shrink-0" />
-                                  WhatsApp
-                                </a>
+                              {/* Info */}
+                              <div className="p-4 flex flex-col gap-2">
+                                <div className="flex items-start gap-2.5">
+                                  <MapPin size={13} className="text-primary shrink-0 mt-0.5 drop-shadow-[0_0_4px_var(--color-primary)]" />
+                                  <p className="text-white/65 text-xs leading-snug">{s.direccion}</p>
+                                </div>
+                                <div className="flex items-center gap-2.5">
+                                  <Clock size={13} className="text-white/30 shrink-0" />
+                                  <p className="text-white/40 text-xs leading-snug">{s.horario}</p>
+                                </div>
+                                <div className="flex items-center gap-1.5 mt-1 pt-1 border-t border-white/6">
+                                  <span className="text-[10px] font-black uppercase tracking-widest text-primary/60">Ver detalle</span>
+                                  <ChevronRight size={10} className="text-primary/50" />
+                                </div>
                               </div>
-                            </div>
+                            </Link>
                           </motion.div>
                         ))}
                       </div>
