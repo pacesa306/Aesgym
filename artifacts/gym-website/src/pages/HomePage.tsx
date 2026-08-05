@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronLeft, ChevronRight, X, ArrowRight, Gift, CheckCircle2 } from 'lucide-react';
+import { ChevronLeft, ChevronRight, X, ArrowRight } from 'lucide-react';
 import { FaWhatsapp, FaInstagram } from 'react-icons/fa';
 import { Link } from 'wouter';
 import StatsCounter from '@/components/StatsCounter';
@@ -14,16 +14,6 @@ const quienesSomosImages = [
 export default function HomePage() {
   const [qsLightbox, setQsLightbox] = useState<number | null>(null);
   const qsTouchStartX = useRef<number>(0);
-  const [imgLightbox, setImgLightbox] = useState<string | null>(null);
-
-  // Cerrar imgLightbox con Escape
-  useEffect(() => {
-    if (!imgLightbox) return;
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setImgLightbox(null); };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [imgLightbox]);
-
   // Cerrar con Escape, navegar con flechas
   useEffect(() => {
     if (qsLightbox === null) return;
@@ -308,163 +298,6 @@ export default function HomePage() {
 
       {/* ── STATS COUNTER ─────────────────────────── */}
       <StatsCounter />
-
-      {/* Lightbox general — nutricionista, cumpleañero, etc. */}
-      <AnimatePresence>
-        {imgLightbox && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[70] bg-black/98 flex items-center justify-center"
-            onClick={() => setImgLightbox(null)}
-          >
-            <button className="absolute top-5 right-5 text-white hover:text-primary transition-colors z-10" onClick={() => setImgLightbox(null)} aria-label="Cerrar">
-              <X size={32} />
-            </button>
-            <motion.img
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0 }}
-              src={imgLightbox}
-              alt="Zoom"
-              className="max-h-[92vh] max-w-[92vw] object-contain rounded-sm"
-              onClick={e => e.stopPropagation()}
-            />
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      {/* ── PROMOCIÓN CUMPLEAÑERO ─────────────────────────── */}
-      <section id="promociones" className="pt-4 pb-20 md:pt-16 md:pb-36">
-        <div className="container mx-auto px-6 md:px-16">
-
-          {/* Header */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="mb-10 md:mb-16"
-          >
-            <p className="text-primary font-heading font-bold text-sm tracking-widest uppercase mb-3 drop-shadow-[0_0_8px_var(--color-primary)]">
-              Bolivia Fitness · Promoción especial
-            </p>
-            <h2 className="text-4xl md:text-5xl font-heading font-bold text-white drop-shadow-[0_2px_12px_rgba(255,255,255,0.2)]">
-              PLAN <span className="text-primary drop-shadow-[0_0_18px_var(--color-primary)]">CUMPLEAÑERO</span>
-            </h2>
-            <p className="text-white/60 text-sm mt-3 max-w-xl">
-              Celebra tu cumpleaños entrenando. Tu mejor regalo eres tú.
-            </p>
-          </motion.div>
-
-          <div className="grid md:grid-cols-2 gap-6 md:gap-10 items-start">
-
-            {/* Left — flyer + video */}
-            <div className="flex flex-col gap-4">
-              {/* Flyer */}
-              <motion.div
-                initial={{ opacity: 0, scale: 0.97 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                className="relative overflow-hidden rounded-xl border border-primary/40 shadow-[0_0_28px_rgba(220,38,38,0.35)] cursor-zoom-in group"
-                onClick={() => setImgLightbox("/promos/cumpleanero-flyer.webp")}
-              >
-                <img
-                  src="/promos/cumpleanero-flyer.webp"
-                  alt="Celebra tu Cumpleaños en AESGYM"
-                  className="w-full h-auto object-contain transition-transform duration-300 group-hover:scale-[1.02]"
-                  loading="lazy"
-                />
-                <div className="absolute inset-0 bg-black/0 group-hover:bg-black/15 transition-colors duration-300" />
-              </motion.div>
-
-              {/* Video promo */}
-              <motion.div
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.1 }}
-                className="relative overflow-hidden rounded-xl border border-white/10 bg-zinc-900 shadow-[0_0_20px_rgba(220,38,38,0.15)]"
-              >
-                <div className="relative pl-4 pr-4 pt-4 pb-2">
-                  <p className="text-primary text-[10px] font-black tracking-[0.3em] uppercase mb-2 drop-shadow-[0_0_6px_var(--color-primary)]">
-                    Video Promocional
-                  </p>
-                </div>
-                <video
-                  src="/promos/cumpleanero-video.mp4"
-                  controls
-                  playsInline
-                  preload="none"
-                  poster="/promos/cumpleanero-flyer.webp"
-                  className="w-full rounded-b-xl"
-                />
-              </motion.div>
-            </div>
-
-            {/* Right — info card */}
-            <motion.div
-              initial={{ opacity: 0, x: 20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.15 }}
-              className="flex flex-col gap-4"
-            >
-              {/* Descuento badge */}
-              <div className="rounded-xl border border-primary/60 bg-primary/10 shadow-[0_0_24px_rgba(220,38,38,0.25)] p-6 text-center">
-                <p className="text-white/60 text-xs font-bold uppercase tracking-widest mb-1">Tu regalo</p>
-                <p className="text-primary font-heading font-black text-6xl leading-none drop-shadow-[0_0_24px_rgba(220,38,38,0.8)]">
-                  50%
-                </p>
-                <p className="text-white font-heading font-bold text-lg tracking-widest uppercase mt-1">
-                  de descuento
-                </p>
-                <p className="text-white/50 text-xs mt-1">en el Plan Mensual · válido el mes de tu cumpleaños</p>
-              </div>
-
-              {/* Requisitos */}
-              <div className="rounded-xl border border-white/10 bg-white/[0.03] p-5">
-                <h3 className="text-white font-heading font-black text-xs tracking-[0.3em] uppercase mb-4 drop-shadow-[0_0_6px_rgba(255,255,255,0.4)]">
-                  Requisitos
-                </h3>
-                <ul className="flex flex-col gap-3">
-                  <li className="flex items-start gap-3">
-                    <CheckCircle2 size={18} className="text-primary shrink-0 mt-0.5 drop-shadow-[0_0_6px_var(--color-primary)]" />
-                    <div>
-                      <p className="text-white text-sm font-semibold leading-snug">Presentar Carnet de Identidad</p>
-                      <p className="text-white/45 text-xs mt-0.5">Vigente, para verificar la fecha de nacimiento</p>
-                    </div>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <CheckCircle2 size={18} className="text-primary shrink-0 mt-0.5 drop-shadow-[0_0_6px_var(--color-primary)]" />
-                    <div>
-                      <p className="text-white text-sm font-semibold leading-snug">Solicitar el Plan Cumpleañero</p>
-                      <p className="text-white/45 text-xs mt-0.5">Pedirlo en recepción <span className="font-bold text-white/70">antes del pago</span></p>
-                    </div>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <Gift size={18} className="text-primary shrink-0 mt-0.5 drop-shadow-[0_0_6px_var(--color-primary)]" />
-                    <div>
-                      <p className="text-white text-sm font-semibold leading-snug">Válido en todas nuestras tiendas</p>
-                      <p className="text-white/45 text-xs mt-0.5">Consulta términos y condiciones</p>
-                    </div>
-                  </li>
-                </ul>
-              </div>
-
-              {/* CTA */}
-              <a
-                href="https://wa.me/59162239239"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-3 w-full bg-primary text-black font-bold py-3.5 px-6 rounded-xl hover:bg-white transition-colors tracking-wider text-sm shadow-[0_0_20px_rgba(220,38,38,0.4)]"
-              >
-                <FaWhatsapp size={18} /> CONSULTAR PLAN CUMPLEAÑERO
-              </a>
-            </motion.div>
-          </div>
-        </div>
-      </section>
 
       {/* ── SUPLEMENTOS — teaser ─────────────────────────── */}
       <section id="suplementos" className="pt-4 pb-24 md:pt-16 md:pb-40">
