@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { FaWhatsapp, FaInstagram } from 'react-icons/fa';
@@ -6,71 +6,7 @@ import { Link } from 'wouter';
 import { ciudades } from '@/data/branches';
 
 export default function HomePage() {
-  const [loadHeroVideo, setLoadHeroVideo] = useState(() => {
-    const noIntro = new URLSearchParams(window.location.search).has('no-intro');
-    const introAlreadyComplete = sessionStorage.getItem('gym-intro-complete');
-    const introAlreadyShown = sessionStorage.getItem('gym-intro-shown');
-    return noIntro || Boolean(introAlreadyComplete) || Boolean(introAlreadyShown);
-  });
-  const heroVideoRef = useRef<HTMLVideoElement>(null);
   const totalTiendas = ciudades.reduce((total, ciudad) => total + ciudad.sucursales.length, 0);
-
-  useEffect(() => {
-    const connection = (navigator as Navigator & {
-      connection?: { saveData?: boolean };
-    }).connection;
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    // Keep the poster as the instant first paint. On a first visit, wait until
-    // the intro has fully finished so the 8 MB decorative video never competes
-    // with the intro's first render.
-    if (connection?.saveData || reduceMotion) return;
-
-    let idleId: number | undefined;
-    const start = () => setLoadHeroVideo(true);
-    const idleWindow = window as Window & {
-      requestIdleCallback?: (callback: () => void, options?: { timeout: number }) => number;
-      cancelIdleCallback?: (handle: number) => void;
-    };
-    const usesIdleCallback = typeof idleWindow.requestIdleCallback === 'function';
-    const scheduleVideo = () => {
-      idleId = usesIdleCallback
-        ? idleWindow.requestIdleCallback(start, { timeout: 600 })
-        : window.setTimeout(start, 450);
-    };
-    const noIntro = new URLSearchParams(window.location.search).has('no-intro');
-    const introWasAlreadyCompleted = Boolean(sessionStorage.getItem('gym-intro-complete'));
-    const introWasAlreadyShown = Boolean(sessionStorage.getItem('gym-intro-shown'));
-    const waitForIntro = !noIntro && !introWasAlreadyCompleted && !introWasAlreadyShown;
-
-    if (waitForIntro) {
-      window.addEventListener('gym:intro-complete', scheduleVideo, { once: true });
-    } else {
-      scheduleVideo();
-    }
-
-    return () => {
-      window.removeEventListener('gym:intro-complete', scheduleVideo);
-      if (usesIdleCallback && idleWindow.cancelIdleCallback) {
-        if (idleId !== undefined) idleWindow.cancelIdleCallback(idleId);
-      } else {
-        if (idleId !== undefined) window.clearTimeout(idleId);
-      }
-    };
-  }, []);
-
-  useEffect(() => {
-    if (!loadHeroVideo || !heroVideoRef.current) return;
-
-    // A source added after the first render is not reloaded consistently by
-    // every browser. Explicitly reinitialize it so the hero never stays on
-    // the poster after the intro finishes.
-    const video = heroVideoRef.current;
-    video.load();
-    void video.play().catch(() => {
-      // Autoplay can still be blocked by the browser; the poster remains visible.
-    });
-  }, [loadHeroVideo]);
 
   return (
     <div className="min-h-screen bg-[#050505]">
@@ -78,16 +14,15 @@ export default function HomePage() {
       <section className="relative isolate min-h-[calc(100svh-5.5rem)] overflow-hidden border-b border-white/10 bg-black">
         {/* Video promocional como fondo de portada */}
         <video
-          ref={heroVideoRef}
           className="absolute inset-0 h-full w-full object-cover object-center"
           autoPlay
           muted
           loop
           playsInline
-          preload={loadHeroVideo ? 'auto' : 'none'}
+          preload="auto"
           poster="/hero-promocion-poster.webp"
           aria-hidden="true"
-          src={loadHeroVideo ? '/hero-promocion.mp4' : undefined}
+          src="/hero-promocion.mp4"
         />
         {/* Transparencia para que el contenido siga siendo legible */}
         <div className="absolute inset-0 bg-black/55" />
