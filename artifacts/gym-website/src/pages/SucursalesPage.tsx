@@ -16,7 +16,7 @@ const CIUDAD_META: Record<string, { emoji: string; color: string; glow: string }
 };
 
 export default function SucursalesPage() {
-  const [openCiudad, setOpenCiudad] = useState<string | null>('santa-cruz');
+  const [openCiudad, setOpenCiudad] = useState<string | null>(null);
 
   const totalTiendas = ciudades.reduce((acc, c) => acc + c.sucursales.length, 0);
 
